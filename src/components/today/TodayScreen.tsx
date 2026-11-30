@@ -1,11 +1,30 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, BookOpen, BookOpenText, Check, ChevronDown, ChevronUp } from 'lucide-react';
+import {
+  ArrowRight,
+  BookOpen,
+  BookOpenText,
+  Check,
+  ChevronDown,
+  ChevronUp,
+  ExternalLink,
+  HeartHandshake,
+  Share2,
+  ShieldCheck,
+  Video,
+} from 'lucide-react';
 import { useStudyStore } from '../../store/useStudyStore';
 import { MiniQuizModal } from '../quiz/MiniQuizModal';
 import { getWordStudyForChapter } from '../../data/wordOfTheDay';
 import { preloadBookForChapter, useChapterData } from '../../data/bookLoader';
 import { READING_PLANS } from '../../data/readingPlans';
 import { assetUrl } from '../../utils/assetUrl';
+import type { PublicSponsorshipFeed } from '../../types/sponsorship';
+import {
+  DEFAULT_SPONSORSHIP_FEED,
+  fetchPublicSponsorshipFeed,
+  safeExternalHref,
+  trackSponsorMetric,
+} from '../../services/sponsorshipApi';
 import {
   BIBLE_BOOK_GROUPS,
   PICKER_BOOK_MAP,
@@ -77,7 +96,9 @@ export const TodayScreen: React.FC = () => {
     progress,
     navigateToPassage,
     navigateToStory,
+    navigateToPartners,
     openEntitySheet,
+    openShareModal,
     currentChapterId,
     setShowChapterPicker,
     setActivePlanId,
@@ -86,6 +107,19 @@ export const TodayScreen: React.FC = () => {
 
   const [activeQuizPassage, setActiveQuizPassage] = useState<string | null>(null);
   const [showAllPlanDays, setShowAllPlanDays] = useState(false);
+  const [sponsorshipFeed, setSponsorshipFeed] = useState<PublicSponsorshipFeed>(
+    DEFAULT_SPONSORSHIP_FEED
+  );
+
+  useEffect(() => {
+    let mounted = true;
+    fetchPublicSponsorshipFeed().then((loaded) => {
+      if (mounted) setSponsorshipFeed(loaded);
+    });
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   const activePlan =
     READING_PLANS.find((p) => p.id === (progress.activePlanId || 'foundations-sda-14')) ??
@@ -187,6 +221,71 @@ export const TodayScreen: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* 1b. Scripture of the Week (Admin-selected, optionally sponsored) */}
+      {sponsorshipFeed.scriptureOfTheWeek && (
+        <section className="mb-8">
+          <div className="bg-[#FAF7F2] border border-[#DDD3C1] rounded-xl p-5 shadow-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span className="text-[0.625rem] uppercase tracking-[0.18em] text-[#8B3A2B] font-semibold">
+                Scripture of the Week · {sponsorshipFeed.scriptureOfTheWeek.reference}
+              </span>
+              {sponsorshipFeed.scriptureOfTheWeek.sponsorName && (
+                <button
+                  onClick={() =>
+                    navigateToPartners(
+                      'partners',
+                      sponsorshipFeed.scriptureOfTheWeek?.sponsorSlug || null
+                    )
+                  }
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[0.625rem] font-semibold bg-[#EBF2ED] border border-[#7A9A82]/40 text-[#285842] hover:bg-[#DFECE3] cursor-pointer"
+                >
+                  <ShieldCheck className="w-3 h-3" />
+                  {sponsorshipFeed.scriptureOfTheWeek.sponsorLabel ||
+                    `Supported by ${sponsorshipFeed.scriptureOfTheWeek.sponsorName}`}
+                </button>
+              )}
+            </div>
+
+            <blockquote className="font-serif italic text-[15px] text-[#24221E] leading-relaxed">
+              “{sponsorshipFeed.scriptureOfTheWeek.verseText}”
+            </blockquote>
+
+            <p className="text-xs text-[#5C5852] mt-2.5 leading-relaxed">
+              {sponsorshipFeed.scriptureOfTheWeek.reflection}
+            </p>
+
+            <div className="mt-4 flex flex-wrap items-center gap-2.5">
+              <button
+                onClick={() =>
+                  navigateToPassage(
+                    sponsorshipFeed.scriptureOfTheWeek!.chapterId,
+                    sponsorshipFeed.scriptureOfTheWeek!.verseStart
+                  )
+                }
+                className="px-3.5 py-1.5 rounded-sm bg-[#24221E] hover:bg-[#3A3731] text-[#FBF8F1] text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <BookOpen className="w-3.5 h-3.5" />
+                Open in Bible
+              </button>
+
+              <button
+                onClick={() =>
+                  openShareModal({
+                    verseRef: sponsorshipFeed.scriptureOfTheWeek!.reference,
+                    verseText: sponsorshipFeed.scriptureOfTheWeek!.verseText,
+                    illustrationId: 'peace-pastures',
+                  })
+                }
+                className="px-3 py-1.5 rounded-sm bg-[#F3EFE6] border border-[#DDD3C1] hover:border-[#8B3A2B]/50 text-[#484642] text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <Share2 className="w-3.5 h-3.5" />
+                Share
+              </button>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* 2. Word Study & Daily Recall — Printed Study Notes Style */}
       <section className="grid sm:grid-cols-2 gap-5 pb-7 mb-7 border-b border-[#E2DACB]">
@@ -445,6 +544,85 @@ export const TodayScreen: React.FC = () => {
           })}
         </div>
       </section>
+
+      {/* Ministry Spotlight (Discovery Card) */}
+      {sponsorshipFeed.spotlight && (
+        <section className="mt-8 pt-6 border-t border-[#E2DACB]">
+          <div className="rounded-xl bg-[#F4EFE4]/75 border border-[#DDD3C1] p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span className="inline-flex items-center gap-1.5 text-[0.625rem] uppercase tracking-[0.18em] text-[#8B3A2B] font-semibold">
+                <HeartHandshake className="w-3.5 h-3.5" />
+                Ministry Spotlight
+              </span>
+              <span className="px-2 py-0.5 rounded-full text-[0.625rem] font-semibold bg-[#EBF2ED] text-[#285842]">
+                {sponsorshipFeed.spotlight.isPaidSponsor
+                  ? `Sponsored · ${sponsorshipFeed.spotlight.tierName}`
+                  : 'Community Spotlight'}
+              </span>
+            </div>
+
+            <h3 className="font-serif font-semibold text-base text-[#24221E]">
+              {sponsorshipFeed.spotlight.name}
+            </h3>
+            <p className="text-xs text-[#4A463F] mt-1 leading-relaxed">
+              {sponsorshipFeed.spotlight.shortDescription}
+            </p>
+
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <button
+                onClick={() =>
+                  navigateToPartners('partners', sponsorshipFeed.spotlight!.slug)
+                }
+                className="px-3 py-1.5 rounded-sm bg-[#24221E] text-[#FBF8F1] text-xs font-medium hover:bg-[#3A3731] cursor-pointer"
+              >
+                View Ministry Profile
+              </button>
+              {safeExternalHref(sponsorshipFeed.spotlight.livestreamUrl) && (
+                <a
+                  href={safeExternalHref(sponsorshipFeed.spotlight.livestreamUrl)!}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackSponsorMetric(sponsorshipFeed.spotlight!.id, 'website_click')
+                  }
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-sm bg-[#FAF7F2] border border-[#DDD3C1] text-xs font-medium text-[#285842] hover:border-[#7A9A82]"
+                >
+                  <Video className="w-3.5 h-3.5" />
+                  Sermons / Stream
+                </a>
+              )}
+              {safeExternalHref(sponsorshipFeed.spotlight.websiteUrl) && (
+                <a
+                  href={safeExternalHref(sponsorshipFeed.spotlight.websiteUrl)!}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackSponsorMetric(sponsorshipFeed.spotlight!.id, 'website_click')
+                  }
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-sm bg-[#FAF7F2] border border-[#DDD3C1] text-xs font-medium text-[#5C5852] hover:text-[#24221E]"
+                >
+                  Website <ExternalLink className="w-3 h-3" />
+                </a>
+              )}
+            </div>
+
+            <div className="mt-3 pt-2.5 border-t border-[#E2DACB] flex items-center justify-between text-[0.7rem]">
+              <button
+                onClick={() => navigateToPartners('partners')}
+                className="font-semibold text-[#8B3A2B] hover:underline cursor-pointer"
+              >
+                Explore all Partners & Supporters →
+              </button>
+              <button
+                onClick={() => navigateToPartners('events')}
+                className="font-semibold text-[#285842] hover:underline cursor-pointer"
+              >
+                Upcoming Events →
+              </button>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Mini Quiz Modal if active */}
       {activeQuizPassage && (

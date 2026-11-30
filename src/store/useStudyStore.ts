@@ -115,7 +115,8 @@ class StudyStore {
   private showTypographyDrawer = false;
   private showChapterPicker = false;
   private showVisualHookHeader = true;
-  private exploreView: 'stories' | 'search' | 'people' | 'grid' | 'timeline' | 'map' = 'search';
+  private exploreView: 'stories' | 'search' | 'people' | 'grid' | 'timeline' | 'map' | 'partners' = 'search';
+  private partnersSubTab: 'partners' | 'events' | 'studies' = 'partners';
   private selectedExploreItem: string | null = null;
   private listeners: Set<() => void> = new Set();
 
@@ -255,6 +256,7 @@ class StudyStore {
   public getShowChapterPicker() { return this.showChapterPicker; }
   public getShowVisualHookHeader() { return this.showVisualHookHeader; }
   public getExploreView() { return this.exploreView; }
+  public getPartnersSubTab() { return this.partnersSubTab; }
   public getSelectedExploreItem() { return this.selectedExploreItem; }
 
   // Actions
@@ -381,9 +383,17 @@ class StudyStore {
     this.notify();
   }
 
-  public setExploreView(view: 'stories' | 'search' | 'people' | 'grid' | 'timeline' | 'map', itemId: string | null = null) {
+  public setExploreView(view: 'stories' | 'search' | 'people' | 'grid' | 'timeline' | 'map' | 'partners', itemId: string | null = null) {
     this.exploreView = view;
     this.selectedExploreItem = itemId;
+    this.notify();
+  }
+
+  public navigateToPartners(subTab: 'partners' | 'events' | 'studies' = 'partners', partnerSlug: string | null = null) {
+    this.activeTab = 'explore';
+    this.exploreView = 'partners';
+    this.partnersSubTab = subTab;
+    this.selectedExploreItem = partnerSlug;
     this.notify();
   }
 
@@ -1005,6 +1015,7 @@ export function useStudyStore() {
     showChapterPicker: globalStore.getShowChapterPicker(),
     showVisualHookHeader: globalStore.getShowVisualHookHeader(),
     exploreView: globalStore.getExploreView(),
+    partnersSubTab: globalStore.getPartnersSubTab(),
     selectedExploreItem: globalStore.getSelectedExploreItem(),
 
     setActiveTab: (tab: 'today' | 'bible' | 'read' | 'explore' | 'hymnals' | 'library') => globalStore.setActiveTab(tab),
@@ -1026,7 +1037,8 @@ export function useStudyStore() {
     setShowTypographyDrawer: (show: boolean) => globalStore.setShowTypographyDrawer(show),
     setShowChapterPicker: (show: boolean) => globalStore.setShowChapterPicker(show),
     setShowVisualHookHeader: (show: boolean) => globalStore.setShowVisualHookHeader(show),
-    setExploreView: (view: 'stories' | 'search' | 'people' | 'grid' | 'timeline' | 'map', itemId?: string | null) => globalStore.setExploreView(view, itemId),
+    setExploreView: (view: 'stories' | 'search' | 'people' | 'grid' | 'timeline' | 'map' | 'partners', itemId?: string | null) => globalStore.setExploreView(view, itemId),
+    navigateToPartners: (subTab?: 'partners' | 'events' | 'studies', partnerSlug?: string | null) => globalStore.navigateToPartners(subTab, partnerSlug),
     updatePreferences: (prefs: Partial<ReaderPreferences>) => globalStore.updatePreferences(prefs),
     setExperienceLevel: (lvl: 'beginner' | 'moderate' | 'deep') => globalStore.setExperienceLevel(lvl),
     completeOnboarding: () => globalStore.completeOnboarding(),

@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookOpenText, LayoutGrid, Clock, Map, Search, Users } from 'lucide-react';
+import { BookOpenText, LayoutGrid, Clock, Map, Search, Users, HeartHandshake, ChevronRight } from 'lucide-react';
 import { useStudyStore } from '../../store/useStudyStore';
 import { StoriesView } from './StoriesView';
 import { AssistedSearchView } from './AssistedSearchView';
@@ -7,9 +7,16 @@ import { PeopleDirectoryView } from './PeopleDirectoryView';
 import { BookGridView } from './BookGridView';
 import { TimelineView } from './TimelineView';
 import { MapView } from './MapView';
+import { PartnersHubView } from '../partners/PartnersHubView';
 
 export const ExploreScreen: React.FC = () => {
-  const { exploreView, setExploreView } = useStudyStore();
+  const {
+    exploreView,
+    setExploreView,
+    partnersSubTab,
+    selectedExploreItem,
+    navigateToPartners,
+  } = useStudyStore();
 
   return (
     <div className="min-h-full pb-28 px-4 pt-6 max-w-xl mx-auto bg-[#FAF7F2] text-[#2C2C2A]">
@@ -98,6 +105,47 @@ export const ExploreScreen: React.FC = () => {
         </button>
       </div>
 
+      {/* Partners & Community Entry Banner */}
+      {exploreView !== 'partners' && (
+        <div className="mb-5 grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button
+            onClick={() => navigateToPartners('partners')}
+            className="flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#DDD3C1] hover:border-[#8B3A2B]/50 text-left transition-colors cursor-pointer"
+          >
+            <div className="flex items-center gap-2.5 min-w-0">
+              <HeartHandshake className="w-4 h-4 text-[#8B3A2B] shrink-0" />
+              <div className="min-w-0">
+                <div className="text-xs font-semibold text-[#24221E] truncate">
+                  Partners & Supporters
+                </div>
+                <div className="text-[0.65rem] text-[#76746E] truncate">
+                  Churches, ministries & schools
+                </div>
+              </div>
+            </div>
+            <ChevronRight className="w-3.5 h-3.5 text-[#8C867B] shrink-0" />
+          </button>
+
+          <button
+            onClick={() => navigateToPartners('events')}
+            className="flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#DDD3C1] hover:border-[#7A9A82]/60 text-left transition-colors cursor-pointer"
+          >
+            <div className="flex items-center gap-2.5 min-w-0">
+              <Clock className="w-4 h-4 text-[#7A9A82] shrink-0" />
+              <div className="min-w-0">
+                <div className="text-xs font-semibold text-[#24221E] truncate">
+                  Community Events
+                </div>
+                <div className="text-[0.65rem] text-[#76746E] truncate">
+                  Services, studies & outreach
+                </div>
+              </div>
+            </div>
+            <ChevronRight className="w-3.5 h-3.5 text-[#8C867B] shrink-0" />
+          </button>
+        </div>
+      )}
+
       {/* Dynamic Content */}
       <main className="animate-fade-in">
         {exploreView === 'stories' && <StoriesView />}
@@ -106,6 +154,13 @@ export const ExploreScreen: React.FC = () => {
         {exploreView === 'grid' && <BookGridView />}
         {exploreView === 'timeline' && <TimelineView />}
         {exploreView === 'map' && <MapView />}
+        {exploreView === 'partners' && (
+          <PartnersHubView
+            onBack={() => setExploreView('stories')}
+            initialSubTab={partnersSubTab}
+            initialPartnerSlug={selectedExploreItem}
+          />
+        )}
       </main>
     </div>
   );
