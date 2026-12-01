@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import {
   ArrowLeft,
+  BarChart3,
   BookOpen,
   BookOpenText,
   Calendar,
   ExternalLink,
   Globe,
   HeartHandshake,
+  Lock,
   MapPin,
   PlusCircle,
   Shield,
@@ -31,6 +33,8 @@ import {
 import { SponsorProfileModal } from './SponsorProfileModal';
 import { SponsorApplicationModal } from './SponsorApplicationModal';
 import { AdminConsoleModal } from './AdminConsoleModal';
+import { SponsorReportModal } from './SponsorReportModal';
+import { PrivacyModal } from './PrivacyModal';
 
 interface PartnersHubViewProps {
   onBack: () => void;
@@ -60,6 +64,8 @@ export const PartnersHubView: React.FC<PartnersHubViewProps> = ({
   const [selectedPartner, setSelectedPartner] = useState<SponsorProfile | null>(null);
   const [showApplyModal, setShowApplyModal] = useState(false);
   const [showAdminModal, setShowAdminModal] = useState(false);
+  const [showReportModal, setShowReportModal] = useState(false);
+  const [showPrivacyModal, setShowPrivacyModal] = useState(false);
   const [expandedStudyId, setExpandedStudyId] = useState<string | null>(null);
 
   const reloadAll = () => {
@@ -446,14 +452,28 @@ export const PartnersHubView: React.FC<PartnersHubViewProps> = ({
         </div>
       )}
 
-      {/* Subtle Partner Admin Trigger */}
-      <div className="pt-2 text-center">
+      {/* Subtle Partner Admin, Sponsor Report & Privacy Triggers */}
+      <div className="pt-3 flex flex-wrap items-center justify-center gap-4 text-[0.68rem] text-[#8C867B]">
+        <button
+          onClick={() => setShowReportModal(true)}
+          className="inline-flex items-center gap-1 hover:text-[#24221E] cursor-pointer"
+        >
+          <BarChart3 className="w-3 h-3" />
+          Sponsor Report
+        </button>
         <button
           onClick={() => setShowAdminModal(true)}
-          className="inline-flex items-center gap-1 text-[0.68rem] text-[#8C867B] hover:text-[#24221E] cursor-pointer"
+          className="inline-flex items-center gap-1 hover:text-[#24221E] cursor-pointer"
         >
           <Shield className="w-3 h-3" />
           Partner Admin
+        </button>
+        <button
+          onClick={() => setShowPrivacyModal(true)}
+          className="inline-flex items-center gap-1 hover:text-[#24221E] cursor-pointer"
+        >
+          <Lock className="w-3 h-3" />
+          Privacy & About Selah
         </button>
       </div>
 
@@ -472,6 +492,16 @@ export const PartnersHubView: React.FC<PartnersHubViewProps> = ({
         open={showAdminModal}
         onClose={() => setShowAdminModal(false)}
         onDataUpdated={reloadAll}
+      />
+
+      <SponsorReportModal
+        open={showReportModal}
+        onClose={() => setShowReportModal(false)}
+      />
+
+      <PrivacyModal
+        open={showPrivacyModal}
+        onClose={() => setShowPrivacyModal(false)}
       />
     </div>
   );

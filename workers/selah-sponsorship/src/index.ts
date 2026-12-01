@@ -926,6 +926,60 @@ app.post('/api/v1/admin/scripture', requireAdmin, async (c) => {
   return c.json({ id }, 201);
 });
 
+app.post('/api/v1/admin/events', requireAdmin, async (c) => {
+  const body = await c.req.json<{
+    sponsorId: string;
+    title: string;
+    description: string;
+    eventType: string;
+    startsAt: string;
+    endsAt?: string;
+    locationText?: string;
+    onlineUrl?: string;
+    registrationUrl?: string;
+    expiresAt?: string;
+    status?: string;
+  }>();
+
+  if (!body.sponsorId || !body.title || !body.description || !body.startsAt) {
+    return c.json({ error: 'sponsorId, title, description, and startsAt are required' }, 400);
+  }
+
+  const id = `evt-${crypto.randomUUID().slice(0, 8)}`;
+  const now = new Date().toISOString();
+  const defaultExpiry = new Date(new Date(body.startsAt).getTime() + 7 * 86400_000).toISOString();
+
+  await c.env.DB.prepare(
+    `INSERT INTO sponsored_events (
+      id, sponsor_id, title, description, event_type, starts_at, ends_at,
+      location_text, online_url, registration_url, expires_at, status, approved_by, approved_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'admin', ?)`
+  )
+    .bind(
+      id,
+      body.sponsorId,
+      body.title,
+      body.description,
+      body.eventType || 'community',
+      body.startsAt,
+      body.endsAt || null,
+      body.locationText || null,
+      sanitizeExternalUrl(body.onlineUrl) || null,
+      sanitizeExternalUrl(body.registrationUrl) || null,
+      body.expiresAt || defaultExpiry,
+      body.status || 'approved',
+      now
+    )
+    .run();
+
+  await writeAuditLog(c.env.DB, 'admin', 'create_event', 'sponsored_event', id, {
+    title: body.title,
+    sponsorId: body.sponsorId,
+  });
+
+  return c.json({ id }, 201);
+});
+
 app.patch('/api/v1/admin/events/:id', requireAdmin, async (c) => {
   const id = c.req.param('id');
   const body = await c.req.json<{ status?: 'approved' | 'rejected' | 'expired' }>();
@@ -1001,6 +1055,68 @@ app.patch('/api/v1/admin/studies/:id', requireAdmin, async (c) => {
 
   await writeAuditLog(c.env.DB, 'admin', `study_${body.status}`, 'sponsored_study', id, body);
   return c.json({ ok: true });
+});
+
+app.post('/api/v1/admin/partners/:id/report-token', requireAdmin, async (c) => {
+  const id = c.req.param('id');
+  const token = crypto.randomUUID();
+  await c.env.DB.prepare(
+    `UPDATE sponsors SET report_token = ?, updated_at = datetime('now') WHERE id = ?`
+  )
+    .bind(token, id)
+    .run();
+
+  await writeAuditLog(c.env.DB, 'admin', 'rotate_report_token', 'sponsor', id, {});
+  return c.json({ reportToken: token });
+});
+
+app.get('/api/v1/public/sponsor-report', async (c) => {
+  const token = (c.req.query('token') || '').trim();
+  if (!token || token.length < 16) {
+    return c.json({ error: 'Valid report token is required' }, 401);
+  }
+
+  const sponsor = await c.env.DB.prepare(
+    `SELECT s.id, s.name, s.category, s.status, s.is_paid_sponsor,
+            s.sponsorship_starts_at, s.sponsorship_expires_at, t.name AS tier_name
+     FROM sponsors s
+     JOIN sponsorship_tiers t ON t.id = s.tier_id
+     WHERE s.report_token = ? AND s.status = 'approved'`
+  )
+    .bind(token)
+    .first<Record<string, unknown>>();
+
+  if (!sponsor) {
+    return c.json({ error: 'Invalid or expired report token' }, 404);
+  }
+
+  const daysParam = Number(c.req.query('days') || '30');
+  const days = Number.isFinite(daysParam) && daysParam > 0 && daysParam <= 365 ? Math.floor(daysParam) : 30;
+  const sinceDate = new Date(Date.now() - days * 86400_000).toISOString().slice(0, 10);
+
+  const { results } = await c.env.DB.prepare(
+    `SELECT metric_type, SUM(total_count) AS total
+     FROM sponsor_analytics_daily
+     WHERE sponsor_id = ? AND metric_date >= ?
+     GROUP BY metric_type`
+  )
+    .bind(sponsor.id, sinceDate)
+    .all();
+
+  return c.json({
+    sponsor: {
+      id: sponsor.id,
+      name: sponsor.name,
+      category: sponsor.category,
+      tierName: sponsor.tier_name,
+      isPaidSponsor: Boolean(sponsor.is_paid_sponsor),
+      sponsorshipStartsAt: sponsor.sponsorship_starts_at || undefined,
+      sponsorshipExpiresAt: sponsor.sponsorship_expires_at || undefined,
+    },
+    days,
+    sinceDate,
+    metrics: results || [],
+  });
 });
 
 app.get('/api/v1/admin/analytics', requireAdmin, async (c) => {

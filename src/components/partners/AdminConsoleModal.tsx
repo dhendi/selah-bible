@@ -2,10 +2,13 @@ import React, { useState } from 'react';
 import { X, Shield, BarChart3, Check, Ban, RefreshCw } from 'lucide-react';
 import type { AdminAnalyticsRow } from '../../types/sponsorship';
 import {
+  createAdminEvent,
   createAdminScripture,
+  createAdminStudy,
   fetchAdminAnalytics,
   fetchAdminOverview,
   reviewApplication,
+  rotatePartnerReportToken,
   updateAdminEventStatus,
   updateAdminPartner,
   updateAdminStudyStatus,
@@ -48,6 +51,26 @@ export const AdminConsoleModal: React.FC<AdminConsoleModalProps> = ({
   const [sotwText, setSotwText] = useState('');
   const [sotwReflection, setSotwReflection] = useState('');
   const [sotwSponsorId, setSotwSponsorId] = useState('');
+
+  // Quick Event creation form state
+  const [evtSponsorId, setEvtSponsorId] = useState('');
+  const [evtTitle, setEvtTitle] = useState('');
+  const [evtType, setEvtType] = useState('service');
+  const [evtStartsAt, setEvtStartsAt] = useState('');
+  const [evtLocation, setEvtLocation] = useState('');
+  const [evtDesc, setEvtDesc] = useState('');
+  const [evtRegUrl, setEvtRegUrl] = useState('');
+
+  // Quick Study creation form state
+  const [stSponsorId, setStSponsorId] = useState('');
+  const [stTitle, setStTitle] = useState('');
+  const [stDesc, setStDesc] = useState('');
+  const [stLessonTitle, setStLessonTitle] = useState('');
+  const [stLessonRef, setStLessonRef] = useState('');
+  const [stLessonChap, setStLessonChap] = useState('');
+  const [stLessonSummary, setStLessonSummary] = useState('');
+
+  const [reportNotice, setReportNotice] = useState<string | null>(null);
 
   if (!open) return null;
 
@@ -122,6 +145,74 @@ export const AdminConsoleModal: React.FC<AdminConsoleModalProps> = ({
     setSotwChap('');
     setSotwText('');
     setSotwReflection('');
+  };
+
+  const handleCreateEvent = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const sponsorId = evtSponsorId || String(overview?.partners[0]?.id || '');
+    if (!sponsorId) return;
+    await runAction(() =>
+      createAdminEvent(token, {
+        sponsorId,
+        title: evtTitle,
+        description: evtDesc,
+        eventType: evtType,
+        startsAt: new Date(evtStartsAt).toISOString(),
+        locationText: evtLocation || undefined,
+        registrationUrl: evtRegUrl || undefined,
+      })
+    );
+    setEvtTitle('');
+    setEvtDesc('');
+    setEvtLocation('');
+    setEvtRegUrl('');
+  };
+
+  const handleCreateStudy = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const sponsorId = stSponsorId || String(overview?.partners[0]?.id || '');
+    if (!sponsorId) return;
+    const chap = stLessonChap.toUpperCase() || 'PSA-23';
+    await runAction(() =>
+      createAdminStudy(token, {
+        sponsorId,
+        title: stTitle,
+        description: stDesc,
+        scriptureRefs: [chap],
+        lessons: [
+          {
+            title: stLessonTitle || 'Lesson 1',
+            chapterId: chap,
+            reference: stLessonRef || 'Psalm 23',
+            summary: stLessonSummary || stDesc,
+          },
+        ],
+      })
+    );
+    setStTitle('');
+    setStDesc('');
+    setStLessonTitle('');
+    setStLessonRef('');
+    setStLessonChap('');
+    setStLessonSummary('');
+  };
+
+  const handleCopyReportLink = async (partnerId: string, partnerName: string) => {
+    setErrorMsg(null);
+    setReportNotice(null);
+    try {
+      const { reportToken } = await rotatePartnerReportToken(token, partnerId);
+      const url = `${window.location.origin}${window.location.pathname}?partnerReport=${reportToken}`;
+      try {
+        await navigator.clipboard.writeText(url);
+        setReportNotice(`Copied report link for ${partnerName} (token: ${reportToken})`);
+      } catch {
+        setReportNotice(`Report token for ${partnerName}: ${reportToken}`);
+      }
+      await loadAdmin(token);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Unable to generate report link');
+    }
   };
 
   return (
@@ -287,6 +378,11 @@ export const AdminConsoleModal: React.FC<AdminConsoleModalProps> = ({
             {/* Partners Management Tab */}
             {tab === 'partners' && (
               <div className="space-y-2">
+                {reportNotice && (
+                  <div className="p-2.5 rounded-lg bg-[#EBF2ED] border border-[#7A9A82]/50 text-[#285842] break-all">
+                    {reportNotice}
+                  </div>
+                )}
                 {overview.partners.map((p) => (
                   <div
                     key={String(p.id)}
@@ -340,6 +436,12 @@ export const AdminConsoleModal: React.FC<AdminConsoleModalProps> = ({
                           className="px-2.5 py-1 rounded-lg bg-[#F3EFE6] border border-[#DDD3C1] font-semibold cursor-pointer"
                         >
                           {p.manual_payment_status === 'paid' ? 'Mark Unpaid' : 'Mark Paid'}
+                        </button>
+                        <button
+                          onClick={() => handleCopyReportLink(String(p.id), String(p.name))}
+                          className="px-2.5 py-1 rounded-lg bg-[#EBF2ED] border border-[#7A9A82]/50 text-[#285842] font-semibold cursor-pointer"
+                        >
+                          Copy Report Link
                         </button>
                       </div>
                     </div>
@@ -414,6 +516,151 @@ export const AdminConsoleModal: React.FC<AdminConsoleModalProps> = ({
                     className="px-3.5 py-1.5 rounded-lg bg-[#8B3A2B] text-white font-semibold cursor-pointer"
                   >
                     Approve & Publish Scripture
+                  </button>
+                </form>
+
+                {/* Create Event Form */}
+                <form
+                  onSubmit={handleCreateEvent}
+                  className="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#DDD3C1] space-y-2"
+                >
+                  <div className="font-serif font-bold text-sm">Create & Publish Event</div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <select
+                      value={evtSponsorId || String(overview.partners[0]?.id || '')}
+                      onChange={(e) => setEvtSponsorId(e.target.value)}
+                      className="px-2.5 py-1.5 rounded-lg bg-white border border-[#DDD3C1]"
+                    >
+                      {overview.partners.map((p) => (
+                        <option key={String(p.id)} value={String(p.id)}>
+                          {String(p.name)}
+                        </option>
+                      ))}
+                    </select>
+                    <select
+                      value={evtType}
+                      onChange={(e) => setEvtType(e.target.value)}
+                      className="px-2.5 py-1.5 rounded-lg bg-white border border-[#DDD3C1]"
+                    >
+                      <option value="service">Church Service</option>
+                      <option value="bible_study">Bible Study</option>
+                      <option value="conference">Conference</option>
+                      <option value="retreat">Retreat</option>
+                      <option value="youth">Youth Activity</option>
+                      <option value="outreach">Outreach</option>
+                      <option value="community">Community Event</option>
+                    </select>
+                  </div>
+                  <input
+                    required
+                    value={evtTitle}
+                    onChange={(e) => setEvtTitle(e.target.value)}
+                    placeholder="Event title"
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#DDD3C1]"
+                  />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <input
+                      required
+                      type="datetime-local"
+                      value={evtStartsAt}
+                      onChange={(e) => setEvtStartsAt(e.target.value)}
+                      className="px-2.5 py-1.5 rounded-lg bg-white border border-[#DDD3C1]"
+                    />
+                    <input
+                      value={evtLocation}
+                      onChange={(e) => setEvtLocation(e.target.value)}
+                      placeholder="Location or Online"
+                      className="px-2.5 py-1.5 rounded-lg bg-white border border-[#DDD3C1]"
+                    />
+                  </div>
+                  <input
+                    type="url"
+                    value={evtRegUrl}
+                    onChange={(e) => setEvtRegUrl(e.target.value)}
+                    placeholder="Optional registration URL (https://...)"
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#DDD3C1]"
+                  />
+                  <textarea
+                    required
+                    rows={2}
+                    value={evtDesc}
+                    onChange={(e) => setEvtDesc(e.target.value)}
+                    placeholder="Event description"
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#DDD3C1]"
+                  />
+                  <button
+                    type="submit"
+                    className="px-3.5 py-1.5 rounded-lg bg-[#285842] text-white font-semibold cursor-pointer"
+                  >
+                    Publish Event
+                  </button>
+                </form>
+
+                {/* Create Sponsored Study Form */}
+                <form
+                  onSubmit={handleCreateStudy}
+                  className="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#DDD3C1] space-y-2"
+                >
+                  <div className="font-serif font-bold text-sm">
+                    Create Sponsored Study Collection
+                  </div>
+                  <select
+                    value={stSponsorId || String(overview.partners[0]?.id || '')}
+                    onChange={(e) => setStSponsorId(e.target.value)}
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#DDD3C1]"
+                  >
+                    {overview.partners.map((p) => (
+                      <option key={String(p.id)} value={String(p.id)}>
+                        {String(p.name)}
+                      </option>
+                    ))}
+                  </select>
+                  <input
+                    required
+                    value={stTitle}
+                    onChange={(e) => setStTitle(e.target.value)}
+                    placeholder="Study collection title"
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#DDD3C1]"
+                  />
+                  <textarea
+                    required
+                    rows={2}
+                    value={stDesc}
+                    onChange={(e) => setStDesc(e.target.value)}
+                    placeholder="Study collection overview"
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#DDD3C1]"
+                  />
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <input
+                      value={stLessonTitle}
+                      onChange={(e) => setStLessonTitle(e.target.value)}
+                      placeholder="Lesson 1 title"
+                      className="px-2.5 py-1.5 rounded-lg bg-white border border-[#DDD3C1]"
+                    />
+                    <input
+                      value={stLessonRef}
+                      onChange={(e) => setStLessonRef(e.target.value)}
+                      placeholder="Psalm 23:1-6"
+                      className="px-2.5 py-1.5 rounded-lg bg-white border border-[#DDD3C1]"
+                    />
+                    <input
+                      value={stLessonChap}
+                      onChange={(e) => setStLessonChap(e.target.value)}
+                      placeholder="PSA-23"
+                      className="px-2.5 py-1.5 rounded-lg bg-white border border-[#DDD3C1]"
+                    />
+                  </div>
+                  <input
+                    value={stLessonSummary}
+                    onChange={(e) => setStLessonSummary(e.target.value)}
+                    placeholder="Lesson 1 summary"
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#DDD3C1]"
+                  />
+                  <button
+                    type="submit"
+                    className="px-3.5 py-1.5 rounded-lg bg-[#24221E] text-white font-semibold cursor-pointer"
+                  >
+                    Publish Sponsored Study
                   </button>
                 </form>
 

@@ -411,3 +411,75 @@ export function fetchAdminAnalytics(token: string, days: number) {
     token
   );
 }
+
+export function createAdminEvent(
+  token: string,
+  payload: {
+    sponsorId: string;
+    title: string;
+    description: string;
+    eventType: string;
+    startsAt: string;
+    locationText?: string;
+    onlineUrl?: string;
+    registrationUrl?: string;
+  }
+) {
+  return adminFetch<{ id: string }>('/api/v1/admin/events', token, {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function createAdminStudy(
+  token: string,
+  payload: {
+    sponsorId: string;
+    title: string;
+    description: string;
+    scriptureRefs: string[];
+    lessons: Array<{ title: string; chapterId: string; reference: string; summary: string }>;
+  }
+) {
+  return adminFetch<{ id: string }>('/api/v1/admin/studies', token, {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function rotatePartnerReportToken(token: string, partnerId: string) {
+  return adminFetch<{ reportToken: string }>(
+    `/api/v1/admin/partners/${partnerId}/report-token`,
+    token,
+    { method: 'POST' }
+  );
+}
+
+export interface SponsorReportResponse {
+  sponsor: {
+    id: string;
+    name: string;
+    category: string;
+    tierName: string;
+    isPaidSponsor: boolean;
+    sponsorshipStartsAt?: string;
+    sponsorshipExpiresAt?: string;
+  };
+  days: number;
+  sinceDate: string;
+  metrics: Array<{ metric_type: string; total: number }>;
+}
+
+export async function fetchSponsorReport(
+  reportToken: string,
+  days = 30
+): Promise<SponsorReportResponse> {
+  const res = await fetch(
+    `${API_BASE}/api/v1/public/sponsor-report?token=${encodeURIComponent(reportToken)}&days=${days}`
+  );
+  const data = (await res.json().catch(() => ({}))) as SponsorReportResponse & { error?: string };
+  if (!res.ok) {
+    throw new Error(data.error || `Unable to load report (HTTP ${res.status})`);
+  }
+  return data;
+}

@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect, useRef } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import {
   Bookmark,
   BookOpen,
@@ -55,10 +55,19 @@ const TypographyDrawer = lazy(() =>
     default: m.TypographyDrawer,
   }))
 );
+const SponsorReportModal = lazy(() =>
+  import('./components/partners/SponsorReportModal').then((m) => ({
+    default: m.SponsorReportModal,
+  }))
+);
 
 export const App: React.FC = () => {
   const navRef = useRef<HTMLElement | null>(null);
   const footerRef = useRef<HTMLElement | null>(null);
+  const [urlReportToken, setUrlReportToken] = useState<string>(() => {
+    if (typeof window === 'undefined') return '';
+    return new URLSearchParams(window.location.search).get('partnerReport') || '';
+  });
 
   const {
     activeTab,
@@ -236,6 +245,13 @@ export const App: React.FC = () => {
         <ShareVerseModal />
         <CharacterCardModal />
         <TypographyDrawer />
+        {urlReportToken && (
+          <SponsorReportModal
+            open={Boolean(urlReportToken)}
+            initialToken={urlReportToken}
+            onClose={() => setUrlReportToken('')}
+          />
+        )}
       </Suspense>
     </div>
   );
