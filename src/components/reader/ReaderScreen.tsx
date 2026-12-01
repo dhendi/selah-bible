@@ -194,11 +194,48 @@ export const ReaderScreen: React.FC = () => {
   const paragraphs = groupVersesIntoParagraphs(chapterData.verses, chapterData.bookId);
   const isPoetry = POETRY_BOOKS.has(chapterData.bookId);
 
+  const expandLinksForTranslation = (
+    linkedEntities: { spanText: string; entityId: string }[],
+    isKjvText: boolean
+  ): { spanText: string; entityId: string }[] => {
+    if (!isKjvText || linkedEntities.length === 0) return linkedEntities;
+    const expanded = [...linkedEntities];
+    const seen = new Set(linkedEntities.map((l) => `${l.entityId}:${l.spanText.toLowerCase()}`));
+    const addAlias = (spanText: string, entityId: string) => {
+      const key = `${entityId}:${spanText.toLowerCase()}`;
+      if (!seen.has(key)) {
+        seen.add(key);
+        expanded.push({ spanText, entityId });
+      }
+    };
+
+    for (const link of linkedEntities) {
+      if (link.entityId === 'term-yahweh' || /yahweh/i.test(link.spanText)) {
+        addAlias('LORD', link.entityId);
+      }
+      if (link.entityId === 'term-heavens' || /heavens/i.test(link.spanText)) {
+        addAlias('heaven', link.entityId);
+        addAlias('firmament', link.entityId);
+      }
+      if (link.entityId === 'term-ruach') {
+        addAlias('Ghost', link.entityId);
+      }
+      if (link.entityId === 'term-loyal-love') {
+        addAlias('mercy', link.entityId);
+        addAlias('lovingkindness', link.entityId);
+        addAlias('charity', link.entityId);
+      }
+    }
+    return expanded;
+  };
+
   const renderInteractiveVerse = (
     text: string,
-    linkedEntities: { spanText: string; entityId: string }[]
+    linkedEntities: { spanText: string; entityId: string }[],
+    isKjvText = false
   ) => {
-    if (isPureTextMode || !preferences.highlightConnections || linkedEntities.length === 0) {
+    const activeLinks = expandLinksForTranslation(linkedEntities, isKjvText);
+    if (isPureTextMode || !preferences.highlightConnections || activeLinks.length === 0) {
       return <span>{text}</span>;
     }
 
@@ -209,7 +246,7 @@ export const ReaderScreen: React.FC = () => {
       let earliestMatchIndex = -1;
       let matchedSpan: { spanText: string; entityId: string } | null = null;
 
-      for (const link of linkedEntities) {
+      for (const link of activeLinks) {
         const escaped = link.spanText.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         const match = remaining.match(new RegExp(`\\b${escaped}\\b`, 'i'));
         const idx = match && match.index !== undefined ? match.index : -1;
@@ -516,7 +553,9 @@ export const ReaderScreen: React.FC = () => {
                         KJV
                       </div>
                       <p className="text-[#4A463F]">
-                        {kjvText ?? 'Loading King James text…'}
+                        {kjvText
+                          ? renderInteractiveVerse(kjvText, verse.linkedEntities, true)
+                          : 'Loading King James text…'}
                       </p>
                     </div>
                   </div>
@@ -581,10 +620,10 @@ export const ReaderScreen: React.FC = () => {
                             title="Bookmarked verse"
                           />
                         )}
-                        {translationMode === 'KJV' && kjvText ? (
-                          <span>{displayText}</span>
-                        ) : (
-                          renderInteractiveVerse(displayText, verse.linkedEntities)
+                        {renderInteractiveVerse(
+                          displayText,
+                          verse.linkedEntities,
+                          translationMode === 'KJV' && Boolean(kjvText)
                         )}{' '}
                       </span>
                     );
