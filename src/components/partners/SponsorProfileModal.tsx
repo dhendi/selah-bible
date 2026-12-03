@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
   ArrowLeft,
@@ -58,6 +58,8 @@ export const SponsorProfileModal: React.FC<SponsorProfileModalProps> = ({
   onOpenChapter,
   onClose,
 }) => {
+  const [nowMs] = useState(() => Date.now());
+
   useEffect(() => {
     if (!partner) return;
     trackSponsorMetric(partner.id, 'profile_view');
@@ -69,7 +71,6 @@ export const SponsorProfileModal: React.FC<SponsorProfileModalProps> = ({
   const livestreamHref = safeExternalHref(partner.livestreamUrl);
   const logoSrc = resolveMediaUrl(partner.logoUrl);
 
-  const nowMs = Date.now();
   const partnerEvents = events.filter(
     (e) => e.sponsorId === partner.id && new Date(e.expiresAt).getTime() >= nowMs
   );

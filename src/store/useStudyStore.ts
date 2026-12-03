@@ -176,7 +176,8 @@ class StudyStore {
       loadedUsage.date === getLocalDateKey() ? loadedUsage : createEmptyUsageMeter();
 
     if (typeof window !== 'undefined') {
-      const readParam = new URLSearchParams(window.location.search).get('read');
+      const params = new URLSearchParams(window.location.search);
+      const readParam = params.get('read');
       if (readParam) {
         const [chapPart, versePart] = readParam.trim().split(':');
         if (chapPart && /^[A-Z0-9]+-\d+$/.test(chapPart)) {
@@ -187,6 +188,32 @@ class StudyStore {
             this.highlightedVerseNumber = Number(versePart);
           }
         }
+      }
+
+      if (params.get('checkout') === 'success') {
+        const cycle = params.get('cycle') === 'monthly' ? 'monthly' : 'annual';
+        const now = new Date();
+        const renewDate = new Date(now);
+        if (cycle === 'annual') {
+          renewDate.setFullYear(renewDate.getFullYear() + 1);
+        } else {
+          renewDate.setMonth(renewDate.getMonth() + 1);
+        }
+        this.subscription = {
+          tier: 'selah_plus',
+          billingCycle: cycle,
+          provider: 'stripe',
+          activatedAt: now.toISOString(),
+          renewsAt: renewDate.toISOString(),
+        };
+        this.saveToStorage(STORAGE_KEYS.SUBSCRIPTION, this.subscription);
+        this.selahPlusPromptFeature = 'general';
+        this.progress = { ...this.progress, hasCompletedOnboarding: true };
+        params.delete('checkout');
+        params.delete('cycle');
+        const nextQuery = params.toString();
+        const nextUrl = `${window.location.pathname}${nextQuery ? `?${nextQuery}` : ''}${window.location.hash}`;
+        window.history.replaceState({}, '', nextUrl);
       }
     }
 

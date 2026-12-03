@@ -119,8 +119,6 @@ export const ContextualBottomSheet: React.FC = () => {
       navigateToMapPin('loc-haran');
     } else if (region.includes('Babylon') || region.includes('Nineveh') || region.includes('Assyria') || region.includes('Chaldea') || region.includes('Persia') || region.includes('Susa') || region.includes('Shushan') || region.includes('Media') || region.includes('Ahava')) {
       navigateToMapPin('loc-babylon');
-    } else if (region.includes('Uz')) {
-      navigateToMapPin('loc-uz');
     } else if (region.includes('Elah')) {
       navigateToMapPin('loc-elah');
     } else if (region.includes('En Gedi')) {

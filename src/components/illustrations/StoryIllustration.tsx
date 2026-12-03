@@ -335,7 +335,7 @@ function resolveChapterAsset(key: string): { src: string; alt: string } | undefi
   const obaMatch = /^ill-oba-(\d+)$/.exec(key);
   if (obaMatch) {
     const ch = Number(obaMatch[1]);
-    if (ch >= 1 && ch <= 1) {
+    if (ch === 1) {
       return {
         src: `/images/oba-${String(ch).padStart(2, '0')}.webp`,
         alt: `Obadiah ${ch} illustration`,

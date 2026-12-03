@@ -133,6 +133,10 @@ html.sanctuary-mode [class*="bg-[#FAF7F2]"],
 html.sanctuary-mode [class*="bg-[#F4EFE4]"],
 html.sanctuary-mode [class*="bg-[#F3EFE6]"],
 html.sanctuary-mode [class*="bg-[#F8F3E8]"],
+html.sanctuary-mode [class*="bg-[#F5F1E8]"],
+html.sanctuary-mode [class*="bg-[#F5EFE4]"],
+html.sanctuary-mode [class*="bg-[#FAF8F5]"],
+html.sanctuary-mode [class*="bg-white"],
 html.sanctuary-mode .artisan-card,
 html.sanctuary-mode .book-sheet {
   background-color: #211D18 !important;
@@ -154,12 +158,18 @@ html.sanctuary-mode [class*="bg-[#EBF2ED]"] {
 html.sanctuary-mode [class*="text-[#24221E]"],
 html.sanctuary-mode [class*="text-[#2C2C2A]"],
 html.sanctuary-mode [class*="text-[#3B3935]"],
+html.sanctuary-mode [class*="text-[#383632]"],
+html.sanctuary-mode [class*="text-[#3F3B34]"],
+html.sanctuary-mode [class*="text-[#484642]"],
 html.sanctuary-mode [class*="text-[#4A463F]"] {
   color: #EAE0CE !important;
 }
 html.sanctuary-mode [class*="text-[#666158]"],
 html.sanctuary-mode [class*="text-[#5C5852]"],
+html.sanctuary-mode [class*="text-[#5B564D]"],
 html.sanctuary-mode [class*="text-[#76746E]"],
+html.sanctuary-mode [class*="text-[#7A746A]"],
+html.sanctuary-mode [class*="text-[#7A6B5D]"],
 html.sanctuary-mode [class*="text-[#8C867B]"] {
   color: #A89D8B !important;
 }
@@ -170,7 +180,9 @@ html.sanctuary-mode .book-dropcap {
 html.sanctuary-mode [class*="border-[#E2DACB]"],
 html.sanctuary-mode [class*="border-[#DDD3C1]"],
 html.sanctuary-mode [class*="border-[#D8CCB6]"],
-html.sanctuary-mode [class*="border-[#E5DFD5]"] {
+html.sanctuary-mode [class*="border-[#E5DFD5]"],
+html.sanctuary-mode [class*="border-[#EFE9DD]"],
+html.sanctuary-mode [class*="border-[#F0EAE0]"] {
   border-color: #3A332B !important;
 }
 

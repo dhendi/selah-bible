@@ -83,9 +83,10 @@ export const PartnersHubView: React.FC<PartnersHubViewProps> = ({
     reloadAll();
   }, [initialPartnerSlug]);
 
+  const [nowMs] = useState(() => Date.now());
   const partners = feed?.partners ?? [];
   const events = (feed?.events ?? []).filter(
-    (e) => new Date(e.expiresAt).getTime() >= Date.now()
+    (e) => new Date(e.expiresAt).getTime() >= nowMs
   );
 
   const filteredPartners =
