@@ -1,10 +1,10 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import {
+  Bookmark,
   BookOpen,
+  BookOpenText,
   Compass,
   Home,
-  Music,
-  PenLine,
 } from 'lucide-react';
 import { globalStore, useStudyStore } from './store/useStudyStore';
 import { TodayScreen } from './components/today/TodayScreen';
@@ -26,6 +26,9 @@ const LibraryScreen = lazy(() =>
 );
 const HymnalsScreen = lazy(() =>
   import('./components/hymnals/HymnalsScreen').then((m) => ({ default: m.HymnalsScreen }))
+);
+const StoriesView = lazy(() =>
+  import('./components/explore/StoriesView').then((m) => ({ default: m.StoriesView }))
 );
 const ChapterPickerModal = lazy(() =>
   import('./components/reader/ChapterPickerModal').then((m) => ({
@@ -164,6 +167,19 @@ export const App: React.FC = () => {
             >
               {activeTab === 'today' && <TodayScreen />}
               {isReaderTab && <ReaderScreen />}
+              {activeTab === 'stories' && (
+                <div className="min-h-full pb-28 px-4 sm:px-6 pt-6 max-w-2xl mx-auto text-[#24221E]">
+                  <header className="mb-5">
+                    <div className="text-[0.625rem] uppercase tracking-[0.22em] text-[#8B3A2B] font-semibold">
+                      Illustrated Collection
+                    </div>
+                    <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#24221E] mt-1">
+                      Bible Stories
+                    </h1>
+                  </header>
+                  <StoriesView />
+                </div>
+              )}
               {activeTab === 'explore' && <ExploreScreen />}
               {activeTab === 'hymnals' && <HymnalsScreen />}
               {activeTab === 'library' && <LibraryScreen />}
@@ -197,6 +213,18 @@ export const App: React.FC = () => {
             </button>
 
             <button
+              onClick={() => setActiveTab('stories')}
+              className={`min-w-0 flex flex-col items-center justify-center gap-1 pt-2.5 pb-1 px-0.5 sm:px-3 border-t-2 transition-colors cursor-pointer ${
+                activeTab === 'stories'
+                  ? 'border-[#8B3A2B] text-[#24221E] font-semibold'
+                  : 'border-transparent text-[#8C867B] hover:text-[#24221E]'
+              }`}
+            >
+              <BookOpenText className="w-4 h-4 shrink-0" />
+              <span className="text-[0.625rem] sm:text-[0.6875rem] font-serif tracking-tight sm:tracking-wide truncate max-w-full">Stories</span>
+            </button>
+
+            <button
               onClick={() => setActiveTab('explore')}
               className={`min-w-0 flex flex-col items-center justify-center gap-1 pt-2.5 pb-1 px-0.5 sm:px-3 border-t-2 transition-colors cursor-pointer ${
                 activeTab === 'explore'
@@ -209,18 +237,6 @@ export const App: React.FC = () => {
             </button>
 
             <button
-              onClick={() => setActiveTab('hymnals')}
-              className={`min-w-0 flex flex-col items-center justify-center gap-1 pt-2.5 pb-1 px-0.5 sm:px-3 border-t-2 transition-colors cursor-pointer ${
-                activeTab === 'hymnals'
-                  ? 'border-[#8B3A2B] text-[#24221E] font-semibold'
-                  : 'border-transparent text-[#8C867B] hover:text-[#24221E]'
-              }`}
-            >
-              <Music className="w-4 h-4 shrink-0" />
-              <span className="text-[0.625rem] sm:text-[0.6875rem] font-serif tracking-tight sm:tracking-wide truncate max-w-full">Hymnals</span>
-            </button>
-
-            <button
               onClick={() => setActiveTab('library')}
               className={`min-w-0 flex flex-col items-center justify-center gap-1 pt-2.5 pb-1 px-0.5 sm:px-3 border-t-2 transition-colors cursor-pointer ${
                 activeTab === 'library'
@@ -228,8 +244,8 @@ export const App: React.FC = () => {
                   : 'border-transparent text-[#8C867B] hover:text-[#24221E]'
               }`}
             >
-              <PenLine className="w-4 h-4 shrink-0" />
-              <span className="text-[0.625rem] sm:text-[0.6875rem] font-serif tracking-tight sm:tracking-wide truncate max-w-full">Journal</span>
+              <Bookmark className="w-4 h-4 shrink-0" />
+              <span className="text-[0.625rem] sm:text-[0.6875rem] font-serif tracking-tight sm:tracking-wide truncate max-w-full">Saved</span>
             </button>
           </footer>
         </div>

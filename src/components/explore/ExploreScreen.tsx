@@ -1,7 +1,6 @@
 import React from 'react';
-import { BookOpenText, LayoutGrid, Clock, Map, Search, Users, HeartHandshake, ChevronRight } from 'lucide-react';
+import { LayoutGrid, Clock, Map, Search, Users, HeartHandshake, ChevronRight, Music } from 'lucide-react';
 import { useStudyStore } from '../../store/useStudyStore';
-import { StoriesView } from './StoriesView';
 import { AssistedSearchView } from './AssistedSearchView';
 import { PeopleDirectoryView } from './PeopleDirectoryView';
 import { BookGridView } from './BookGridView';
@@ -16,6 +15,7 @@ export const ExploreScreen: React.FC = () => {
     partnersSubTab,
     selectedExploreItem,
     navigateToPartners,
+    setActiveTab,
   } = useStudyStore();
 
   return (
@@ -23,26 +23,15 @@ export const ExploreScreen: React.FC = () => {
       {/* Header */}
       <header className="mb-5">
         <h1 className="text-2xl font-serif font-bold text-[#2C2C2A]">
-          Explore & Connect
+          Explore & Search
         </h1>
         <p className="text-xs text-[#76746E] mt-0.5">
-          Read illustrated stories, search scripture, meet biblical people, or explore 66 books, timelines & maps.
+          Search scripture, meet biblical people, or explore 66 books, timelines, maps &amp; hymnals.
         </p>
       </header>
 
-      {/* Segmented Control */}
-      <div className="bg-[#F3EFE6] p-1 rounded-2xl border border-[#E5DFD5] grid grid-cols-3 sm:grid-cols-6 gap-1 mb-5">
-        <button
-          onClick={() => setExploreView('stories')}
-          className={`py-2 px-1 rounded-xl text-[0.625rem] sm:text-[0.6875rem] font-semibold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 transition-all cursor-pointer ${
-            exploreView === 'stories'
-              ? 'bg-[#FAF7F2] text-[#2C2C2A] shadow-xs'
-              : 'text-[#76746E] hover:text-[#2C2C2A]'
-          }`}
-        >
-          <BookOpenText className="w-3.5 h-3.5 text-[#8B3A2B]" />
-          <span>Stories</span>
-        </button>
+      {/* Segmented Control (5 Clean Destinations) */}
+      <div className="bg-[#F3EFE6] p-1 rounded-[4px] border border-[#DDD3C1] grid grid-cols-5 gap-1 mb-5">
 
         <button
           onClick={() => setExploreView('search')}
@@ -105,12 +94,30 @@ export const ExploreScreen: React.FC = () => {
         </button>
       </div>
 
-      {/* Partners & Community Entry Banner */}
+      {/* Hymnals, Partners & Community Entry Strip */}
       {exploreView !== 'partners' && (
-        <div className="mb-5 grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <div className="mb-5 grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <button
+            onClick={() => setActiveTab('hymnals')}
+            className="flex items-center justify-between gap-2 px-3 py-2.5 artisan-card hover:bg-[#F2EAD9] text-left transition-colors cursor-pointer"
+          >
+            <div className="flex items-center gap-2 min-w-0">
+              <Music className="w-4 h-4 text-[#8B3A2B] shrink-0" />
+              <div className="min-w-0">
+                <div className="text-xs font-semibold text-[#24221E] truncate">
+                  Classic Hymnals
+                </div>
+                <div className="text-[0.65rem] text-[#76746E] truncate">
+                  Sheet music &amp; lyrics
+                </div>
+              </div>
+            </div>
+            <ChevronRight className="w-3.5 h-3.5 text-[#8C867B] shrink-0" />
+          </button>
+
           <button
             onClick={() => navigateToPartners('partners')}
-            className="flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#DDD3C1] hover:border-[#8B3A2B]/50 text-left transition-colors cursor-pointer"
+            className="flex items-center justify-between gap-2 px-3 py-2.5 artisan-card hover:bg-[#F2EAD9] text-left transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-2.5 min-w-0">
               <HeartHandshake className="w-4 h-4 text-[#8B3A2B] shrink-0" />
@@ -148,15 +155,14 @@ export const ExploreScreen: React.FC = () => {
 
       {/* Dynamic Content */}
       <main className="animate-fade-in">
-        {exploreView === 'stories' && <StoriesView />}
-        {exploreView === 'search' && <AssistedSearchView />}
+        {(exploreView === 'search' || exploreView === 'stories') && <AssistedSearchView />}
         {exploreView === 'people' && <PeopleDirectoryView />}
         {exploreView === 'grid' && <BookGridView />}
         {exploreView === 'timeline' && <TimelineView />}
         {exploreView === 'map' && <MapView />}
         {exploreView === 'partners' && (
           <PartnersHubView
-            onBack={() => setExploreView('stories')}
+            onBack={() => setExploreView('search')}
             initialSubTab={partnersSubTab}
             initialPartnerSlug={selectedExploreItem}
           />

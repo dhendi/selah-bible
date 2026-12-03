@@ -17,6 +17,7 @@ import { useStudyStore } from '../../store/useStudyStore';
 import { preloadBookForChapter, useChapterData } from '../../data/bookLoader';
 import {
   EXTERNAL_TRANSLATIONS,
+  TRANSLATIONS,
   getTranslationMeta,
   useTranslationChapter,
   type ExternalTranslationId,
@@ -489,65 +490,41 @@ export const ReaderScreen: React.FC = () => {
               )}
               <span>·</span>
               <div
-                className="inline-flex flex-wrap items-center justify-center rounded-full bg-[#F3EFE6] border border-[#DED7CB] p-0.5 font-sans gap-0.5"
+                className="inline-flex items-center rounded-[4px] bg-[#F3EFE6] border border-[#D8CCB6] p-0.5 font-sans gap-1"
                 role="group"
                 aria-label="Bible translation mode"
               >
-                {(['WEB', 'BSB', 'KJV'] as const).map((mode) => (
-                  <button
-                    key={mode}
-                    onClick={() => updatePreferences({ translationMode: mode })}
-                    className={`px-2 py-0.5 rounded-full text-[0.625rem] font-semibold transition-colors cursor-pointer ${
-                      translationMode === mode
-                        ? 'bg-[#24221E] text-[#FBF8F1]'
-                        : 'text-[#666158] hover:text-[#24221E]'
-                    }`}
-                  >
-                    {mode}
-                  </button>
-                ))}
                 <select
-                  aria-label="More free Bible translations"
-                  value={
-                    translationMode === 'ASV' ||
-                    translationMode === 'YLT' ||
-                    translationMode === 'DARBY' ||
-                    translationMode === 'BBE'
-                      ? translationMode
-                      : ''
-                  }
+                  aria-label="Bible translation"
+                  value={translationMode === 'COMPARE' ? compareTranslation : translationMode}
                   onChange={(e) => {
-                    const val = e.target.value as ExternalTranslationId;
-                    if (val) updatePreferences({ translationMode: val });
+                    const val = e.target.value as TranslationId;
+                    if (translationMode === 'COMPARE' && val !== 'WEB') {
+                      updatePreferences({ compareTranslation: val });
+                    } else {
+                      updatePreferences({ translationMode: val });
+                    }
                   }}
-                  className={`px-2 py-0.5 rounded-full text-[0.625rem] font-semibold transition-colors cursor-pointer bg-transparent outline-none ${
-                    translationMode === 'ASV' ||
-                    translationMode === 'YLT' ||
-                    translationMode === 'DARBY' ||
-                    translationMode === 'BBE'
-                      ? 'bg-[#24221E] text-[#FBF8F1]'
-                      : 'text-[#666158] hover:text-[#24221E]'
-                  }`}
+                  className="px-2 py-0.5 rounded-[3px] text-[0.6875rem] font-semibold bg-[#FAF7F2] text-[#24221E] border border-[#E2DACB] cursor-pointer outline-none"
                 >
-                  <option value="" disabled className="text-[#24221E] bg-[#FBF8F1]">
-                    More ▾
-                  </option>
-                  <option value="ASV" className="text-[#24221E] bg-[#FBF8F1]">
-                    ASV (1901)
-                  </option>
-                  <option value="YLT" className="text-[#24221E] bg-[#FBF8F1]">
-                    YLT (Literal)
-                  </option>
-                  <option value="DARBY" className="text-[#24221E] bg-[#FBF8F1]">
-                    Darby (1890)
-                  </option>
-                  <option value="BBE" className="text-[#24221E] bg-[#FBF8F1]">
-                    BBE (Basic)
-                  </option>
+                  {(translationMode === 'COMPARE' ? EXTERNAL_TRANSLATIONS : TRANSLATIONS).map(
+                    (t) => (
+                      <option key={t.id} value={t.id}>
+                        {translationMode === 'COMPARE'
+                          ? `with ${t.shortLabel} — ${t.fullName}`
+                          : `${t.shortLabel} — ${t.fullName}`}
+                      </option>
+                    )
+                  )}
                 </select>
                 <button
-                  onClick={() => updatePreferences({ translationMode: 'COMPARE' })}
-                  className={`px-2 py-0.5 rounded-full text-[0.625rem] font-semibold transition-colors cursor-pointer ${
+                  onClick={() =>
+                    updatePreferences({
+                      translationMode:
+                        translationMode === 'COMPARE' ? compareTranslation : 'COMPARE',
+                    })
+                  }
+                  className={`px-2.5 py-0.5 rounded-[3px] text-[0.6875rem] font-semibold transition-colors cursor-pointer ${
                     translationMode === 'COMPARE'
                       ? 'bg-[#24221E] text-[#FBF8F1]'
                       : 'text-[#666158] hover:text-[#24221E]'
@@ -556,24 +533,6 @@ export const ReaderScreen: React.FC = () => {
                   Compare
                 </button>
               </div>
-              {translationMode === 'COMPARE' && (
-                <select
-                  aria-label="Comparison translation"
-                  value={compareTranslation}
-                  onChange={(e) =>
-                    updatePreferences({
-                      compareTranslation: e.target.value as ExternalTranslationId,
-                    })
-                  }
-                  className="px-2 py-0.5 rounded-full text-[0.625rem] font-sans font-semibold bg-[#F3EFE6] border border-[#DED7CB] text-[#24221E] cursor-pointer outline-none"
-                >
-                  {EXTERNAL_TRANSLATIONS.map((t) => (
-                    <option key={t.id} value={t.id}>
-                      with {t.shortLabel}
-                    </option>
-                  ))}
-                </select>
-              )}
             </div>
             {activeTranslation !== 'WEB' && isLoadingTranslation && (
               <p className="mt-2 text-[0.6875rem] font-serif italic text-[#8C867B]">
