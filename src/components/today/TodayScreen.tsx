@@ -7,7 +7,6 @@ import {
   ChevronDown,
   ChevronUp,
   ExternalLink,
-  Flame,
   HeartHandshake,
   Search,
   Share2,
@@ -199,38 +198,29 @@ export const TodayScreen: React.FC = () => {
 
   return (
     <div className="min-h-full pb-28 px-5 sm:px-8 pt-6 max-w-[40rem] mx-auto bg-[#FBF8F1] text-[#24221E]">
-      {/* Home Masthead: Greeting + Streak Pill */}
-      <header className="flex flex-wrap items-end justify-between gap-3 pb-5 border-b border-[#E2DACB] mb-6">
-        <div>
-          <div className="text-[0.625rem] uppercase tracking-[0.22em] text-[#8B3A2B] font-semibold">
-            {getTimeGreeting()} ·{' '}
-            {preferences.translationMode === 'COMPARE'
-              ? `WEB & ${preferences.compareTranslation ?? 'KJV'}`
-              : preferences.translationMode === 'BSB'
-                ? 'Berean Standard Bible'
-                : preferences.translationMode === 'KJV'
-                  ? 'King James Version'
-                  : preferences.translationMode === 'ASV'
-                    ? 'American Standard Version'
-                    : preferences.translationMode === 'YLT'
-                      ? "Young's Literal Translation"
-                      : preferences.translationMode === 'DARBY'
-                        ? 'Darby Translation'
-                        : preferences.translationMode === 'BBE'
-                          ? 'Bible in Basic English'
-                          : 'World English Bible'}
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-serif font-semibold text-[#24221E] mt-1 tracking-tight">
-            Selah Home
-          </h1>
+      {/* Home Masthead: Greeting */}
+      <header className="pb-5 border-b border-[#E2DACB] mb-6">
+        <div className="text-[0.625rem] uppercase tracking-[0.22em] text-[#8B3A2B] font-semibold">
+          {getTimeGreeting()} ·{' '}
+          {preferences.translationMode === 'COMPARE'
+            ? `WEB & ${preferences.compareTranslation ?? 'KJV'}`
+            : preferences.translationMode === 'BSB'
+              ? 'Berean Standard Bible'
+              : preferences.translationMode === 'KJV'
+                ? 'King James Version'
+                : preferences.translationMode === 'ASV'
+                  ? 'American Standard Version'
+                  : preferences.translationMode === 'YLT'
+                    ? "Young's Literal Translation"
+                    : preferences.translationMode === 'DARBY'
+                      ? 'Darby Translation'
+                      : preferences.translationMode === 'BBE'
+                        ? 'Bible in Basic English'
+                        : 'World English Bible'}
         </div>
-
-        <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4EFE4] border border-[#DDD3C1] text-xs font-medium text-[#4A463F]">
-          <Flame className="w-3.5 h-3.5 text-[#8B3A2B]" />
-          <span>
-            {progress.streakDays} {progress.streakDays === 1 ? 'day' : 'days'} in the Word
-          </span>
-        </div>
+        <h1 className="text-2xl sm:text-3xl font-serif font-semibold text-[#24221E] mt-1 tracking-tight">
+          Selah Home
+        </h1>
       </header>
 
       {/* 1. Continue Reading Hero Card */}
