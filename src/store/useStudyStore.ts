@@ -11,6 +11,7 @@ import type {
 } from '../types/bible';
 import { SEED_FLASHCARDS } from '../data/seedFlashcards';
 import { FREE_DAILY_QUOTAS } from '../services/billingAdapter';
+import { syncNativeStatusBar } from '../native/capacitorBridge';
 
 const STORAGE_KEYS = {
   PREFS: 'selah_bible_preferences_v1',
@@ -69,6 +70,7 @@ function applyAccessibilityDOM(prefs: ReaderPreferences) {
   root.style.fontSize = px;
   root.classList.toggle('high-contrast', Boolean(prefs.highContrast && !prefs.sanctuaryMode));
   root.classList.toggle('sanctuary-mode', Boolean(prefs.sanctuaryMode));
+  void syncNativeStatusBar(Boolean(prefs.sanctuaryMode));
 }
 
 const DEFAULT_PROGRESS: UserStudyProgress = {

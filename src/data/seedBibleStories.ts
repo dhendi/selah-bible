@@ -2635,4 +2635,117 @@ export const SEED_BIBLE_STORIES: BibleStory[] = [
     reflectionPrompt:
       'Where do you need courage to stop wavering and trust God wholeheartedly today?',
   },
+  {
+    id: 'story-abraham-stars',
+    slug: 'abraham-stars',
+    title: 'Abraham & the Stars of Promise',
+    subtitle: 'Leaving Home to Trust an Unseen Future',
+    testament: 'OT',
+    category: 'Old Testament Classics',
+    primarySection: 'Courage & Faith',
+    sections: ['Courage & Faith', 'Perseverance & Trials'],
+    scriptureRange: 'Genesis 12, 15 & 21',
+    readingTimeMinutes: 7,
+    coverImageUrl: '/images/stories/abraham-stars-1.webp',
+    primaryChapterId: 'GEN-15',
+    summary:
+      'Called away from everything familiar in Ur, elderly Abram and Sarai step out into the unknown—and under a vast desert night sky, God promises them descendants as countless as the stars.',
+    beats: [
+      {
+        id: 'abr-1',
+        beatNumber: 1,
+        title: 'Leaving Home on a Promise',
+        narrative:
+          'Abram and Sarai had lived their whole lives in the bustling, brick-walled city of Ur. Then God spoke a simple, world-changing invitation: “Leave your country, your people and your father’s household, and go to the land I will show you.”\n\nNotice God didn’t hand Abram a finished map first. Step by step, Abram and Sarai packed their tents and stepped out into the open desert, trusting the One who called them.',
+        imageUrl: '/images/stories/abraham-stars-1.webp',
+        imageAlt: 'Abram and Sarai setting out with camels and tents from ancient Ur toward the horizon',
+        scriptureRefs: [
+          { label: 'Genesis 12:1–4', chapterId: 'GEN-12', verseNumber: 1 },
+        ],
+      },
+      {
+        id: 'abr-2',
+        beatNumber: 2,
+        title: 'Pitching Tents in Canaan',
+        narrative:
+          'After months of dusty travel, they arrived in the hills of Canaan. Yet Abram didn’t conquer a palace or build a fortress—he pitched a simple woven tent beneath the great oak trees and built a stone altar to thank God.\n\nEven when the land still belonged to others, Abram trusted that God’s quiet promise was stronger than what his eyes could see.',
+        imageUrl: '/images/stories/abraham-stars-2.webp',
+        imageAlt: 'Abram building a simple stone altar beside woven tents beneath oak trees in Canaan',
+        scriptureRefs: [
+          { label: 'Genesis 12:6–8', chapterId: 'GEN-12', verseNumber: 7 },
+        ],
+      },
+      {
+        id: 'abr-3',
+        beatNumber: 3,
+        title: 'Count the Stars If You Can',
+        narrative:
+          'Years passed, and Abram and Sarai grew old without a single child. Sitting honestly with his disappointment one night, Abram asked God how any promise could continue when he had no heir.\n\nGod gently led Abram outside his tent and pointed upward. “Look up at the sky and count the stars—if indeed you can count them. So shall your offspring be.”',
+        imageUrl: '/images/stories/abraham-stars-3.webp',
+        imageAlt: 'Abram standing outside his tent at night gazing up at a vast canopy of stars',
+        scriptureRefs: [
+          { label: 'Genesis 15:1–6', chapterId: 'GEN-15', verseNumber: 5 },
+        ],
+      },
+      {
+        id: 'abr-4',
+        beatNumber: 4,
+        title: 'Faith Counted as Righteousness',
+        narrative:
+          'Under that quiet desert sky, Abram didn’t have all the answers—he only had God’s word. Scripture tells us in Genesis 15:6 that “Abram believed the Lord, and it was credited to him as righteousness.”\n\nLong before laws or temples existed, friendship with God began with simple, open-handed trust.',
+        imageUrl: '/images/stories/abraham-stars-4.webp',
+        imageAlt: 'Warm amber starlight over the desert camp as Abram bows in quiet trust',
+        scriptureRefs: [
+          { label: 'Genesis 15:6', chapterId: 'GEN-15', verseNumber: 6 },
+          { label: 'Romans 4:3', chapterId: 'ROM-4', verseNumber: 3 },
+        ],
+      },
+      {
+        id: 'abr-5',
+        beatNumber: 5,
+        title: 'God’s Torch Passes in the Night',
+        narrative:
+          'To seal His promise forever, God had Abram prepare a covenant sacrifice—and then put Abram into a deep, peaceful sleep. In the darkness, a smoking firepot and a blazing torch passed between the stone offerings alone.\n\nGod was showing Abram that keeping the covenant didn’t depend on Abram’s perfection; God Himself took full responsibility for the promise.',
+        imageUrl: '/images/stories/abraham-stars-5.webp',
+        imageAlt: 'A glowing firepot and flaming torch passing between stone offerings under the night stars',
+        scriptureRefs: [
+          { label: 'Genesis 15:12–18', chapterId: 'GEN-15', verseNumber: 17 },
+        ],
+      },
+      {
+        id: 'abr-6',
+        beatNumber: 6,
+        title: 'Laughter and the Promised Son',
+        narrative:
+          'At last, in their old age, God kept His word in the most joyful way: Sarah gave birth to a baby boy, and they named him Isaac—which literally means “laughter.”\n\nHolding their newborn son in the warm morning sun, Abraham and Sarah laughed with wonder that nothing is too hard for the Lord.',
+        imageUrl: '/images/stories/abraham-stars-6.webp',
+        imageAlt: 'Elderly Abraham and Sarah smiling joyfully as they cradle baby Isaac in sunlit linen',
+        scriptureRefs: [
+          { label: 'Genesis 21:1–6', chapterId: 'GEN-21', verseNumber: 6 },
+        ],
+      },
+    ],
+    lessonsLearned: [
+      {
+        title: 'God often guides one step at a time',
+        description:
+          'Abram didn’t receive the whole itinerary before leaving Ur—faith meant taking the next step with God.',
+        anchorRef: { label: 'Genesis 12:1–4', chapterId: 'GEN-12', verseNumber: 1 },
+      },
+      {
+        title: 'Honest questions are welcome with God',
+        description:
+          'When Abram admitted his disappointment about having no child, God didn’t scold him—He stepped outside and showed him the stars.',
+        anchorRef: { label: 'Genesis 15:2–5', chapterId: 'GEN-15', verseNumber: 5 },
+      },
+      {
+        title: 'Wait for God’s “Isaac” moments',
+        description:
+          'Seasons of long waiting can turn into unexpected laughter when God’s promise arrives in His perfect time.',
+        anchorRef: { label: 'Genesis 21:6', chapterId: 'GEN-21', verseNumber: 6 },
+      },
+    ],
+    reflectionPrompt:
+      'Where in your life do you need to look up at the stars today and trust God with what you cannot yet see?',
+  },
 ];

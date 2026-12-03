@@ -16,7 +16,6 @@ import {
   Moon,
   Sun,
   Users,
-  Check,
 } from 'lucide-react';
 import { useStudyStore } from '../../store/useStudyStore';
 import { preloadBookForChapter, useChapterData } from '../../data/bookLoader';
@@ -37,6 +36,7 @@ import type { Verse } from '../../types/bible';
 import { StoryIllustration } from '../illustrations/StoryIllustration';
 import { AddNoteModal } from './AddNoteModal';
 import { MiniQuizModal } from '../quiz/MiniQuizModal';
+import { GroupStudyRecapModal } from '../church/GroupStudyRecapModal';
 import { triggerLightHaptic } from '../../native/capacitorBridge';
 
 const POETRY_BOOKS = new Set(['JOB', 'PSA', 'PRO', 'ECC', 'SNG', 'LAM']);
@@ -81,33 +81,7 @@ export const ReaderScreen: React.FC = () => {
   const [activeNoteVerse, setActiveNoteVerse] = useState<string | null>(null);
   const [isReadingAloud, setIsReadingAloud] = useState(false);
   const [showChapterRecap, setShowChapterRecap] = useState(false);
-  const [groupLinkCopied, setGroupLinkCopied] = useState(false);
-
-  const handleCopyGroupLink = async () => {
-    if (typeof window === 'undefined') return;
-    const url = new URL(window.location.href);
-    url.searchParams.set('read', targetChapterId);
-    const shareUrl = url.toString();
-    try {
-      if (navigator.share) {
-        await navigator.share({
-          title: `Selah — ${chapterData?.bookName || ''} ${chapterData?.chapterNumber || ''}`,
-          text: `Follow along with us in ${chapterData?.bookName || ''} ${chapterData?.chapterNumber || ''} on Selah:`,
-          url: shareUrl,
-        });
-        return;
-      }
-      await navigator.clipboard.writeText(shareUrl);
-      setGroupLinkCopied(true);
-      setTimeout(() => setGroupLinkCopied(false), 2200);
-    } catch {
-      try {
-        await navigator.clipboard.writeText(shareUrl);
-        setGroupLinkCopied(true);
-        setTimeout(() => setGroupLinkCopied(false), 2200);
-      } catch {}
-    }
-  };
+  const [showGroupStudyModal, setShowGroupStudyModal] = useState(false);
 
   const isPureTextMode = activeTab === 'bible';
   const translationMode = preferences.translationMode ?? 'WEB';
@@ -423,24 +397,15 @@ export const ReaderScreen: React.FC = () => {
             )}
           </button>
 
-          {/* Group Follow-Along Link */}
+          {/* Group Follow-Along & Sermon Notes */}
           <button
-            onClick={handleCopyGroupLink}
+            onClick={() => setShowGroupStudyModal(true)}
             className="pl-1.5 border-l border-[#E2DACB] flex items-center gap-1 text-[0.6875rem] font-semibold text-[#666158] hover:text-[#24221E] transition-colors cursor-pointer"
-            title="Share or copy Bible study follow-along link"
-            aria-label="Share group reading link"
+            title="Group follow-along link & sermon notes"
+            aria-label="Open group study and sermon notes"
           >
-            {groupLinkCopied ? (
-              <>
-                <Check className="w-3.5 h-3.5 text-[#5A7D63]" />
-                <span className="hidden sm:inline text-[#5A7D63]">Copied</span>
-              </>
-            ) : (
-              <>
-                <Users className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Group</span>
-              </>
-            )}
+            <Users className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Group</span>
           </button>
 
           {/* Sanctuary / Pew Low-Glare Mode */}
@@ -933,6 +898,16 @@ export const ReaderScreen: React.FC = () => {
           onClose={() => setShowChapterRecap(false)}
         />
       )}
+      <GroupStudyRecapModal
+        open={showGroupStudyModal}
+        onClose={() => setShowGroupStudyModal(false)}
+        chapterId={targetChapterId}
+        bookId={chapterData.bookId}
+        passageTitle={passageTitle}
+        selectedVerseNum={selectedVerseNum}
+        selectedVerseText={selectedVerse?.text}
+        illustrationId={getChapterIllustrationId()}
+      />
     </div>
   );
 };
