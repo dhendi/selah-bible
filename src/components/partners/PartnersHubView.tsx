@@ -480,6 +480,11 @@ export const PartnersHubView: React.FC<PartnersHubViewProps> = ({
       <SponsorProfileModal
         partner={selectedPartner}
         events={events}
+        studies={studies}
+        onOpenChapter={(chapterId) => {
+          setSelectedPartner(null);
+          navigateToPassage(chapterId);
+        }}
         onClose={() => setSelectedPartner(null)}
       />
 
