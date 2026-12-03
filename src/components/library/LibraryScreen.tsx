@@ -67,7 +67,7 @@ export const LibraryScreen: React.FC = () => {
     const md = await exportStudyMarkdown();
     const stamp = new Date().toISOString().split('T')[0];
     triggerDownload(`selah-study-archive-${stamp}.md`, md, 'text/markdown;charset=utf-8');
-    setBackupStatus({ ok: true, message: 'Exported Markdown study archive (.md).' });
+    setBackupStatus({ ok: true, message: 'Saved your readable study notes.' });
   };
 
   const handleFileSelected = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -82,7 +82,7 @@ export const LibraryScreen: React.FC = () => {
     } catch {
       setBackupStatus({
         ok: false,
-        message: 'Could not read that file. Please select a valid Selah JSON backup.',
+        message: 'Could not read that file. Please choose a valid Selah backup file.',
       });
     }
   };
@@ -268,7 +268,7 @@ export const LibraryScreen: React.FC = () => {
             className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#24221E] hover:bg-[#3A3731] text-[#FAF7F2] text-xs font-semibold transition-colors cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
-            <span>Download JSON Backup</span>
+            <span>Save Backup File</span>
           </button>
 
           <button
@@ -276,7 +276,7 @@ export const LibraryScreen: React.FC = () => {
             className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#FAF7F2] hover:bg-[#EFE9DC] border border-[#DED7CB] text-[#24221E] text-xs font-semibold transition-colors cursor-pointer"
           >
             <FileText className="w-3.5 h-3.5 text-[#8B3A2B]" />
-            <span>Export Study Archive (.md)</span>
+            <span>Export Readable Notes</span>
           </button>
         </div>
 
@@ -312,7 +312,7 @@ export const LibraryScreen: React.FC = () => {
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAF7F2] hover:bg-[#EFE9DC] border border-[#DED7CB] text-xs font-semibold text-[#24221E] transition-colors cursor-pointer"
           >
             <Upload className="w-3.5 h-3.5 text-[#7A9A82]" />
-            <span>Import JSON ({restoreMode === 'merge' ? 'Merge' : 'Replace'})</span>
+            <span>Restore Backup ({restoreMode === 'merge' ? 'Merge' : 'Replace'})</span>
           </button>
         </div>
 
