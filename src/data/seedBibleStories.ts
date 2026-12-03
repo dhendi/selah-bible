@@ -2748,4 +2748,116 @@ export const SEED_BIBLE_STORIES: BibleStory[] = [
     reflectionPrompt:
       'Where in your life do you need to look up at the stars today and trust God with what you cannot yet see?',
   },
+  {
+    id: 'story-road-emmaus',
+    slug: 'road-to-emmaus',
+    title: 'The Road to Emmaus',
+    subtitle: 'Walking Beside Us When Hope Feels Lost',
+    testament: 'NT',
+    category: 'Miracles of Jesus',
+    primarySection: 'Jesus & Miracles',
+    sections: ['Jesus & Miracles', 'Perseverance & Trials'],
+    scriptureRange: 'Luke 24:13–35',
+    readingTimeMinutes: 6,
+    coverImageUrl: '/images/stories/emmaus-1.webp',
+    primaryChapterId: 'LUK-24',
+    summary:
+      'Heartbroken after Good Friday, two friends walk away from Jerusalem toward Emmaus—until a quiet stranger joins their road, opens Scripture, and reveals Himself in the breaking of bread.',
+    beats: [
+      {
+        id: 'emm-1',
+        beatNumber: 1,
+        title: 'Two Friends Walking in Sorrow',
+        narrative:
+          'On the afternoon of that first Easter Sunday, two followers of Jesus—Cleopas and a friend—walked seven dusty miles from Jerusalem toward the village of Emmaus.\n\nWith bowed heads, they talked quietly through everything that had broken their hearts. Their hopes felt buried, and they didn’t yet realize resurrection morning had already begun.',
+        imageUrl: '/images/stories/emmaus-1.webp',
+        imageAlt: 'Two travelers walking with bowed heads along a dusty Judean hill road from Jerusalem',
+        scriptureRefs: [
+          { label: 'Luke 24:13–14', chapterId: 'LUK-24', verseNumber: 13 },
+        ],
+      },
+      {
+        id: 'emm-2',
+        beatNumber: 2,
+        title: 'A Quiet Stranger Joins the Road',
+        narrative:
+          'As they walked and reasoned together, Jesus Himself drew near and fell into step beside them—yet their eyes were kept from recognizing Him.\n\nInstead of scolding their doubts, He asked gently, “What are you discussing together as you walk along?” Sometimes God’s nearest comfort arrives by listening first.',
+        imageUrl: '/images/stories/emmaus-2.webp',
+        imageAlt: 'A gentle traveler in cream linen robes walking beside the two friends along an olive-lined road',
+        scriptureRefs: [
+          { label: 'Luke 24:15–19', chapterId: 'LUK-24', verseNumber: 15 },
+        ],
+      },
+      {
+        id: 'emm-3',
+        beatNumber: 3,
+        title: 'Scripture Opened Along the Way',
+        narrative:
+          'Once they poured out their grief and confusion, the stranger began with Moses and all the Prophets, gently tracing how every promise of Scripture pointed to a Messiah who would suffer and enter His glory.\n\nAs the sunset warmed the hills, a strange, steady fire began burning inside their chests.',
+        imageUrl: '/images/stories/emmaus-3.webp',
+        imageAlt: 'Under a glowing amber sunset sky, the traveler explains Scripture while the two friends listen in wonder',
+        scriptureRefs: [
+          { label: 'Luke 24:25–27', chapterId: 'LUK-24', verseNumber: 27 },
+        ],
+      },
+      {
+        id: 'emm-4',
+        beatNumber: 4,
+        title: 'Stay With Us, Evening Is Near',
+        narrative:
+          'When they reached the stone doorway of Emmaus at twilight, the stranger acted as though He were going farther. Neither friend wanted the conversation to end.\n\n“Stay with us,” they urged Him warmly, “for it is nearly evening; the day is almost over.” So He stepped inside with them.',
+        imageUrl: '/images/stories/emmaus-4.webp',
+        imageAlt: 'Two friends inviting the traveler into a warmly lit limestone doorway in Emmaus at twilight',
+        scriptureRefs: [
+          { label: 'Luke 24:28–29', chapterId: 'LUK-24', verseNumber: 29 },
+        ],
+      },
+      {
+        id: 'emm-5',
+        beatNumber: 5,
+        title: 'Known in the Breaking of Bread',
+        narrative:
+          'Sitting together around the supper table, He took the bread, gave thanks, broke it, and began to hand it to them.\n\nIn that familiar, loving gesture, their eyes flew open—it was Jesus! And in the very moment they recognized Him, He vanished from their sight.',
+        imageUrl: '/images/stories/emmaus-5.webp',
+        imageAlt: 'Around a lamp-lit wooden table, Jesus breaks bread as the two friends gasp in joyful recognition',
+        scriptureRefs: [
+          { label: 'Luke 24:30–31', chapterId: 'LUK-24', verseNumber: 31 },
+        ],
+      },
+      {
+        id: 'emm-6',
+        beatNumber: 6,
+        title: 'Running Back With Burning Hearts',
+        narrative:
+          '“Were not our hearts burning within us while He talked with us on the road and opened the Scriptures to us?” they whispered in amazement.\n\nIgnoring the dark night road, they got up at once and hurried all seven miles back up to Jerusalem to tell the others: “The Lord has truly risen!”',
+        imageUrl: '/images/stories/emmaus-6.webp',
+        imageAlt: 'Two joyful friends hurrying back up the winding road under a starry night sky with a lantern',
+        scriptureRefs: [
+          { label: 'Luke 24:32–35', chapterId: 'LUK-24', verseNumber: 32 },
+        ],
+      },
+    ],
+    lessonsLearned: [
+      {
+        title: 'Jesus walks into our unanswered questions',
+        description:
+          'He didn’t wait for the two friends to figure everything out first—He met them right in the middle of their sorrow.',
+        anchorRef: { label: 'Luke 24:15–17', chapterId: 'LUK-24', verseNumber: 15 },
+      },
+      {
+        title: 'The whole Bible tells one connected story',
+        description:
+          'From Moses to the Prophets, Scripture isn’t random rules—it’s a unified love story leading to Jesus.',
+        anchorRef: { label: 'Luke 24:27', chapterId: 'LUK-24', verseNumber: 27 },
+      },
+      {
+        title: 'Ordinary meals become sacred moments',
+        description:
+          'They recognized Him not in a palace, but in a quiet evening prayer and the breaking of daily bread.',
+        anchorRef: { label: 'Luke 24:30–31', chapterId: 'LUK-24', verseNumber: 30 },
+      },
+    ],
+    reflectionPrompt:
+      'When have you looked back on a confusing season and realized God was quietly walking beside you the whole time?',
+  },
 ];
