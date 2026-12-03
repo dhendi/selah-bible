@@ -28,6 +28,7 @@ const DEFAULT_PREFERENCES: ReaderPreferences = {
   audioSpeechRate: 1.0,
   uiScale: 'normal',
   translationMode: 'WEB',
+  compareTranslation: 'KJV',
 };
 
 function applyAccessibilityDOM(prefs: ReaderPreferences) {

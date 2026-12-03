@@ -215,7 +215,8 @@ export interface ReaderPreferences {
   highlightConnections: boolean;
   audioSpeechRate: number;
   uiScale?: 'normal' | 'large' | 'xlarge';
-  translationMode?: 'WEB' | 'KJV' | 'COMPARE';
+  translationMode?: 'WEB' | 'BSB' | 'KJV' | 'ASV' | 'YLT' | 'DARBY' | 'BBE' | 'COMPARE';
+  compareTranslation?: 'BSB' | 'KJV' | 'ASV' | 'YLT' | 'DARBY' | 'BBE';
 }
 
 export interface UserStudyProgress {

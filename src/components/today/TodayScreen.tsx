@@ -159,10 +159,20 @@ export const TodayScreen: React.FC = () => {
         <div className="text-[0.625rem] uppercase tracking-[0.24em] text-[#8B3A2B] font-semibold">
           The Holy Scriptures ·{' '}
           {preferences.translationMode === 'COMPARE'
-            ? 'WEB & King James Parallel'
-            : preferences.translationMode === 'KJV'
-              ? 'King James Version'
-              : 'World English Bible'}
+            ? `WEB & ${preferences.compareTranslation ?? 'KJV'} Parallel`
+            : preferences.translationMode === 'BSB'
+              ? 'Berean Standard Bible'
+              : preferences.translationMode === 'KJV'
+                ? 'King James Version'
+                : preferences.translationMode === 'ASV'
+                  ? 'American Standard Version'
+                  : preferences.translationMode === 'YLT'
+                    ? "Young's Literal Translation"
+                    : preferences.translationMode === 'DARBY'
+                      ? 'Darby Translation'
+                      : preferences.translationMode === 'BBE'
+                        ? 'Bible in Basic English'
+                        : 'World English Bible'}
         </div>
         <h1 className="text-3xl font-serif font-semibold text-[#24221E] mt-2 tracking-tight">
           Selah Study Edition

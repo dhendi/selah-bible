@@ -15,7 +15,13 @@ import {
 } from 'lucide-react';
 import { useStudyStore } from '../../store/useStudyStore';
 import { preloadBookForChapter, useChapterData } from '../../data/bookLoader';
-import { useKjvChapter } from '../../data/kjvLoader';
+import {
+  EXTERNAL_TRANSLATIONS,
+  getTranslationMeta,
+  useTranslationChapter,
+  type ExternalTranslationId,
+  type TranslationId,
+} from '../../data/translationLoader';
 import { SEED_STORY_MODULES } from '../../data/seedStoryModules';
 import { formatChapterTitle, getAdjacentChapters } from '../../data/bookGroups';
 import type { Verse } from '../../types/bible';
@@ -66,9 +72,18 @@ export const ReaderScreen: React.FC = () => {
 
   const isPureTextMode = activeTab === 'bible';
   const translationMode = preferences.translationMode ?? 'WEB';
+  const compareTranslation: ExternalTranslationId = preferences.compareTranslation ?? 'KJV';
+  const activeTranslation: TranslationId =
+    translationMode === 'COMPARE' ? compareTranslation : translationMode;
+  const activeMeta = getTranslationMeta(activeTranslation);
+  const compareMeta = getTranslationMeta(compareTranslation);
   const targetChapterId = currentChapterId || 'GEN-1';
   const { chapterData, isLoading } = useChapterData(targetChapterId);
-  const { kjvVerses, isLoadingKjv } = useKjvChapter(targetChapterId, translationMode !== 'WEB');
+  const { verses: externalVerses, isLoading: isLoadingTranslation } = useTranslationChapter(
+    activeTranslation,
+    targetChapterId,
+    activeTranslation !== 'WEB'
+  );
   const matchingStory = SEED_STORY_MODULES.find((s) => s.chapterId === targetChapterId);
 
   const { prevChapterId, nextChapterId } = useMemo(
@@ -114,9 +129,9 @@ export const ReaderScreen: React.FC = () => {
 
     setIsReadingAloud(true);
     verses.forEach((v, idx) => {
-      const kjvText = kjvVerses?.[v.verseNumber - 1];
+      const extText = externalVerses?.[v.verseNumber - 1];
       const spokenText =
-        translationMode === 'KJV' && kjvText ? kjvText : v.text;
+        translationMode !== 'WEB' && translationMode !== 'COMPARE' && extText ? extText : v.text;
       const utt = new SpeechSynthesisUtterance(spokenText);
       utt.rate = rate;
       utt.onend = () => {
@@ -441,10 +456,10 @@ export const ReaderScreen: React.FC = () => {
           <header className="text-center mb-6 pb-4 border-b border-[#E2DACB]">
             <div className="text-[0.625rem] uppercase tracking-[0.2em] text-[#8B3A2B] font-semibold">
               {translationMode === 'COMPARE'
-                ? 'WEB + KJV Parallel'
-                : translationMode === 'KJV'
-                  ? 'KJV · King James Version'
-                  : chapterData.verses[0]?.translation || 'WEB'}{' '}
+                ? `WEB + ${compareMeta.shortLabel} Parallel`
+                : translationMode === 'WEB'
+                  ? chapterData.verses[0]?.translation || 'WEB'
+                  : `${activeMeta.shortLabel} · ${activeMeta.fullName}`}{' '}
               · Chapter {chapterData.chapterNumber}
             </div>
             <h1 className="text-2xl sm:text-[1.85rem] font-serif font-semibold text-[#24221E] mt-1 leading-tight">
@@ -474,11 +489,11 @@ export const ReaderScreen: React.FC = () => {
               )}
               <span>·</span>
               <div
-                className="inline-flex items-center rounded-full bg-[#F3EFE6] border border-[#DED7CB] p-0.5 font-sans"
+                className="inline-flex flex-wrap items-center justify-center rounded-full bg-[#F3EFE6] border border-[#DED7CB] p-0.5 font-sans gap-0.5"
                 role="group"
                 aria-label="Bible translation mode"
               >
-                {(['WEB', 'KJV', 'COMPARE'] as const).map((mode) => (
+                {(['WEB', 'BSB', 'KJV'] as const).map((mode) => (
                   <button
                     key={mode}
                     onClick={() => updatePreferences({ translationMode: mode })}
@@ -488,14 +503,81 @@ export const ReaderScreen: React.FC = () => {
                         : 'text-[#666158] hover:text-[#24221E]'
                     }`}
                   >
-                    {mode === 'COMPARE' ? 'Compare' : mode}
+                    {mode}
                   </button>
                 ))}
+                <select
+                  aria-label="More free Bible translations"
+                  value={
+                    translationMode === 'ASV' ||
+                    translationMode === 'YLT' ||
+                    translationMode === 'DARBY' ||
+                    translationMode === 'BBE'
+                      ? translationMode
+                      : ''
+                  }
+                  onChange={(e) => {
+                    const val = e.target.value as ExternalTranslationId;
+                    if (val) updatePreferences({ translationMode: val });
+                  }}
+                  className={`px-2 py-0.5 rounded-full text-[0.625rem] font-semibold transition-colors cursor-pointer bg-transparent outline-none ${
+                    translationMode === 'ASV' ||
+                    translationMode === 'YLT' ||
+                    translationMode === 'DARBY' ||
+                    translationMode === 'BBE'
+                      ? 'bg-[#24221E] text-[#FBF8F1]'
+                      : 'text-[#666158] hover:text-[#24221E]'
+                  }`}
+                >
+                  <option value="" disabled className="text-[#24221E] bg-[#FBF8F1]">
+                    More ▾
+                  </option>
+                  <option value="ASV" className="text-[#24221E] bg-[#FBF8F1]">
+                    ASV (1901)
+                  </option>
+                  <option value="YLT" className="text-[#24221E] bg-[#FBF8F1]">
+                    YLT (Literal)
+                  </option>
+                  <option value="DARBY" className="text-[#24221E] bg-[#FBF8F1]">
+                    Darby (1890)
+                  </option>
+                  <option value="BBE" className="text-[#24221E] bg-[#FBF8F1]">
+                    BBE (Basic)
+                  </option>
+                </select>
+                <button
+                  onClick={() => updatePreferences({ translationMode: 'COMPARE' })}
+                  className={`px-2 py-0.5 rounded-full text-[0.625rem] font-semibold transition-colors cursor-pointer ${
+                    translationMode === 'COMPARE'
+                      ? 'bg-[#24221E] text-[#FBF8F1]'
+                      : 'text-[#666158] hover:text-[#24221E]'
+                  }`}
+                >
+                  Compare
+                </button>
               </div>
+              {translationMode === 'COMPARE' && (
+                <select
+                  aria-label="Comparison translation"
+                  value={compareTranslation}
+                  onChange={(e) =>
+                    updatePreferences({
+                      compareTranslation: e.target.value as ExternalTranslationId,
+                    })
+                  }
+                  className="px-2 py-0.5 rounded-full text-[0.625rem] font-sans font-semibold bg-[#F3EFE6] border border-[#DED7CB] text-[#24221E] cursor-pointer outline-none"
+                >
+                  {EXTERNAL_TRANSLATIONS.map((t) => (
+                    <option key={t.id} value={t.id}>
+                      with {t.shortLabel}
+                    </option>
+                  ))}
+                </select>
+              )}
             </div>
-            {translationMode !== 'WEB' && isLoadingKjv && (
+            {activeTranslation !== 'WEB' && isLoadingTranslation && (
               <p className="mt-2 text-[0.6875rem] font-serif italic text-[#8C867B]">
-                Loading King James text…
+                Loading {activeMeta.fullName} text…
               </p>
             )}
           </header>
@@ -514,7 +596,7 @@ export const ReaderScreen: React.FC = () => {
                 const bookmarked = isBookmarked(verseRef);
                 const isHighlighted = highlightedVerseNumber === verse.verseNumber;
                 const isSelected = selectedVerseNum === verse.verseNumber;
-                const kjvText = kjvVerses?.[verse.verseNumber - 1];
+                const compareText = externalVerses?.[verse.verseNumber - 1];
 
                 return (
                   <div
@@ -550,12 +632,12 @@ export const ReaderScreen: React.FC = () => {
                     </p>
                     <div className="mt-2.5 pt-2.5 border-t border-[#E5DFD5]">
                       <div className="font-sans text-[0.625rem] font-semibold uppercase tracking-wider text-[#7A9A82] mb-1">
-                        KJV
+                        {compareMeta.shortLabel}
                       </div>
                       <p className="text-[#4A463F]">
-                        {kjvText
-                          ? renderInteractiveVerse(kjvText, verse.linkedEntities, true)
-                          : 'Loading King James text…'}
+                        {compareText
+                          ? renderInteractiveVerse(compareText, verse.linkedEntities, true)
+                          : `Loading ${compareMeta.fullName} text…`}
                       </p>
                     </div>
                   </div>
@@ -588,9 +670,10 @@ export const ReaderScreen: React.FC = () => {
                     const isHighlighted = highlightedVerseNumber === verse.verseNumber;
                     const isSelected = selectedVerseNum === verse.verseNumber;
                     const isFirstVerseInChapter = pIdx === 0 && vIdx === 0;
-                    const kjvText = kjvVerses?.[verse.verseNumber - 1];
-                    const displayText =
-                      translationMode === 'KJV' && kjvText ? kjvText : verse.text;
+                    const extText = externalVerses?.[verse.verseNumber - 1];
+                    const isExternal =
+                      translationMode !== 'WEB' && Boolean(extText);
+                    const displayText = isExternal && extText ? extText : verse.text;
 
                     return (
                       <span
@@ -623,7 +706,7 @@ export const ReaderScreen: React.FC = () => {
                         {renderInteractiveVerse(
                           displayText,
                           verse.linkedEntities,
-                          translationMode === 'KJV' && Boolean(kjvText)
+                          isExternal
                         )}{' '}
                       </span>
                     );
@@ -715,11 +798,16 @@ export const ReaderScreen: React.FC = () => {
           `${chapterData.bookId}-${selectedVerse.chapterNumber}:${selectedVerse.verseNumber}`;
         const vRef = `${chapterData.bookName} ${selectedVerse.chapterNumber}:${selectedVerse.verseNumber}`;
         const bookmarked = isBookmarked(vRef);
-        const kjvSelectedText = kjvVerses?.[selectedVerse.verseNumber - 1];
+        const extSelectedText = externalVerses?.[selectedVerse.verseNumber - 1];
+        const isExternalSelected =
+          translationMode !== 'WEB' &&
+          translationMode !== 'COMPARE' &&
+          Boolean(extSelectedText);
         const activeVerseText =
-          translationMode === 'KJV' && kjvSelectedText ? kjvSelectedText : selectedVerse.text;
-        const shareVerseRef =
-          translationMode === 'KJV' && kjvSelectedText ? `${vRef} (KJV)` : vRef;
+          isExternalSelected && extSelectedText ? extSelectedText : selectedVerse.text;
+        const shareVerseRef = isExternalSelected
+          ? `${vRef} (${activeMeta.shortLabel})`
+          : vRef;
 
         return (
           <div
