@@ -295,7 +295,7 @@ export const TodayScreen: React.FC = () => {
           <div className="font-serif font-semibold text-sm text-[#24221E] group-hover:text-[#8B3A2B]">
             Stories
           </div>
-          <div className="text-[0.6875rem] font-serif italic text-[#666158]">20 illustrated</div>
+          <div className="text-[0.6875rem] font-serif italic text-[#666158]">22 illustrated</div>
         </button>
 
         <button
@@ -476,7 +476,7 @@ export const TodayScreen: React.FC = () => {
             onClick={() => navigateToStory(null)}
             className="text-xs font-serif italic text-[#8B3A2B] hover:underline cursor-pointer inline-flex items-center gap-1"
           >
-            <span>Browse all 20</span>
+            <span>Browse all 22</span>
             <ArrowRight className="w-3 h-3" />
           </button>
         </div>

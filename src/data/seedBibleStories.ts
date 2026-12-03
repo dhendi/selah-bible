@@ -97,6 +97,14 @@ const STORY_SECTION_MAP: Record<
     primary: 'Jesus & Miracles',
     all: ['Jesus & Miracles', 'Courage & Faith'],
   },
+  'story-solomon-wisdom': {
+    primary: 'Stories for Kids',
+    all: ['Stories for Kids', 'Love & Kindness'],
+  },
+  'story-elijah-carmel': {
+    primary: 'Courage & Faith',
+    all: ['Courage & Faith', 'Perseverance & Trials'],
+  },
 };
 
 export function getStoryPrimarySection(story: BibleStory): StorySection {
@@ -2405,5 +2413,226 @@ export const SEED_BIBLE_STORIES: BibleStory[] = [
     ],
     reflectionPrompt:
       'What tall “wall” feels unmovable in your life—and what quiet, steady step can you take today in trust?',
+  },
+  {
+    id: 'story-solomon-wisdom',
+    slug: 'solomon-wisdom',
+    title: 'Solomon’s Wisdom',
+    subtitle: 'A Humble Prayer Answered With Discernment',
+    testament: 'OT',
+    category: 'Old Testament Classics',
+    scriptureRange: '1 Kings 3–4',
+    readingTimeMinutes: 7,
+    coverImageUrl: '/images/stories/solomon-wisdom-1.webp',
+    primaryChapterId: '1KI-3',
+    summary:
+      'Newly crowned young King Solomon kneels at Gibeon and asks God not for riches or long life, but for a listening heart—and God grants him wisdom that heals a torn courtroom and blesses the nations.',
+    beats: [
+      {
+        id: 'sol-1',
+        beatNumber: 1,
+        title: 'A Young King Kneels at Gibeon',
+        narrative:
+          'David’s reign had ended, and young Solomon now wore Israel’s crown. Rather than boasting in palace halls, Solomon traveled to the high place at Gibeon to worship the Lord.\n\nBeneath a vast indigo sky, surrounded by warm oil-lamp light and rising incense, the young king knelt on stone steps—feeling small before a great calling and looking to God for help.',
+        imageUrl: '/images/stories/solomon-wisdom-1.webp',
+        imageAlt: 'Young King Solomon kneeling humbly on stone steps at Gibeon under a starry night sky',
+        scriptureRefs: [
+          { label: '1 Kings 3:3–5', chapterId: '1KI-3', verseNumber: 5 },
+        ],
+      },
+      {
+        id: 'sol-2',
+        beatNumber: 2,
+        title: 'Ask What I Shall Give You',
+        narrative:
+          'That night, the Lord appeared to Solomon in a quiet dream and offered him an extraordinary invitation: “Ask what I shall give you.” Solomon could have requested golden treasuries, invincible armies, or decades of comfort.\n\nInstead, he prayed humbly: “I am like a little child… Give your servant therefore an understanding heart to judge your people.” Pleased by his selfless request, God promised Solomon unmatched wisdom—along with honor and peace besides.',
+        imageUrl: '/images/stories/solomon-wisdom-2.webp',
+        imageAlt: 'Soft golden light shining over sleeping young King Solomon in his stone chamber',
+        scriptureRefs: [
+          { label: '1 Kings 3:5–12', chapterId: '1KI-3', verseNumber: 9 },
+        ],
+      },
+      {
+        id: 'sol-3',
+        beatNumber: 3,
+        title: 'Two Mothers Before the Throne',
+        narrative:
+          'Soon Solomon’s new gift faced a heartbreaking test. Two mothers stood in his sunlit Jerusalem court, both claiming the same tiny swaddled infant.\n\nThere were no witnesses—only tearful, conflicting stories. While courtiers held their breath wondering how anyone could untangle the truth, Solomon listened quietly and discerned where real maternal love lived.',
+        imageUrl: '/images/stories/solomon-wisdom-3.webp',
+        imageAlt: 'Two mothers standing before young King Solomon on his cedar throne in Jerusalem',
+        scriptureRefs: [
+          { label: '1 Kings 3:16–22', chapterId: '1KI-3', verseNumber: 16 },
+        ],
+      },
+      {
+        id: 'sol-4',
+        beatNumber: 4,
+        title: 'Love Reveals the True Mother',
+        narrative:
+          'To uncover what was hidden in both hearts, Solomon tested the room by calling for a sword to divide the dispute. Immediately one mother cried out in selfless anguish—begging the king to spare the child’s life and give him to the other woman rather than see him harmed.\n\nSolomon raised his hand at once to halt the guard. In that single sacrificial cry, the true mother stood unmistakably revealed.',
+        imageUrl: '/images/stories/solomon-wisdom-4.webp',
+        imageAlt: 'King Solomon raising his hand to halt the guard as the true mother reaches out to protect her child',
+        scriptureRefs: [
+          { label: '1 Kings 3:24–27', chapterId: '1KI-3', verseNumber: 26 },
+        ],
+      },
+      {
+        id: 'sol-5',
+        beatNumber: 5,
+        title: 'A Child Restored in Joy',
+        narrative:
+          '“Give her the living child,” Solomon declared, “and in no way kill him. She is his mother.”\n\nAs the mother wept with relief and cradled her baby safely in her arms, awe rippled across the court—and word spread throughout Israel that the wisdom of God rested within their king.',
+        imageUrl: '/images/stories/solomon-wisdom-5.webp',
+        imageAlt: 'The true mother cradling her baby joyfully as onlookers marvel at Solomon’s wisdom',
+        scriptureRefs: [
+          { label: '1 Kings 3:27–28', chapterId: '1KI-3', verseNumber: 28 },
+        ],
+      },
+      {
+        id: 'sol-6',
+        beatNumber: 6,
+        title: 'Proverbs Shared With the World',
+        narrative:
+          'Across decades of peace, Solomon gathered three thousand proverbs and over a thousand songs, studying cedar and hyssop, birds and beasts, and the quiet ways of human hearts.\n\nVisitors traveled from distant kingdoms just to listen—and generations later, his writings in Proverbs and Ecclesiastes still teach us that the fear of the Lord is the beginning of wisdom.',
+        imageUrl: '/images/stories/solomon-wisdom-6.webp',
+        imageAlt: 'Elderly King Solomon writing on scrolls in a sunlit cedar study overlooking Jerusalem gardens',
+        scriptureRefs: [
+          { label: '1 Kings 4:29–34', chapterId: '1KI-4', verseNumber: 29 },
+          { label: 'Proverbs 1:7', chapterId: 'PRO-1', verseNumber: 7 },
+        ],
+      },
+    ],
+    lessonsLearned: [
+      {
+        title: 'True wisdom begins with humility',
+        description:
+          'Solomon didn’t pretend to know everything; calling himself “a little child” opened his heart to receive God’s guidance.',
+        anchorRef: { label: '1 Kings 3:7–9', chapterId: '1KI-3', verseNumber: 9 },
+      },
+      {
+        title: 'Love is wiser than pride',
+        description:
+          'Sacrificial love gave up winning an argument just to protect a precious life—and revealed the truth.',
+        anchorRef: { label: '1 Kings 3:26–27', chapterId: '1KI-3', verseNumber: 26 },
+      },
+      {
+        title: 'God still gives wisdom generously',
+        description:
+          'James promises that anyone who lacks wisdom can ask God directly, and He gives freely without finding fault.',
+        anchorRef: { label: 'James 1:5', chapterId: 'JAS-1', verseNumber: 5 },
+      },
+    ],
+    reflectionPrompt:
+      'If God asked you tonight, “What shall I give you?”—what kind of heart would you ask Him for?',
+  },
+  {
+    id: 'story-elijah-carmel',
+    slug: 'elijah-carmel',
+    title: 'Elijah on Mount Carmel',
+    subtitle: 'Heaven’s Fire and the Return of Rain',
+    testament: 'OT',
+    category: 'Old Testament Classics',
+    scriptureRange: '1 Kings 18',
+    readingTimeMinutes: 8,
+    coverImageUrl: '/images/stories/elijah-carmel-1.webp',
+    primaryChapterId: '1KI-18',
+    summary:
+      'After three years of parched drought, the prophet Elijah stands alone on windy Mount Carmel and calls a divided nation to see which God truly answers by fire—and sends the long-awaited rain.',
+    beats: [
+      {
+        id: 'eli-1',
+        beatNumber: 1,
+        title: 'A Bold Stand on Mount Carmel',
+        narrative:
+          'For three dry years, neither dew nor rain had touched Israel’s hills. On the windswept limestone ridge of Mount Carmel overlooking the Mediterranean Sea, the prophet Elijah faced King Ahab’s court and the gathered crowds.\n\n“How long will you waver between two opinions?” Elijah called out clearly. “If Yahweh is God, follow Him!”',
+        imageUrl: '/images/stories/elijah-carmel-1.webp',
+        imageAlt: 'Prophet Elijah standing on Mount Carmel overlooking the sea and addressing Israel',
+        scriptureRefs: [
+          { label: '1 Kings 18:19–21', chapterId: '1KI-18', verseNumber: 21 },
+        ],
+      },
+      {
+        id: 'eli-2',
+        beatNumber: 2,
+        title: 'Twelve Stones Rebuilt in Faith',
+        narrative:
+          'Hours passed as hundreds of false prophets shouted and danced around their altar, yet no spark answered. At the time of the evening sacrifice, Elijah stepped forward calmly.\n\nGathering twelve rough fieldstones—one for each tribe of Israel—he rebuilt the ruined altar of the Lord and dug a deep trench around its base.',
+        imageUrl: '/images/stories/elijah-carmel-2.webp',
+        imageAlt: 'Elijah rebuilding the ancient stone altar with twelve fieldstones on Mount Carmel',
+        scriptureRefs: [
+          { label: '1 Kings 18:30–32', chapterId: '1KI-18', verseNumber: 31 },
+        ],
+      },
+      {
+        id: 'eli-3',
+        beatNumber: 3,
+        title: 'Drenched With Water in a Drought',
+        narrative:
+          'To erase every hint of human trickery, Elijah ordered men to fill four large jars of precious water and pour them right over the stacked wood and stones. “Do it a second time,” he said. “Do it a third time.”\n\nWater streamed down the rough altar stones until the surrounding trench brimmed full—making any ordinary fire impossible.',
+        imageUrl: '/images/stories/elijah-carmel-3.webp',
+        imageAlt: 'Men pouring clay jars of water over Elijah’s altar until the trench glistens',
+        scriptureRefs: [
+          { label: '1 Kings 18:33–35', chapterId: '1KI-18', verseNumber: 34 },
+        ],
+      },
+      {
+        id: 'eli-4',
+        beatNumber: 4,
+        title: 'A Quiet Prayer Under Amber Skies',
+        narrative:
+          'Elijah did not scream or frantically pace. Kneeling peacefully beside the water-soaked altar under a deepening amber sky, he lifted his hands and prayed a simple, steady prayer.\n\n“Answer me, Lord, answer me, so that this people may know that You, Lord, are God, and that You have turned their heart back again.”',
+        imageUrl: '/images/stories/elijah-carmel-4.webp',
+        imageAlt: 'Elijah kneeling calmly in prayer beside the water-soaked altar beneath an amber sky',
+        scriptureRefs: [
+          { label: '1 Kings 18:36–37', chapterId: '1KI-18', verseNumber: 37 },
+        ],
+      },
+      {
+        id: 'eli-5',
+        beatNumber: 5,
+        title: 'The Fire of the Lord Falls',
+        narrative:
+          'Before Elijah’s final amen faded, a blinding pillar of heavenly fire flashed down from above! It consumed the offering, the wood, the very stones and dust, and licked up every drop of water in the trench.\n\nStunned spectators fell to their faces in awe, crying out together: “The Lord, He is God! The Lord, He is God!”',
+        imageUrl: '/images/stories/elijah-carmel-5.webp',
+        imageAlt: 'A brilliant pillar of heavenly fire descending onto Elijah’s altar while the crowd shields their eyes',
+        scriptureRefs: [
+          { label: '1 Kings 18:38–39', chapterId: '1KI-18', verseNumber: 38 },
+        ],
+      },
+      {
+        id: 'eli-6',
+        beatNumber: 6,
+        title: 'Gentle Rain Restores the Land',
+        narrative:
+          'Climbing higher up Carmel, Elijah bowed low to the ground and prayed seven times while his servant scanned the horizon. At last, a tiny cloud—no bigger than a man’s hand—rose from the sea.\n\nSoon dark rain clouds swept across the ridge and silver rain poured onto the cracked earth, ending the drought in mercy.',
+        imageUrl: '/images/stories/elijah-carmel-6.webp',
+        imageAlt: 'Dark rain clouds and silver rain falling over parched hills as Elijah bows in gratitude',
+        scriptureRefs: [
+          { label: '1 Kings 18:41–45', chapterId: '1KI-18', verseNumber: 44 },
+        ],
+      },
+    ],
+    lessonsLearned: [
+      {
+        title: 'God doesn’t need frantic noise to hear prayer',
+        description:
+          'Hours of shouting went unanswered, while Elijah’s calm, trusting prayer brought heaven’s fire at once.',
+        anchorRef: { label: '1 Kings 18:36–38', chapterId: '1KI-18', verseNumber: 37 },
+      },
+      {
+        title: 'Even one faithful person stands strong with God',
+        description:
+          'Elijah felt outnumbered on Carmel, yet loyalty to the living God outweighed the crowd.',
+        anchorRef: { label: '1 Kings 18:21–22', chapterId: '1KI-18', verseNumber: 21 },
+      },
+      {
+        title: 'Persistent prayer watches for small beginnings',
+        description:
+          'Elijah prayed seven times until a cloud the size of a hand signaled God’s abundant rain.',
+        anchorRef: { label: 'James 5:17–18', chapterId: 'JAS-5', verseNumber: 17 },
+      },
+    ],
+    reflectionPrompt:
+      'Where do you need courage to stop wavering and trust God wholeheartedly today?',
   },
 ];
