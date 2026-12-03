@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import {
   ArrowLeft,
   BookOpen,
@@ -79,9 +80,9 @@ export const SponsorProfileModal: React.FC<SponsorProfileModalProps> = ({
     Boolean(safeExternalHref(url))
   );
 
-  return (
+  const content = (
     <div
-      className="fixed inset-0 z-50 bg-[#FBF8F1] text-[#24221E] overflow-y-auto"
+      className="fixed inset-0 z-[70] bg-[#FBF8F1] text-[#24221E] overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-label={`${partner.name} full profile`}
@@ -145,7 +146,7 @@ export const SponsorProfileModal: React.FC<SponsorProfileModalProps> = ({
       {/* Main Profile Content */}
       <div className="max-w-3xl mx-auto px-5 sm:px-8 pb-24">
         {/* Overlapping Emblem + Identity Header */}
-        <div className="-mt-10 sm:-mt-12 mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="relative z-10 -mt-10 sm:-mt-12 mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="flex items-end gap-4 min-w-0">
             {logoSrc ? (
               <img
@@ -159,7 +160,7 @@ export const SponsorProfileModal: React.FC<SponsorProfileModalProps> = ({
               </div>
             )}
 
-            <div className="min-w-0 pt-2">
+            <div className="min-w-0 pt-12 sm:pt-14">
               <div className="flex flex-wrap items-center gap-2 mb-1">
                 <span className="px-2.5 py-0.5 rounded-full text-[0.65rem] uppercase tracking-wider font-semibold bg-[#F3EFE6] border border-[#DDD3C1] text-[#5C5852]">
                   {CATEGORY_LABELS[partner.category]}
@@ -465,4 +466,9 @@ export const SponsorProfileModal: React.FC<SponsorProfileModalProps> = ({
       </div>
     </div>
   );
+
+  if (typeof document !== 'undefined') {
+    return createPortal(content, document.body);
+  }
+  return content;
 };
