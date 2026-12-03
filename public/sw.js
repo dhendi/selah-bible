@@ -1,4 +1,4 @@
-const CACHE_NAME = 'selah-offline-v3';
+const CACHE_NAME = 'selah-offline-v4';
 const CORE_SHELL = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
