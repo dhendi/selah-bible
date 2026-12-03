@@ -84,6 +84,8 @@ export interface JournalTarget {
   bookId: string;
   snapshotText: string;
   illustrationId: string;
+  initialTemplate?: 'freeform' | 'soap' | 'prayer' | 'gratitude' | 'sermon';
+  initialPrompt?: string;
 }
 
 export interface ShareVerseTarget {
