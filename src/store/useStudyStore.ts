@@ -5,8 +5,12 @@ import type {
   UserVerseNote,
   Flashcard,
   JournalEntry,
+  SelahSubscriptionState,
+  SelahUsageMeter,
+  SelahPlusFeature,
 } from '../types/bible';
 import { SEED_FLASHCARDS } from '../data/seedFlashcards';
+import { FREE_DAILY_QUOTAS } from '../services/billingAdapter';
 
 const STORAGE_KEYS = {
   PREFS: 'selah_bible_preferences_v1',
@@ -16,7 +20,32 @@ const STORAGE_KEYS = {
   CURRENT_CHAPTER: 'selah_bible_current_chapter_v1',
   JOURNAL: 'selah_bible_journal_v1',
   FAVORITE_HYMNS: 'selah_pd_favorite_hymns_v1',
+  SUBSCRIPTION: 'selah_plus_subscription_v1',
+  USAGE: 'selah_plus_usage_v1',
 };
+
+function getLocalDateKey(): string {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+const DEFAULT_SUBSCRIPTION: SelahSubscriptionState = {
+  tier: 'free',
+  billingCycle: null,
+  provider: 'none',
+};
+
+function createEmptyUsageMeter(): SelahUsageMeter {
+  return {
+    date: getLocalDateKey(),
+    explainIds: [],
+    wordLensIds: [],
+    audioSessions: 0,
+  };
+}
 
 const DEFAULT_PREFERENCES: ReaderPreferences = {
   fontSize: 18,
@@ -123,6 +152,9 @@ class StudyStore {
   private exploreView: 'stories' | 'search' | 'people' | 'grid' | 'timeline' | 'map' | 'partners' = 'search';
   private partnersSubTab: 'partners' | 'events' | 'studies' = 'partners';
   private selectedExploreItem: string | null = null;
+  private subscription: SelahSubscriptionState;
+  private usageMeter: SelahUsageMeter;
+  private selahPlusPromptFeature: SelahPlusFeature | null = null;
   private listeners: Set<() => void> = new Set();
 
   constructor() {
@@ -136,6 +168,10 @@ class StudyStore {
       (n) => typeof n === 'number'
     );
     this.currentChapterId = this.loadFromStorage(STORAGE_KEYS.CURRENT_CHAPTER, 'GEN-1');
+    this.subscription = this.loadFromStorage(STORAGE_KEYS.SUBSCRIPTION, DEFAULT_SUBSCRIPTION);
+    const loadedUsage = this.loadFromStorage(STORAGE_KEYS.USAGE, createEmptyUsageMeter());
+    this.usageMeter =
+      loadedUsage.date === getLocalDateKey() ? loadedUsage : createEmptyUsageMeter();
 
     if (typeof window !== 'undefined') {
       const readParam = new URLSearchParams(window.location.search).get('read');
@@ -304,7 +340,85 @@ class StudyStore {
     this.notify();
   }
 
+  private ensureTodayUsage() {
+    const today = getLocalDateKey();
+    if (this.usageMeter.date !== today) {
+      this.usageMeter = createEmptyUsageMeter();
+      this.saveToStorage(STORAGE_KEYS.USAGE, this.usageMeter);
+    }
+  }
+
+  public isSelahPlus(): boolean {
+    return this.subscription.tier === 'selah_plus';
+  }
+
+  public getSubscription(): SelahSubscriptionState {
+    return this.subscription;
+  }
+
+  public getUsageMeter(): SelahUsageMeter {
+    this.ensureTodayUsage();
+    return this.usageMeter;
+  }
+
+  public getSelahPlusPromptFeature(): SelahPlusFeature | null {
+    return this.selahPlusPromptFeature;
+  }
+
+  public openSelahPlusModal(feature: SelahPlusFeature = 'general') {
+    this.selahPlusPromptFeature = feature;
+    this.notify();
+  }
+
+  public closeSelahPlusModal() {
+    this.selahPlusPromptFeature = null;
+    this.notify();
+  }
+
+  public activateSelahPlus(sub: SelahSubscriptionState) {
+    this.subscription = sub;
+    this.saveToStorage(STORAGE_KEYS.SUBSCRIPTION, this.subscription);
+    this.selahPlusPromptFeature = null;
+    this.notify();
+  }
+
+  public deactivateSelahPlusPreview() {
+    this.subscription = DEFAULT_SUBSCRIPTION;
+    this.saveToStorage(STORAGE_KEYS.SUBSCRIPTION, this.subscription);
+    this.notify();
+  }
+
+  public consumeAudioSession(): boolean {
+    if (this.isSelahPlus()) return true;
+    this.ensureTodayUsage();
+    if (this.usageMeter.audioSessions >= FREE_DAILY_QUOTAS.audio) {
+      this.openSelahPlusModal('audio');
+      return false;
+    }
+    this.usageMeter = {
+      ...this.usageMeter,
+      audioSessions: this.usageMeter.audioSessions + 1,
+    };
+    this.saveToStorage(STORAGE_KEYS.USAGE, this.usageMeter);
+    this.notify();
+    return true;
+  }
+
   public openEntitySheet(entityId: string) {
+    if (!this.isSelahPlus()) {
+      this.ensureTodayUsage();
+      if (!this.usageMeter.wordLensIds.includes(entityId)) {
+        if (this.usageMeter.wordLensIds.length >= FREE_DAILY_QUOTAS.wordLens) {
+          this.openSelahPlusModal('wordLens');
+          return;
+        }
+        this.usageMeter = {
+          ...this.usageMeter,
+          wordLensIds: [...this.usageMeter.wordLensIds, entityId],
+        };
+        this.saveToStorage(STORAGE_KEYS.USAGE, this.usageMeter);
+      }
+    }
     this.activeEntityId = entityId;
     this.activeExplainVerseId = null;
     this.notify();
@@ -345,6 +459,20 @@ class StudyStore {
   }
 
   public openExplainDrawer(verseId: string) {
+    if (!this.isSelahPlus()) {
+      this.ensureTodayUsage();
+      if (!this.usageMeter.explainIds.includes(verseId)) {
+        if (this.usageMeter.explainIds.length >= FREE_DAILY_QUOTAS.explain) {
+          this.openSelahPlusModal('explain');
+          return;
+        }
+        this.usageMeter = {
+          ...this.usageMeter,
+          explainIds: [...this.usageMeter.explainIds, verseId],
+        };
+        this.saveToStorage(STORAGE_KEYS.USAGE, this.usageMeter);
+      }
+    }
     this.activeExplainVerseId = verseId;
     this.activeEntityId = null;
     this.notify();
@@ -528,6 +656,11 @@ class StudyStore {
       (c) => c.verseReference.toLowerCase() === verseReference.toLowerCase()
     );
     if (exists) return false;
+
+    if (!this.isSelahPlus() && this.flashcards.length >= FREE_DAILY_QUOTAS.studyCardsTotal) {
+      this.openSelahPlusModal('studyCards');
+      return false;
+    }
 
     const newCard: Flashcard = {
       id: `fc-${Date.now()}`,
@@ -1036,6 +1169,10 @@ export function useStudyStore() {
     exploreView: globalStore.getExploreView(),
     partnersSubTab: globalStore.getPartnersSubTab(),
     selectedExploreItem: globalStore.getSelectedExploreItem(),
+    subscription: globalStore.getSubscription(),
+    isSelahPlus: globalStore.isSelahPlus(),
+    usageMeter: globalStore.getUsageMeter(),
+    selahPlusPromptFeature: globalStore.getSelahPlusPromptFeature(),
 
     setActiveTab: (tab: 'today' | 'bible' | 'read' | 'stories' | 'explore' | 'hymnals' | 'library') => globalStore.setActiveTab(tab),
     setActiveHymnNumber: (num: number | null) => globalStore.setActiveHymnNumber(num),
@@ -1089,5 +1226,10 @@ export function useStudyStore() {
     navigateToMapPin: (pinId: string) => globalStore.navigateToMapPin(pinId),
     navigateToTimelineEra: (eraId: string) => globalStore.navigateToTimelineEra(eraId),
     navigateToStory: (storyId?: string | null) => globalStore.navigateToStory(storyId),
+    openSelahPlusModal: (feature?: SelahPlusFeature) => globalStore.openSelahPlusModal(feature),
+    closeSelahPlusModal: () => globalStore.closeSelahPlusModal(),
+    activateSelahPlus: (sub: SelahSubscriptionState) => globalStore.activateSelahPlus(sub),
+    deactivateSelahPlusPreview: () => globalStore.deactivateSelahPlusPreview(),
+    consumeAudioSession: () => globalStore.consumeAudioSession(),
   };
 }

@@ -73,6 +73,7 @@ export const ReaderScreen: React.FC = () => {
     isBookmarked,
     setActiveTab,
     activeTab,
+    consumeAudioSession,
   } = useStudyStore();
 
   const [selectedVerseNum, setSelectedVerseNum] = useState<number | null>(null);
@@ -159,6 +160,7 @@ export const ReaderScreen: React.FC = () => {
       setIsReadingAloud(false);
       return;
     }
+    if (!consumeAudioSession()) return;
     window.speechSynthesis.cancel();
     const rate = preferences.audioSpeechRate || 1.0;
     const verses = chapterData.verses || [];

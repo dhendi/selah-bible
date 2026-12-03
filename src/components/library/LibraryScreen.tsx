@@ -9,8 +9,10 @@ import {
   Download,
   Upload,
   FileText,
+  Sparkles,
 } from 'lucide-react';
 import { useStudyStore } from '../../store/useStudyStore';
+import { FREE_DAILY_QUOTAS } from '../../services/billingAdapter';
 import { HandUnderline } from '../ui/HandcraftedOrnaments';
 import { PICKER_BOOK_MAP, type BibleBookId } from '../../data/bookGroups';
 import { FlashcardDeck } from './FlashcardDeck';
@@ -41,6 +43,8 @@ export const LibraryScreen: React.FC = () => {
     exportStudyBackup,
     importStudyBackup,
     exportStudyMarkdown,
+    isSelahPlus,
+    openSelahPlusModal,
   } = useStudyStore();
 
   const [activeSubTab, setActiveSubTab] = useState<'journal' | 'flashcards' | 'notes' | 'bookmarks'>('journal');
@@ -117,17 +121,34 @@ export const LibraryScreen: React.FC = () => {
   return (
     <div className="min-h-full pb-28 px-4 pt-6 max-w-xl mx-auto text-[#2C2C2A]">
       {/* Header */}
-      <header className="mb-5">
-        <div className="text-[0.625rem] uppercase tracking-[0.22em] text-[#8B3A2B] font-semibold">
-          Personal Notebook
+      <header className="mb-5 flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <div className="text-[0.625rem] uppercase tracking-[0.22em] text-[#8B3A2B] font-semibold">
+            Personal Notebook
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#2C2C2A] mt-0.5">
+            Saved &amp; Journal
+          </h1>
+          <HandUnderline className="mt-1 mb-1.5" />
+          <p className="text-xs text-[#76746E]">
+            Your bookmarked verses, study notes, journal reflections, and flashcards.
+          </p>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#2C2C2A] mt-0.5">
-          Saved &amp; Journal
-        </h1>
-        <HandUnderline className="mt-1 mb-1.5" />
-        <p className="text-xs text-[#76746E]">
-          Your bookmarked verses, study notes, journal reflections, and flashcards.
-        </p>
+        <button
+          onClick={() => openSelahPlusModal('studyCards')}
+          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-[0.6875rem] font-semibold transition-colors cursor-pointer ${
+            isSelahPlus
+              ? 'bg-[#EBF2ED] border-[#7A9A82]/50 text-[#285842]'
+              : 'bg-[#F3E9D2] border-[#D6CCBA] text-[#8B3A2B] hover:bg-[#EDE3CE]'
+          }`}
+        >
+          <Sparkles className="w-3 h-3" />
+          <span>
+            {isSelahPlus
+              ? 'Selah+ Unlimited Cards'
+              : `Cards: ${flashcards.length}/${FREE_DAILY_QUOTAS.studyCardsTotal} free · Selah+`}
+          </span>
+        </button>
       </header>
 
       {/* Study Notebook Overview */}

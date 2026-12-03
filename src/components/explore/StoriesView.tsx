@@ -30,6 +30,7 @@ export const StoriesView: React.FC = () => {
     setExploreView,
     navigateToPassage,
     openJournalSheet,
+    consumeAudioSession,
   } = useStudyStore();
 
   const [categoryFilter, setCategoryFilter] = useState<StoryFilter>('all');
@@ -106,6 +107,7 @@ export const StoriesView: React.FC = () => {
       setIsReadingAloud(false);
       return;
     }
+    if (!consumeAudioSession()) return;
 
     window.speechSynthesis.cancel();
     const parts = [

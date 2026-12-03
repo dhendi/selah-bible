@@ -15,6 +15,7 @@ import {
   ChevronUp,
 } from 'lucide-react';
 import { useStudyStore } from '../../store/useStudyStore';
+import { FREE_DAILY_QUOTAS } from '../../services/billingAdapter';
 import { getExplanationForVerse } from '../../data/seedVerseExplanations';
 import { getDeepContextForVerse } from '../../data/crossReferences';
 import { getCachedChapter, useChapterData } from '../../data/bookLoader';
@@ -32,6 +33,9 @@ export const ExplainVerseBottomSheet: React.FC = () => {
     navigateToPassage,
     openShareModal,
     openJournalSheet,
+    isSelahPlus,
+    usageMeter,
+    openSelahPlusModal,
   } = useStudyStore();
 
   const [previewCrossRefId, setPreviewCrossRefId] = useState<string | null>(null);
@@ -165,9 +169,23 @@ export const ExplainVerseBottomSheet: React.FC = () => {
         {/* Drawer Header + Standard / Kids & Family Toggle Pill */}
         <div className="flex items-start justify-between gap-2 pb-3 border-b border-[#E8E2D7] mb-4">
           <div>
-            <div className="flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-wider text-[#7A9A82]">
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>Explain What This Means</span>
+            <div className="flex items-center gap-2 flex-wrap">
+              <div className="flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-wider text-[#7A9A82]">
+                <BookOpen className="w-3.5 h-3.5" />
+                <span>Explain What This Means</span>
+              </div>
+              {!isSelahPlus ? (
+                <button
+                  onClick={() => openSelahPlusModal('explain')}
+                  className="px-2 py-0.5 rounded-full bg-[#F3E9D2] border border-[#D6CCBA] text-[0.625rem] font-semibold text-[#8B3A2B] hover:bg-[#EDE3CE] transition-colors cursor-pointer"
+                >
+                  {usageMeter.explainIds.length}/{FREE_DAILY_QUOTAS.explain} free today
+                </button>
+              ) : (
+                <span className="px-2 py-0.5 rounded-full bg-[#EBF2ED] border border-[#7A9A82]/40 text-[0.625rem] font-semibold text-[#285842]">
+                  Selah+ Unlimited
+                </span>
+              )}
             </div>
             <h3 className="text-xl font-serif font-bold text-[#2C2C2A] mt-0.5">
               {explanation.verseRef}

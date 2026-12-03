@@ -10,10 +10,12 @@ import {
   Moon,
   Share2,
   ShieldCheck,
+  Sparkles,
   Sun,
   Video,
 } from 'lucide-react';
 import { useStudyStore } from '../../store/useStudyStore';
+import { FREE_DAILY_QUOTAS } from '../../services/billingAdapter';
 import { MiniQuizModal } from '../quiz/MiniQuizModal';
 import { SundayReadingsModal } from '../church/SundayReadingsModal';
 import { getWordStudyForChapter } from '../../data/wordOfTheDay';
@@ -137,6 +139,9 @@ export const TodayScreen: React.FC = () => {
     setActivePlanId,
     togglePlanDayComplete,
     updatePreferences,
+    isSelahPlus,
+    usageMeter,
+    openSelahPlusModal,
   } = useStudyStore();
 
   const [activeQuizPassage, setActiveQuizPassage] = useState<string | null>(null);
@@ -768,6 +773,38 @@ export const TodayScreen: React.FC = () => {
               </button>
             );
           })}
+        </div>
+      </section>
+
+      {/* Selah+ Companion Card (Warm, Non-Pushy Usage Meter & Upgrade) */}
+      <section className="mt-8 pt-6 border-t border-[#E2DACB]">
+        <div className="artisan-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 text-[0.625rem] font-bold uppercase tracking-[0.18em] text-[#8B3A2B]">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>{isSelahPlus ? 'Selah+ Active' : 'Selah+ · Deep Study & Audio'}</span>
+            </div>
+            <h3 className="font-serif font-semibold text-base text-[#24221E]">
+              {isSelahPlus
+                ? 'Unlimited explanations, Word Lens, Audio & Study Cards'
+                : 'Free reading forever. Go deeper anytime.'}
+            </h3>
+            <p className="text-xs text-[#5B564D] leading-relaxed">
+              {isSelahPlus
+                ? 'Thank you for supporting Selah. All deep study tools and audio features are unlocked.'
+                : `Today's free allowance: Explain ${usageMeter.explainIds.length}/${FREE_DAILY_QUOTAS.explain} · Word Lens ${usageMeter.wordLensIds.length}/${FREE_DAILY_QUOTAS.wordLens} · Audio ${usageMeter.audioSessions}/${FREE_DAILY_QUOTAS.audio}`}
+            </p>
+          </div>
+          <button
+            onClick={() => openSelahPlusModal('general')}
+            className={`px-4 py-2 rounded-lg text-xs font-semibold shrink-0 transition-colors cursor-pointer ${
+              isSelahPlus
+                ? 'border border-[#D6CCBA] bg-[#F4EFE4] hover:bg-[#EDE3CE] text-[#24221E]'
+                : 'bg-[#8B3A2B] hover:bg-[#742E21] text-white'
+            }`}
+          >
+            {isSelahPlus ? 'Manage Selah+' : 'Explore Selah+'}
+          </button>
         </div>
       </section>
 

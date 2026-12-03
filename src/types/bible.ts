@@ -319,3 +319,29 @@ export interface BibleStory {
   lessonsLearned: BibleStoryLesson[];
   reflectionPrompt: string;
 }
+
+export type SelahPlusFeature =
+  | 'explain'
+  | 'wordLens'
+  | 'audio'
+  | 'studyCards'
+  | 'offlineAudio'
+  | 'general';
+
+export type SelahBillingCycle = 'monthly' | 'annual';
+
+export interface SelahSubscriptionState {
+  tier: 'free' | 'selah_plus';
+  billingCycle: SelahBillingCycle | null;
+  provider: 'none' | 'stripe' | 'revenuecat' | 'preview';
+  activatedAt?: string;
+  renewsAt?: string;
+  customerId?: string;
+}
+
+export interface SelahUsageMeter {
+  date: string; // YYYY-MM-DD local date
+  explainIds: string[];
+  wordLensIds: string[];
+  audioSessions: number;
+}

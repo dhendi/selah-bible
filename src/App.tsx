@@ -64,6 +64,11 @@ const SponsorReportModal = lazy(() =>
     default: m.SponsorReportModal,
   }))
 );
+const SelahPlusModal = lazy(() =>
+  import('./components/subscription/SelahPlusModal').then((m) => ({
+    default: m.SelahPlusModal,
+  }))
+);
 
 export const App: React.FC = () => {
   const navRef = useRef<HTMLElement | null>(null);
@@ -263,6 +268,7 @@ export const App: React.FC = () => {
         <ShareVerseModal />
         <CharacterCardModal />
         <TypographyDrawer />
+        <SelahPlusModal />
         {urlReportToken && (
           <SponsorReportModal
             open={Boolean(urlReportToken)}
