@@ -14,6 +14,7 @@ import {
 import { useStudyStore } from '../../store/useStudyStore';
 import { MiniQuizModal } from '../quiz/MiniQuizModal';
 import { getWordStudyForChapter } from '../../data/wordOfTheDay';
+import { resolveQuizId } from '../../data/quizResolver';
 import { preloadBookForChapter, useChapterData } from '../../data/bookLoader';
 import { READING_PLANS } from '../../data/readingPlans';
 import { assetUrl } from '../../utils/assetUrl';
@@ -90,52 +91,32 @@ const CURATED_SHELVES = [
   { chapId: 'REV-21', label: 'Revelation 21', note: 'New Heaven & Earth', testament: 'NT' },
 ];
 
-function resolveQuizId(chapterId: string): string {
-  if (chapterId === 'GEN-1') return 'gen-1';
-  if (chapterId.startsWith('GEN-')) return 'gen-patriarchs';
-  if (chapterId.startsWith('LEV-')) return 'lev-holiness';
-  if (chapterId.startsWith('NUM-')) return 'num-wilderness';
-  if (chapterId.startsWith('DEU-')) return 'deu-covenant';
-  if (chapterId.startsWith('JOS-')) return 'jos-promised-land';
-  if (chapterId.startsWith('JDG-')) return 'jdg-deliverers';
-  if (chapterId.startsWith('RUT-')) return 'rut-chesed';
-  if (chapterId.startsWith('1SA-')) return '1sa-kingship';
-  if (chapterId.startsWith('2SA-')) return '2sa-davidic-grace';
-  if (chapterId.startsWith('1KI-')) return '1ki-wisdom-prophets';
-  if (chapterId.startsWith('2KI-')) return '2ki-mercy-reform';
-  if (chapterId.startsWith('1CH-')) return '1ch-temple-worship';
-  if (chapterId.startsWith('2CH-')) return '2ch-choir-humility';
-  if (chapterId.startsWith('EZR-')) return 'ezr-return-word';
-  if (chapterId.startsWith('NEH-')) return 'neh-wall-joy';
-  if (chapterId.startsWith('EST-')) return 'est-hidden-providence';
-  if (chapterId.startsWith('JOB-')) return 'job-suffering-whirlwind';
-  if (chapterId.startsWith('PSA-')) return 'psa-praise-shepherd';
-  if (chapterId.startsWith('PRO-')) return 'pro-wisdom-way';
-  if (chapterId.startsWith('ECC-')) return 'ecc-season-creator';
-  if (chapterId.startsWith('SNG-')) return 'sng-love-song';
-  if (chapterId.startsWith('ISA-')) return 'isa-throne-servant';
-  if (chapterId.startsWith('JER-')) return 'jer-covenant-cistern';
-  if (chapterId.startsWith('LAM-')) return 'lam-morning-mercy';
-  if (chapterId.startsWith('EZK-')) return 'ezk-bones-river';
-  if (chapterId.startsWith('DAN-')) return 'dan-exile-kingdom';
-  if (/^(HOS|JOL|AMO|OBA|JON|MIC|NAM|HAB|ZEP|HAG|ZEC|MAL)-/.test(chapterId)) {
-    return 'minor-prophets-mercy';
-  }
-  if (chapterId.startsWith('MAT-')) return 'mat-sermon';
-  if (chapterId.startsWith('MRK-')) return 'mrk-servant';
-  if (chapterId.startsWith('LUK-')) return 'luk-grace';
-  if (chapterId.startsWith('JHN-')) return 'jhn-word';
-  if (chapterId.startsWith('ACT-')) return 'act-spirit';
-  if (chapterId.startsWith('ROM-')) return 'rom-grace';
-  if (chapterId.startsWith('1CO-') || chapterId.startsWith('2CO-')) return '1co-2co-love';
-  if (/^(GAL|EPH|PHP|COL)-/.test(chapterId)) return 'gal-eph-php-col';
-  if (/^(1TH|2TH|1TI|2TI|TIT|PHM)-/.test(chapterId)) return 'thess-pastoral';
-  if (chapterId.startsWith('HEB-') || chapterId.startsWith('JAS-')) return 'heb-jas-faith';
-  if (/^(1PE|2PE|1JN|2JN|3JN|JUD)-/.test(chapterId)) return 'pet-jn-jud';
-  if (chapterId.startsWith('REV-')) return 'rev-new-creation';
-  if (chapterId === 'EXO-16') return 'exo-16';
-  return 'exo-sinai';
-}
+const BEGINNER_ENTRY_PATHS = [
+  {
+    chapterId: 'JHN-1',
+    tag: 'Gospels',
+    title: 'The Story of Jesus',
+    subtitle: 'Start in John 1 — who Jesus is & why He came',
+  },
+  {
+    chapterId: 'PSA-23',
+    tag: 'Comfort',
+    title: 'Psalms for Peace',
+    subtitle: 'Begin with Psalm 23 when life feels heavy',
+  },
+  {
+    chapterId: 'PRO-3',
+    tag: 'Wisdom',
+    title: 'Everyday Proverbs',
+    subtitle: 'Practical guidance for decisions & relationships',
+  },
+  {
+    chapterId: 'GEN-1',
+    tag: 'Origins',
+    title: 'The Big Picture',
+    subtitle: 'How creation, promise & hope begin',
+  },
+];
 
 export const TodayScreen: React.FC = () => {
   const {
@@ -513,6 +494,43 @@ export const TodayScreen: React.FC = () => {
                   {story.title}
                 </div>
               </div>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <OliveSprigDivider />
+
+      {/* 2.6 "Where Do I Start?" Approachable Entry Doors */}
+      <section className="pb-6 mb-4">
+        <div className="mb-3">
+          <div className="text-[0.625rem] uppercase tracking-[0.2em] text-[#8B3A2B] font-semibold">
+            Approachable First Steps
+          </div>
+          <h3 className="text-base font-serif font-semibold text-[#24221E] mt-0.5">
+            New to the Bible? Start Here
+          </h3>
+        </div>
+
+        <div className="grid sm:grid-cols-2 gap-2.5">
+          {BEGINNER_ENTRY_PATHS.map((door) => (
+            <button
+              key={door.chapterId}
+              onClick={() => navigateToPassage(door.chapterId)}
+              className="text-left p-3.5 artisan-card hover:bg-[#F2EAD9] transition-colors cursor-pointer group flex items-start justify-between gap-2"
+            >
+              <div className="min-w-0">
+                <span className="ink-stamp inline-block px-1.5 py-0.5 text-[0.5625rem] uppercase font-semibold text-[#8B3A2B] mb-1">
+                  {door.tag}
+                </span>
+                <div className="font-serif font-semibold text-sm text-[#24221E] group-hover:text-[#8B3A2B]">
+                  {door.title}
+                </div>
+                <div className="text-[0.6875rem] text-[#666158] mt-0.5 leading-snug">
+                  {door.subtitle}
+                </div>
+              </div>
+              <ArrowRight className="w-3.5 h-3.5 text-[#8B3A2B] shrink-0 mt-1" />
             </button>
           ))}
         </div>

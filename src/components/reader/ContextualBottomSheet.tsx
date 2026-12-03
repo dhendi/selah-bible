@@ -1,5 +1,5 @@
-import React from 'react';
-import { X, MapPin, Clock, Volume2, ArrowRight, BookOpen, PenLine, Share2, Users } from 'lucide-react';
+import React, { useState } from 'react';
+import { X, MapPin, Clock, Volume2, ArrowRight, BookOpen, PenLine, Share2, Users, Layers, Check } from 'lucide-react';
 import { useStudyStore } from '../../store/useStudyStore';
 import { SEED_ENTITIES } from '../../data/seedEntities';
 import { parseBookIdFromChapter, resolvePassageFromReference } from '../../data/bookGroups';
@@ -14,8 +14,11 @@ export const ContextualBottomSheet: React.FC = () => {
     navigateToTimelineEra,
     openJournalSheet,
     openShareModal,
+    addFlashcard,
     preferences,
   } = useStudyStore();
+
+  const [savedCard, setSavedCard] = useState(false);
 
   if (!activeEntityId) return null;
 
@@ -196,6 +199,19 @@ export const ContextualBottomSheet: React.FC = () => {
     });
   };
 
+  const handleSaveToCards = () => {
+    const verseRef = entity.relatedVerseRefs?.[0] || entity.title;
+    addFlashcard(
+      verseRef,
+      entity.shortDefinition,
+      entity.title,
+      entity.theologicalInsight || entity.historicalContext || entity.shortDefinition,
+      entity.originalLanguageTerm
+    );
+    setSavedCard(true);
+    setTimeout(() => setSavedCard(false), 2000);
+  };
+
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center pointer-events-auto">
       {/* Dimmed Warm Backdrop */}
@@ -237,21 +253,22 @@ export const ContextualBottomSheet: React.FC = () => {
           <div className="flex items-center gap-1">
             <button
               onClick={handleSpeak}
-              className="p-2 rounded-full text-[#76746E] hover:text-[#2C2C2A] hover:bg-[#F3EFE6] transition-colors"
+              className="px-2.5 py-1.5 rounded-[3px] bg-[#F3EFE6] border border-[#D8CCB6] text-[#24221E] hover:bg-[#EAE3D4] transition-colors inline-flex items-center gap-1 text-[0.6875rem] font-semibold cursor-pointer"
               title="Listen to pronunciation and definition"
             >
-              <Volume2 className="w-4 h-4" />
+              <Volume2 className="w-3.5 h-3.5 text-[#8B3A2B]" />
+              <span>Pronounce</span>
             </button>
             <button
               onClick={handleShare}
-              className="p-2 rounded-full text-[#76746E] hover:text-[#2C2C2A] hover:bg-[#F3EFE6] transition-colors"
+              className="p-2 rounded-full text-[#76746E] hover:text-[#2C2C2A] hover:bg-[#F3EFE6] transition-colors cursor-pointer"
               title="Share Illustrated Card"
             >
               <Share2 className="w-4 h-4" />
             </button>
             <button
               onClick={closeEntitySheet}
-              className="p-2 rounded-full text-[#76746E] hover:text-[#2C2C2A] hover:bg-[#F3EFE6] transition-colors"
+              className="p-2 rounded-full text-[#76746E] hover:text-[#2C2C2A] hover:bg-[#F3EFE6] transition-colors cursor-pointer"
               aria-label="Close"
             >
               <X className="w-5 h-5" />
@@ -381,14 +398,37 @@ export const ContextualBottomSheet: React.FC = () => {
           </button>
         )}
 
-        {/* One-Tap Reflect in Journal CTA */}
-        <button
-          onClick={handleReflect}
-          className="w-full py-2.5 rounded-2xl bg-[#7A9A82] hover:bg-[#68866F] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors mb-4 cursor-pointer shadow-xs"
-        >
-          <PenLine className="w-3.5 h-3.5" />
-          <span>Reflect in Journal</span>
-        </button>
+        {/* Action Row: Save to Study Cards + Reflect in Journal */}
+        <div className="grid grid-cols-2 gap-2 mb-4">
+          <button
+            onClick={handleSaveToCards}
+            className={`py-2.5 px-3 rounded-[3px] border text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+              savedCard
+                ? 'bg-[#EBF2ED] border-[#5A7D63] text-[#285842]'
+                : 'bg-[#F4EFE4] hover:bg-[#EAE3D4] border-[#D8CCB6] text-[#24221E]'
+            }`}
+          >
+            {savedCard ? (
+              <>
+                <Check className="w-3.5 h-3.5 text-[#3F6349]" />
+                <span>Saved to Cards</span>
+              </>
+            ) : (
+              <>
+                <Layers className="w-3.5 h-3.5 text-[#8B3A2B]" />
+                <span>Save to Study Cards</span>
+              </>
+            )}
+          </button>
+
+          <button
+            onClick={handleReflect}
+            className="py-2.5 px-3 rounded-[3px] bg-[#24221E] hover:bg-[#3A3731] text-[#FBF8F1] text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-[2px_2px_0px_#C8B99F]"
+          >
+            <PenLine className="w-3.5 h-3.5 text-[#E4C28D]" />
+            <span>Reflect in Journal</span>
+          </button>
+        </div>
 
         {/* Related Verses Footer */}
         {entity.relatedVerseRefs && entity.relatedVerseRefs.length > 0 && (

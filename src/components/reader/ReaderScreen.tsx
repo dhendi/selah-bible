@@ -12,6 +12,7 @@ import {
   BookOpen,
   Volume2,
   Square,
+  Sparkles,
 } from 'lucide-react';
 import { useStudyStore } from '../../store/useStudyStore';
 import { preloadBookForChapter, useChapterData } from '../../data/bookLoader';
@@ -23,11 +24,14 @@ import {
   type ExternalTranslationId,
   type TranslationId,
 } from '../../data/translationLoader';
+import { enrichVerseLinks } from '../../data/wordLens';
+import { resolveQuizId } from '../../data/quizResolver';
 import { SEED_STORY_MODULES } from '../../data/seedStoryModules';
 import { formatChapterTitle, getAdjacentChapters } from '../../data/bookGroups';
 import type { Verse } from '../../types/bible';
 import { StoryIllustration } from '../illustrations/StoryIllustration';
 import { AddNoteModal } from './AddNoteModal';
+import { MiniQuizModal } from '../quiz/MiniQuizModal';
 import { triggerLightHaptic } from '../../native/capacitorBridge';
 
 const POETRY_BOOKS = new Set(['JOB', 'PSA', 'PRO', 'ECC', 'SNG', 'LAM']);
@@ -70,6 +74,7 @@ export const ReaderScreen: React.FC = () => {
   const [selectedVerseNum, setSelectedVerseNum] = useState<number | null>(null);
   const [activeNoteVerse, setActiveNoteVerse] = useState<string | null>(null);
   const [isReadingAloud, setIsReadingAloud] = useState(false);
+  const [showChapterRecap, setShowChapterRecap] = useState(false);
 
   const isPureTextMode = activeTab === 'bible';
   const translationMode = preferences.translationMode ?? 'WEB';
@@ -210,47 +215,12 @@ export const ReaderScreen: React.FC = () => {
   const paragraphs = groupVersesIntoParagraphs(chapterData.verses, chapterData.bookId);
   const isPoetry = POETRY_BOOKS.has(chapterData.bookId);
 
-  const expandLinksForTranslation = (
-    linkedEntities: { spanText: string; entityId: string }[],
-    isKjvText: boolean
-  ): { spanText: string; entityId: string }[] => {
-    if (!isKjvText || linkedEntities.length === 0) return linkedEntities;
-    const expanded = [...linkedEntities];
-    const seen = new Set(linkedEntities.map((l) => `${l.entityId}:${l.spanText.toLowerCase()}`));
-    const addAlias = (spanText: string, entityId: string) => {
-      const key = `${entityId}:${spanText.toLowerCase()}`;
-      if (!seen.has(key)) {
-        seen.add(key);
-        expanded.push({ spanText, entityId });
-      }
-    };
-
-    for (const link of linkedEntities) {
-      if (link.entityId === 'term-yahweh' || /yahweh/i.test(link.spanText)) {
-        addAlias('LORD', link.entityId);
-      }
-      if (link.entityId === 'term-heavens' || /heavens/i.test(link.spanText)) {
-        addAlias('heaven', link.entityId);
-        addAlias('firmament', link.entityId);
-      }
-      if (link.entityId === 'term-ruach') {
-        addAlias('Ghost', link.entityId);
-      }
-      if (link.entityId === 'term-loyal-love') {
-        addAlias('mercy', link.entityId);
-        addAlias('lovingkindness', link.entityId);
-        addAlias('charity', link.entityId);
-      }
-    }
-    return expanded;
-  };
-
   const renderInteractiveVerse = (
     text: string,
     linkedEntities: { spanText: string; entityId: string }[],
     isKjvText = false
   ) => {
-    const activeLinks = expandLinksForTranslation(linkedEntities, isKjvText);
+    const activeLinks = enrichVerseLinks(text, linkedEntities, chapterData.bookId, isKjvText);
     if (isPureTextMode || !preferences.highlightConnections || activeLinks.length === 0) {
       return <span>{text}</span>;
     }
@@ -720,13 +690,21 @@ export const ReaderScreen: React.FC = () => {
                 Pause in the margin — capture a prayer or read a verse study note before turning the page.
               </p>
 
-              <div className="flex items-center justify-center gap-3 pt-1">
+              <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
                 <button
                   onClick={() => openExplainDrawer(getDefaultVerseIdForChapter())}
-                  className="px-4 py-2 border border-[#D6CCBA] bg-[#F4EFE4] hover:bg-[#ECE4D4] text-[#24221E] text-xs font-medium rounded-sm flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="px-3.5 py-2 border border-[#D6CCBA] bg-[#F4EFE4] hover:bg-[#ECE4D4] text-[#24221E] text-xs font-medium rounded-[3px] flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <BookOpen className="w-3.5 h-3.5 text-[#8B3A2B]" />
                   <span>Explain Key Verse</span>
+                </button>
+
+                <button
+                  onClick={() => setShowChapterRecap(true)}
+                  className="px-3.5 py-2 border border-[#7A9A82]/60 bg-[#EBF2ED] hover:bg-[#DFECE3] text-[#285842] text-xs font-semibold rounded-[3px] flex items-center gap-1.5 transition-colors cursor-pointer"
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>3-Insight Recap</span>
                 </button>
 
                 <button
@@ -739,9 +717,9 @@ export const ReaderScreen: React.FC = () => {
                       illustrationId: getChapterIllustrationId(),
                     })
                   }
-                  className="px-4 py-2 bg-[#24221E] hover:bg-[#3A3731] text-[#FBF8F1] text-xs font-medium rounded-sm flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="px-3.5 py-2 bg-[#24221E] hover:bg-[#3A3731] text-[#FBF8F1] text-xs font-medium rounded-[3px] flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
-                  <PenLine className="w-3.5 h-3.5" />
+                  <PenLine className="w-3.5 h-3.5 text-[#E4C28D]" />
                   <span>Write in Journal</span>
                 </button>
               </div>
@@ -863,6 +841,12 @@ export const ReaderScreen: React.FC = () => {
         bookId={chapterData.bookId}
         onClose={() => setActiveNoteVerse(null)}
       />
+      {showChapterRecap && (
+        <MiniQuizModal
+          passageId={resolveQuizId(targetChapterId)}
+          onClose={() => setShowChapterRecap(false)}
+        />
+      )}
     </div>
   );
 };
