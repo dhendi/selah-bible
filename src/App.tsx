@@ -1,8 +1,8 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import {
-  Bookmark,
   BookOpen,
   Compass,
+  Home,
   Music,
   PenLine,
 } from 'lucide-react';
@@ -180,8 +180,8 @@ export const App: React.FC = () => {
                   : 'border-transparent text-[#8C867B] hover:text-[#24221E]'
               }`}
             >
-              <Bookmark className="w-4 h-4 shrink-0" />
-              <span className="text-[0.625rem] sm:text-[0.6875rem] font-serif tracking-tight sm:tracking-wide truncate max-w-full">Bookmark</span>
+              <Home className="w-4 h-4 shrink-0" />
+              <span className="text-[0.625rem] sm:text-[0.6875rem] font-serif tracking-tight sm:tracking-wide truncate max-w-full">Home</span>
             </button>
 
             <button
