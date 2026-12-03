@@ -72,7 +72,7 @@ function applyAccessibilityDOM(prefs: ReaderPreferences) {
 }
 
 const DEFAULT_PROGRESS: UserStudyProgress = {
-  hasCompletedOnboarding: true,
+  hasCompletedOnboarding: false,
   experienceLevel: 'beginner',
   streakDays: 0,
   lastActiveDate: '',
@@ -180,6 +180,7 @@ class StudyStore {
         if (chapPart && /^[A-Z0-9]+-\d+$/.test(chapPart)) {
           this.currentChapterId = chapPart;
           this.activeTab = 'read';
+          this.progress = { ...this.progress, hasCompletedOnboarding: true };
           if (versePart && /^\d+$/.test(versePart)) {
             this.highlightedVerseNumber = Number(versePart);
           }

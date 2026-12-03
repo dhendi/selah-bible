@@ -1,430 +1,296 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import {
-  Compass,
   ArrowRight,
-  CheckCircle2,
   BookOpen,
-  XCircle,
+  Church,
+  Heart,
+  Moon,
+  Sparkles,
+  Sun,
+  Users,
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
 import { useStudyStore } from '../../store/useStudyStore';
-import { TERM_MANNA_ENTITY } from '../../data/wordOfTheDay';
-import { ONBOARDING_QUIZ } from '../../data/seedQuizzes';
-import { EntityThumbnail } from '../illustrations/EntityThumbnails';
+
+type WelcomePathId = 'beginner' | 'peace' | 'mass' | 'study';
+
+interface WelcomePathOption {
+  id: WelcomePathId;
+  title: string;
+  subtitle: string;
+  chapterId: string;
+  icon: React.ReactNode;
+}
+
+const WELCOME_PATHS: WelcomePathOption[] = [
+  {
+    id: 'beginner',
+    title: 'New to the Bible',
+    subtitle: 'Start in John 1 with plain-English notes and zero jargon.',
+    chapterId: 'JHN-1',
+    icon: <BookOpen className="w-4 h-4 text-[#8B3A2B]" />,
+  },
+  {
+    id: 'peace',
+    title: 'Looking for peace',
+    subtitle: 'Begin with Psalm 23 ("The Lord is my shepherd") for quiet rest.',
+    chapterId: 'PSA-23',
+    icon: <Heart className="w-4 h-4 text-[#285842]" />,
+  },
+  {
+    id: 'mass',
+    title: 'Preparing for Sunday Mass',
+    subtitle: 'Open today’s Lectionary readings or follow along in church.',
+    chapterId: 'PSA-23',
+    icon: <Church className="w-4 h-4 text-[#8B3A2B]" />,
+  },
+  {
+    id: 'study',
+    title: 'Joining a Bible study',
+    subtitle: 'Jump into Romans 8 with Study Mode and Group Follow-Along links.',
+    chapterId: 'ROM-8',
+    icon: <Users className="w-4 h-4 text-[#285842]" />,
+  },
+];
 
 export const OnboardingFlow: React.FC = () => {
-  const scrollRef = useRef<HTMLDivElement | null>(null);
   const {
     progress,
-    completeOnboarding,
     preferences,
     updatePreferences,
     setExperienceLevel,
+    completeOnboarding,
+    navigateToPassage,
+    setActiveTab,
   } = useStudyStore();
 
-  const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
-  const [selectedLevel, setSelectedLevel] = useState<'beginner' | 'moderate' | 'deep'>(
-    progress.experienceLevel || 'beginner'
-  );
+  const [slide, setSlide] = useState<1 | 2>(1);
+  const [selectedPath, setSelectedPath] = useState<WelcomePathId>('beginner');
 
-  // Aha Mini Lesson state
-  const [showAhaSheet, setShowAhaSheet] = useState(false);
-  const [hasOpenedAha, setHasOpenedAha] = useState(false);
-  const [ahaSelectedOption, setAhaSelectedOption] = useState<number | null>(null);
-  const [ahaAnswered, setAhaAnswered] = useState(false);
-
-  useEffect(() => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-    }
-  }, [step]);
-
-  // If already completed onboarding, do not show
   if (progress.hasCompletedOnboarding) return null;
 
-  const mannaEntity = TERM_MANNA_ENTITY;
+  const chosenOption =
+    WELCOME_PATHS.find((p) => p.id === selectedPath) ?? WELCOME_PATHS[0];
 
-  const handleNextStep = () => {
-    if (step === 2) {
-      setExperienceLevel(selectedLevel);
+  const handleSelectPath = (id: WelcomePathId) => {
+    setSelectedPath(id);
+    if (id === 'mass') {
+      updatePreferences({ sanctuaryMode: true, highContrast: false });
     }
-    if (step < 4) {
-      setStep((s) => (s + 1) as any);
+    setSlide(2);
+  };
+
+  const handleFinish = () => {
+    setExperienceLevel(selectedPath === 'study' ? 'moderate' : 'beginner');
+    completeOnboarding();
+    if (selectedPath === 'mass') {
+      setActiveTab('today');
+    } else {
+      navigateToPassage(chosenOption.chapterId, 1);
     }
   };
 
-  const handleFinishOnboarding = () => {
-    try {
-      confetti({
-        particleCount: 70,
-        spread: 70,
-        origin: { y: 0.6 },
-        colors: ['#7A9A82', '#C88A6B', '#FAF7F2'],
-      });
-    } catch {}
+  const handleSkip = () => {
     completeOnboarding();
   };
 
   return (
-    <div
-      ref={scrollRef}
-      className="fixed inset-0 z-50 bg-[#FAF7F2] overflow-y-auto flex flex-col justify-between p-5 sm:p-6 max-w-xl mx-auto selection:bg-[#7A9A82]/20"
-    >
-      {/* Top Header & Step Indicator */}
-      <div className="w-full">
-        <div className="flex items-center justify-between text-xs text-[#76746E] mb-4">
-          <span className="font-serif font-bold text-sm text-[#7A9A82] flex items-center gap-1.5">
-            <Compass className="w-4 h-4" /> Selah Bible
+    <div className="fixed inset-0 z-50 bg-[#FBF8F1] text-[#24221E] overflow-y-auto flex items-center justify-center p-4 sm:p-6">
+      <div className="w-full max-w-md bg-[#FAF7F2] border border-[#D6CCBA] rounded-2xl shadow-xl p-5 sm:p-7 space-y-5 artisan-card">
+        {/* Top bar */}
+        <div className="flex items-center justify-between text-xs text-[#7A746A]">
+          <span className="font-serif font-bold text-sm text-[#24221E] flex items-center gap-2">
+            <span className="w-1.5 h-3.5 bg-[#8B3A2B] inline-block rounded-[1px]" />
+            <span>Selah</span>
           </span>
-          <span className="font-mono">Step {step} of 4</span>
+          <span className="font-mono text-[0.6875rem] uppercase tracking-wider">
+            {slide} of 2
+          </span>
         </div>
 
-        {/* Step Progress Bar */}
-        <div className="w-full bg-[#E8E2D7] h-1.5 rounded-full overflow-hidden mb-6">
+        {/* 2-step thin bar */}
+        <div className="w-full h-1 bg-[#E5DFD5] rounded-full overflow-hidden">
           <div
-            className="bg-[#7A9A82] h-full transition-all duration-300"
-            style={{ width: `${(step / 4) * 100}%` }}
+            className="h-full bg-[#8B3A2B] transition-all duration-300"
+            style={{ width: slide === 1 ? '50%' : '100%' }}
           />
         </div>
 
-        {/* ================= STEP 1: WELCOME ================= */}
-        {step === 1 && (
-          <div className="space-y-4 animate-fade-in py-2">
-            <div className="w-12 h-12 rounded-2xl bg-[#EBF2ED] text-[#7A9A82] flex items-center justify-center mx-auto shadow-inner">
-              <BookOpen className="w-6 h-6" />
-            </div>
-
-            <div className="text-center">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#7A9A82]">
-                A Calm, Connected Bible Platform
-              </span>
-              <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#2C2C2A] mt-1.5 leading-tight">
-                Understand how the whole Bible fits together
+        {slide === 1 ? (
+          <div className="space-y-4 animate-fade-in">
+            <div className="space-y-1.5">
+              <div className="inline-flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[#8B3A2B]">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Welcome</span>
+              </div>
+              <h1 className="text-2xl font-serif font-semibold text-[#24221E] leading-snug">
+                What brings you here today?
               </h1>
-              <p className="text-xs sm:text-sm text-[#6B6862] mt-2 leading-relaxed max-w-md mx-auto">
-                No ads, no social feeds, and no seminary jargon. Connect Scripture directly to timelines, interactive maps, Hebrew & Greek meanings, and active-recall quizzes.
+              <p className="text-xs sm:text-sm text-[#5B564D] leading-relaxed">
+                No pressure and no seminary jargon. Pick a starting point and we’ll open the right page.
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5 pt-2">
-              <div className="p-3 rounded-2xl bg-[#F3EFE6] border border-[#E5DFD5] text-xs">
-                <div className="font-bold text-[#2C2C2A] flex items-center gap-1.5 mb-1">
-                  <span className="w-2 h-2 rounded-full bg-[#7A9A82]" />
-                  Connected Context
-                </div>
-                <div className="text-[#6B6862]">
-                  Tap underlined words to reveal timeline era, original meaning, and map pins.
-                </div>
-              </div>
-
-              <div className="p-3 rounded-2xl bg-[#F3EFE6] border border-[#E5DFD5] text-xs">
-                <div className="font-bold text-[#2C2C2A] flex items-center gap-1.5 mb-1">
-                  <span className="w-2 h-2 rounded-full bg-[#C88A6B]" />
-                  Active Recall
-                </div>
-                <div className="text-[#6B6862]">
-                  Short quizzes and spaced-repetition flashcards to retain what you read.
-                </div>
-              </div>
+            <div className="space-y-2.5">
+              {WELCOME_PATHS.map((opt) => {
+                const active = selectedPath === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    onClick={() => handleSelectPath(opt.id)}
+                    className={`w-full text-left p-3.5 rounded-xl border transition-all flex items-start gap-3 cursor-pointer ${
+                      active
+                        ? 'bg-[#F3E9D2]/80 border-[#8B3A2B]'
+                        : 'bg-[#F4EFE4] border-[#DDD3C1] hover:bg-[#EDE3CE]'
+                    }`}
+                  >
+                    <div className="w-8 h-8 rounded-lg bg-[#FBF8F1] border border-[#E2DACB] flex items-center justify-center shrink-0 mt-0.5">
+                      {opt.icon}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="text-sm font-serif font-semibold text-[#24221E]">
+                        {opt.title}
+                      </div>
+                      <div className="text-xs text-[#5B564D] mt-0.5 leading-snug">
+                        {opt.subtitle}
+                      </div>
+                    </div>
+                    <ArrowRight className="w-4 h-4 text-[#8C867B] shrink-0 mt-1" />
+                  </button>
+                );
+              })}
             </div>
           </div>
-        )}
-
-        {/* ================= STEP 2: EXPERIENCE LEVEL ================= */}
-        {step === 2 && (
-          <div className="space-y-5 animate-fade-in py-2">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#7A9A82]">
-                Personalize Your Path
-              </span>
-              <h2 className="text-2xl font-serif font-bold text-[#2C2C2A] mt-1">
-                Where are you starting from?
-              </h2>
-              <p className="text-xs text-[#6B6862] mt-1">
-                We will calibrate definitions and quiz difficulty to fit you best.
+        ) : (
+          <div className="space-y-5 animate-fade-in">
+            <div className="space-y-1.5">
+              <div className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[#285842]">
+                Almost Ready
+              </div>
+              <h1 className="text-2xl font-serif font-semibold text-[#24221E] leading-snug">
+                Make it comfortable for your eyes
+              </h1>
+              <p className="text-xs sm:text-sm text-[#5B564D] leading-relaxed">
+                You can change these anytime from the top bar.
               </p>
             </div>
 
-            <div className="space-y-3">
-              {[
-                {
-                  id: 'beginner' as const,
-                  title: 'Brand new to the Bible',
-                  desc: 'I want plain-English explanations, historical context, and gentle guidance without feeling overwhelmed.',
-                },
-                {
-                  id: 'moderate' as const,
-                  title: 'Read parts, want the big picture',
-                  desc: 'I know some scattered stories, but want to understand how the 66 books fit into one coherent story.',
-                },
-                {
-                  id: 'deep' as const,
-                  title: 'Regular reader wanting deeper context',
-                  desc: 'I want original Hebrew and Greek nuances, archaeological timelines, and cross-references.',
-                },
-              ].map((opt) => (
+            {/* Light vs Sanctuary */}
+            <div className="space-y-2">
+              <div className="text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-[#7A746A]">
+                Page Brightness
+              </div>
+              <div className="grid grid-cols-2 gap-2.5">
                 <button
-                  key={opt.id}
-                  onClick={() => setSelectedLevel(opt.id)}
-                  className={`w-full text-left p-4 rounded-2xl border transition-all cursor-pointer ${
-                    selectedLevel === opt.id
-                      ? 'bg-[#EBF2ED] border-[#7A9A82] shadow-xs'
-                      : 'bg-[#F3EFE6] border-[#E5DFD5] hover:bg-[#EBE5DA]'
+                  onClick={() => updatePreferences({ sanctuaryMode: false })}
+                  className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                    !preferences.sanctuaryMode
+                      ? 'bg-[#F3E9D2]/80 border-[#8B3A2B]'
+                      : 'bg-[#F4EFE4] border-[#DDD3C1] hover:bg-[#EDE3CE]'
                   }`}
                 >
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="text-sm font-bold font-serif text-[#2C2C2A]">
-                      {opt.title}
-                    </span>
-                    {selectedLevel === opt.id && (
-                      <CheckCircle2 className="w-4 h-4 text-[#7A9A82]" />
-                    )}
-                  </div>
-                  <p className="text-xs text-[#6B6862] leading-relaxed">
-                    {opt.desc}
-                  </p>
+                  <Sun className="w-4 h-4 text-[#8B3A2B] mb-1.5" />
+                  <div className="text-xs font-semibold text-[#24221E]">Daylight Paper</div>
+                  <div className="text-[0.6875rem] text-[#5B564D]">Warm cream page</div>
                 </button>
-              ))}
-            </div>
-          </div>
-        )}
 
-        {/* ================= STEP 3: READING COMFORT SETUP ================= */}
-        {step === 3 && (
-          <div className="space-y-5 animate-fade-in py-2">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#7A9A82]">
-                Accessibility & Typography
-              </span>
-              <h2 className="text-2xl font-serif font-bold text-[#2C2C2A] mt-1">
-                Customize your reading comfort
-              </h2>
-              <p className="text-xs text-[#6B6862] mt-1">
-                Low eye strain, customizable sizing, and verified dyslexia-friendly mode.
-              </p>
-            </div>
-
-            {/* Live Interactive Preview Card */}
-            <div className="p-4 rounded-3xl bg-[#FAF7F2] border border-[#7A9A82]/40 shadow-xs">
-              <span className="text-[0.625rem] font-bold uppercase tracking-wider text-[#7A9A82] block mb-1">
-                Live Preview
-              </span>
-              <p
-                className={`text-[#2C2C2A] ${
-                  preferences.isDyslexicFont ? 'font-dyslexic' : 'font-serif'
-                }`}
-                style={{
-                  fontSize: `${preferences.fontSize}px`,
-                  lineHeight: preferences.lineHeight,
-                }}
-              >
-                In the beginning God created the heavens and the earth. [1:1]
-              </p>
-            </div>
-
-            {/* Controls */}
-            <div className="bg-[#F3EFE6] p-4 rounded-2xl border border-[#E5DFD5] space-y-4">
-              {/* Font Size slider */}
-              <div>
-                <div className="flex justify-between text-xs font-semibold text-[#2C2C2A] mb-1.5">
-                  <span>Font Size</span>
-                  <span className="font-mono text-[#7A9A82]">{preferences.fontSize}px</span>
-                </div>
-                <input
-                  type="range"
-                  min="16"
-                  max="24"
-                  step="1"
-                  value={preferences.fontSize}
-                  onChange={(e) => updatePreferences({ fontSize: parseInt(e.target.value, 10) })}
-                  className="w-full accent-[#7A9A82] cursor-pointer"
-                />
-              </div>
-
-              {/* Dyslexia mode toggle */}
-              <label className="flex items-center justify-between pt-2 border-t border-[#E8E2D7] cursor-pointer">
-                <div>
-                  <div className="text-xs font-semibold text-[#2C2C2A]">
-                    Dyslexia-Friendly Font (Lexend)
-                  </div>
-                  <div className="text-[0.6875rem] text-[#76746E]">
-                    Weighted letter bottoms for reading fluency
-                  </div>
-                </div>
-                <input
-                  type="checkbox"
-                  checked={preferences.isDyslexicFont}
-                  onChange={(e) =>
-                    updatePreferences({
-                      isDyslexicFont: e.target.checked,
-                      fontFamily: e.target.checked ? 'dyslexic' : 'serif',
-                    })
-                  }
-                  className="w-4 h-4 accent-[#7A9A82] cursor-pointer"
-                />
-              </label>
-            </div>
-          </div>
-        )}
-
-        {/* ================= STEP 4: INTERACTIVE "AHA!" MINI-LESSON ================= */}
-        {step === 4 && (
-          <div className="space-y-4 animate-fade-in py-1">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#7A9A82] flex items-center gap-1">
-                <Compass className="w-3.5 h-3.5" />
-                The 30-Second "Aha!" Moment
-              </span>
-              <h2 className="text-xl font-serif font-bold text-[#2C2C2A] mt-1">
-                Try tapping a connected concept
-              </h2>
-              <p className="text-xs text-[#6B6862] mt-0.5">
-                In Exodus 16:15, Israel discovers something strange on the desert floor. Tap the underlined word:
-              </p>
-            </div>
-
-            {/* Interactive verse card */}
-            <div className="p-4 rounded-3xl bg-[#FAF7F2] border border-[#E5DFD5] shadow-xs">
-              <p className="text-base font-serif leading-relaxed text-[#2C2C2A]">
-                When the Israelites saw it, they said to each other, "What is it?" (
                 <button
-                  type="button"
-                  onClick={() => {
-                    setShowAhaSheet(true);
-                    setHasOpenedAha(true);
-                  }}
-                  className="inline px-1 border-b-2 border-dotted border-[#8B3A2B] bg-[#8B3A2B]/10 rounded-xs text-[#243527] hover:bg-[#8B3A2B]/20 active:scale-95 transition-all cursor-pointer font-semibold"
+                  onClick={() => updatePreferences({ sanctuaryMode: true, highContrast: false })}
+                  className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                    preferences.sanctuaryMode
+                      ? 'bg-[#211D18] border-[#8B3A2B] text-[#EAE0CE]'
+                      : 'bg-[#F4EFE4] border-[#DDD3C1] hover:bg-[#EDE3CE]'
+                  }`}
                 >
-                  Manna
-                </button>
-                ) for they did not know what it was. Moses said to them, "It is the bread the LORD has given you to eat." [16:15]
-              </p>
-              <div className="text-right text-[0.6875rem] text-[#7A9A82] font-semibold mt-2">
-                ↑ Tap "Manna" to open bottom sheet
-              </div>
-            </div>
-
-            {/* Quick 1-Question Check */}
-            {(hasOpenedAha || showAhaSheet) && (
-              <div className="p-4 rounded-2xl bg-[#F3EFE6] border border-[#E5DFD5] animate-fade-in">
-                <div className="text-xs font-bold text-[#2C2C2A] mb-2">
-                  Quick Check: {ONBOARDING_QUIZ.question}
-                </div>
-                <div className="space-y-2">
-                  {ONBOARDING_QUIZ.options.map((option, idx) => {
-                    let btnStyle = 'bg-[#FAF7F2] border-[#E8E2D7] text-[#2C2C2A]';
-                    if (ahaAnswered) {
-                      if (idx === ONBOARDING_QUIZ.correctIndex) {
-                        btnStyle = 'bg-[#EBF2ED] border-[#7A9A82] text-[#285842] font-bold';
-                      } else if (idx === ahaSelectedOption) {
-                        btnStyle = 'bg-[#F9ECE5] border-[#C88A6B] text-[#9A4B32]';
-                      }
-                    }
-
-                    return (
-                      <button
-                        key={idx}
-                        onClick={() => {
-                          setAhaSelectedOption(idx);
-                          setAhaAnswered(true);
-                        }}
-                        className={`w-full text-left p-2.5 rounded-xl border text-xs transition-all flex items-center justify-between cursor-pointer ${btnStyle}`}
-                      >
-                        <span>{option}</span>
-                        {ahaAnswered && idx === ONBOARDING_QUIZ.correctIndex && (
-                          <CheckCircle2 className="w-4 h-4 text-[#7A9A82]" />
-                        )}
-                        {ahaAnswered && idx === ahaSelectedOption && idx !== ONBOARDING_QUIZ.correctIndex && (
-                          <XCircle className="w-4 h-4 text-[#C88A6B]" />
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {ahaAnswered && (
-                  <div className="mt-3 text-xs text-[#285842] bg-[#EBF2ED] p-2.5 rounded-xl border border-[#C3D6C8]">
-                    {ONBOARDING_QUIZ.explanation}
+                  <Moon
+                    className={`w-4 h-4 mb-1.5 ${
+                      preferences.sanctuaryMode ? 'text-[#E0A86E]' : 'text-[#5B564D]'
+                    }`}
+                  />
+                  <div
+                    className={`text-xs font-semibold ${
+                      preferences.sanctuaryMode ? 'text-[#EAE0CE]' : 'text-[#24221E]'
+                    }`}
+                  >
+                    Sanctuary Dark
                   </div>
-                )}
-              </div>
-            )}
-          </div>
-        )}
-      </div>
-
-      {/* Bottom CTA Button */}
-      <div className="w-full pt-4 border-t border-[#E8E2D7]">
-        {step < 4 ? (
-          <button
-            onClick={handleNextStep}
-            className="w-full py-3.5 rounded-2xl bg-[#7A9A82] hover:bg-[#68866F] text-white font-medium text-sm transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <span>{step === 1 ? 'Get Started' : 'Continue'}</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
-        ) : (
-          <button
-            onClick={handleFinishOnboarding}
-            className="w-full py-3.5 rounded-2xl bg-[#7A9A82] hover:bg-[#68866F] text-white font-medium text-sm transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <span>Enter Today Tab</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
-        )}
-      </div>
-
-      {/* Aha Slide-Up Bottom Sheet Modal */}
-      {showAhaSheet && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center pointer-events-auto">
-          <div
-            className="absolute inset-0 bg-[#2C2C2A]/35 backdrop-blur-xs animate-fade-in"
-            onClick={() => setShowAhaSheet(false)}
-          />
-
-          <div className="relative w-full max-w-lg bg-[#FAF7F2] rounded-t-[32px] shadow-2xl border-t border-[#E8E2D7] p-5 pb-8 z-10 animate-slide-up max-h-[80vh] overflow-y-auto">
-            <div className="w-12 h-1.5 bg-[#DED7CB] rounded-full mx-auto mb-4" />
-
-            <div className="flex items-start gap-3.5 mb-3">
-              <EntityThumbnail
-                type={mannaEntity.type}
-                iconSlug={mannaEntity.iconSlug}
-                className="w-12 h-12 flex-shrink-0"
-              />
-              <div>
-                <h3 className="text-xl font-bold font-serif text-[#2C2C2A]">
-                  {mannaEntity.title}
-                </h3>
-                <p className="text-sm font-medium text-[#7A9A82] font-hebrew">
-                  {mannaEntity.originalLanguageTerm}
-                </p>
+                  <div
+                    className={`text-[0.6875rem] ${
+                      preferences.sanctuaryMode ? 'text-[#C5B9A5]' : 'text-[#5B564D]'
+                    }`}
+                  >
+                    Low-glare for church
+                  </div>
+                </button>
               </div>
             </div>
 
-            <p className="text-xs text-[#484642] leading-relaxed mb-4 bg-[#F3EFE6] p-3 rounded-2xl border border-[#E5DFD5]">
-              {mannaEntity.historicalContext}
-            </p>
-
-            <div className="grid grid-cols-2 gap-2 mb-4 text-xs">
-              <div className="p-2.5 rounded-xl bg-[#FAF7F2] border border-[#E5DFD5]">
-                <span className="text-[0.625rem] text-[#76746E] block">Timeline</span>
-                <span className="font-semibold text-[#2C2C2A]">{mannaEntity.timelineYear}</span>
+            {/* Study vs Clean */}
+            <div className="space-y-2">
+              <div className="text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-[#7A746A]">
+                Reading Style
               </div>
-              <div className="p-2.5 rounded-xl bg-[#FAF7F2] border border-[#E5DFD5]">
-                <span className="text-[0.625rem] text-[#76746E] block">Location</span>
-                <span className="font-semibold text-[#2C2C2A]">{mannaEntity.mapCoordinates?.regionName}</span>
+              <div className="grid grid-cols-2 gap-2.5">
+                <button
+                  onClick={() => updatePreferences({ highlightConnections: true })}
+                  className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                    preferences.highlightConnections
+                      ? 'bg-[#EBF2ED] border-[#285842]'
+                      : 'bg-[#F4EFE4] border-[#DDD3C1] hover:bg-[#EDE3CE]'
+                  }`}
+                >
+                  <div className="text-xs font-semibold text-[#24221E]">Guided Study</div>
+                  <div className="text-[0.6875rem] text-[#5B564D] mt-0.5">
+                    Includes chapter intros &amp; tap-to-explain words
+                  </div>
+                </button>
+
+                <button
+                  onClick={() => updatePreferences({ highlightConnections: false })}
+                  className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                    !preferences.highlightConnections
+                      ? 'bg-[#EBF2ED] border-[#285842]'
+                      : 'bg-[#F4EFE4] border-[#DDD3C1] hover:bg-[#EDE3CE]'
+                  }`}
+                >
+                  <div className="text-xs font-semibold text-[#24221E]">Clean Text</div>
+                  <div className="text-[0.6875rem] text-[#5B564D] mt-0.5">
+                    Just Scripture, calm and distraction-free
+                  </div>
+                </button>
               </div>
             </div>
 
-            <button
-              onClick={() => setShowAhaSheet(false)}
-              className="w-full py-2.5 rounded-xl bg-[#7A9A82] text-white text-xs font-semibold"
-            >
-              Got it! Take Quick Check
-            </button>
+            <div className="flex items-center gap-2.5 pt-1">
+              <button
+                onClick={() => setSlide(1)}
+                className="px-3.5 py-2.5 rounded-lg border border-[#D6CCBA] bg-[#F4EFE4] hover:bg-[#EDE3CE] text-xs font-medium text-[#5B564D] cursor-pointer"
+              >
+                Back
+              </button>
+              <button
+                onClick={handleFinish}
+                className="flex-1 py-2.5 px-4 rounded-lg bg-[#8B3A2B] hover:bg-[#742E21] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              >
+                <span>
+                  {selectedPath === 'mass'
+                    ? 'Open Today & Mass Readings'
+                    : `Open ${chosenOption.title}`}
+                </span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
           </div>
+        )}
+
+        <div className="pt-1 text-center">
+          <button
+            onClick={handleSkip}
+            className="text-xs text-[#7A746A] hover:text-[#24221E] underline underline-offset-2 cursor-pointer"
+          >
+            Skip to Home
+          </button>
         </div>
-      )}
+      </div>
     </div>
   );
 };

@@ -31,6 +31,7 @@ import {
 import { enrichVerseLinks } from '../../data/wordLens';
 import { resolveQuizId } from '../../data/quizResolver';
 import { SEED_STORY_MODULES } from '../../data/seedStoryModules';
+import { SEED_BOOKS } from '../../data/seedBooks';
 import { formatChapterTitle, getAdjacentChapters } from '../../data/bookGroups';
 import type { Verse } from '../../types/bible';
 import { StoryIllustration } from '../illustrations/StoryIllustration';
@@ -511,11 +512,24 @@ export const ReaderScreen: React.FC = () => {
                 : chapterData.title}
             </h1>
 
-            {!isPureTextMode && showVisualHookHeader && chapterData.bigPictureText && (
-              <p className="font-serif italic text-[13.5px] text-[#5B564D] leading-relaxed mt-3 max-w-md mx-auto">
-                {chapterData.bigPictureText}
-              </p>
-            )}
+            {!isPureTextMode && (chapterData.bigPictureText || chapterData.subtitle) && (() => {
+              const bookIntro = SEED_BOOKS.find((b) => b.id === chapterData.bookId);
+              const showBookLine =
+                chapterData.chapterNumber === 1 &&
+                bookIntro?.bigPictureText &&
+                bookIntro.bigPictureText !== chapterData.bigPictureText;
+              return (
+                <div className="mt-4 text-left bg-[#F4EFE4] border border-[#DDD3C1] rounded-lg px-4 py-3 max-w-lg mx-auto">
+                  <div className="text-[0.625rem] font-bold uppercase tracking-[0.16em] text-[#8B3A2B] mb-1">
+                    What’s happening here
+                  </div>
+                  <p className="font-serif text-[13.5px] text-[#3B3935] leading-relaxed">
+                    {showBookLine ? `${bookIntro!.bigPictureText} ` : ''}
+                    {chapterData.bigPictureText || chapterData.subtitle}
+                  </p>
+                </div>
+              );
+            })()}
 
             <div className="mt-3 flex flex-wrap items-center justify-center gap-2.5 text-[0.6875rem] text-[#8C867B]">
               <span>{chapterData.verses.length} Verses</span>

@@ -142,6 +142,7 @@ export const TodayScreen: React.FC = () => {
     isSelahPlus,
     usageMeter,
     openSelahPlusModal,
+    resetOnboarding,
   } = useStudyStore();
 
   const [activeQuizPassage, setActiveQuizPassage] = useState<string | null>(null);
@@ -214,9 +215,17 @@ export const TodayScreen: React.FC = () => {
                         ? 'Bible in Basic English'
                         : 'World English Bible'}
         </div>
-        <h1 className="text-3xl sm:text-[2.15rem] font-serif font-semibold text-[#24221E] mt-1 tracking-tight leading-none">
-          The Reading Desk
-        </h1>
+        <div className="flex items-center justify-between gap-2">
+          <h1 className="text-3xl sm:text-[2.15rem] font-serif font-semibold text-[#24221E] mt-1 tracking-tight leading-none">
+            The Reading Desk
+          </h1>
+          <button
+            onClick={resetOnboarding}
+            className="text-[0.6875rem] font-medium text-[#7A746A] hover:text-[#8B3A2B] underline underline-offset-2 cursor-pointer shrink-0"
+          >
+            Welcome Guide
+          </button>
+        </div>
         <HandUnderline className="mt-1.5" />
       </header>
 

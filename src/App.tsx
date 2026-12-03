@@ -69,6 +69,11 @@ const SelahPlusModal = lazy(() =>
     default: m.SelahPlusModal,
   }))
 );
+const OnboardingFlow = lazy(() =>
+  import('./components/onboarding/OnboardingFlow').then((m) => ({
+    default: m.OnboardingFlow,
+  }))
+);
 
 export const App: React.FC = () => {
   const navRef = useRef<HTMLElement | null>(null);
@@ -269,6 +274,7 @@ export const App: React.FC = () => {
         <CharacterCardModal />
         <TypographyDrawer />
         <SelahPlusModal />
+        <OnboardingFlow />
         {urlReportToken && (
           <SponsorReportModal
             open={Boolean(urlReportToken)}
