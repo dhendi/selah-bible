@@ -7,12 +7,15 @@ import {
   ChevronUp,
   ExternalLink,
   HeartHandshake,
+  Moon,
   Share2,
   ShieldCheck,
+  Sun,
   Video,
 } from 'lucide-react';
 import { useStudyStore } from '../../store/useStudyStore';
 import { MiniQuizModal } from '../quiz/MiniQuizModal';
+import { SundayReadingsModal } from '../church/SundayReadingsModal';
 import { getWordStudyForChapter } from '../../data/wordOfTheDay';
 import { resolveQuizId } from '../../data/quizResolver';
 import { preloadBookForChapter, useChapterData } from '../../data/bookLoader';
@@ -133,9 +136,11 @@ export const TodayScreen: React.FC = () => {
     setShowChapterPicker,
     setActivePlanId,
     togglePlanDayComplete,
+    updatePreferences,
   } = useStudyStore();
 
   const [activeQuizPassage, setActiveQuizPassage] = useState<string | null>(null);
+  const [showSundayReadings, setShowSundayReadings] = useState(false);
   const [showAllPlanDays, setShowAllPlanDays] = useState(false);
   const [sponsorshipFeed, setSponsorshipFeed] = useState<PublicSponsorshipFeed>(
     DEFAULT_SPONSORSHIP_FEED
@@ -336,6 +341,54 @@ export const TodayScreen: React.FC = () => {
             Search
           </div>
           <div className="text-[0.6875rem] font-serif italic text-[#666158]">Verses &amp; topics</div>
+        </button>
+      </section>
+
+      {/* 1a-bis. Church, Bible Study & Mass Companion Strip */}
+      <section className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
+        <button
+          onClick={() => setShowSundayReadings(true)}
+          className="text-left p-3.5 artisan-card hover:bg-[#F2EAD9] transition-colors cursor-pointer flex items-center justify-between gap-2 group"
+        >
+          <div className="min-w-0">
+            <span className="ink-stamp inline-block px-1.5 py-0.5 text-[0.5625rem] uppercase font-semibold text-[#8B3A2B] mb-1">
+              Church &amp; Mass
+            </span>
+            <div className="font-serif font-semibold text-sm text-[#24221E] group-hover:text-[#8B3A2B]">
+              Sunday &amp; Mass Readings
+            </div>
+            <div className="text-[0.6875rem] text-[#666158]">
+              1st Reading, Psalm, Epistle &amp; Gospel
+            </div>
+          </div>
+          <ArrowRight className="w-4 h-4 text-[#8B3A2B] shrink-0" />
+        </button>
+
+        <button
+          onClick={() =>
+            updatePreferences({
+              sanctuaryMode: !preferences.sanctuaryMode,
+              highContrast: !preferences.sanctuaryMode ? false : preferences.highContrast,
+            })
+          }
+          className="text-left p-3.5 artisan-card hover:bg-[#F2EAD9] transition-colors cursor-pointer flex items-center justify-between gap-2 group"
+        >
+          <div className="min-w-0">
+            <span className="ink-stamp inline-block px-1.5 py-0.5 text-[0.5625rem] uppercase font-semibold text-[#5A7D63] mb-1">
+              Low-Glare Pew Mode
+            </span>
+            <div className="font-serif font-semibold text-sm text-[#24221E] group-hover:text-[#8B3A2B]">
+              {preferences.sanctuaryMode ? 'Sanctuary Mode: On' : 'Sanctuary Mode: Off'}
+            </div>
+            <div className="text-[0.6875rem] text-[#666158]">
+              Dim warm screen for dark sanctuaries
+            </div>
+          </div>
+          {preferences.sanctuaryMode ? (
+            <Sun className="w-4 h-4 text-[#E0A86E] shrink-0" />
+          ) : (
+            <Moon className="w-4 h-4 text-[#8B3A2B] shrink-0" />
+          )}
         </button>
       </section>
 
@@ -804,6 +857,10 @@ export const TodayScreen: React.FC = () => {
           onClose={() => setActiveQuizPassage(null)}
         />
       )}
+      <SundayReadingsModal
+        open={showSundayReadings}
+        onClose={() => setShowSundayReadings(false)}
+      />
     </div>
   );
 };

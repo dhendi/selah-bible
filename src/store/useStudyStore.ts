@@ -24,6 +24,7 @@ const DEFAULT_PREFERENCES: ReaderPreferences = {
   fontFamily: 'serif',
   isDyslexicFont: false,
   highContrast: false,
+  sanctuaryMode: false,
   highlightConnections: true,
   audioSpeechRate: 1.0,
   uiScale: 'normal',
@@ -37,7 +38,8 @@ function applyAccessibilityDOM(prefs: ReaderPreferences) {
   const px =
     prefs.uiScale === 'xlarge' ? '22px' : prefs.uiScale === 'large' ? '19px' : '16px';
   root.style.fontSize = px;
-  root.classList.toggle('high-contrast', Boolean(prefs.highContrast));
+  root.classList.toggle('high-contrast', Boolean(prefs.highContrast && !prefs.sanctuaryMode));
+  root.classList.toggle('sanctuary-mode', Boolean(prefs.sanctuaryMode));
 }
 
 const DEFAULT_PROGRESS: UserStudyProgress = {
@@ -134,6 +136,20 @@ class StudyStore {
       (n) => typeof n === 'number'
     );
     this.currentChapterId = this.loadFromStorage(STORAGE_KEYS.CURRENT_CHAPTER, 'GEN-1');
+
+    if (typeof window !== 'undefined') {
+      const readParam = new URLSearchParams(window.location.search).get('read');
+      if (readParam) {
+        const [chapPart, versePart] = readParam.trim().split(':');
+        if (chapPart && /^[A-Z0-9]+-\d+$/.test(chapPart)) {
+          this.currentChapterId = chapPart;
+          this.activeTab = 'read';
+          if (versePart && /^\d+$/.test(versePart)) {
+            this.highlightedVerseNumber = Number(versePart);
+          }
+        }
+      }
+    }
 
     this.cleanSlateLegacySeedMigration();
     this.updateDailyStreak();

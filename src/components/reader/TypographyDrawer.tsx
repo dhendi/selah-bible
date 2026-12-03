@@ -248,6 +248,27 @@ export const TypographyDrawer: React.FC = () => {
             />
           </label>
 
+          {/* Sanctuary / Pew Mode (Low-Glare Dark) */}
+          <label className="flex items-center justify-between p-3 rounded-xl bg-[#F3EFE6] border border-[#E5DFD5] cursor-pointer">
+            <div className="pr-2">
+              <div className="text-xs font-semibold text-[#2C2C2A]">Sanctuary / Pew Mode</div>
+              <div className="text-[0.6875rem] text-[#76746E]">
+                Low-glare warm dark screen for quiet churches, Mass, and evening reading
+              </div>
+            </div>
+            <input
+              type="checkbox"
+              checked={Boolean(preferences.sanctuaryMode)}
+              onChange={(e) =>
+                updatePreferences({
+                  sanctuaryMode: e.target.checked,
+                  highContrast: e.target.checked ? false : preferences.highContrast,
+                })
+              }
+              className="w-5 h-5 accent-[#8B3A2B] cursor-pointer flex-shrink-0"
+            />
+          </label>
+
           {/* Dyslexia mode quick switch */}
           <label className="flex items-center justify-between p-3 rounded-xl bg-[#F3EFE6] border border-[#E5DFD5] cursor-pointer">
             <div className="pr-2">

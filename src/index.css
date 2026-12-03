@@ -121,6 +121,49 @@ html.high-contrast [class*="border-[#DDD3C1]"] {
   border-color: #B8AE9D !important;
 }
 
+/* Sanctuary / Pew Mode (Low-glare warm espresso for dark churches & evening services) */
+html.sanctuary-mode,
+html.sanctuary-mode body {
+  background-color: #171411 !important;
+  background-image: none !important;
+  color: #EAE0CE !important;
+}
+html.sanctuary-mode [class*="bg-[#FBF8F1]"],
+html.sanctuary-mode [class*="bg-[#FAF7F2]"],
+html.sanctuary-mode [class*="bg-[#F4EFE4]"],
+html.sanctuary-mode [class*="bg-[#F3EFE6]"],
+html.sanctuary-mode [class*="bg-[#F8F3E8]"],
+html.sanctuary-mode .artisan-card,
+html.sanctuary-mode .book-sheet {
+  background-color: #211D18 !important;
+  background-image: none !important;
+  color: #EAE0CE !important;
+  border-color: #3A332B !important;
+  box-shadow: none !important;
+}
+html.sanctuary-mode [class*="text-[#24221E]"],
+html.sanctuary-mode [class*="text-[#2C2C2A]"],
+html.sanctuary-mode [class*="text-[#3B3935]"],
+html.sanctuary-mode [class*="text-[#4A463F]"] {
+  color: #EAE0CE !important;
+}
+html.sanctuary-mode [class*="text-[#666158]"],
+html.sanctuary-mode [class*="text-[#5C5852]"],
+html.sanctuary-mode [class*="text-[#76746E]"],
+html.sanctuary-mode [class*="text-[#8C867B]"] {
+  color: #A89D8B !important;
+}
+html.sanctuary-mode [class*="text-[#8B3A2B]"],
+html.sanctuary-mode .book-dropcap {
+  color: #E0A86E !important;
+}
+html.sanctuary-mode [class*="border-[#E2DACB]"],
+html.sanctuary-mode [class*="border-[#DDD3C1]"],
+html.sanctuary-mode [class*="border-[#D8CCB6]"],
+html.sanctuary-mode [class*="border-[#E5DFD5]"] {
+  border-color: #3A332B !important;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;

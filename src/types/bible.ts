@@ -220,6 +220,7 @@ export interface ReaderPreferences {
   fontFamily: 'serif' | 'sans' | 'dyslexic';
   isDyslexicFont: boolean;
   highContrast: boolean;
+  sanctuaryMode?: boolean;
   highlightConnections: boolean;
   audioSpeechRate: number;
   uiScale?: 'normal' | 'large' | 'xlarge';
