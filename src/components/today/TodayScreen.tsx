@@ -20,6 +20,11 @@ import { getWordStudyForChapter } from '../../data/wordOfTheDay';
 import { preloadBookForChapter, useChapterData } from '../../data/bookLoader';
 import { READING_PLANS } from '../../data/readingPlans';
 import { assetUrl } from '../../utils/assetUrl';
+import {
+  BookplateCorners,
+  HandUnderline,
+  OliveSprigDivider,
+} from '../ui/HandcraftedOrnaments';
 import type { PublicSponsorshipFeed } from '../../types/sponsorship';
 import {
   DEFAULT_SPONSORSHIP_FEED,
@@ -197,10 +202,10 @@ export const TodayScreen: React.FC = () => {
   const openingSnippet = chapterData?.verses?.[0]?.text || '';
 
   return (
-    <div className="min-h-full pb-28 px-5 sm:px-8 pt-6 max-w-[40rem] mx-auto bg-[#FBF8F1] text-[#24221E]">
-      {/* Home Masthead: Greeting */}
-      <header className="pb-5 border-b border-[#E2DACB] mb-6">
-        <div className="text-[0.625rem] uppercase tracking-[0.22em] text-[#8B3A2B] font-semibold">
+    <div className="min-h-full pb-28 px-5 sm:px-8 pt-6 max-w-[40rem] mx-auto text-[#24221E]">
+      {/* Home Masthead: Editorial Reading Desk */}
+      <header className="pb-4 mb-6">
+        <div className="text-[0.625rem] uppercase tracking-[0.24em] text-[#8B3A2B] font-semibold">
           {getTimeGreeting()} ·{' '}
           {preferences.translationMode === 'COMPARE'
             ? `WEB & ${preferences.compareTranslation ?? 'KJV'}`
@@ -218,92 +223,111 @@ export const TodayScreen: React.FC = () => {
                         ? 'Bible in Basic English'
                         : 'World English Bible'}
         </div>
-        <h1 className="text-2xl sm:text-3xl font-serif font-semibold text-[#24221E] mt-1 tracking-tight">
-          Selah Home
+        <h1 className="text-3xl sm:text-[2.15rem] font-serif font-semibold text-[#24221E] mt-1 tracking-tight leading-none">
+          The Reading Desk
         </h1>
+        <HandUnderline className="mt-1.5" />
       </header>
 
-      {/* 1. Continue Reading Hero Card */}
+      {/* 1. Continue Reading Bookplate Hero Card */}
       <section className="mb-6">
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#F7F1E5] via-[#F3EBDC] to-[#ECE1CD] border border-[#D9CEB8] p-5 sm:p-6 shadow-xs">
-          <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#8B3A2B]/10 text-[#8B3A2B] text-[0.625rem] uppercase tracking-[0.16em] font-semibold">
+        <div className="relative artisan-card illuminated-frame p-5 sm:p-7">
+          <BookplateCorners />
+          {/* Silk Crimson Ribbon Bookmark */}
+          <div
+            className="ribbon-bookmark-tab absolute top-0 right-6 w-4 h-10 bg-[#8B3A2B] shadow-xs"
+            aria-hidden="true"
+          />
+
+          <div className="flex items-center justify-between gap-2 pr-8">
+            <span className="ink-stamp inline-flex items-center gap-1.5 px-2 py-0.5 text-[#8B3A2B] text-[0.6rem] uppercase font-semibold">
               <BookOpen className="w-3 h-3" />
-              Continue Reading · {bookMeta.title} {chapterNum}
+              Open To · {bookMeta.title} {chapterNum}
             </span>
             {groupMeta && (
-              <span className="text-[0.6875rem] text-[#666158] hidden sm:inline">
+              <span className="text-[0.6875rem] font-serif italic text-[#666158] hidden sm:inline pr-4">
                 {bookMeta.testament === 'OT' ? 'Old Testament' : 'New Testament'} ·{' '}
                 {groupMeta.fullLabel}
               </span>
             )}
           </div>
 
-          <h2 className="text-xl sm:text-2xl font-serif font-semibold text-[#24221E] mt-2.5 leading-snug">
+          <h2 className="text-xl sm:text-2xl font-serif font-semibold text-[#24221E] mt-3 leading-snug pr-6">
             {chapterHeading}
           </h2>
 
           {openingSnippet && (
-            <blockquote className="mt-3 pt-3 border-t border-[#DED2BC] font-serif italic text-[13.5px] text-[#4A463F] leading-relaxed line-clamp-2">
+            <blockquote className="mt-3 pt-3 border-t border-dashed border-[#D6CBB8] font-serif italic text-[14px] text-[#4A463F] leading-relaxed line-clamp-2">
               “{openingSnippet}”
             </blockquote>
           )}
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
             <button
               onClick={handleResumeReading}
-              className="px-4 py-2 bg-[#24221E] hover:bg-[#3A3731] text-[#FBF8F1] text-xs font-medium rounded-lg inline-flex items-center gap-2 transition-colors cursor-pointer shadow-xs"
+              className="px-4 py-2.5 bg-[#24221E] hover:bg-[#3A3731] text-[#FBF8F1] text-xs font-medium rounded-[3px] inline-flex items-center gap-2 transition-colors cursor-pointer shadow-[2px_2px_0px_#C8B99F]"
             >
-              <BookOpen className="w-3.5 h-3.5" />
+              <BookOpen className="w-3.5 h-3.5 text-[#E4C28D]" />
               <span>Resume {bookMeta.title} {chapterNum}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
 
             <button
               onClick={() => setShowChapterPicker(true)}
-              className="text-xs font-serif italic text-[#666158] hover:text-[#24221E] underline decoration-dotted underline-offset-4 cursor-pointer"
+              className="text-xs font-serif italic text-[#666158] hover:text-[#8B3A2B] underline decoration-dotted underline-offset-4 cursor-pointer"
             >
-              Switch book or chapter →
+              Turn to another book →
             </button>
           </div>
         </div>
       </section>
 
-      {/* 1a. Quick Action Tiles */}
-      <section className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-7">
+      {/* 1a. Linen Index Study Links */}
+      <section className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
         <button
           onClick={() => navigateToStory(null)}
-          className="text-left p-3.5 rounded-xl bg-[#FAF7F2] hover:bg-[#F3EDE0] border border-[#E2DACB] transition-colors cursor-pointer group"
+          className="text-left p-3.5 artisan-card hover:bg-[#F2EAD9] transition-colors cursor-pointer group"
         >
-          <BookOpenText className="w-4 h-4 text-[#8B3A2B] mb-1.5" />
+          <div className="flex items-center justify-between mb-1.5">
+            <BookOpenText className="w-4 h-4 text-[#8B3A2B]" />
+            <span className="text-[0.5625rem] uppercase tracking-widest text-[#8C867B]">01</span>
+          </div>
           <div className="font-serif font-semibold text-sm text-[#24221E] group-hover:text-[#8B3A2B]">
             Stories
           </div>
-          <div className="text-[0.6875rem] text-[#666158]">20 illustrated</div>
+          <div className="text-[0.6875rem] font-serif italic text-[#666158]">20 illustrated</div>
         </button>
 
         <button
           onClick={() => openEntitySheet(wordStudy.entityId)}
-          className="text-left p-3.5 rounded-xl bg-[#FAF7F2] hover:bg-[#F3EDE0] border border-[#E2DACB] transition-colors cursor-pointer group"
+          className="text-left p-3.5 artisan-card hover:bg-[#F2EAD9] transition-colors cursor-pointer group"
         >
-          <span className="font-hebrew text-base text-[#8B3A2B] font-semibold block leading-none mb-1.5">
-            {wordStudy.glyph}
-          </span>
+          <div className="flex items-center justify-between mb-1.5">
+            <span className="font-hebrew text-base text-[#8B3A2B] font-semibold leading-none">
+              {wordStudy.glyph}
+            </span>
+            <span className="text-[0.5625rem] uppercase tracking-widest text-[#8C867B]">02</span>
+          </div>
           <div className="font-serif font-semibold text-sm text-[#24221E] group-hover:text-[#8B3A2B] truncate">
             {wordStudy.title}
           </div>
-          <div className="text-[0.6875rem] text-[#666158] truncate">{wordStudy.label}</div>
+          <div className="text-[0.6875rem] font-serif italic text-[#666158] truncate">
+            {wordStudy.label}
+          </div>
         </button>
 
         <button
           onClick={() => setActiveQuizPassage(resolveQuizId(activeChapter))}
-          className="text-left p-3.5 rounded-xl bg-[#FAF7F2] hover:bg-[#F3EDE0] border border-[#E2DACB] transition-colors cursor-pointer group"
+          className="text-left p-3.5 artisan-card hover:bg-[#F2EAD9] transition-colors cursor-pointer group"
         >
-          <Sparkles className="w-4 h-4 text-[#7A9A82] mb-1.5" />
+          <div className="flex items-center justify-between mb-1.5">
+            <Sparkles className="w-4 h-4 text-[#5A7D63]" />
+            <span className="text-[0.5625rem] uppercase tracking-widest text-[#8C867B]">03</span>
+          </div>
           <div className="font-serif font-semibold text-sm text-[#24221E] group-hover:text-[#8B3A2B]">
             Daily Quiz
           </div>
-          <div className="text-[0.6875rem] text-[#666158]">3 quick questions</div>
+          <div className="text-[0.6875rem] font-serif italic text-[#666158]">3 quick questions</div>
         </button>
 
         <button
@@ -311,15 +335,20 @@ export const TodayScreen: React.FC = () => {
             setActiveTab('explore');
             setExploreView('search');
           }}
-          className="text-left p-3.5 rounded-xl bg-[#FAF7F2] hover:bg-[#F3EDE0] border border-[#E2DACB] transition-colors cursor-pointer group"
+          className="text-left p-3.5 artisan-card hover:bg-[#F2EAD9] transition-colors cursor-pointer group"
         >
-          <Search className="w-4 h-4 text-[#666158] mb-1.5" />
+          <div className="flex items-center justify-between mb-1.5">
+            <Search className="w-4 h-4 text-[#666158]" />
+            <span className="text-[0.5625rem] uppercase tracking-widest text-[#8C867B]">04</span>
+          </div>
           <div className="font-serif font-semibold text-sm text-[#24221E] group-hover:text-[#8B3A2B]">
             Search
           </div>
-          <div className="text-[0.6875rem] text-[#666158]">Verses &amp; topics</div>
+          <div className="text-[0.6875rem] font-serif italic text-[#666158]">Verses &amp; topics</div>
         </button>
       </section>
+
+      <OliveSprigDivider />
 
       {/* 1b. Scripture of the Week (Admin-selected, optionally sponsored) */}
       {sponsorshipFeed.scriptureOfTheWeek && (
@@ -437,40 +466,40 @@ export const TodayScreen: React.FC = () => {
         </button>
       </section>
 
-      {/* 2.5 Illustrated Bible Stories & Parables Carousel */}
-      <section className="pb-7 mb-7 border-b border-[#E2DACB]">
+      {/* 2.5 Illustrated Bible Stories & Parables — Framed Art Plates */}
+      <section className="pb-6 mb-4">
         <div className="flex items-baseline justify-between gap-2 mb-3">
-          <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-[#666158]">
-            Illustrated Stories
+          <h3 className="text-xs font-serif font-semibold uppercase tracking-[0.18em] text-[#666158]">
+            Painted Story Plates
           </h3>
           <button
             onClick={() => navigateToStory(null)}
             className="text-xs font-serif italic text-[#8B3A2B] hover:underline cursor-pointer inline-flex items-center gap-1"
           >
-            <span>View all 20</span>
+            <span>Browse all 20</span>
             <ArrowRight className="w-3 h-3" />
           </button>
         </div>
 
-        <div className="flex gap-3 overflow-x-auto pb-2 no-scrollbar">
+        <div className="flex gap-3.5 overflow-x-auto pb-2 no-scrollbar">
           {FEATURED_STORIES.map((story) => (
             <button
               key={story.id}
               onClick={() => navigateToStory(story.id)}
-              className="shrink-0 w-44 text-left rounded-xl overflow-hidden bg-[#FAF7F2] border border-[#E2DACB] hover:border-[#8B3A2B]/50 transition-colors cursor-pointer group shadow-xs"
+              className="shrink-0 w-48 text-left artisan-card p-1.5 hover:border-[#8B3A2B]/60 transition-all cursor-pointer group"
             >
-              <div className="relative aspect-[16/9] overflow-hidden bg-[#EAE3D5]">
+              <div className="relative aspect-[16/9] overflow-hidden rounded-[2px] border border-[#D8CCB6] bg-[#EAE3D5]">
                 <img
                   src={assetUrl(story.image)}
                   alt={story.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />
-                <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-[#24221E]/80 text-[#FBF8F1] text-[0.5625rem] uppercase tracking-wider font-semibold">
-                  {story.tag}
-                </span>
               </div>
-              <div className="p-2.5">
-                <div className="font-serif font-semibold text-xs text-[#24221E] group-hover:text-[#8B3A2B] line-clamp-1">
+              <div className="px-1.5 pt-2 pb-1">
+                <div className="text-[0.5625rem] uppercase tracking-[0.16em] text-[#8B3A2B] font-semibold">
+                  {story.tag}
+                </div>
+                <div className="font-serif font-semibold text-xs text-[#24221E] group-hover:text-[#8B3A2B] line-clamp-1 mt-0.5">
                   {story.title}
                 </div>
               </div>
@@ -478,6 +507,8 @@ export const TodayScreen: React.FC = () => {
           ))}
         </div>
       </section>
+
+      <OliveSprigDivider />
 
       {/* 2.75 Guided Reading Plans */}
       <section className="pb-7 mb-7 border-b border-[#E2DACB] space-y-3.5">

@@ -26,6 +26,11 @@ import {
   safeExternalHref,
   trackSponsorMetric,
 } from '../../services/sponsorshipApi';
+import {
+  BookplateCorners,
+  HandUnderline,
+  OliveSprigDivider,
+} from '../ui/HandcraftedOrnaments';
 
 interface SponsorProfileModalProps {
   partner: SponsorProfile | null;
@@ -112,12 +117,12 @@ export const SponsorProfileModal: React.FC<SponsorProfileModalProps> = ({
         </div>
       </div>
 
-      {/* Full-Width Cover Banner */}
+      {/* Full-Width Cloth-Bound Cover Banner */}
       <div
-        className={`relative h-36 sm:h-48 w-full overflow-hidden ${
+        className={`relative h-36 sm:h-48 w-full overflow-hidden border-b-2 border-[#C89B54]/60 ${
           partner.isPaidSponsor
-            ? 'bg-gradient-to-br from-[#2B211E] via-[#5C2920] to-[#8B3A2B]'
-            : 'bg-gradient-to-br from-[#233329] via-[#3A5A46] to-[#587A64]'
+            ? 'bg-gradient-to-br from-[#2B211E] via-[#5C2920] to-[#7F3426]'
+            : 'bg-gradient-to-br from-[#233329] via-[#3A5A46] to-[#51725D]'
         }`}
       >
         <div
@@ -145,28 +150,28 @@ export const SponsorProfileModal: React.FC<SponsorProfileModalProps> = ({
 
       {/* Main Profile Content */}
       <div className="max-w-3xl mx-auto px-5 sm:px-8 pb-24">
-        {/* Overlapping Emblem + Identity Header */}
+        {/* Overlapping Stamped Bookplate Emblem + Identity Header */}
         <div className="relative z-10 -mt-10 sm:-mt-12 mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="flex items-end gap-4 min-w-0">
             {logoSrc ? (
               <img
                 src={logoSrc}
                 alt={`${partner.name} logo`}
-                className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border-4 border-[#FBF8F1] bg-white shadow-md shrink-0"
+                className="w-20 h-20 sm:w-24 sm:h-24 rounded-[4px] object-cover border-4 border-[#FBF8F1] outline outline-1 outline-[#C8B99F] bg-white shadow-md shrink-0"
               />
             ) : (
-              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-[#F4EFE4] border-4 border-[#FBF8F1] shadow-md flex items-center justify-center font-serif font-bold text-[#8B3A2B] text-2xl sm:text-3xl shrink-0">
+              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-[4px] bg-[#F4EFE4] border-4 border-[#FBF8F1] outline outline-1 outline-[#C8B99F] shadow-md flex items-center justify-center font-serif font-bold text-[#8B3A2B] text-2xl sm:text-3xl shrink-0">
                 {initials}
               </div>
             )}
 
             <div className="min-w-0 pt-12 sm:pt-14">
               <div className="flex flex-wrap items-center gap-2 mb-1">
-                <span className="px-2.5 py-0.5 rounded-full text-[0.65rem] uppercase tracking-wider font-semibold bg-[#F3EFE6] border border-[#DDD3C1] text-[#5C5852]">
+                <span className="ink-stamp px-2 py-0.5 text-[0.6rem] uppercase font-semibold text-[#8B3A2B]">
                   {CATEGORY_LABELS[partner.category]}
                 </span>
                 {partner.denomination && (
-                  <span className="text-xs text-[#666158] font-medium">
+                  <span className="text-xs font-serif italic text-[#666158]">
                     · {partner.denomination}
                   </span>
                 )}
@@ -174,19 +179,20 @@ export const SponsorProfileModal: React.FC<SponsorProfileModalProps> = ({
               <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#24221E] leading-tight">
                 {partner.name}
               </h1>
+              <HandUnderline className="mt-1" />
             </div>
           </div>
         </div>
 
-        {/* Primary Action Bar */}
-        <div className="flex flex-wrap items-center gap-2.5 pb-6 mb-6 border-b border-[#E2DACB]">
+        {/* Primary Letterpress Action Bar */}
+        <div className="flex flex-wrap items-center gap-2.5 pb-6 mb-6 border-b border-dashed border-[#D6CBB8]">
           {websiteHref && (
             <a
               href={websiteHref}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackSponsorMetric(partner.id, 'website_click')}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#8B3A2B] hover:bg-[#743023] text-white text-xs font-semibold transition-colors shadow-xs"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[3px] bg-[#8B3A2B] hover:bg-[#743023] text-white text-xs font-semibold transition-colors shadow-[2px_2px_0px_#D6CBB8]"
             >
               <Globe className="w-4 h-4" />
               <span>Visit Website</span>
@@ -200,7 +206,7 @@ export const SponsorProfileModal: React.FC<SponsorProfileModalProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackSponsorMetric(partner.id, 'website_click')}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#EBF2ED] hover:bg-[#DFECE3] border border-[#7A9A82]/50 text-[#285842] text-xs font-semibold transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[3px] bg-[#EBF2ED] hover:bg-[#DFECE3] border border-[#7A9A82]/60 text-[#285842] text-xs font-semibold transition-colors"
             >
               <Video className="w-4 h-4" />
               <span>Sermons &amp; Livestream</span>
@@ -211,7 +217,7 @@ export const SponsorProfileModal: React.FC<SponsorProfileModalProps> = ({
           {partner.publicContactEmail && (
             <a
               href={`mailto:${partner.publicContactEmail}`}
-              className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#FAF7F2] hover:bg-[#F3EFE6] border border-[#DDD3C1] text-[#24221E] text-xs font-semibold transition-colors"
+              className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-[3px] bg-[#FAF7F2] hover:bg-[#F3EFE6] border border-[#D6CBB8] text-[#24221E] text-xs font-semibold transition-colors"
             >
               <Mail className="w-3.5 h-3.5 text-[#8B3A2B]" />
               <span>Email</span>
@@ -221,7 +227,7 @@ export const SponsorProfileModal: React.FC<SponsorProfileModalProps> = ({
           {partner.publicContactPhone && (
             <a
               href={`tel:${partner.publicContactPhone}`}
-              className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#FAF7F2] hover:bg-[#F3EFE6] border border-[#DDD3C1] text-[#24221E] text-xs font-semibold transition-colors"
+              className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-[3px] bg-[#FAF7F2] hover:bg-[#F3EFE6] border border-[#D6CBB8] text-[#24221E] text-xs font-semibold transition-colors"
             >
               <Phone className="w-3.5 h-3.5 text-[#7A9A82]" />
               <span>{partner.publicContactPhone}</span>
@@ -229,53 +235,24 @@ export const SponsorProfileModal: React.FC<SponsorProfileModalProps> = ({
           )}
         </div>
 
-        {/* At-a-Glance Highlights */}
-        <section className="grid grid-cols-3 gap-2.5 sm:gap-3 mb-7">
-          <div className="rounded-xl bg-[#FAF7F2] border border-[#E2DACB] p-3.5">
-            <div className="text-[0.625rem] uppercase tracking-wider font-semibold text-[#8C867B]">
-              Programs
-            </div>
-            <div className="font-serif font-bold text-lg sm:text-xl text-[#24221E] mt-0.5">
-              {partner.ministryPrograms.length}
-            </div>
-            <div className="text-[0.6875rem] text-[#666158]">Active ministries</div>
-          </div>
-
-          <div className="rounded-xl bg-[#FAF7F2] border border-[#E2DACB] p-3.5">
-            <div className="text-[0.625rem] uppercase tracking-wider font-semibold text-[#8C867B]">
-              Events
-            </div>
-            <div className="font-serif font-bold text-lg sm:text-xl text-[#24221E] mt-0.5">
-              {partnerEvents.length}
-            </div>
-            <div className="text-[0.6875rem] text-[#666158]">Upcoming</div>
-          </div>
-
-          <div className="rounded-xl bg-[#FAF7F2] border border-[#E2DACB] p-3.5">
-            <div className="text-[0.625rem] uppercase tracking-wider font-semibold text-[#8C867B]">
-              Studies
-            </div>
-            <div className="font-serif font-bold text-lg sm:text-xl text-[#24221E] mt-0.5">
-              {partnerStudies.length}
-            </div>
-            <div className="text-[0.6875rem] text-[#666158]">On Selah</div>
-          </div>
-        </section>
-
-        {/* About & Mission */}
-        <section className="space-y-4 mb-8">
+        {/* About & Illuminated Mission Bookplate */}
+        <section className="space-y-5 mb-6">
           <div>
-            <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-[#666158] mb-2">
+            <h2 className="text-xs font-serif font-semibold uppercase tracking-[0.18em] text-[#666158] mb-2.5">
               About {partner.name}
             </h2>
-            <p className="text-sm sm:text-[15px] leading-relaxed text-[#3B3935]">
-              {partner.fullDescription || partner.shortDescription}
+            <p className="text-sm sm:text-[15.5px] font-serif leading-relaxed text-[#3B3935]">
+              <span className="book-dropcap text-[2.6em]">
+                {(partner.fullDescription || partner.shortDescription).charAt(0)}
+              </span>
+              {(partner.fullDescription || partner.shortDescription).slice(1)}
             </p>
           </div>
 
           {partner.missionStatement && (
-            <div className="p-4 sm:p-5 rounded-2xl bg-[#F4EFE4] border border-[#DDD3C1] border-l-4 border-l-[#8B3A2B]">
-              <p className="text-[0.625rem] uppercase tracking-[0.18em] font-semibold text-[#8B3A2B] mb-1.5">
+            <div className="relative artisan-card illuminated-frame p-5 sm:p-6">
+              <BookplateCorners />
+              <p className="text-[0.625rem] uppercase tracking-[0.2em] font-semibold text-[#8B3A2B] mb-1.5">
                 Our Mission
               </p>
               <p className="text-sm sm:text-base font-serif italic text-[#24221E] leading-relaxed">
@@ -285,10 +262,12 @@ export const SponsorProfileModal: React.FC<SponsorProfileModalProps> = ({
           )}
         </section>
 
-        {/* Programs & Ministries Grid */}
+        <OliveSprigDivider />
+
+        {/* Programs & Ministries */}
         {partner.ministryPrograms.length > 0 && (
           <section className="mb-8">
-            <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-[#666158] mb-3">
+            <h2 className="text-xs font-serif font-semibold uppercase tracking-[0.18em] text-[#666158] mb-3">
               Programs &amp; Ministries
             </h2>
             <div className="grid sm:grid-cols-2 gap-2.5">
@@ -297,12 +276,12 @@ export const SponsorProfileModal: React.FC<SponsorProfileModalProps> = ({
                 return (
                   <div
                     key={i}
-                    className="flex items-start gap-3 p-3.5 rounded-xl bg-[#FAF7F2] border border-[#E2DACB]"
+                    className="flex items-start gap-3 p-3.5 artisan-card"
                   >
-                    <div className="w-8 h-8 rounded-lg bg-[#F3EFE6] border border-[#DDD3C1] flex items-center justify-center text-[#8B3A2B] shrink-0">
+                    <div className="w-8 h-8 rounded-[3px] bg-[#F3EFE6] border border-[#D6CBB8] flex items-center justify-center text-[#8B3A2B] shrink-0">
                       <Icon className="w-4 h-4" />
                     </div>
-                    <div className="text-xs sm:text-sm font-medium text-[#24221E] leading-snug pt-0.5">
+                    <div className="text-xs sm:text-sm font-serif font-medium text-[#24221E] leading-snug pt-0.5">
                       {prog}
                     </div>
                   </div>
@@ -336,7 +315,7 @@ export const SponsorProfileModal: React.FC<SponsorProfileModalProps> = ({
                         <button
                           key={idx}
                           onClick={() => onOpenChapter?.(lesson.chapterId)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F3EFE6] hover:bg-[#EAE3D4] border border-[#DDD3C1] text-xs font-semibold text-[#24221E] cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[3px] bg-[#F3EFE6] hover:bg-[#EAE3D4] border border-[#D6CBB8] text-xs font-semibold text-[#24221E] cursor-pointer"
                         >
                           <BookOpen className="w-3 h-3 text-[#8B3A2B]" />
                           <span>
@@ -352,10 +331,10 @@ export const SponsorProfileModal: React.FC<SponsorProfileModalProps> = ({
           </section>
         )}
 
-        {/* Upcoming Events */}
+        {/* Upcoming Events — Perforated Ticket Stub Style */}
         {partnerEvents.length > 0 && (
           <section className="mb-8">
-            <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-[#666158] mb-3">
+            <h2 className="text-xs font-serif font-semibold uppercase tracking-[0.18em] text-[#666158] mb-3">
               Upcoming Events
             </h2>
             <div className="space-y-3">
@@ -370,18 +349,18 @@ export const SponsorProfileModal: React.FC<SponsorProfileModalProps> = ({
                 return (
                   <div
                     key={evt.id}
-                    className="flex items-start gap-4 p-4 rounded-2xl bg-[#FAF7F2] border border-[#DDD3C1]"
+                    className="flex items-stretch artisan-card overflow-hidden"
                   >
-                    <div className="w-12 h-12 rounded-xl bg-[#F4EFE4] border border-[#DDD3C1] flex flex-col items-center justify-center shrink-0">
-                      <span className="text-[0.5625rem] uppercase tracking-wider font-bold text-[#8B3A2B] leading-none">
+                    <div className="w-16 bg-[#F3EAD8] border-r border-dashed border-[#C8B99F] flex flex-col items-center justify-center shrink-0 p-2">
+                      <span className="text-[0.5625rem] uppercase tracking-[0.18em] font-bold text-[#8B3A2B] leading-none">
                         {monthShort}
                       </span>
-                      <span className="font-serif font-bold text-lg text-[#24221E] leading-tight">
+                      <span className="font-serif font-bold text-xl text-[#24221E] leading-tight mt-0.5">
                         {dayNum}
                       </span>
                     </div>
 
-                    <div className="min-w-0 flex-1">
+                    <div className="min-w-0 flex-1 p-4">
                       <p className="font-serif font-bold text-base text-[#24221E]">
                         {evt.title}
                       </p>
@@ -402,7 +381,7 @@ export const SponsorProfileModal: React.FC<SponsorProfileModalProps> = ({
                         </span>
                         {evt.locationText && (
                           <span className="inline-flex items-center gap-1">
-                            <MapPin className="w-3.5 h-3.5 text-[#7A9A82]" />
+                            <MapPin className="w-3.5 h-3.5 text-[#5A7D63]" />
                             {evt.locationText}
                           </span>
                         )}
@@ -413,7 +392,7 @@ export const SponsorProfileModal: React.FC<SponsorProfileModalProps> = ({
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={() => trackSponsorMetric(partner.id, 'event_view')}
-                          className="inline-flex items-center gap-1.5 mt-3 px-3 py-1.5 rounded-lg bg-[#24221E] text-[#FBF8F1] text-xs font-semibold hover:bg-[#3A3731] transition-colors"
+                          className="inline-flex items-center gap-1.5 mt-3 px-3 py-1.5 rounded-[3px] bg-[#24221E] text-[#FBF8F1] text-xs font-semibold hover:bg-[#3A3731] transition-colors"
                         >
                           <span>Event details</span>
                           <ExternalLink className="w-3 h-3" />
@@ -427,17 +406,17 @@ export const SponsorProfileModal: React.FC<SponsorProfileModalProps> = ({
           </section>
         )}
 
-        {/* Connect & Socials Footer Card */}
+        {/* Connect & Socials Footer */}
         {(partner.publicContactEmail || socialEntries.length > 0) && (
-          <section className="rounded-2xl bg-[#F4EFE4] border border-[#DDD3C1] p-4 sm:p-5">
-            <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-[#666158] mb-3">
+          <section className="artisan-card p-4 sm:p-5">
+            <h2 className="text-xs font-serif font-semibold uppercase tracking-[0.18em] text-[#666158] mb-3">
               Connect with {partner.name}
             </h2>
             <div className="flex flex-wrap gap-2">
               {partner.publicContactEmail && (
                 <a
                   href={`mailto:${partner.publicContactEmail}`}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF7F2] border border-[#DDD3C1] text-xs font-medium text-[#24221E] hover:border-[#8B3A2B]"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[3px] bg-[#FAF7F2] border border-[#D6CBB8] text-xs font-medium text-[#24221E] hover:border-[#8B3A2B]"
                 >
                   <Mail className="w-3.5 h-3.5 text-[#8B3A2B]" />
                   <span>{partner.publicContactEmail}</span>
@@ -453,7 +432,7 @@ export const SponsorProfileModal: React.FC<SponsorProfileModalProps> = ({
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackSponsorMetric(partner.id, 'website_click')}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF7F2] border border-[#DDD3C1] text-xs font-medium text-[#24221E] hover:border-[#8B3A2B] capitalize"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[3px] bg-[#FAF7F2] border border-[#D6CBB8] text-xs font-medium text-[#24221E] hover:border-[#8B3A2B] capitalize"
                   >
                     <span>{platform}</span>
                     <ExternalLink className="w-3 h-3 text-[#666158]" />
