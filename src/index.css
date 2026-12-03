@@ -141,6 +141,16 @@ html.sanctuary-mode .book-sheet {
   border-color: #3A332B !important;
   box-shadow: none !important;
 }
+html.sanctuary-mode [class*="bg-[#F3E9D2]"],
+html.sanctuary-mode [class*="bg-[#EDE3CE]"] {
+  background-color: #2E2720 !important;
+  border-color: #6B5335 !important;
+}
+html.sanctuary-mode [class*="bg-[#EBF2ED]"] {
+  background-color: #1F2B23 !important;
+  border-color: #3D5946 !important;
+  color: #CFE0D4 !important;
+}
 html.sanctuary-mode [class*="text-[#24221E]"],
 html.sanctuary-mode [class*="text-[#2C2C2A]"],
 html.sanctuary-mode [class*="text-[#3B3935]"],
