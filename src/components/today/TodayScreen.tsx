@@ -2,16 +2,13 @@ import React, { useEffect, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
-  BookOpenText,
   Check,
   ChevronDown,
   ChevronUp,
   ExternalLink,
   HeartHandshake,
-  Search,
   Share2,
   ShieldCheck,
-  Sparkles,
   Video,
 } from 'lucide-react';
 import { useStudyStore } from '../../store/useStudyStore';
@@ -22,8 +19,11 @@ import { READING_PLANS } from '../../data/readingPlans';
 import { assetUrl } from '../../utils/assetUrl';
 import {
   BookplateCorners,
+  CompassRoseEmblem,
   HandUnderline,
   OliveSprigDivider,
+  QuillEmblem,
+  ScrollEmblem,
 } from '../ui/HandcraftedOrnaments';
 import type { PublicSponsorshipFeed } from '../../types/sponsorship';
 import {
@@ -229,67 +229,77 @@ export const TodayScreen: React.FC = () => {
         <HandUnderline className="mt-1.5" />
       </header>
 
-      {/* 1. Continue Reading Bookplate Hero Card */}
+      {/* 1. Full-Bleed Illustrated Hero Bookplate */}
       <section className="mb-6">
-        <div className="relative artisan-card illuminated-frame p-5 sm:p-7">
-          <BookplateCorners />
+        <div className="relative artisan-card illuminated-frame overflow-hidden">
           {/* Silk Crimson Ribbon Bookmark */}
           <div
-            className="ribbon-bookmark-tab absolute top-0 right-6 w-4 h-10 bg-[#8B3A2B] shadow-xs"
+            className="ribbon-bookmark-tab absolute top-0 right-6 z-20 w-4 h-10 bg-[#8B3A2B] shadow-sm"
             aria-hidden="true"
           />
 
-          <div className="flex items-center justify-between gap-2 pr-8">
-            <span className="ink-stamp inline-flex items-center gap-1.5 px-2 py-0.5 text-[#8B3A2B] text-[0.6rem] uppercase font-semibold">
-              <BookOpen className="w-3 h-3" />
-              Open To · {bookMeta.title} {chapterNum}
-            </span>
-            {groupMeta && (
-              <span className="text-[0.6875rem] font-serif italic text-[#666158] hidden sm:inline pr-4">
-                {bookMeta.testament === 'OT' ? 'Old Testament' : 'New Testament'} ·{' '}
-                {groupMeta.fullLabel}
-              </span>
-            )}
+          {/* Painted Watercolor Hero Plate */}
+          <div className="relative h-44 sm:h-52 w-full overflow-hidden border-b border-[#D6CBB8]">
+            <img
+              src={assetUrl('/images/stories/elijah-carmel-1.webp')}
+              alt="Selah Illustrated Scripture"
+              className="w-full h-full object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#1E1B18]/90 via-[#1E1B18]/35 to-transparent" />
+            <div className="absolute bottom-3.5 left-5 right-5 flex items-end justify-between gap-2 text-[#FBF8F1]">
+              <div>
+                <span className="inline-block px-2 py-0.5 rounded-[2px] bg-[#8B3A2B] text-[#FBF8F1] text-[0.5625rem] uppercase tracking-[0.18em] font-semibold">
+                  Open To · {bookMeta.title} {chapterNum}
+                </span>
+                <h2 className="text-xl sm:text-2xl font-serif font-semibold mt-1.5 leading-snug drop-shadow-xs">
+                  {chapterHeading}
+                </h2>
+              </div>
+              {groupMeta && (
+                <span className="text-[0.6875rem] font-serif italic text-[#E8DFCE] hidden sm:inline shrink-0">
+                  {bookMeta.testament === 'OT' ? 'Old Testament' : 'New Testament'}
+                </span>
+              )}
+            </div>
           </div>
 
-          <h2 className="text-xl sm:text-2xl font-serif font-semibold text-[#24221E] mt-3 leading-snug pr-6">
-            {chapterHeading}
-          </h2>
+          <div className="relative p-5 sm:p-6">
+            <BookplateCorners />
+            {openingSnippet && (
+              <blockquote className="font-serif italic text-[14.5px] text-[#3B3935] leading-relaxed line-clamp-2">
+                “{openingSnippet}”
+              </blockquote>
+            )}
 
-          {openingSnippet && (
-            <blockquote className="mt-3 pt-3 border-t border-dashed border-[#D6CBB8] font-serif italic text-[14px] text-[#4A463F] leading-relaxed line-clamp-2">
-              “{openingSnippet}”
-            </blockquote>
-          )}
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+              <button
+                onClick={handleResumeReading}
+                className="px-4 py-2.5 bg-[#24221E] hover:bg-[#3A3731] text-[#FBF8F1] text-xs font-medium rounded-[3px] inline-flex items-center gap-2 transition-colors cursor-pointer shadow-[2px_2px_0px_#C8B99F]"
+              >
+                <BookOpen className="w-3.5 h-3.5 text-[#E4C28D]" />
+                <span>Resume {bookMeta.title} {chapterNum}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
 
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-            <button
-              onClick={handleResumeReading}
-              className="px-4 py-2.5 bg-[#24221E] hover:bg-[#3A3731] text-[#FBF8F1] text-xs font-medium rounded-[3px] inline-flex items-center gap-2 transition-colors cursor-pointer shadow-[2px_2px_0px_#C8B99F]"
-            >
-              <BookOpen className="w-3.5 h-3.5 text-[#E4C28D]" />
-              <span>Resume {bookMeta.title} {chapterNum}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-
-            <button
-              onClick={() => setShowChapterPicker(true)}
-              className="text-xs font-serif italic text-[#666158] hover:text-[#8B3A2B] underline decoration-dotted underline-offset-4 cursor-pointer"
-            >
-              Turn to another book →
-            </button>
+              <button
+                onClick={() => setShowChapterPicker(true)}
+                className="text-xs font-serif italic text-[#666158] hover:text-[#8B3A2B] underline decoration-dotted underline-offset-4 cursor-pointer"
+              >
+                Turn to another book →
+              </button>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 1a. Linen Index Study Links */}
+      {/* 1a. Linen Index Study Links with Custom Woodcut Emblems */}
       <section className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
         <button
           onClick={() => navigateToStory(null)}
           className="text-left p-3.5 artisan-card hover:bg-[#F2EAD9] transition-colors cursor-pointer group"
         >
           <div className="flex items-center justify-between mb-1.5">
-            <BookOpenText className="w-4 h-4 text-[#8B3A2B]" />
+            <ScrollEmblem className="w-5 h-5 text-[#8B3A2B]" />
             <span className="text-[0.5625rem] uppercase tracking-widest text-[#8C867B]">01</span>
           </div>
           <div className="font-serif font-semibold text-sm text-[#24221E] group-hover:text-[#8B3A2B]">
@@ -303,7 +313,7 @@ export const TodayScreen: React.FC = () => {
           className="text-left p-3.5 artisan-card hover:bg-[#F2EAD9] transition-colors cursor-pointer group"
         >
           <div className="flex items-center justify-between mb-1.5">
-            <span className="font-hebrew text-base text-[#8B3A2B] font-semibold leading-none">
+            <span className="font-hebrew text-lg text-[#8B3A2B] font-semibold leading-none">
               {wordStudy.glyph}
             </span>
             <span className="text-[0.5625rem] uppercase tracking-widest text-[#8C867B]">02</span>
@@ -321,7 +331,7 @@ export const TodayScreen: React.FC = () => {
           className="text-left p-3.5 artisan-card hover:bg-[#F2EAD9] transition-colors cursor-pointer group"
         >
           <div className="flex items-center justify-between mb-1.5">
-            <Sparkles className="w-4 h-4 text-[#5A7D63]" />
+            <QuillEmblem className="w-5 h-5 text-[#3F6349]" />
             <span className="text-[0.5625rem] uppercase tracking-widest text-[#8C867B]">03</span>
           </div>
           <div className="font-serif font-semibold text-sm text-[#24221E] group-hover:text-[#8B3A2B]">
@@ -338,7 +348,7 @@ export const TodayScreen: React.FC = () => {
           className="text-left p-3.5 artisan-card hover:bg-[#F2EAD9] transition-colors cursor-pointer group"
         >
           <div className="flex items-center justify-between mb-1.5">
-            <Search className="w-4 h-4 text-[#666158]" />
+            <CompassRoseEmblem className="w-5 h-5 text-[#666158]" />
             <span className="text-[0.5625rem] uppercase tracking-widest text-[#8C867B]">04</span>
           </div>
           <div className="font-serif font-semibold text-sm text-[#24221E] group-hover:text-[#8B3A2B]">
@@ -350,12 +360,12 @@ export const TodayScreen: React.FC = () => {
 
       <OliveSprigDivider />
 
-      {/* 1b. Scripture of the Week (Admin-selected, optionally sponsored) */}
+      {/* 1b. Scripture of the Week — Deep Forest Cloth-Bound Band */}
       {sponsorshipFeed.scriptureOfTheWeek && (
         <section className="mb-8">
-          <div className="bg-[#FAF7F2] border border-[#DDD3C1] rounded-xl p-5 shadow-xs">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span className="text-[0.625rem] uppercase tracking-[0.18em] text-[#8B3A2B] font-semibold">
+          <div className="relative rounded-[4px] bg-gradient-to-br from-[#1F2F25] via-[#273B2E] to-[#1D2B22] text-[#FBF8F1] border border-[#C89B54]/55 p-5 sm:p-6 shadow-[0_3px_0_rgba(196,182,158,0.55),0_14px_28px_-14px_rgba(31,47,37,0.45)]">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span className="text-[0.625rem] uppercase tracking-[0.2em] text-[#E4C28D] font-semibold">
                 Scripture of the Week · {sponsorshipFeed.scriptureOfTheWeek.reference}
               </span>
               {sponsorshipFeed.scriptureOfTheWeek.sponsorName && (
@@ -366,20 +376,20 @@ export const TodayScreen: React.FC = () => {
                       sponsorshipFeed.scriptureOfTheWeek?.sponsorSlug || null
                     )
                   }
-                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[0.625rem] font-semibold bg-[#EBF2ED] border border-[#7A9A82]/40 text-[#285842] hover:bg-[#DFECE3] cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[3px] text-[0.625rem] font-semibold bg-[#FBF8F1]/10 border border-[#E4C28D]/40 text-[#FBF8F1] hover:bg-[#FBF8F1]/20 cursor-pointer"
                 >
-                  <ShieldCheck className="w-3 h-3" />
+                  <ShieldCheck className="w-3 h-3 text-[#E4C28D]" />
                   {sponsorshipFeed.scriptureOfTheWeek.sponsorLabel ||
                     `Supported by ${sponsorshipFeed.scriptureOfTheWeek.sponsorName}`}
                 </button>
               )}
             </div>
 
-            <blockquote className="font-serif italic text-[15px] text-[#24221E] leading-relaxed">
+            <blockquote className="font-serif italic text-base sm:text-[17px] text-[#FBF8F1] leading-relaxed">
               “{sponsorshipFeed.scriptureOfTheWeek.verseText}”
             </blockquote>
 
-            <p className="text-xs text-[#5C5852] mt-2.5 leading-relaxed">
+            <p className="text-xs text-[#D5DDD7] mt-2.5 leading-relaxed">
               {sponsorshipFeed.scriptureOfTheWeek.reflection}
             </p>
 
@@ -391,7 +401,7 @@ export const TodayScreen: React.FC = () => {
                     sponsorshipFeed.scriptureOfTheWeek!.verseStart
                   )
                 }
-                className="px-3.5 py-1.5 rounded-sm bg-[#24221E] hover:bg-[#3A3731] text-[#FBF8F1] text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-2 rounded-[3px] bg-[#E4C28D] hover:bg-[#D7B176] text-[#1E1B18] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <BookOpen className="w-3.5 h-3.5" />
                 Open in Bible
@@ -405,7 +415,7 @@ export const TodayScreen: React.FC = () => {
                     illustrationId: 'peace-pastures',
                   })
                 }
-                className="px-3 py-1.5 rounded-sm bg-[#F3EFE6] border border-[#DDD3C1] hover:border-[#8B3A2B]/50 text-[#484642] text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-2 rounded-[3px] bg-[#FBF8F1]/10 border border-[#FBF8F1]/25 hover:bg-[#FBF8F1]/20 text-[#FBF8F1] text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Share2 className="w-3.5 h-3.5" />
                 Share

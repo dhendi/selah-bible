@@ -96,3 +96,68 @@ export const BookplateCorners: React.FC = () => (
     </svg>
   </>
 );
+
+/**
+ * Hand-drawn woodcut-style Scroll emblem (Stories).
+ */
+export const ScrollEmblem: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path
+      d="M6 4.5C4.6 4.5 3.5 5.6 3.5 7V17.5C3.5 18.9 4.6 20 6 20H16.5C17.9 20 19 18.9 19 17.5V7C19 5.6 17.9 4.5 16.5 4.5H6Z"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      fill="currentColor"
+      fillOpacity="0.08"
+    />
+    <path d="M7.5 9H15M7.5 12.5H15M7.5 16H12" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+    <path d="M19 7.5H20.5C21.1 7.5 21.5 7.9 21.5 8.5V16.5C21.5 17.6 20.6 18.5 19.5 18.5H19" stroke="currentColor" strokeWidth="1.4" />
+  </svg>
+);
+
+/**
+ * Hand-drawn woodcut-style Quill & Inkwell emblem (Quiz / Journal).
+ */
+export const QuillEmblem: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path
+      d="M19.5 4.5C15.5 4.5 11.5 7.2 9.2 11.5L7.5 15.5L11.5 13.8C15.8 11.5 18.5 8 19.5 4.5Z"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      fill="currentColor"
+      fillOpacity="0.1"
+    />
+    <path d="M7.5 15.5L4.5 19.5M4.5 19.5H11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+  </svg>
+);
+
+/**
+ * Hand-drawn Compass Rose emblem (Explore / Search).
+ */
+export const CompassRoseEmblem: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.4" strokeDasharray="2 1.5" />
+    <path
+      d="M12 5L14.2 10.2L19 12L14.2 13.8L12 19L9.8 13.8L5 12L9.8 10.2L12 5Z"
+      stroke="currentColor"
+      strokeWidth="1.4"
+      fill="currentColor"
+      fillOpacity="0.12"
+    />
+  </svg>
+);
+
+/**
+ * Hand-drawn Lyre/Harp emblem (Hymnals).
+ */
+export const HarpEmblem: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+    <path
+      d="M6.5 4.5C6.5 4.5 10.5 6 12 6C15.5 6 18.5 8.5 18.5 12.5C18.5 16 15.8 19 12 19H7.5V4.5H6.5Z"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      fill="currentColor"
+      fillOpacity="0.08"
+    />
+    <path d="M10.5 6V19M13.5 6.5V18.8M16 8.2V17.2" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+  </svg>
+);

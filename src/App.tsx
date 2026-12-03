@@ -9,6 +9,7 @@ import {
 import { globalStore, useStudyStore } from './store/useStudyStore';
 import { TodayScreen } from './components/today/TodayScreen';
 import { BibleCoverLaunch } from './components/launch/BibleCoverLaunch';
+import { HandUnderline } from './components/ui/HandcraftedOrnaments';
 
 const ContextualBottomSheet = lazy(() =>
   import('./components/reader/ContextualBottomSheet').then((m) => ({
@@ -176,6 +177,7 @@ export const App: React.FC = () => {
                     <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#24221E] mt-1">
                       Bible Stories
                     </h1>
+                    <HandUnderline className="mt-1" />
                   </header>
                   <StoriesView />
                 </div>

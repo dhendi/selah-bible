@@ -3,7 +3,6 @@ import {
   Layers,
   Bookmark,
   Award,
-  Flame,
   BookOpen,
   CheckCircle,
   PenLine,
@@ -12,6 +11,7 @@ import {
   FileText,
 } from 'lucide-react';
 import { useStudyStore } from '../../store/useStudyStore';
+import { HandUnderline } from '../ui/HandcraftedOrnaments';
 import { PICKER_BOOK_MAP, type BibleBookId } from '../../data/bookGroups';
 import { FlashcardDeck } from './FlashcardDeck';
 import { NotesManager } from './NotesManager';
@@ -115,43 +115,46 @@ export const LibraryScreen: React.FC = () => {
   };
 
   return (
-    <div className="min-h-full pb-28 px-4 pt-6 max-w-xl mx-auto bg-[#FAF7F2] text-[#2C2C2A]">
+    <div className="min-h-full pb-28 px-4 pt-6 max-w-xl mx-auto text-[#2C2C2A]">
       {/* Header */}
       <header className="mb-5">
-        <h1 className="text-2xl font-serif font-bold text-[#2C2C2A]">
-          Study Library & Retention
+        <div className="text-[0.625rem] uppercase tracking-[0.22em] text-[#8B3A2B] font-semibold">
+          Personal Notebook
+        </div>
+        <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#2C2C2A] mt-0.5">
+          Saved &amp; Journal
         </h1>
-        <p className="text-xs text-[#76746E] mt-0.5">
-          Smart journal reflections, spaced-repetition flashcards, notes, and prayer list.
+        <HandUnderline className="mt-1 mb-1.5" />
+        <p className="text-xs text-[#76746E]">
+          Your bookmarked verses, study notes, journal reflections, and flashcards.
         </p>
       </header>
 
-      {/* Progress & Metrics Dashboard Card */}
+      {/* Study Notebook Overview */}
       <section className="mb-6">
-        <div className="bg-[#F3EFE6] rounded-3xl p-5 border border-[#E5DFD5] shadow-xs">
-          <div className="text-[0.6875rem] font-bold uppercase tracking-wider text-[#7A9A82] mb-3">
-            Habit & Accuracy Metrics
-          </div>
-
+        <div className="artisan-card p-4 sm:p-5">
           <div className="grid grid-cols-3 gap-2.5">
-            {/* Metric 1: Streak */}
-            <div className="bg-[#FAF7F2] p-3 rounded-2xl border border-[#E5DFD5] text-center">
-              <Flame className="w-5 h-5 text-[#C88A6B] mx-auto mb-1 fill-[#C88A6B]" />
-              <div className="text-base font-bold text-[#2C2C2A]">{progress.streakDays} Days</div>
-              <div className="text-[0.625rem] text-[#76746E]">Current Streak</div>
+            <div className="bg-[#FAF7F2] p-3 rounded-[4px] border border-[#E2DACB] text-center">
+              <Bookmark className="w-4 h-4 text-[#8B3A2B] mx-auto mb-1" />
+              <div className="text-base font-serif font-bold text-[#2C2C2A]">
+                {progress.savedPassageBookmarks.length}
+              </div>
+              <div className="text-[0.625rem] text-[#76746E]">Saved Verses</div>
             </div>
 
-            {/* Metric 2: Quiz Accuracy */}
-            <div className="bg-[#FAF7F2] p-3 rounded-2xl border border-[#E5DFD5] text-center">
-              <Award className="w-5 h-5 text-[#7A9A82] mx-auto mb-1" />
-              <div className="text-base font-bold text-[#2C2C2A]">{accuracyDisplay}</div>
+            <div className="bg-[#FAF7F2] p-3 rounded-[4px] border border-[#E2DACB] text-center">
+              <Award className="w-4 h-4 text-[#5A7D63] mx-auto mb-1" />
+              <div className="text-base font-serif font-bold text-[#2C2C2A]">
+                {accuracyDisplay}
+              </div>
               <div className="text-[0.625rem] text-[#76746E]">Quiz Accuracy</div>
             </div>
 
-            {/* Metric 3: Verses Read */}
-            <div className="bg-[#FAF7F2] p-3 rounded-2xl border border-[#E5DFD5] text-center">
-              <BookOpen className="w-5 h-5 text-[#5D7CA8] mx-auto mb-1" />
-              <div className="text-base font-bold text-[#2C2C2A]">{progress.readVersesCount}</div>
+            <div className="bg-[#FAF7F2] p-3 rounded-[4px] border border-[#E2DACB] text-center">
+              <BookOpen className="w-4 h-4 text-[#666158] mx-auto mb-1" />
+              <div className="text-base font-serif font-bold text-[#2C2C2A]">
+                {progress.readVersesCount}
+              </div>
               <div className="text-[0.625rem] text-[#76746E]">Verses Studied</div>
             </div>
           </div>

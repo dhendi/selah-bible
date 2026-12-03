@@ -1,6 +1,7 @@
 import React from 'react';
-import { LayoutGrid, Clock, Map, Search, Users, HeartHandshake, ChevronRight, Music } from 'lucide-react';
+import { LayoutGrid, Clock, Map, Search, Users, HeartHandshake, ChevronRight } from 'lucide-react';
 import { useStudyStore } from '../../store/useStudyStore';
+import { HandUnderline, HarpEmblem } from '../ui/HandcraftedOrnaments';
 import { AssistedSearchView } from './AssistedSearchView';
 import { PeopleDirectoryView } from './PeopleDirectoryView';
 import { BookGridView } from './BookGridView';
@@ -22,10 +23,14 @@ export const ExploreScreen: React.FC = () => {
     <div className="min-h-full pb-28 px-4 pt-6 max-w-xl mx-auto bg-[#FAF7F2] text-[#2C2C2A]">
       {/* Header */}
       <header className="mb-5">
-        <h1 className="text-2xl font-serif font-bold text-[#2C2C2A]">
-          Explore & Search
+        <div className="text-[0.625rem] uppercase tracking-[0.22em] text-[#8B3A2B] font-semibold">
+          Atlas, People &amp; Concordance
+        </div>
+        <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#2C2C2A] mt-0.5">
+          Explore &amp; Search
         </h1>
-        <p className="text-xs text-[#76746E] mt-0.5">
+        <HandUnderline className="mt-1 mb-1.5" />
+        <p className="text-xs text-[#76746E]">
           Search scripture, meet biblical people, or explore 66 books, timelines, maps &amp; hymnals.
         </p>
       </header>
@@ -102,7 +107,7 @@ export const ExploreScreen: React.FC = () => {
             className="flex items-center justify-between gap-2 px-3 py-2.5 artisan-card hover:bg-[#F2EAD9] text-left transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-2 min-w-0">
-              <Music className="w-4 h-4 text-[#8B3A2B] shrink-0" />
+              <HarpEmblem className="w-4 h-4 text-[#8B3A2B] shrink-0" />
               <div className="min-w-0">
                 <div className="text-xs font-semibold text-[#24221E] truncate">
                   Classic Hymnals
