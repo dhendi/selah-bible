@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   X,
   BookOpen,
@@ -8,10 +8,17 @@ import {
   Share2,
   PenLine,
   Users,
+  Landmark,
+  Link2,
+  ArrowRight,
+  ChevronDown,
+  ChevronUp,
 } from 'lucide-react';
 import { useStudyStore } from '../../store/useStudyStore';
 import { getExplanationForVerse } from '../../data/seedVerseExplanations';
+import { getDeepContextForVerse } from '../../data/crossReferences';
 import { getCachedChapter, useChapterData } from '../../data/bookLoader';
+import { OliveSprigDivider } from '../ui/HandcraftedOrnaments';
 
 export const ExplainVerseBottomSheet: React.FC = () => {
   const {
@@ -22,17 +29,33 @@ export const ExplainVerseBottomSheet: React.FC = () => {
     preferences,
     navigateToMapPin,
     navigateToTimelineEra,
+    navigateToPassage,
     openShareModal,
     openJournalSheet,
   } = useStudyStore();
 
+  const [previewCrossRefId, setPreviewCrossRefId] = useState<string | null>(null);
   const { chapterData } = useChapterData(activeExplainVerseId || '');
+  const { chapterData: previewChapterData, isLoading: isLoadingPreview } = useChapterData(
+    previewCrossRefId || ''
+  );
 
   if (!activeExplainVerseId) return null;
 
   const chapPart = activeExplainVerseId.split(':')[0];
   const resolvedChapter = chapterData || getCachedChapter(chapPart);
   const explanation = getExplanationForVerse(activeExplainVerseId, resolvedChapter);
+  const deepContext = getDeepContextForVerse(activeExplainVerseId);
+  const historicalContext = explanation.historicalContext || deepContext.historicalContext;
+  const crossReferences = explanation.crossReferences || deepContext.crossReferences;
+
+  const previewVerseObj = (() => {
+    if (!previewCrossRefId) return undefined;
+    const [pChap, pVerseStr] = previewCrossRefId.split(':');
+    const pNum = Number(pVerseStr || '1');
+    const pChapData = previewChapterData || getCachedChapter(pChap);
+    return pChapData?.verses.find((v) => v.verseNumber === pNum);
+  })();
 
   // Locate actual verse object to grab text & illustrationId
   let verseText = '';
@@ -216,28 +239,122 @@ export const ExplainVerseBottomSheet: React.FC = () => {
         ) : (
           <div className="space-y-4 mb-5 animate-fade-in">
             {/* Part 1: What This Means */}
-            <div className="bg-[#F3EFE6] rounded-2xl p-4 border border-[#E5DFD5]">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#7A9A82] mb-1.5 flex items-center gap-1.5">
+            <div className="artisan-card p-4">
+              <h4 className="text-xs font-serif font-bold uppercase tracking-[0.16em] text-[#5A7D63] mb-1.5 flex items-center gap-1.5">
                 <BookOpen className="w-3.5 h-3.5" />
                 1. What This Means
               </h4>
               <p
-                className="text-[#2C2C2A] leading-relaxed"
+                className="text-[#24221E] leading-relaxed"
                 style={{ fontSize: `${bodyFontSize}px`, lineHeight: preferences.lineHeight }}
               >
                 {explanation.whatThisMeans}
               </p>
             </div>
 
-            {/* Part 2: The Lesson For You */}
-            <div className="bg-[#FAF7F2] rounded-2xl p-4 border border-[#E5DFD5] space-y-3">
-              <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-[#C88A6B] mb-1.5 flex items-center gap-1.5">
-                  <Heart className="w-3.5 h-3.5" />
-                  2. The Lesson For You
+            {/* Part 2: Historical & Cultural Context */}
+            {historicalContext && (
+              <div className="artisan-card p-4 border-l-4 border-l-[#B8863B]/70">
+                <h4 className="text-xs font-serif font-bold uppercase tracking-[0.16em] text-[#8B6224] mb-1.5 flex items-center gap-1.5">
+                  <Landmark className="w-3.5 h-3.5" />
+                  2. Historical &amp; Cultural Context
                 </h4>
                 <p
-                  className="text-[#2C2C2A] leading-relaxed"
+                  className="text-[#3B3935] leading-relaxed"
+                  style={{ fontSize: `${bodyFontSize}px`, lineHeight: preferences.lineHeight }}
+                >
+                  {historicalContext}
+                </p>
+              </div>
+            )}
+
+            {/* Part 3: Cross-Reference Chains (How Scripture Connects) */}
+            {crossReferences.length > 0 && (
+              <div className="artisan-card p-4">
+                <h4 className="text-xs font-serif font-bold uppercase tracking-[0.16em] text-[#8B3A2B] mb-2.5 flex items-center gap-1.5">
+                  <Link2 className="w-3.5 h-3.5" />
+                  {historicalContext ? '3. How Scripture Connects' : '2. How Scripture Connects'}
+                </h4>
+                <div className="space-y-2">
+                  {crossReferences.map((xref) => {
+                    const isOpen = previewCrossRefId === xref.verseId;
+                    const [xrefChap, xrefVerse] = xref.verseId.split(':');
+                    return (
+                      <div
+                        key={xref.verseId}
+                        className="rounded-[3px] bg-[#FAF7F2] border border-[#E2DACB] overflow-hidden"
+                      >
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setPreviewCrossRefId(isOpen ? null : xref.verseId)
+                          }
+                          className="w-full text-left p-2.5 hover:bg-[#F2EAD9] transition-colors cursor-pointer"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-serif font-bold text-xs text-[#8B3A2B]">
+                              {xref.verseRef}
+                            </span>
+                            <span className="inline-flex items-center gap-1 text-[0.65rem] font-semibold text-[#666158]">
+                              {isOpen ? (
+                                <>
+                                  <span>Hide</span>
+                                  <ChevronUp className="w-3 h-3" />
+                                </>
+                              ) : (
+                                <>
+                                  <span>Preview verse</span>
+                                  <ChevronDown className="w-3 h-3" />
+                                </>
+                              )}
+                            </span>
+                          </div>
+                          <p className="text-xs text-[#4A463F] mt-1 leading-snug">
+                            {xref.connectionNote}
+                          </p>
+                        </button>
+
+                        {isOpen && (
+                          <div className="px-3 pb-3 pt-2 border-t border-dashed border-[#D8CCB6] bg-[#F4EFE4]/70 space-y-2">
+                            <p className="font-serif italic text-xs text-[#24221E] leading-relaxed">
+                              {previewVerseObj
+                                ? `“${previewVerseObj.text}”`
+                                : isLoadingPreview
+                                  ? 'Loading verse text…'
+                                  : 'Open passage to read in full.'}
+                            </p>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setPreviewCrossRefId(null);
+                                closeExplainDrawer();
+                                navigateToPassage(xrefChap, Number(xrefVerse || '1'));
+                              }}
+                              className="inline-flex items-center gap-1 text-[0.6875rem] font-semibold text-[#8B3A2B] hover:underline cursor-pointer"
+                            >
+                              <span>Open {xref.verseRef} in Bible</span>
+                              <ArrowRight className="w-3 h-3" />
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            <OliveSprigDivider className="my-2" />
+
+            {/* Part 4: The Lesson For You */}
+            <div className="artisan-card p-4 space-y-3">
+              <div>
+                <h4 className="text-xs font-serif font-bold uppercase tracking-[0.16em] text-[#B07456] mb-1.5 flex items-center gap-1.5">
+                  <Heart className="w-3.5 h-3.5" />
+                  The Lesson For You
+                </h4>
+                <p
+                  className="text-[#24221E] leading-relaxed"
                   style={{ fontSize: `${bodyFontSize}px`, lineHeight: preferences.lineHeight }}
                 >
                   {explanation.lessonForYou}
@@ -245,7 +362,7 @@ export const ExplainVerseBottomSheet: React.FC = () => {
               </div>
 
               {/* Bold "Try this today:" action prompt */}
-              <div className="bg-[#EBF2ED] rounded-xl p-3 border border-[#C3D6C8]">
+              <div className="bg-[#EBF2ED] rounded-[3px] p-3 border border-[#C3D6C8]">
                 <p
                   className="text-[#285842] leading-relaxed"
                   style={{ fontSize: `${Math.max(12, bodyFontSize - 1)}px` }}
@@ -261,9 +378,9 @@ export const ExplainVerseBottomSheet: React.FC = () => {
         {/* Reflect in Journal Primary Action */}
         <button
           onClick={handleReflectClick}
-          className="w-full py-3 rounded-2xl bg-[#7A9A82] hover:bg-[#68866F] text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors shadow-xs mb-4 cursor-pointer"
+          className="w-full py-3 rounded-[3px] bg-[#24221E] hover:bg-[#3A3731] text-[#FBF8F1] font-semibold text-xs flex items-center justify-center gap-2 transition-colors shadow-[2px_2px_0px_#C8B99F] mb-4 cursor-pointer"
         >
-          <PenLine className="w-4 h-4" />
+          <PenLine className="w-4 h-4 text-[#E4C28D]" />
           <span>Reflect in Journal</span>
         </button>
 

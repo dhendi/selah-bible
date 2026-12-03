@@ -85,13 +85,21 @@ export interface StoryModule {
   oneSentenceSummary: string;
 }
 
+export interface CrossReferenceLink {
+  verseId: string; // e.g. 'JHN-1:1'
+  verseRef: string; // e.g. 'John 1:1'
+  connectionNote: string;
+}
+
 export interface VerseExplanation {
   verseId: string; // e.g. 'GEN-1:1', 'EXO-16:15', 'RUT-1:16'
   verseRef: string;
   whatThisMeans: string;
+  historicalContext?: string;
   lessonForYou: string;
   tryThisAction: string;
   kidFriendlySummary: string;
+  crossReferences?: CrossReferenceLink[];
 }
 
 export type CharacterRoleBadge = 'Leaders' | 'Women of Faith' | 'Prophets' | 'New Testament';
