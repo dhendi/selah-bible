@@ -860,7 +860,7 @@ export const SEED_BIBLE_STORIES: BibleStory[] = [
         narrative:
           'Sinking into quiet dim teal depths far from sunlit waves, Jonah thought his stubborn flight had ended his life forever. Yet even at the bottom of the sea, God did not abandon His runaway prophet—preparing a massive gentle great fish to swallow Jonah whole and keep him alive.\n\nFor three days and three nights in the silent underwater deep, surrounded by stillness, Jonah prayed one of the most honest prayers in Scripture: “I called out because of my affliction to Yahweh, and He answered me… Salvation belongs to Yahweh!” Pride gave way cleanly to humble gratitude inside the deep.',
         imageUrl: '/images/stories/jonah-3.webp',
-        imageAlt: 'A massive great fish swimming smoothly beneath soft underwater sunbeams rescuing Jonah',
+        imageAlt: 'Jonah kneeling in humble prayer inside the vast, shadowed belly of the great fish',
         scriptureRefs: [
           { label: 'Jonah 1:17', chapterId: 'JON-1', verseNumber: 17 },
           { label: 'Jonah 2:1–9', chapterId: 'JON-2', verseNumber: 2 },
@@ -873,7 +873,7 @@ export const SEED_BIBLE_STORIES: BibleStory[] = [
         narrative:
           'On the third day, Yahweh spoke directly to the great fish—which glided gently toward pale morning surf and deposited soaked, astonished Jonah cleanly back onto warm golden sand beside coastal stones. Sunlight warmed his trembling shoulders while gulls wheeled overhead.\n\nRemarkably, God didn’t discard His imperfect messenger or choose somebody else. Once again the gentle call came: “Arise, go to Nineveh, that great city, and preach to it the message that I give you.” This time, dripping sand from his sandals, Jonah got up and walked straight toward Nineveh.',
         imageUrl: '/images/stories/jonah-4.webp',
-        imageAlt: 'Great fish returning soaked astonished Jonah safely onto a peaceful dawn beach',
+        imageAlt: 'Soaked Jonah sitting on a golden dawn beach while the massive great fish dives back into the deep surf offshore',
         scriptureRefs: [
           { label: 'Jonah 2:10', chapterId: 'JON-2', verseNumber: 10 },
           { label: 'Jonah 3:1–3', chapterId: 'JON-3', verseNumber: 3 },
