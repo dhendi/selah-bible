@@ -129,7 +129,40 @@ export const ReaderScreen: React.FC = () => {
     null,
   );
   const audioCancelledRef = useRef(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const audioRafRef = useRef<number | null>(null);
+  const lastAudioVerseRef = useRef<number | null>(null);
+  const lastAudioWordStartRef = useRef<number>(-1);
   const audioVerseRefs = useRef<Record<number, HTMLElement | null>>({});
+
+  const cancelExternalAudio = () => {
+    audioCancelledRef.current = true;
+    if (audioRafRef.current !== null) {
+      cancelAnimationFrame(audioRafRef.current);
+      audioRafRef.current = null;
+    }
+    if (audioRef.current) {
+      audioRef.current.onended = null;
+      audioRef.current.onerror = null;
+      audioRef.current.ontimeupdate = null;
+      audioRef.current.onplay = null;
+      audioRef.current.pause();
+      audioRef.current.src = '';
+      audioRef.current = null;
+    }
+    lastAudioVerseRef.current = null;
+    lastAudioWordStartRef.current = -1;
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+  };
+
+  const stopChapterAudio = () => {
+    cancelExternalAudio();
+    setIsReadingAloud(false);
+    setActiveAudioVerseNum(null);
+    setActiveAudioRange(null);
+  };
   const [showChapterRecap, setShowChapterRecap] = useState(false);
   const [showGroupStudyModal, setShowGroupStudyModal] = useState(false);
   const [deepDiveTab, setDeepDiveTab] = useState<'guide' | 'words' | null>(null);
@@ -182,83 +215,185 @@ export const ReaderScreen: React.FC = () => {
   }
 
   useEffect(() => {
-    audioCancelledRef.current = true;
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-    }
+    return () => {
+      cancelExternalAudio();
+    };
   }, [currentChapterId]);
 
-  useEffect(() => {
-    return () => {
-      audioCancelledRef.current = true;
-      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
-    };
-  }, []);
-
   const toggleReadChapterAloud = () => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window) || !chapterData) return;
+    if (typeof window === 'undefined' || !chapterData) return;
     if (isReadingAloud) {
-      audioCancelledRef.current = true;
-      window.speechSynthesis.cancel();
-      setIsReadingAloud(false);
-      setActiveAudioVerseNum(null);
-      setActiveAudioRange(null);
+      stopChapterAudio();
       return;
     }
     if (!consumeAudioSession()) return;
     audioCancelledRef.current = false;
-    window.speechSynthesis.cancel();
     const rate = preferences.audioSpeechRate || 1.0;
     const verses = chapterData.verses || [];
     if (verses.length === 0) return;
 
-    setIsReadingAloud(true);
-
-    const speakVerse = (idx: number) => {
-      if (audioCancelledRef.current || idx >= verses.length) {
-        setIsReadingAloud(false);
-        setActiveAudioVerseNum(null);
-        setActiveAudioRange(null);
+    const startWebSpeechFallback = () => {
+      if (audioCancelledRef.current || !('speechSynthesis' in window)) {
+        stopChapterAudio();
         return;
       }
-      const v = verses[idx];
-      const extText = externalVerses?.[v.verseNumber - 1];
-      const spokenText =
-        translationMode !== 'WEB' && translationMode !== 'COMPARE' && extText ? extText : v.text;
+      window.speechSynthesis.cancel();
+      setIsReadingAloud(true);
 
-      setActiveAudioVerseNum(v.verseNumber);
-      setActiveAudioRange(null);
-      audioVerseRefs.current[v.verseNumber]?.scrollIntoView({
-        behavior: 'smooth',
-        block: 'center',
-      });
-
-      const utt = createNaturalUtterance(spokenText, {
-        rate,
-        preferredVoiceURI: preferences.preferredVoiceURI,
-      });
-      utt.onboundary = (event) => {
-        if (audioCancelledRef.current) return;
-        if (typeof event.charIndex === 'number') {
-          const len =
-            typeof event.charLength === 'number' && event.charLength > 0
-              ? event.charLength
-              : Math.max(1, spokenText.slice(event.charIndex).search(/\s|$/) || 1);
-          setActiveAudioRange({ start: event.charIndex, end: event.charIndex + len });
+      const speakVerse = (idx: number) => {
+        if (audioCancelledRef.current || idx >= verses.length) {
+          stopChapterAudio();
+          return;
         }
-      };
-      utt.onend = () => speakVerse(idx + 1);
-      utt.onerror = () => {
-        setIsReadingAloud(false);
-        setActiveAudioVerseNum(null);
+        const v = verses[idx];
+        const extText = externalVerses?.[v.verseNumber - 1];
+        const spokenText =
+          translationMode !== 'WEB' && translationMode !== 'COMPARE' && extText ? extText : v.text;
+
+        setActiveAudioVerseNum(v.verseNumber);
         setActiveAudioRange(null);
+        audioVerseRefs.current[v.verseNumber]?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'center',
+        });
+
+        const utt = createNaturalUtterance(spokenText, {
+          rate,
+          preferredVoiceURI: preferences.preferredVoiceURI,
+        });
+        utt.onboundary = (event) => {
+          if (audioCancelledRef.current) return;
+          if (typeof event.charIndex === 'number') {
+            const len =
+              typeof event.charLength === 'number' && event.charLength > 0
+                ? event.charLength
+                : Math.max(1, spokenText.slice(event.charIndex).search(/\s|$/) || 1);
+            setActiveAudioRange({ start: event.charIndex, end: event.charIndex + len });
+          }
+        };
+        utt.onend = () => speakVerse(idx + 1);
+        utt.onerror = () => {
+          if (!audioCancelledRef.current) {
+            stopChapterAudio();
+          }
+        };
+        window.speechSynthesis.speak(utt);
       };
-      window.speechSynthesis.speak(utt);
+
+      speakVerse(0);
     };
 
-    speakVerse(0);
+    if (translationMode === 'KJV') {
+      const kjvUrl = `https://pub-b521244d963e491aa70558f42bce419f.r2.dev/kjv/${targetChapterId.toLowerCase()}.mp3`;
+      // Build punctuation-weighted verse & word timelines for the KJV recording
+      let totalWeight = 0;
+      const verseItems = verses.map((v) => {
+        const extText = externalVerses?.[v.verseNumber - 1];
+        const text = extText || v.text;
+        const words: Array<{ start: number; end: number; cumStart: number; cumEnd: number }> = [];
+        const regex = /\S+/g;
+        let match: RegExpExecArray | null;
+        let verseWeight = 0;
+        const rawWords: Array<{ start: number; end: number; w: number }> = [];
+        while ((match = regex.exec(text)) !== null) {
+          const tok = match[0];
+          const start = match.index;
+          const end = start + tok.length;
+          let w = Math.max(2, tok.length) + 1.8;
+          if (/[.!?]["”’']?$/.test(tok)) w += 5.0;
+          else if (/[,;:—]["”’']?$/.test(tok)) w += 2.8;
+          rawWords.push({ start, end, w });
+          verseWeight += w;
+        }
+        verseWeight = Math.max(4, verseWeight + 3.0);
+        let accW = 0;
+        const wDenom = Math.max(1, rawWords.reduce((s, r) => s + r.w, 0));
+        for (const rw of rawWords) {
+          const cumStart = accW / wDenom;
+          accW += rw.w;
+          const cumEnd = accW / wDenom;
+          words.push({ start: rw.start, end: rw.end, cumStart, cumEnd });
+        }
+        totalWeight += verseWeight;
+        return { verseNumber: v.verseNumber, verseWeight, words };
+      });
+
+      let accV = 0;
+      const vDenom = Math.max(1, totalWeight);
+      const verseTimings = verseItems.map((item) => {
+        const startRatio = accV / vDenom;
+        accV += item.verseWeight;
+        const endRatio = accV / vDenom;
+        return { ...item, startRatio, endRatio };
+      });
+
+      const audio = new Audio(kjvUrl);
+      audio.playbackRate = rate;
+      audioRef.current = audio;
+      lastAudioVerseRef.current = null;
+      lastAudioWordStartRef.current = -1;
+      setIsReadingAloud(true);
+
+      const syncKjvHighlight = () => {
+        if (audioCancelledRef.current || audioRef.current !== audio) return;
+        const duration = audio.duration;
+        if (duration && Number.isFinite(duration) && duration > 0) {
+          const introSec = Math.min(2.3, duration * 0.04);
+          const bodySec = Math.max(0.5, duration - introSec);
+          const bodyRatio = Math.min(0.9999, Math.max(0, (audio.currentTime - introSec) / bodySec));
+          if (audio.currentTime >= introSec) {
+            const hit =
+              verseTimings.find((vt) => bodyRatio >= vt.startRatio && bodyRatio < vt.endRatio) ??
+              verseTimings[verseTimings.length - 1];
+            if (hit) {
+              if (hit.verseNumber !== lastAudioVerseRef.current) {
+                lastAudioVerseRef.current = hit.verseNumber;
+                lastAudioWordStartRef.current = -1;
+                setActiveAudioVerseNum(hit.verseNumber);
+                audioVerseRefs.current[hit.verseNumber]?.scrollIntoView({
+                  behavior: 'smooth',
+                  block: 'center',
+                });
+              }
+              const span = Math.max(0.0005, hit.endRatio - hit.startRatio);
+              const vProg = Math.min(1, Math.max(0, (bodyRatio - hit.startRatio) / span));
+              const word =
+                hit.words.find((w) => vProg >= w.cumStart && vProg <= w.cumEnd) ??
+                hit.words[hit.words.length - 1];
+              if (word && word.start !== lastAudioWordStartRef.current) {
+                lastAudioWordStartRef.current = word.start;
+                setActiveAudioRange({ start: word.start, end: word.end });
+              }
+            }
+          }
+        }
+        if (!audio.paused && !audio.ended) {
+          audioRafRef.current = requestAnimationFrame(syncKjvHighlight);
+        }
+      };
+
+      audio.ontimeupdate = syncKjvHighlight;
+      audio.onplay = () => {
+        if (audioRafRef.current !== null) cancelAnimationFrame(audioRafRef.current);
+        audioRafRef.current = requestAnimationFrame(syncKjvHighlight);
+      };
+      audio.onended = () => {
+        stopChapterAudio();
+      };
+      audio.onerror = () => {
+        if (!audioCancelledRef.current) {
+          startWebSpeechFallback();
+        }
+      };
+      audio.play().catch(() => {
+        if (!audioCancelledRef.current) {
+          startWebSpeechFallback();
+        }
+      });
+      return;
+    }
+
+    startWebSpeechFallback();
   };
 
   useEffect(() => {
