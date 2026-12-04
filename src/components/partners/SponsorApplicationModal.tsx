@@ -125,7 +125,7 @@ export const SponsorApplicationModal: React.FC<SponsorApplicationModalProps> = (
                 required
                 value={organizationName}
                 onChange={(e) => setOrganizationName(e.target.value)}
-                placeholder="e.g. Grace Heritage Fellowship"
+                placeholder="e.g. Faith Filipino Adventist Church"
                 className="w-full px-3 py-2 rounded-lg bg-[#FAF7F2] border border-[#DDD3C1] text-[#24221E]"
               />
             </div>

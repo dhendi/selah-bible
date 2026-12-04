@@ -7,7 +7,7 @@ import type {
   SponsorshipTier,
 } from '../types/sponsorship';
 
-const CACHE_KEY = 'selah_sponsorship_feed_v2';
+const CACHE_KEY = 'selah_sponsorship_feed_v3';
 const API_BASE =
   (import.meta.env.VITE_SPONSORSHIP_API_URL as string | undefined)?.replace(/\/+$/, '') ||
   'https://selah-sponsorship.dhendpanda.workers.dev';
@@ -77,12 +77,18 @@ export const PERMANENT_SATURDAY_EVENT: SponsoredEvent = {
   expiresAt: '2030-12-31T23:59:59Z',
 };
 
+const DEMO_PARTNER_IDS = new Set(['sp-grace-chapel', 'sp-living-word-academy']);
+const DEMO_EVENT_IDS = new Set(['evt-psalms-hymn-night', 'evt-family-bible-openhouse']);
+
 function withPermanentSponsor(feed: PublicSponsorshipFeed): PublicSponsorshipFeed {
   const otherPartners = (feed.partners || []).filter(
-    (p) => p.id !== PERMANENT_PRIMARY_SPONSOR.id && p.slug !== PERMANENT_PRIMARY_SPONSOR.slug,
+    (p) =>
+      p.id !== PERMANENT_PRIMARY_SPONSOR.id &&
+      p.slug !== PERMANENT_PRIMARY_SPONSOR.slug &&
+      !DEMO_PARTNER_IDS.has(p.id),
   );
   const otherEvents = (feed.events || []).filter(
-    (e) => e.id !== PERMANENT_SATURDAY_EVENT.id,
+    (e) => e.id !== PERMANENT_SATURDAY_EVENT.id && !DEMO_EVENT_IDS.has(e.id),
   );
   return {
     ...feed,
@@ -110,113 +116,17 @@ export const DEFAULT_SPONSORSHIP_FEED: PublicSponsorshipFeed = {
     isPaidSponsor: true,
   },
   spotlight: PERMANENT_PRIMARY_SPONSOR,
-  partners: [
-    PERMANENT_PRIMARY_SPONSOR,
-    {
-      id: 'sp-grace-chapel',
-      slug: 'grace-heritage-fellowship',
-      name: 'Grace Heritage Fellowship',
-      category: 'church',
-      denomination: 'Protestant / Non-Denominational',
-      shortDescription:
-        'A neighborhood Scripture-teaching church supporting weekly family Bible literacy and local mercy outreach.',
-      fullDescription:
-        'Grace Heritage Fellowship gathers weekly for verse-by-verse teaching, choral hymn singing, and neighborhood care. Through Selah, we help keep ad-free Scripture reading accessible for families and students.',
-      missionStatement:
-        'Equipping households to read, sing, and practice Scripture together every day.',
-      ministryPrograms: [
-        'Sunday Morning Worship & Verse-by-Verse Teaching',
-        'Wednesday Evening Psalms & Prayer',
-        'Youth Scripture Memory Fellowship',
-        'Neighborhood Food & Care Pantry',
-      ],
-      websiteUrl: 'https://example.org/grace-heritage',
-      livestreamUrl: 'https://example.org/grace-heritage/live',
-      publicContactEmail: 'hello@graceheritage.example.org',
-      socialLinks: {
-        youtube: 'https://youtube.com',
-        instagram: 'https://instagram.com',
-      },
-      tierId: 'tier-featured',
-      tierName: 'Featured Ministry Partner',
-      tierSlug: 'featured-ministry-partner',
-      isPaidSponsor: true,
-      isFeaturedExplore: true,
-      isSpotlight: true,
-    },
-    {
-      id: 'sp-living-word-academy',
-      slug: 'living-word-christian-academy',
-      name: 'Living Word Christian Academy',
-      category: 'school',
-      denomination: 'Interdenominational Christian',
-      shortDescription:
-        'K-12 classical Christian school encouraging daily Bible reading and character formation.',
-      fullDescription:
-        'Living Word Christian Academy partners with parents to nurture thoughtful readers of Scripture, classic literature, and sacred music.',
-      missionStatement: 'Forming joyful learners rooted in the Word of God.',
-      ministryPrograms: [
-        'Morning Chapel & Hymnal Singing',
-        'Family Bible Reading Challenge',
-        'Classical Humanities & Scripture',
-      ],
-      websiteUrl: 'https://example.org/living-word-academy',
-      publicContactEmail: 'admissions@livingword.example.org',
-      socialLinks: {
-        facebook: 'https://facebook.com',
-      },
-      tierId: 'tier-community',
-      tierName: 'Community Supporter',
-      tierSlug: 'community-supporter',
-      isPaidSponsor: false,
-      isFeaturedExplore: false,
-      isSpotlight: false,
-    },
-  ],
-  events: [
-    {
-      id: 'evt-psalms-hymn-night',
-      sponsorId: 'sp-grace-chapel',
-      sponsorName: 'Grace Heritage Fellowship',
-      sponsorSlug: 'grace-heritage-fellowship',
-      isPaidSponsor: true,
-      title: 'Evening of Psalms & Classic Hymns',
-      description:
-        'An unhurried evening of congregational hymn singing, responsive Psalm reading, and prayer open to neighbors and visiting families.',
-      eventType: 'service',
-      startsAt: '2026-12-13T18:00:00Z',
-      endsAt: '2026-12-13T19:30:00Z',
-      locationText: 'Main Sanctuary · 410 Cedar Ave',
-      onlineUrl: 'https://example.org/grace-heritage/live',
-      registrationUrl: 'https://example.org/grace-heritage/hymn-night',
-      expiresAt: '2027-12-31T23:59:59Z',
-    },
-    {
-      id: 'evt-family-bible-openhouse',
-      sponsorId: 'sp-living-word-academy',
-      sponsorName: 'Living Word Christian Academy',
-      sponsorSlug: 'living-word-christian-academy',
-      isPaidSponsor: false,
-      title: 'Family Scripture & Storybook Morning',
-      description:
-        'Interactive Bible storytelling morning for elementary families, complete with take-home family reading guides.',
-      eventType: 'community',
-      startsAt: '2026-12-19T10:00:00Z',
-      endsAt: '2026-12-19T12:00:00Z',
-      locationText: 'Academy Library Hall',
-      registrationUrl: 'https://example.org/living-word-academy/events',
-      expiresAt: '2027-12-31T23:59:59Z',
-    },
-  ],
+  partners: [PERMANENT_PRIMARY_SPONSOR],
+  events: [PERMANENT_SATURDAY_EVENT],
 };
 
 export const DEFAULT_SPONSORED_STUDIES: SponsoredStudy[] = [
   {
     id: 'study-walking-in-wisdom',
     slug: 'walking-in-wisdom-for-households',
-    sponsorId: 'sp-grace-chapel',
-    sponsorName: 'Grace Heritage Fellowship',
-    sponsorSlug: 'grace-heritage-fellowship',
+    sponsorId: PERMANENT_PRIMARY_SPONSOR.id,
+    sponsorName: PERMANENT_PRIMARY_SPONSOR.name,
+    sponsorSlug: PERMANENT_PRIMARY_SPONSOR.slug,
     isPaidSponsor: true,
     title: 'Walking in Wisdom: Household Devotions',
     description:
