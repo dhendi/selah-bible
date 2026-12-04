@@ -531,6 +531,186 @@ const CURATED_CHAPTER_DEEP_DIVES: Record<string, ChapterDeepDive> = {
       'What part of v. 4 (“no more death or mourning or crying or pain”) brings your heart the deepest hope today?',
     ],
   },
+  'PSA-1': {
+    chapterId: 'PSA-1',
+    authorAndSetting:
+      'Placed deliberately as the doorway to the entire Book of Psalms, Psalm 1 contrasts two paths—the rooted, flourishing life nourished by God’s Word vs. weightless chaff blown away by the wind.',
+    outline: [
+      { range: 'vv. 1–2', heading: 'Delighting in God’s Word', summary: 'Blessedness starts not with perfection, but with refusing cynical drift and delighting day and night in God’s instruction.' },
+      { range: 'v. 3', heading: 'Planted by Living Streams', summary: 'Like a tree fed by irrigation channels, a rooted soul bears fruit in season and stays green even in drought.' },
+      { range: 'vv. 4–6', heading: 'Two Destinies', summary: 'Rootless evil blows away like chaff, while the Lord intimately watches over the way of the righteous.' },
+    ],
+    keyThemes: ['Rooted Tree vs. Chaff', 'Meditating Day & Night', 'Quiet Fruitfulness', 'God Knows Your Way'],
+    discussionQuestions: [
+      'Notice v. 2 says “delights in the law of the Lord”—not merely obeys out of duty. What helps Scripture feel like nourishment rather than homework?',
+      'Where in your life right now do you feel “planted by streams of water” vs. scattered like chaff?',
+    ],
+  },
+  'PSA-139': {
+    chapterId: 'PSA-139',
+    authorAndSetting:
+      'David prays a deeply personal psalm of wonder—celebrating that God’s loving gaze knows every thought, reaches every dark corner, and lovingly wove us together before we were born.',
+    outline: [
+      { range: 'vv. 1–6', heading: 'Completely Known', summary: 'God knows when we sit and rise, our thoughts from afar, and hems us in with His gentle hand.' },
+      { range: 'vv. 7–12', heading: 'Nowhere Outside His Presence', summary: 'From highest heaven to deepest night, even darkness is as bright as day to God.' },
+      { range: 'vv. 13–24', heading: 'Fearfully & Wonderfully Made', summary: 'Woven in the womb with care; David closes by inviting God to search his heart and lead him home.' },
+    ],
+    keyThemes: ['Intimately Known & Loved', 'No Dark Place Hidden', 'Fearfully & Wonderfully Made', 'Search My Heart'],
+    discussionQuestions: [
+      'Does being completely known by God (vv. 1–4) make you feel exposed or deeply safe—and why?',
+      'Try praying vv. 23–24 (“Search me, God…”) honestly about one anxious thought today.',
+    ],
+  },
+  'PRO-3': {
+    chapterId: 'PRO-3',
+    authorAndSetting:
+      'A father’s warm counsel in Proverbs invites the reader to trust God’s wisdom above self-reliance—promising straight paths, peaceful sleep, and humble strength.',
+    outline: [
+      { range: 'vv. 1–12', heading: 'Trust With All Your Heart', summary: 'Lean not on your own understanding; honor God with your best, and receive His loving correction.' },
+      { range: 'vv. 13–26', heading: 'Wisdom: A Tree of Life', summary: 'Wisdom is worth more than silver or rubies—bringing peace, pleasant paths, and unafraid rest.' },
+      { range: 'vv. 27–35', heading: 'Generous Neighborly Love', summary: 'Do not withhold good when it is in your power to act; God gives grace to the humble.' },
+    ],
+    keyThemes: ['Wholehearted Trust', 'Straightened Paths', 'Tree of Life', 'Grace to the Humble'],
+    discussionQuestions: [
+      'Where are you tempted to “lean on your own understanding” (v. 5) instead of acknowledging God first?',
+      'Who is one neighbor you can do good for today rather than saying “come back tomorrow” (vv. 27–28)?',
+    ],
+  },
+  'ISA-40': {
+    chapterId: 'ISA-40',
+    authorAndSetting:
+      'After chapters of sober warning, Isaiah 40 opens the second half of the book with tender comfort for weary exiles in Babylon—announcing that the Creator who measures oceans in His palm also renews tired hearts.',
+    outline: [
+      { range: 'vv. 1–11', heading: 'Comfort & Gentle Shepherd', summary: 'Prepare a highway in the desert; the Sovereign Lord comes carrying lambs close to His heart.' },
+      { range: 'vv. 12–26', heading: 'Incomparable Creator', summary: 'Nations are a drop in a bucket, yet God calls every single star by name.' },
+      { range: 'vv. 27–31', heading: 'Soaring on Eagles’ Wings', summary: 'The Creator never grows weary—and those who hope in the Lord renew their strength.' },
+    ],
+    keyThemes: ['Comfort My People', 'Gentle Shepherd', 'He Calls Stars by Name', 'Renewed Strength'],
+    discussionQuestions: [
+      'How does holding together God’s vastness (vv. 12–26) and His tenderness carrying lambs (v. 11) steady your faith?',
+      'What does “hoping/waiting on the Lord” (v. 31) look like in a season where you feel exhausted?',
+    ],
+  },
+  'MAT-7': {
+    chapterId: 'MAT-7',
+    authorAndSetting:
+      'Closing the Sermon on the Mount, Jesus moves from humble self-examination and persistent prayer to a final invitation: don’t just admire His words—build your life on them like bedrock.',
+    outline: [
+      { range: 'vv. 1–12', heading: 'Merciful Eyes & Ask, Seek, Knock', summary: 'Check the plank in your own eye before judging, ask your good Father boldly, and live the Golden Rule.' },
+      { range: 'vv. 13–23', heading: 'Narrow Gate & Good Fruit', summary: 'True discipleship is known by quiet Christlike fruit, not noisy slogans.' },
+      { range: 'vv. 24–29', heading: 'House Built on the Rock', summary: 'Storms hit both builders—only the house anchored in practicing Jesus’ words stands firm.' },
+    ],
+    keyThemes: ['Ask, Seek, Knock', 'The Golden Rule', 'Known by Fruit', 'Built on the Rock'],
+    discussionQuestions: [
+      'Why does Jesus pair “do not judge” (v. 1) with “ask, seek, knock” (v. 7)? How do both require humility?',
+      'What is one teaching of Jesus you want to *put into practice* (v. 24) this week, not just agree with?',
+    ],
+  },
+  'JHN-15': {
+    chapterId: 'JHN-15',
+    authorAndSetting:
+      'Walking with His disciples toward Gethsemane after the Last Supper, Jesus gives the intimate image of the Vine and Branches—revealing that fruitfulness flows from remaining connected to His love.',
+    outline: [
+      { range: 'vv. 1–8', heading: 'Abide in the True Vine', summary: 'Apart from Jesus we can do nothing; remaining in Him brings lasting fruit and answered prayer.' },
+      { range: 'vv. 9–17', heading: 'Friends Who Love Like Jesus', summary: '“I have called you friends”—Jesus shares His joy and asks us to love one another as He loved us.' },
+      { range: 'vv. 18–27', heading: 'Faithful Witness', summary: 'Even when misunderstood by the world, the Spirit of truth testifies alongside us.' },
+    ],
+    keyThemes: ['Abiding in Christ', 'Complete Joy', 'Called Friends', 'Bearing Lasting Fruit'],
+    discussionQuestions: [
+      'What is the difference between striving to produce fruit on your own vs. “abiding” (vv. 4–5) in Jesus’ love?',
+      'Jesus says He shared this so “my joy may be in you and your joy may be complete” (v. 11). Where do you sense His joy right now?',
+    ],
+  },
+  'ROM-12': {
+    chapterId: 'ROM-12',
+    authorAndSetting:
+      'After eleven chapters unfolding God’s sweeping mercy in the gospel, Paul turns to everyday life: “Therefore, in view of God’s mercy…”—showing what worship looks like in Monday morning relationships.',
+    outline: [
+      { range: 'vv. 1–2', heading: 'Living Sacrifices & Renewed Minds', summary: 'Offer your ordinary body and daily habits to God rather than squeezing into the world’s mold.' },
+      { range: 'vv. 3–8', heading: 'One Body, Many Gifts', summary: 'Serve humbly with the grace God gave you—teaching, encouraging, giving, leading, or showing mercy.' },
+      { range: 'vv. 9–21', heading: 'Sincere Love & Overcoming Evil', summary: 'Love sincerely, bless those who hurt you, weep with those who weep, and overcome evil with good.' },
+    ],
+    keyThemes: ['Everyday Worship', 'Renewed Mind', 'One Body Many Gifts', 'Overcome Evil With Good'],
+    discussionQuestions: [
+      'Which practical command in vv. 9–21 feels most needed in your family, workplace, or church right now?',
+      'How does remembering “God’s mercy” (v. 1) keep service from turning into burnout?',
+    ],
+  },
+  'GAL-5': {
+    chapterId: 'GAL-5',
+    authorAndSetting:
+      'Writing urgently to Galatian churches tempted to trade gospel grace for rule-keeping, Paul champions true Christian freedom—freedom empowered by the Spirit to love rather than indulge selfishness.',
+    outline: [
+      { range: 'vv. 1–15', heading: 'Freedom That Serves in Love', summary: 'Christ set us free; faith expresses itself through love, fulfilling the whole law in “love your neighbor.”' },
+      { range: 'vv. 16–21', heading: 'Walking by the Spirit', summary: 'Living by the Spirit keeps us from destructive self-centeredness and rivalry.' },
+      { range: 'vv. 22–26', heading: 'The Fruit of the Spirit', summary: 'Love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, and self-control.' },
+    ],
+    keyThemes: ['Freedom in Christ', 'Faith Working Through Love', 'Fruit of the Spirit', 'Keep in Step With the Spirit'],
+    discussionQuestions: [
+      'Notice “fruit” (v. 22) is singular—grown organically over time, not forced overnight. Which aspect of the Spirit’s fruit is God growing in you lately?',
+      'How do we keep freedom in Christ from becoming either legalism or selfishness?',
+    ],
+  },
+  'PHP-2': {
+    chapterId: 'PHP-2',
+    authorAndSetting:
+      'From prison, Paul calls the Philippian church to humble unity—and grounds it in one of the earliest Christian hymns celebrating Jesus emptying Himself to take the form of a servant.',
+    outline: [
+      { range: 'vv. 1–4', heading: 'Same Mind, Humble Love', summary: 'Value others above yourselves and look not only to your own interests.' },
+      { range: 'vv. 5–11', heading: 'The Christ Hymn (Kenosis)', summary: 'Though in very nature God, Jesus humbled Himself to death on a cross—and God exalted His name above every name.' },
+      { range: 'vv. 12–30', heading: 'Shining Like Stars', summary: 'Live without grumbling, shining like stars in a dark world alongside servants like Timothy and Epaphroditus.' },
+    ],
+    keyThemes: ['Mind of Christ', 'Humble Service', 'Name Above Every Name', 'Shining Like Stars'],
+    discussionQuestions: [
+      'Where in your relationships could adopting “the same mindset as Christ Jesus” (v. 5) defuse tension this week?',
+      'Paul links “do everything without grumbling” (v. 14) with “shining like stars” (v. 15). Why is gratitude such a bright witness?',
+    ],
+  },
+  'COL-3': {
+    chapterId: 'COL-3',
+    authorAndSetting:
+      'Writing to believers in Colossae, Paul urges them to set their hearts on things above—and then translates heavenly identity into clothing yourself with compassion, forgiveness, and grateful song.',
+    outline: [
+      { range: 'vv. 1–11', heading: 'Set Hearts Above & Shed Old Habits', summary: 'Your life is hidden with Christ in God; lay aside anger, malice, and dishonesty.' },
+      { range: 'vv. 12–17', heading: 'Clothed in Compassion & Peace', summary: 'Put on kindness, humility, patience, forgiveness—tied together with love, peace, and thankful singing.' },
+      { range: 'vv. 18–25', heading: 'Working Heartily for the Lord', summary: 'Whatever you do, work at it with all your heart as working for Christ.' },
+    ],
+    keyThemes: ['Hidden With Christ', 'Clothed in Compassion', 'Let Christ’s Peace Rule', 'Do All in Jesus’ Name'],
+    discussionQuestions: [
+      'What does it feel like to “forgive as the Lord forgave you” (v. 13) when a hurt still stings?',
+      'How would your daily tasks change if you did them “as working for the Lord” (v. 23)?',
+    ],
+  },
+  'JAS-1': {
+    chapterId: 'JAS-1',
+    authorAndSetting:
+      'Written by James, the brother of Jesus, to scattered Jewish-Christian communities facing trials, this practical chapter opens with wisdom for tough seasons and a call to be “doers of the word.”',
+    outline: [
+      { range: 'vv. 1–11', heading: 'Joy & Wisdom in Trials', summary: 'Testing produces perseverance; if anyone lacks wisdom, ask God, who gives generously without finding fault.' },
+      { range: 'vv. 12–18', heading: 'Every Good Gift From Above', summary: 'God never tempts anyone with evil—every good and perfect gift comes from the unchanging Father of lights.' },
+      { range: 'vv. 19–27', heading: 'Quick to Listen, Doers of the Word', summary: 'Slow to speak and become angry; true religion cares for orphans and widows and lives out what it hears.' },
+    ],
+    keyThemes: ['Generous Wisdom', 'Father of Lights', 'Quick to Listen', 'Doers of the Word'],
+    discussionQuestions: [
+      'God gives wisdom “generously to all without finding fault” (v. 5). What decision do you need to ask Him about today?',
+      'Which part of v. 19—“quick to listen, slow to speak, slow to become angry”—is hardest for you in tense conversations?',
+    ],
+  },
+  '1JN-4': {
+    chapterId: '1JN-4',
+    authorAndSetting:
+      'Near the end of his life, the apostle John writes to reassure believers of their belonging to God—anchoring everything in one unforgettable truth: “God is love.”',
+    outline: [
+      { range: 'vv. 1–6', heading: 'Testing the Spirits', summary: 'Recognize God’s Spirit by the confession of Jesus come in the flesh: “The one who is in you is greater.”' },
+      { range: 'vv. 7–16', heading: 'God Is Love', summary: 'Love isn’t us first loving God, but God sending His Son—so if God loved us, we ought to love one another.' },
+      { range: 'vv. 17–21', heading: 'Perfect Love Drives Out Fear', summary: 'We love because He first loved us; genuine love for God always overflows into loving our neighbor.' },
+    ],
+    keyThemes: ['God Is Love', 'He First Loved Us', 'Perfect Love Casts Out Fear', 'Loving Visible Neighbors'],
+    discussionQuestions: [
+      'Where in your life is fear whispering, and how does knowing “perfect love drives out fear” (v. 18) speak to it?',
+      'What does it mean to you that “we love because He first loved us” (v. 19)?',
+    ],
+  },
 };
 
 function getChapterKey(chapter: ChapterData): string {

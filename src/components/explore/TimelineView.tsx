@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { ArrowRight, BookOpen } from 'lucide-react';
 import { SEED_TIMELINE_ERAS } from '../../data/seedTimelines';
 import { resolvePassageFromReference } from '../../data/bookGroups';
@@ -12,12 +12,13 @@ export const TimelineView: React.FC = () => {
       ? selectedExploreItem
       : 'era-exodus'
   );
-
-  useEffect(() => {
+  const [prevExploreItem, setPrevExploreItem] = useState(selectedExploreItem);
+  if (selectedExploreItem !== prevExploreItem) {
+    setPrevExploreItem(selectedExploreItem);
     if (selectedExploreItem && selectedExploreItem.startsWith('era-')) {
       setActiveEraId(selectedExploreItem);
     }
-  }, [selectedExploreItem]);
+  }
 
   const activeEra =
     SEED_TIMELINE_ERAS.find((e) => e.id === activeEraId) || SEED_TIMELINE_ERAS[2];

@@ -128,9 +128,14 @@ export const ReaderScreen: React.FC = () => {
     if (nextChapterId) preloadBookForChapter(nextChapterId);
   }, [prevChapterId, nextChapterId]);
 
-  useEffect(() => {
+  const [lastSeenChapterId, setLastSeenChapterId] = useState(currentChapterId);
+  if (currentChapterId !== lastSeenChapterId) {
+    setLastSeenChapterId(currentChapterId);
     setSelectedVerseNum(null);
     setIsReadingAloud(false);
+  }
+
+  useEffect(() => {
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }

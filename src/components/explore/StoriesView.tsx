@@ -25,6 +25,7 @@ import { useChapterData } from '../../data/bookLoader';
 import { useStudyStore } from '../../store/useStudyStore';
 import { assetUrl } from '../../utils/assetUrl';
 import { ChapterDeepDiveModal } from '../reader/ChapterDeepDiveModal';
+import { StoryQuizCard } from './StoryQuizCard';
 
 type StoryFilter = 'all' | 'OT' | 'NT' | StorySection;
 
@@ -51,11 +52,13 @@ export const StoriesView: React.FC = () => {
     setCollapsedGroups((prev) => ({ ...prev, [groupId]: !prev[groupId] }));
   };
 
-  useEffect(() => {
+  const [prevExploreItem, setPrevExploreItem] = useState(selectedExploreItem);
+  if (selectedExploreItem !== prevExploreItem) {
+    setPrevExploreItem(selectedExploreItem);
     if (selectedExploreItem && selectedExploreItem.startsWith('story-')) {
       setActiveStoryId(selectedExploreItem);
     }
-  }, [selectedExploreItem]);
+  }
 
   useEffect(() => {
     if (activeStoryId) {
@@ -385,6 +388,9 @@ export const StoriesView: React.FC = () => {
             </button>
           </div>
         </section>
+
+        {/* Family Trivia & Quick Check */}
+        <StoryQuizCard key={activeStory.id} story={activeStory} />
 
         {/* Bottom Prev / Next Story Bar */}
         <div className="flex items-center justify-between gap-3 pt-2">

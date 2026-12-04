@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { X, Check, Bookmark, BookOpen } from 'lucide-react';
 import { useStudyStore } from '../../store/useStudyStore';
 import { useBookChapters } from '../../data/bookLoader';
@@ -40,13 +40,17 @@ export const ChapterPickerModal: React.FC = () => {
   const [selectedBookId, setSelectedBookId] = useState<BibleBookId>(currentBookId);
 
   // Sync the active Testament, Group, and Book whenever the picker opens
-  useEffect(() => {
-    if (!showChapterPicker) return;
-    const meta = PICKER_BOOK_MAP[currentBookId];
-    setSelectedTestament(meta.testament);
-    setSelectedGroupId(meta.groupId);
-    setSelectedBookId(meta.id);
-  }, [showChapterPicker, currentBookId]);
+  const pickerSyncKey = showChapterPicker ? currentBookId : null;
+  const [prevPickerSyncKey, setPrevPickerSyncKey] = useState<string | null>(pickerSyncKey);
+  if (pickerSyncKey !== prevPickerSyncKey) {
+    setPrevPickerSyncKey(pickerSyncKey);
+    if (pickerSyncKey) {
+      const meta = PICKER_BOOK_MAP[currentBookId];
+      setSelectedTestament(meta.testament);
+      setSelectedGroupId(meta.groupId);
+      setSelectedBookId(meta.id);
+    }
+  }
 
   const { bookChapters } = useBookChapters(
     showChapterPicker && selectedTestament !== 'FEATURED' ? selectedBookId : ''

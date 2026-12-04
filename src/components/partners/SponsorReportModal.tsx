@@ -45,12 +45,39 @@ export const SponsorReportModal: React.FC<SponsorReportModalProps> = ({
     }
   };
 
-  useEffect(() => {
-    if (open && initialToken) {
-      setTokenInput(initialToken);
-      loadReport(initialToken, days);
+  const [prevInitKey, setPrevInitKey] = useState<string | null>(null);
+  const initKey = open && initialToken ? initialToken : null;
+  if (initKey !== prevInitKey) {
+    setPrevInitKey(initKey);
+    if (initKey) {
+      setTokenInput(initKey);
     }
-  }, [open, initialToken]);
+  }
+
+  useEffect(() => {
+    if (!open || !initialToken.trim()) return;
+    let active = true;
+    const timer = setTimeout(async () => {
+      if (!active) return;
+      setLoading(true);
+      setErrorMsg(null);
+      try {
+        const data = await fetchSponsorReport(initialToken.trim(), days);
+        if (active) setReport(data);
+      } catch (err) {
+        if (active) {
+          setReport(null);
+          setErrorMsg(err instanceof Error ? err.message : 'Unable to load report');
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    }, 0);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, [open, initialToken, days]);
 
   if (!open) return null;
 

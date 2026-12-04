@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { MapPin, Compass, BookOpen } from 'lucide-react';
 import { SEED_MAP_LOCATIONS } from '../../data/seedMapLocations';
 import { resolvePassageFromReference } from '../../data/bookGroups';
@@ -17,8 +17,9 @@ export const MapView: React.FC = () => {
     const found = SEED_MAP_LOCATIONS.find((l) => l.id === initialPin);
     return found?.region === 'mediterranean' ? 'mediterranean' : 'near-east';
   });
-
-  useEffect(() => {
+  const [prevExploreItem, setPrevExploreItem] = useState(selectedExploreItem);
+  if (selectedExploreItem !== prevExploreItem) {
+    setPrevExploreItem(selectedExploreItem);
     if (selectedExploreItem && selectedExploreItem.startsWith('loc-')) {
       const found = SEED_MAP_LOCATIONS.find((l) => l.id === selectedExploreItem);
       if (found) {
@@ -26,7 +27,7 @@ export const MapView: React.FC = () => {
         setRegionTab(found.region === 'mediterranean' ? 'mediterranean' : 'near-east');
       }
     }
-  }, [selectedExploreItem]);
+  }
 
   const regionPins = SEED_MAP_LOCATIONS.filter(
     (loc) => (loc.region || 'near-east') === regionTab

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { X, Check, BookOpen, HeartHandshake } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { useStudyStore } from '../../store/useStudyStore';
@@ -25,18 +25,21 @@ export const SmartJournalModal: React.FC = () => {
   const [linkToPrayer, setLinkToPrayer] = useState(true);
   const [savedSuccess, setSavedSuccess] = useState(false);
 
-  useEffect(() => {
-    if (!activeJournalTarget) return;
-    const initId = activeJournalTarget.initialTemplate ?? 'freeform';
-    const tpl = JOURNAL_TEMPLATES.find((t) => t.id === initId) ?? JOURNAL_TEMPLATES[4];
-    setTemplateId(tpl.id);
-    setLinkToPrayer(tpl.defaultPrayerLinked);
-    if (activeJournalTarget.initialPrompt) {
-      setReflectionText(`Prompt: ${activeJournalTarget.initialPrompt}\n\n`);
-    } else {
-      setReflectionText(tpl.starterText);
+  const [prevJournalTarget, setPrevJournalTarget] = useState(activeJournalTarget);
+  if (activeJournalTarget !== prevJournalTarget) {
+    setPrevJournalTarget(activeJournalTarget);
+    if (activeJournalTarget) {
+      const initId = activeJournalTarget.initialTemplate ?? 'freeform';
+      const tpl = JOURNAL_TEMPLATES.find((t) => t.id === initId) ?? JOURNAL_TEMPLATES[4];
+      setTemplateId(tpl.id);
+      setLinkToPrayer(tpl.defaultPrayerLinked);
+      if (activeJournalTarget.initialPrompt) {
+        setReflectionText(`Prompt: ${activeJournalTarget.initialPrompt}\n\n`);
+      } else {
+        setReflectionText(tpl.starterText);
+      }
     }
-  }, [activeJournalTarget]);
+  }
 
   if (!activeJournalTarget) return null;
 

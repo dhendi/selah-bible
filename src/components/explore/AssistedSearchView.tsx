@@ -137,15 +137,16 @@ export const AssistedSearchView: React.FC = () => {
   // Re-run search smoothly on query change or when offline AI finishes warming up
   useEffect(() => {
     const trimmed = query.trim();
-    if (!trimmed) {
-      setResults(null);
-      setIsSearching(false);
-      return;
-    }
-
     let cancelled = false;
-    setIsSearching(true);
     const timer = setTimeout(async () => {
+      if (!trimmed) {
+        if (!cancelled) {
+          setResults(null);
+          setIsSearching(false);
+        }
+        return;
+      }
+      if (!cancelled) setIsSearching(true);
       try {
         const out = await searchBibleHybrid(trimmed);
         if (!cancelled) {
@@ -155,7 +156,7 @@ export const AssistedSearchView: React.FC = () => {
       } catch {
         if (!cancelled) setIsSearching(false);
       }
-    }, 110);
+    }, trimmed ? 110 : 0);
 
     return () => {
       cancelled = true;

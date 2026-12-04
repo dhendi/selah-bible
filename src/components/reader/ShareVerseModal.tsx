@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { X, Copy, Check, Share2, Download } from 'lucide-react';
 import { useStudyStore } from '../../store/useStudyStore';
-import { StoryIllustration, resolveStoryIllustrationAsset } from '../illustrations/StoryIllustration';
+import { StoryIllustration } from '../illustrations/StoryIllustration';
+import { resolveStoryIllustrationAsset } from '../../utils/storyIllustrationAsset';
 import { assetUrl } from '../../utils/assetUrl';
 
 function wrapTextLines(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
