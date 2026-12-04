@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
+  CheckCircle2,
   ChevronDown,
   ChevronUp,
   Clock,
@@ -31,6 +32,7 @@ type StoryFilter = 'all' | 'OT' | 'NT' | StorySection;
 
 export const StoriesView: React.FC = () => {
   const {
+    progress,
     preferences,
     selectedExploreItem,
     setExploreView,
@@ -39,14 +41,27 @@ export const StoriesView: React.FC = () => {
     consumeAudioSession,
   } = useStudyStore();
 
+  const masteredStoryIds = useMemo(
+    () =>
+      new Set(
+        (progress.quizScores ?? [])
+          .filter((q) => q.quizId.startsWith('story-') && q.score === q.total)
+          .map((q) => q.quizId),
+      ),
+    [progress.quizScores],
+  );
+
   const [categoryFilter, setCategoryFilter] = useState<StoryFilter>('all');
   const [activeStoryId, setActiveStoryId] = useState<string | null>(() =>
     selectedExploreItem?.startsWith('story-') ? selectedExploreItem : null,
   );
   const [isReadingAloud, setIsReadingAloud] = useState(false);
+  const [activeAudioBeatIndex, setActiveAudioBeatIndex] = useState<number | null>(null);
   const [showDeepDiveModal, setShowDeepDiveModal] = useState(false);
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
   const topRef = useRef<HTMLDivElement>(null);
+  const audioCancelledRef = useRef(false);
+  const beatRefs = useRef<Record<number, HTMLElement | null>>({});
 
   const toggleGroupCollapsed = (groupId: string) => {
     setCollapsedGroups((prev) => ({ ...prev, [groupId]: !prev[groupId] }));
@@ -65,10 +80,12 @@ export const StoriesView: React.FC = () => {
       topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     return () => {
+      audioCancelledRef.current = true;
       if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
         window.speechSynthesis.cancel();
       }
       setIsReadingAloud(false);
+      setActiveAudioBeatIndex(null);
     };
   }, [activeStoryId]);
 
@@ -107,10 +124,12 @@ export const StoriesView: React.FC = () => {
   };
 
   const handleBackToStories = () => {
+    audioCancelledRef.current = true;
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }
     setIsReadingAloud(false);
+    setActiveAudioBeatIndex(null);
     setActiveStoryId(null);
     setExploreView('stories', null);
   };
@@ -118,27 +137,58 @@ export const StoriesView: React.FC = () => {
   const toggleReadStoryAloud = () => {
     if (!activeStory || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
     if (isReadingAloud) {
+      audioCancelledRef.current = true;
       window.speechSynthesis.cancel();
       setIsReadingAloud(false);
+      setActiveAudioBeatIndex(null);
       return;
     }
     if (!consumeAudioSession()) return;
 
+    audioCancelledRef.current = false;
     window.speechSynthesis.cancel();
-    const parts = [
-      `${activeStory.title}. ${activeStory.subtitle}. ${activeStory.summary}`,
-      ...activeStory.beats.map((b) => `${b.title}. ${b.narrative.replace(/\n+/g, ' ')}`),
-      `Lessons Learned. ${activeStory.lessonsLearned
-        .map((l, idx) => `${idx + 1}. ${l.title}. ${l.description}`)
-        .join(' ')}`,
+
+    const segments: Array<{ text: string; beatIdx: number | null }> = [
+      {
+        text: `${activeStory.title}. ${activeStory.subtitle}. ${activeStory.summary}`,
+        beatIdx: null,
+      },
+      ...activeStory.beats.map((b, idx) => ({
+        text: `${b.title}. ${b.narrative.replace(/\n+/g, ' ')}`,
+        beatIdx: idx,
+      })),
+      {
+        text: `Lessons Learned. ${activeStory.lessonsLearned
+          .map((l, idx) => `${idx + 1}. ${l.title}. ${l.description}`)
+          .join(' ')}`,
+        beatIdx: null,
+      },
     ];
 
-    const utterance = new SpeechSynthesisUtterance(parts.join(' '));
-    utterance.rate = preferences.audioSpeechRate || 1.0;
-    utterance.onend = () => setIsReadingAloud(false);
-    utterance.onerror = () => setIsReadingAloud(false);
     setIsReadingAloud(true);
-    window.speechSynthesis.speak(utterance);
+
+    const speakSegment = (segIdx: number) => {
+      if (audioCancelledRef.current || segIdx >= segments.length) {
+        setIsReadingAloud(false);
+        setActiveAudioBeatIndex(null);
+        return;
+      }
+      const seg = segments[segIdx];
+      setActiveAudioBeatIndex(seg.beatIdx);
+      if (seg.beatIdx !== null) {
+        beatRefs.current[seg.beatIdx]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      const utterance = new SpeechSynthesisUtterance(seg.text);
+      utterance.rate = preferences.audioSpeechRate || 1.0;
+      utterance.onend = () => speakSegment(segIdx + 1);
+      utterance.onerror = () => {
+        setIsReadingAloud(false);
+        setActiveAudioBeatIndex(null);
+      };
+      window.speechSynthesis.speak(utterance);
+    };
+
+    speakSegment(0);
   };
 
   if (activeStory) {
@@ -241,10 +291,19 @@ export const StoriesView: React.FC = () => {
 
         {/* Illustrated Scenes */}
         <div className="space-y-6">
-          {activeStory.beats.map((beat) => (
+          {activeStory.beats.map((beat, idx) => {
+            const isActiveBeat = activeAudioBeatIndex === idx;
+            return (
             <article
               key={beat.id}
-              className="bg-white/95 rounded-2xl border border-[#E5DFD5] overflow-hidden shadow-xs"
+              ref={(el) => {
+                beatRefs.current[idx] = el;
+              }}
+              className={`bg-white/95 rounded-2xl border overflow-hidden shadow-xs transition-all ${
+                isActiveBeat
+                  ? 'border-[#8B3A2B] ring-2 ring-[#8B3A2B]/35 shadow-md'
+                  : 'border-[#E5DFD5]'
+              }`}
             >
               {/* Watercolor Scene Graphic */}
               <div className="bg-[#F5EFE4] border-b border-[#EFE9DD]">
@@ -258,9 +317,16 @@ export const StoriesView: React.FC = () => {
 
               {/* Scene Narrative & Scripture References */}
               <div className="p-4 sm:p-5 space-y-3">
-                <h3 className="text-lg font-serif font-bold text-[#2C2C2A]">
-                  {beat.title}
-                </h3>
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-lg font-serif font-bold text-[#2C2C2A]">
+                    {beat.title}
+                  </h3>
+                  {isActiveBeat && (
+                    <span className="px-2 py-0.5 rounded-full bg-[#8B3A2B] text-white text-[0.625rem] font-bold uppercase tracking-wider shrink-0">
+                      Reading Aloud
+                    </span>
+                  )}
+                </div>
 
                 <div className="space-y-3">
                   {beat.narrative.split('\n\n').map((paragraph, pIdx) => (
@@ -296,7 +362,8 @@ export const StoriesView: React.FC = () => {
                 </div>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
 
         {/* Lessons Learned Footer Section */}
@@ -470,6 +537,12 @@ export const StoriesView: React.FC = () => {
               <Images className="w-3 h-3" />
               {story.beats.length} Scenes
             </span>
+            {masteredStoryIds.has(story.id) && (
+              <span className="px-2 py-0.5 rounded-full bg-[#285842]/95 text-[#FAF7F2] text-[0.625rem] font-semibold inline-flex items-center gap-1">
+                <CheckCircle2 className="w-3 h-3" />
+                Mastered
+              </span>
+            )}
           </div>
         </div>
 

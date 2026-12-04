@@ -1,5 +1,5 @@
-const CACHE_NAME = 'selah-offline-v8';
-const CORE_SHELL = ['./', './index.html', './manifest.webmanifest'];
+const CACHE_NAME = 'selah-offline-v9';
+const CORE_SHELL = ['./', './index.html', './manifest.webmanifest', './favicon.svg', './icons.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

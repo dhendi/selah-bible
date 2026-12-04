@@ -2,12 +2,14 @@ import React, { useMemo, useState } from 'react';
 import { CheckCircle2, HelpCircle, RotateCcw, Sparkles, XCircle } from 'lucide-react';
 import type { BibleStory } from '../../types/bible';
 import { getStoryQuiz } from '../../data/storyQuizzes';
+import { useStudyStore } from '../../store/useStudyStore';
 
 interface StoryQuizCardProps {
   story: BibleStory;
 }
 
 export const StoryQuizCard: React.FC<StoryQuizCardProps> = ({ story }) => {
+  const { recordQuizCompletion } = useStudyStore();
   const questions = useMemo(() => getStoryQuiz(story), [story]);
   const [answers, setAnswers] = useState<Record<string, number>>({});
 
@@ -20,7 +22,20 @@ export const StoryQuizCard: React.FC<StoryQuizCardProps> = ({ story }) => {
 
   const handleSelect = (questionId: string, optionIdx: number) => {
     if (answers[questionId] !== undefined) return;
-    setAnswers((prev) => ({ ...prev, [questionId]: optionIdx }));
+    const nextAnswers = { ...answers, [questionId]: optionIdx };
+    setAnswers(nextAnswers);
+    if (Object.keys(nextAnswers).length === questions.length) {
+      const finalScore = questions.reduce(
+        (sum, q) => (nextAnswers[q.id] === q.correctIndex ? sum + 1 : sum),
+        0,
+      );
+      recordQuizCompletion(
+        story.id,
+        questions.map((q) => q.id),
+        finalScore,
+        questions.length,
+      );
+    }
   };
 
   return (

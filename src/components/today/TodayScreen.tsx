@@ -24,6 +24,7 @@ import { getWordStudyForChapter } from '../../data/wordOfTheDay';
 import { resolveQuizId } from '../../data/quizResolver';
 import { preloadBookForChapter, useChapterData } from '../../data/bookLoader';
 import { READING_PLANS } from '../../data/readingPlans';
+import { SEED_BIBLE_STORIES } from '../../data/seedBibleStories';
 import { assetUrl } from '../../utils/assetUrl';
 import {
   BookplateCorners,
@@ -168,6 +169,11 @@ export const TodayScreen: React.FC = () => {
     READING_PLANS.find((p) => p.id === (progress.activePlanId || 'foundations-sda-14')) ??
     READING_PLANS[0];
   const completedSet = new Set(progress.completedPlanDays?.[activePlan.id] ?? []);
+  const masteredStoriesCount = new Set(
+    (progress.quizScores ?? [])
+      .filter((q) => q.quizId.startsWith('story-') && q.score === q.total)
+      .map((q) => q.quizId),
+  ).size;
   const nextDay =
     activePlan.days.find((d) => !completedSet.has(d.day)) ??
     activePlan.days[activePlan.days.length - 1];
@@ -308,7 +314,11 @@ export const TodayScreen: React.FC = () => {
           <div className="font-serif font-semibold text-sm text-[#24221E] group-hover:text-[#8B3A2B]">
             Stories
           </div>
-          <div className="text-[0.6875rem] font-serif italic text-[#666158]">22 illustrated</div>
+          <div className="text-[0.6875rem] font-serif italic text-[#666158]">
+            {masteredStoriesCount > 0
+              ? `${masteredStoriesCount}/${SEED_BIBLE_STORIES.length} mastered`
+              : `${SEED_BIBLE_STORIES.length} illustrated`}
+          </div>
         </button>
 
         <button
