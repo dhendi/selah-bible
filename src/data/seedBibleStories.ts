@@ -105,6 +105,14 @@ const STORY_SECTION_MAP: Record<
     primary: 'Courage & Faith',
     all: ['Courage & Faith', 'Perseverance & Trials'],
   },
+  'story-creation-eden': {
+    primary: 'Stories for Kids',
+    all: ['Stories for Kids', 'Love & Kindness'],
+  },
+  'story-burning-bush': {
+    primary: 'Courage & Faith',
+    all: ['Courage & Faith', 'Perseverance & Trials'],
+  },
 };
 
 export function getStoryPrimarySection(story: BibleStory): StorySection {
@@ -2859,5 +2867,217 @@ export const SEED_BIBLE_STORIES: BibleStory[] = [
     ],
     reflectionPrompt:
       'When have you looked back on a confusing season and realized God was quietly walking beside you the whole time?',
+  },
+  {
+    id: 'story-creation-eden',
+    slug: 'creation-and-eden',
+    title: 'Creation & The Garden of Eden',
+    subtitle: 'How God Spoke Beauty, Life, and Rest Into Being',
+    testament: 'OT',
+    category: 'Old Testament Classics',
+    primarySection: 'Stories for Kids',
+    sections: ['Stories for Kids', 'Love & Kindness'],
+    scriptureRange: 'Genesis 1:1–2:3',
+    readingTimeMinutes: 5,
+    coverImageUrl: '/images/stories/creation-eden-5.webp',
+    primaryChapterId: 'GEN-1',
+    summary:
+      'Before there were mountains or stars, God’s Spirit hovered over the waters and spoke a world of light, oceans, singing birds, gentle animals, and humanity into being—calling it all very good.',
+    beats: [
+      {
+        id: 'cre-1',
+        beatNumber: 1,
+        title: 'Let There Be Light',
+        narrative:
+          'In the beginning, the earth was formless and empty, and darkness covered the deep waters while the Spirit of God hovered gently above.\n\nThen God spoke: “Let there be light.” Instantly, golden radiance broke across the shadows, and God saw that the light was good.',
+        imageUrl: '/images/stories/creation-eden-1.webp',
+        imageAlt: 'Radiant golden-amber light bursting over deep indigo primordial waters and mist',
+        scriptureRefs: [
+          { label: 'Genesis 1:1–5', chapterId: 'GEN-1', verseNumber: 3 },
+        ],
+      },
+      {
+        id: 'cre-2',
+        beatNumber: 2,
+        title: 'Sky, Seas, and Dry Land',
+        narrative:
+          'Over the next two days, God stretched out the vast blue sky above and gathered the waters below into sparkling seas.\n\nFrom the rising dry land, emerald hills, olive trees, and wildflowers burst into bloom—ready to nourish every living thing.',
+        imageUrl: '/images/stories/creation-eden-2.webp',
+        imageAlt: 'Turquoise oceans parting from lush emerald rolling hills dotted with wildflowers and young olive trees',
+        scriptureRefs: [
+          { label: 'Genesis 1:6–13', chapterId: 'GEN-1', verseNumber: 11 },
+        ],
+      },
+      {
+        id: 'cre-3',
+        beatNumber: 3,
+        title: 'Sun, Moon, and Stars',
+        narrative:
+          'On the fourth day, God hung great lights in the expanse of heaven—the warm sun to govern the day and the silver moon and countless stars to watch over the night.\n\nEvery sunrise and season became a quiet rhythm of His faithfulness.',
+        imageUrl: '/images/stories/creation-eden-3.webp',
+        imageAlt: 'A twilight sky bridging golden sunset and deep sapphire night with sun, crescent moon, and stars',
+        scriptureRefs: [
+          { label: 'Genesis 1:14–19', chapterId: 'GEN-1', verseNumber: 16 },
+        ],
+      },
+      {
+        id: 'cre-4',
+        beatNumber: 4,
+        title: 'Birds of the Air & Fish of the Sea',
+        narrative:
+          'Next, God filled the clear coastal waters with leaping dolphins and schools of bright fish, and sent swallows, doves, and songbirds soaring across the open sky.\n\nHe blessed them and delighted in the joyful motion of every wing and wave.',
+        imageUrl: '/images/stories/creation-eden-4.webp',
+        imageAlt: 'Clear coastal waters filled with fish and dolphins beneath flocks of doves and songbirds',
+        scriptureRefs: [
+          { label: 'Genesis 1:20–23', chapterId: 'GEN-1', verseNumber: 21 },
+        ],
+      },
+      {
+        id: 'cre-5',
+        beatNumber: 5,
+        title: 'Animals & Humanity in the Garden',
+        narrative:
+          'On the sixth day, God filled the earth with gentle lions, deer, and lambs—and then formed humanity in His own image to love, steward, and walk with Him in a lush garden beside a crystal river.\n\nLooking over everything He had made, God saw that it was very good.',
+        imageUrl: '/images/stories/creation-eden-5.webp',
+        imageAlt: 'Adam and Eve walking beside a sunlit river in Eden with gentle lions, deer, and lambs under fig trees',
+        scriptureRefs: [
+          { label: 'Genesis 1:26–31', chapterId: 'GEN-1', verseNumber: 27 },
+        ],
+      },
+      {
+        id: 'cre-6',
+        beatNumber: 6,
+        title: 'The Seventh Day of Sabbath Rest',
+        narrative:
+          'When heaven and earth were finished in all their beauty, God rested on the seventh day—not because He was tired, but to delight in what He had made and invite us into unhurried peace.\n\nCreation’s story ends in stillness, blessing, and wonder.',
+        imageUrl: '/images/stories/creation-eden-6.webp',
+        imageAlt: 'A serene golden-hour valley in Eden with a calm sky-reflecting river and swaying olive branches',
+        scriptureRefs: [
+          { label: 'Genesis 2:1–3', chapterId: 'GEN-2', verseNumber: 2 },
+        ],
+      },
+    ],
+    lessonsLearned: [
+      {
+        title: 'You are made in God’s own image',
+        description:
+          'Humanity wasn’t an accident—God shaped us with dignity, creativity, and capacity for friendship with Him.',
+        anchorRef: { label: 'Genesis 1:27', chapterId: 'GEN-1', verseNumber: 27 },
+      },
+      {
+        title: 'Rest is woven into creation itself',
+        description:
+          'God built Sabbath stillness into the very first week so we remember we are loved children, not endless machines.',
+        anchorRef: { label: 'Genesis 2:2–3', chapterId: 'GEN-2', verseNumber: 2 },
+      },
+    ],
+    reflectionPrompt:
+      'What part of God’s creation—light, sky, water, or quiet rest—most reminds you of His care today?',
+  },
+  {
+    id: 'story-burning-bush',
+    slug: 'moses-burning-bush',
+    title: 'Moses & The Burning Bush',
+    subtitle: 'Holy Ground in an Ordinary Wilderness',
+    testament: 'OT',
+    category: 'Old Testament Classics',
+    primarySection: 'Courage & Faith',
+    sections: ['Courage & Faith', 'Perseverance & Trials'],
+    scriptureRange: 'Exodus 3:1–4:20',
+    readingTimeMinutes: 6,
+    coverImageUrl: '/images/stories/burning-bush-2.webp',
+    primaryChapterId: 'EXO-3',
+    summary:
+      'Forty years after fleeing Egypt, Moses is tending sheep in the quiet desert when an unconsumed burning bush draws him onto holy ground—and sends him back with God’s own name and promise.',
+    beats: [
+      {
+        id: 'bush-1',
+        beatNumber: 1,
+        title: 'Shepherd in the Wilderness of Midian',
+        narrative:
+          'Far from the palaces of Egypt, Moses spent forty quiet years herding sheep across the dusty terracotta hills near Mount Horeb.\n\nHe may have wondered if his story was already over—yet God was preparing him in the silence.',
+        imageUrl: '/images/stories/burning-bush-1.webp',
+        imageAlt: 'Moses in weathered linen robes leading a small flock across rocky hills near Mount Horeb',
+        scriptureRefs: [
+          { label: 'Exodus 3:1', chapterId: 'EXO-3', verseNumber: 1 },
+        ],
+      },
+      {
+        id: 'bush-2',
+        beatNumber: 2,
+        title: 'The Bush That Burns Yet Is Not Consumed',
+        narrative:
+          'Suddenly, a gnarled desert acacia bush blazed with golden-orange fire—yet its green leaves didn’t char or turn to ash.\n\n“I must go over and see this strange sight,” Moses whispered, turning aside from his path.',
+        imageUrl: '/images/stories/burning-bush-2.webp',
+        imageAlt: 'A desert acacia bush glowing with golden-orange flames while its green leaves remain unharmed',
+        scriptureRefs: [
+          { label: 'Exodus 3:2–3', chapterId: 'EXO-3', verseNumber: 2 },
+        ],
+      },
+      {
+        id: 'bush-3',
+        beatNumber: 3,
+        title: 'Holy Ground',
+        narrative:
+          'When God saw Moses turn aside to look, He called his name from inside the fire: “Moses! Moses! Do not come closer. Take off your sandals, for the place where you are standing is holy ground.”\n\nMoses slipped off his sandals and bowed low in reverence.',
+        imageUrl: '/images/stories/burning-bush-3.webp',
+        imageAlt: 'Barefoot Moses kneeling with bowed head before the glowing burning bush with sandals set aside',
+        scriptureRefs: [
+          { label: 'Exodus 3:4–6', chapterId: 'EXO-3', verseNumber: 5 },
+        ],
+      },
+      {
+        id: 'bush-4',
+        beatNumber: 4,
+        title: 'I AM WHO I AM',
+        narrative:
+          'God told Moses He had heard His people’s cries in Egypt and was sending him to bring them out. “Who am I?” Moses trembled.\n\nGod didn’t flatter Moses’s strength—He promised His own presence: “I will be with you. Tell them I AM has sent you.”',
+        imageUrl: '/images/stories/burning-bush-4.webp',
+        imageAlt: 'Warm amber shafts of light streaming from the burning bush onto Moses as he listens',
+        scriptureRefs: [
+          { label: 'Exodus 3:11–14', chapterId: 'EXO-3', verseNumber: 14 },
+        ],
+      },
+      {
+        id: 'bush-5',
+        beatNumber: 5,
+        title: 'The Shepherd’s Staff Sign',
+        narrative:
+          '“What is that in your hand?” God asked. “A staff,” Moses answered.\n\nWhen Moses trusted God and reached out to pick it up after it turned into a serpent and back again, he learned that an ordinary wooden stick becomes an instrument of deliverance in God’s hands.',
+        imageUrl: '/images/stories/burning-bush-5.webp',
+        imageAlt: 'Moses reaching calmly toward his wooden shepherd staff on the desert floor in golden firelight',
+        scriptureRefs: [
+          { label: 'Exodus 4:1–5', chapterId: 'EXO-4', verseNumber: 2 },
+        ],
+      },
+      {
+        id: 'bush-6',
+        beatNumber: 6,
+        title: 'Returning to Egypt With Aaron',
+        narrative:
+          'God also provided Moses’s brother Aaron to walk beside him and speak with him.\n\nStaff in hand, the hesitant shepherd turned back toward Egypt—not because he felt fearless, but because the faithful I AM walked with him.',
+        imageUrl: '/images/stories/burning-bush-6.webp',
+        imageAlt: 'Moses with his wooden staff and his brother Aaron walking along a sunlit ridge toward the Nile valley',
+        scriptureRefs: [
+          { label: 'Exodus 4:14–20', chapterId: 'EXO-4', verseNumber: 20 },
+        ],
+      },
+    ],
+    lessonsLearned: [
+      {
+        title: 'God’s answer to “Who am I?” is “I will be with you”',
+        description:
+          'Confidence for hard callings doesn’t come from feeling qualified—it comes from knowing who walks beside you.',
+        anchorRef: { label: 'Exodus 3:11–12', chapterId: 'EXO-3', verseNumber: 12 },
+      },
+      {
+        title: 'God uses what is already in your hand',
+        description:
+          'Moses only held an ordinary shepherd’s staff, yet surrendered to God it parted seas and led a nation.',
+        anchorRef: { label: 'Exodus 4:2–4', chapterId: 'EXO-4', verseNumber: 2 },
+      },
+    ],
+    reflectionPrompt:
+      'What ordinary skill, habit, or “shepherd’s staff” is already in your hand that God might want to use for good?',
   },
 ];

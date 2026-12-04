@@ -734,6 +734,12 @@ export function resolveStoryIllustrationAsset(
       'story-paul-silas': { src: '/images/stories/paul-silas-2.webp', alt: 'Paul and Silas Sing in Prison' },
       'story-wedding-cana': { src: '/images/stories/wedding-cana-4.webp', alt: 'The Wedding at Cana' },
       'story-jericho-walls': { src: '/images/stories/jericho-walls-3.webp', alt: 'Joshua and the Walls of Jericho' },
+      'story-solomon-wisdom': { src: '/images/stories/solomon-wisdom-4.webp', alt: 'Solomon Asks for Wisdom' },
+      'story-elijah-carmel': { src: '/images/stories/elijah-carmel-4.webp', alt: 'Elijah on Mount Carmel' },
+      'story-abraham-stars': { src: '/images/stories/abraham-stars-3.webp', alt: 'Abraham and the Starry Sky' },
+      'story-road-emmaus': { src: '/images/stories/emmaus-1.webp', alt: 'The Road to Emmaus' },
+      'story-creation-eden': { src: '/images/stories/creation-eden-5.webp', alt: 'Creation and the Garden of Eden' },
+      'story-burning-bush': { src: '/images/stories/burning-bush-2.webp', alt: 'Moses and the Burning Bush' },
     };
     if (coverMap[key]) return coverMap[key];
   }
