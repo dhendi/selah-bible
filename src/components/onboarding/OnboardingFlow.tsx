@@ -38,8 +38,8 @@ const WELCOME_PATHS: WelcomePathOption[] = [
   },
   {
     id: 'mass',
-    title: 'Preparing for Sunday Mass',
-    subtitle: 'Open today’s Lectionary readings or follow along in church.',
+    title: 'Preparing for church or Sabbath',
+    subtitle: 'Open weekly worship readings for Saturday or Sunday services.',
     chapterId: 'PSA-23',
     icon: <Church className="w-4 h-4 text-[#8B3A2B]" />,
   },
@@ -273,7 +273,7 @@ export const OnboardingFlow: React.FC = () => {
               >
                 <span>
                   {selectedPath === 'mass'
-                    ? 'Open Today & Mass Readings'
+                    ? 'Open Weekly Worship Readings'
                     : `Open ${chosenOption.title}`}
                 </span>
                 <ArrowRight className="w-4 h-4" />

@@ -28,7 +28,7 @@ export const SundayReadingsModal: React.FC<SundayReadingsModalProps> = ({ open, 
 
   const handleShareSundaySheet = async () => {
     const lines = [
-      `Selah Sunday & Mass Readings — ${activeSet.title} (${activeSet.seasonLabel})`,
+      `Selah Weekly Worship Readings — ${activeSet.title} (${activeSet.seasonLabel})`,
       ...activeSet.readings.map((r, i) => {
         const refrain = r.psalmRefrain ? `\n   Refrain: "${r.psalmRefrain}"` : '';
         return `${i + 1}. ${r.partLabel}: ${r.reference}${refrain}`;
@@ -40,7 +40,7 @@ export const SundayReadingsModal: React.FC<SundayReadingsModalProps> = ({ open, 
         ? `${window.location.origin}${window.location.pathname}?read=${gospel.chapterId}:${gospel.verseStart}`
         : undefined;
     const res = await shareWithNativeFallback({
-      title: `Selah Sunday Readings · ${activeSet.title}`,
+      title: `Selah Worship Readings · ${activeSet.title}`,
       text: lines.join('\n'),
       url: gospelLink,
     });
@@ -55,20 +55,20 @@ export const SundayReadingsModal: React.FC<SundayReadingsModalProps> = ({ open, 
       className="fixed inset-0 z-[70] bg-[#FBF8F1] text-[#24221E] overflow-y-auto"
       role="dialog"
       aria-modal="true"
-      aria-label="Sunday and Mass Readings"
+      aria-label="Weekly Worship Readings"
     >
       {/* Top Bar */}
       <div className="sticky top-0 z-20 bg-[#FBF8F1]/95 backdrop-blur-sm border-b border-[#E2DACB]">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 h-13 flex items-center justify-between gap-3">
           <div className="text-xs font-serif font-semibold text-[#8B3A2B] uppercase tracking-[0.16em]">
-            Sunday &amp; Mass Readings
+            Weekly Worship &amp; Sabbath Readings
           </div>
 
           <div className="flex items-center gap-2">
             <button
               onClick={handleShareSundaySheet}
               className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[3px] border border-[#D8CCB6] bg-[#F4EFE4] text-[0.6875rem] font-semibold text-[#24221E] cursor-pointer"
-              title="Share Sunday readings with your church or study group"
+              title="Share worship readings with your church or study group"
             >
               {shareCopied ? (
                 <>
@@ -192,7 +192,7 @@ export const SundayReadingsModal: React.FC<SundayReadingsModalProps> = ({ open, 
 
         <p className="text-center text-xs font-serif italic text-[#666158]">
           Tip: Tap <strong>Sanctuary Mode</strong> in the top bar for a low-glare screen during
-          quiet services or Mass.
+          quiet Sabbath or Sunday services.
         </p>
       </div>
     </div>

@@ -379,10 +379,10 @@ export const TodayScreen: React.FC = () => {
         >
           <div className="min-w-0">
             <span className="ink-stamp inline-block px-1.5 py-0.5 text-[0.5625rem] uppercase font-semibold text-[#8B3A2B] mb-1">
-              Church &amp; Mass
+              Church &amp; Sabbath
             </span>
             <div className="font-serif font-semibold text-sm text-[#24221E] group-hover:text-[#8B3A2B]">
-              Sunday &amp; Mass Readings
+              Weekly Worship Readings
             </div>
             <div className="text-[0.6875rem] text-[#666158]">
               1st Reading, Psalm, Epistle &amp; Gospel
