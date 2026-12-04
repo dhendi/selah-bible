@@ -5,6 +5,7 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
+  Compass,
   ExternalLink,
   HeartHandshake,
   Moon,
@@ -18,6 +19,7 @@ import { useStudyStore } from '../../store/useStudyStore';
 import { FREE_DAILY_QUOTAS } from '../../services/billingAdapter';
 import { MiniQuizModal } from '../quiz/MiniQuizModal';
 import { SundayReadingsModal } from '../church/SundayReadingsModal';
+import { ChapterDeepDiveModal } from '../reader/ChapterDeepDiveModal';
 import { getWordStudyForChapter } from '../../data/wordOfTheDay';
 import { resolveQuizId } from '../../data/quizResolver';
 import { preloadBookForChapter, useChapterData } from '../../data/bookLoader';
@@ -176,6 +178,7 @@ export const TodayScreen: React.FC = () => {
   const bookMeta = PICKER_BOOK_MAP[bookId];
   const groupMeta = BIBLE_BOOK_GROUPS.find((g) => g.id === bookMeta.groupId);
   const { chapterData } = useChapterData(activeChapter);
+  const [showDeepDiveModal, setShowDeepDiveModal] = useState(false);
 
   useEffect(() => {
     preloadBookForChapter(activeChapter);
@@ -474,7 +477,7 @@ export const TodayScreen: React.FC = () => {
       )}
 
       {/* 2. Word Study & Daily Recall — Printed Study Notes Style */}
-      <section className="grid sm:grid-cols-2 gap-5 pb-7 mb-7 border-b border-[#E2DACB]">
+      <section className="grid sm:grid-cols-3 gap-4 pb-7 mb-7 border-b border-[#E2DACB]">
         {/* Lexicon Entry */}
         <button
           onClick={() => openEntitySheet(wordStudy.entityId)}
@@ -519,6 +522,30 @@ export const TodayScreen: React.FC = () => {
           </div>
           <div className="mt-3 text-[0.6875rem] font-medium text-[#8B3A2B] inline-flex items-center gap-1">
             <span>Begin short review</span>
+            <ArrowRight className="w-3 h-3 transform group-hover:translate-x-0.5 transition-transform" />
+          </div>
+        </button>
+
+        {/* Chapter Deep Dive & Original Words */}
+        <button
+          onClick={() => setShowDeepDiveModal(true)}
+          disabled={!chapterData}
+          className="text-left p-4 bg-[#F4EFE4]/60 hover:bg-[#F4EFE4] border border-[#E2DACB] transition-colors group cursor-pointer flex flex-col justify-between disabled:opacity-60"
+        >
+          <div>
+            <div className="flex items-center justify-between text-[0.625rem] uppercase tracking-[0.16em] text-[#8C867B]">
+              <span>Deep Dive</span>
+              <Compass className="w-3.5 h-3.5 text-[#8B3A2B]" />
+            </div>
+            <div className="font-serif font-semibold text-base text-[#24221E] mt-1 group-hover:text-[#8B3A2B] transition-colors">
+              {bookMeta.title} {chapterNum} Study Guide
+            </div>
+            <p className="text-xs text-[#666158] mt-1">
+              Outline, themes, cross-references &amp; Hebrew/Greek roots.
+            </p>
+          </div>
+          <div className="mt-3 text-[0.6875rem] font-medium text-[#8B3A2B] inline-flex items-center gap-1">
+            <span>Open study guide</span>
             <ArrowRight className="w-3 h-3 transform group-hover:translate-x-0.5 transition-transform" />
           </div>
         </button>
@@ -907,6 +934,14 @@ export const TodayScreen: React.FC = () => {
         open={showSundayReadings}
         onClose={() => setShowSundayReadings(false)}
       />
+      {chapterData && (
+        <ChapterDeepDiveModal
+          open={showDeepDiveModal}
+          onClose={() => setShowDeepDiveModal(false)}
+          chapter={chapterData}
+          illustrationId={chapterData.illustrationId || 'ill-creation'}
+        />
+      )}
     </div>
   );
 };

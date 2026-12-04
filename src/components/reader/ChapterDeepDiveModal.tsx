@@ -6,6 +6,7 @@ import {
   Compass,
   Languages,
   Layers,
+  Link2,
   MessageCircle,
   PenLine,
   Sparkles,
@@ -14,6 +15,7 @@ import {
 import type { ChapterData } from '../../types/bible';
 import { useStudyStore } from '../../store/useStudyStore';
 import { getChapterDeepDive, getChapterWordStudies } from '../../data/chapterDeepDives';
+import { getDeepContextForVerse } from '../../data/crossReferences';
 import { resolvePassageFromReference } from '../../data/bookGroups';
 import { HandUnderline } from '../ui/HandcraftedOrnaments';
 
@@ -46,6 +48,21 @@ export const ChapterDeepDiveModal: React.FC<ChapterDeepDiveModalProps> = ({
 
   const deepDive = useMemo(() => getChapterDeepDive(chapter), [chapter]);
   const wordStudies = useMemo(() => getChapterWordStudies(chapter), [chapter]);
+  const chapterCrossRefs = useMemo(() => {
+    const seen = new Set<string>();
+    const refs: Array<{ verseId: string; verseRef: string; connectionNote: string }> = [];
+    const prefix = `${chapter.bookId}-${chapter.chapterNumber}`;
+    for (const v of chapter.verses.slice(0, 10)) {
+      const ctx = getDeepContextForVerse(`${prefix}:${v.verseNumber}`);
+      for (const r of ctx.crossReferences) {
+        if (seen.has(r.verseId)) continue;
+        seen.add(r.verseId);
+        refs.push(r);
+        if (refs.length >= 4) return refs;
+      }
+    }
+    return refs;
+  }, [chapter]);
 
   if (!open) return null;
 
@@ -226,6 +243,32 @@ export const ChapterDeepDiveModal: React.FC<ChapterDeepDiveModalProps> = ({
                 ))}
               </ul>
             </section>
+
+            {/* 5. Connected Passages (Cross-References) */}
+            {chapterCrossRefs.length > 0 && (
+              <section className="artisan-card p-4 sm:p-5 space-y-3">
+                <div className="inline-flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[#285842]">
+                  <Link2 className="w-3.5 h-3.5" />
+                  <span>5. Connected Passages</span>
+                </div>
+                <div className="space-y-2">
+                  {chapterCrossRefs.map((ref) => (
+                    <button
+                      key={ref.verseId}
+                      onClick={() => handleJumpRef(ref.verseRef)}
+                      className="w-full text-left p-3 rounded-lg bg-[#F4EFE4] hover:bg-[#EAE3D5] border border-[#E2DACB] transition-colors cursor-pointer space-y-1"
+                    >
+                      <div className="text-xs font-bold text-[#285842]">
+                        {ref.verseRef} →
+                      </div>
+                      <p className="text-xs text-[#3B3935] leading-relaxed">
+                        {ref.connectionNote}
+                      </p>
+                    </button>
+                  ))}
+                </div>
+              </section>
+            )}
           </div>
         ) : (
           <div className="space-y-4">
