@@ -58,6 +58,10 @@ export const StoriesView: React.FC = () => {
   );
   const [isReadingAloud, setIsReadingAloud] = useState(false);
   const [activeAudioBeatIndex, setActiveAudioBeatIndex] = useState<number | null>(null);
+  const [activeAudioCharRange, setActiveAudioCharRange] = useState<{
+    start: number;
+    end: number;
+  } | null>(null);
   const [showDeepDiveModal, setShowDeepDiveModal] = useState(false);
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
   const topRef = useRef<HTMLDivElement>(null);
@@ -87,6 +91,7 @@ export const StoriesView: React.FC = () => {
       }
       setIsReadingAloud(false);
       setActiveAudioBeatIndex(null);
+      setActiveAudioCharRange(null);
     };
   }, [activeStoryId]);
 
@@ -131,6 +136,7 @@ export const StoriesView: React.FC = () => {
     }
     setIsReadingAloud(false);
     setActiveAudioBeatIndex(null);
+    setActiveAudioCharRange(null);
     setActiveStoryId(null);
     setExploreView('stories', null);
   };
@@ -142,6 +148,7 @@ export const StoriesView: React.FC = () => {
       window.speechSynthesis.cancel();
       setIsReadingAloud(false);
       setActiveAudioBeatIndex(null);
+      setActiveAudioCharRange(null);
       return;
     }
     if (!consumeAudioSession()) return;
@@ -149,20 +156,23 @@ export const StoriesView: React.FC = () => {
     audioCancelledRef.current = false;
     window.speechSynthesis.cancel();
 
-    const segments: Array<{ text: string; beatIdx: number | null }> = [
+    const segments: Array<{ text: string; beatIdx: number | null; titleOffset: number }> = [
       {
         text: `${activeStory.title}. ${activeStory.subtitle}. ${activeStory.summary}`,
         beatIdx: null,
+        titleOffset: 0,
       },
       ...activeStory.beats.map((b, idx) => ({
         text: `${b.title}. ${b.narrative.replace(/\n+/g, ' ')}`,
         beatIdx: idx,
+        titleOffset: `${b.title}. `.length,
       })),
       {
         text: `Lessons Learned. ${activeStory.lessonsLearned
           .map((l, idx) => `${idx + 1}. ${l.title}. ${l.description}`)
           .join(' ')}`,
         beatIdx: null,
+        titleOffset: 0,
       },
     ];
 
@@ -172,10 +182,12 @@ export const StoriesView: React.FC = () => {
       if (audioCancelledRef.current || segIdx >= segments.length) {
         setIsReadingAloud(false);
         setActiveAudioBeatIndex(null);
+        setActiveAudioCharRange(null);
         return;
       }
       const seg = segments[segIdx];
       setActiveAudioBeatIndex(seg.beatIdx);
+      setActiveAudioCharRange(null);
       if (seg.beatIdx !== null) {
         beatRefs.current[seg.beatIdx]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
@@ -183,10 +195,22 @@ export const StoriesView: React.FC = () => {
         rate: preferences.audioSpeechRate || 1.0,
         preferredVoiceURI: preferences.preferredVoiceURI,
       });
+      utterance.onboundary = (event) => {
+        if (audioCancelledRef.current || seg.beatIdx === null) return;
+        if (typeof event.charIndex === 'number' && event.charIndex >= seg.titleOffset) {
+          const relStart = event.charIndex - seg.titleOffset;
+          const len =
+            typeof event.charLength === 'number' && event.charLength > 0
+              ? event.charLength
+              : Math.max(1, seg.text.slice(event.charIndex).search(/\s|$/) || 1);
+          setActiveAudioCharRange({ start: relStart, end: relStart + len });
+        }
+      };
       utterance.onend = () => speakSegment(segIdx + 1);
       utterance.onerror = () => {
         setIsReadingAloud(false);
         setActiveAudioBeatIndex(null);
+        setActiveAudioCharRange(null);
       };
       window.speechSynthesis.speak(utterance);
     };
@@ -332,18 +356,47 @@ export const StoriesView: React.FC = () => {
                 </div>
 
                 <div className="space-y-3">
-                  {beat.narrative.split('\n\n').map((paragraph, pIdx) => (
-                    <p
-                      key={`${beat.id}-p-${pIdx}`}
-                      className={`text-[#383632] ${fontClass}`}
-                      style={{
-                        fontSize: `${preferences.fontSize}px`,
-                        lineHeight: preferences.lineHeight,
-                      }}
-                    >
-                      {paragraph}
-                    </p>
-                  ))}
+                  {(() => {
+                    const paragraphs = beat.narrative.split('\n\n');
+                    let runningOffset = 0;
+                    return paragraphs.map((paragraph, pIdx) => {
+                      const paraStart = runningOffset;
+                      const paraEnd = paraStart + paragraph.length;
+                      runningOffset = paraEnd + 1; // +1 for collapsed space when spoken
+                      const hasWordHit =
+                        isActiveBeat &&
+                        activeAudioCharRange &&
+                        activeAudioCharRange.start >= paraStart &&
+                        activeAudioCharRange.start < paraEnd;
+                      const localStart = hasWordHit ? activeAudioCharRange!.start - paraStart : 0;
+                      const localEnd = hasWordHit
+                        ? Math.min(paragraph.length, activeAudioCharRange!.end - paraStart)
+                        : 0;
+
+                      return (
+                        <p
+                          key={`${beat.id}-p-${pIdx}`}
+                          className={`text-[#383632] ${fontClass}`}
+                          style={{
+                            fontSize: `${preferences.fontSize}px`,
+                            lineHeight: preferences.lineHeight,
+                          }}
+                        >
+                          {hasWordHit ? (
+                            <>
+                              {paragraph.slice(0, localStart)}
+                              <mark className="bg-[#8B3A2B] text-white px-0.5 rounded-[2px]">
+                                {paragraph.slice(localStart, localEnd)}
+                              </mark>
+                              {paragraph.slice(localEnd)}
+                            </>
+                          ) : (
+                            paragraph
+                          )}
+                        </p>
+                      );
+                    });
+                  })()}
                 </div>
 
                 {/* Inline Scripture Location Links */}

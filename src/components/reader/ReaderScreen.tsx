@@ -124,6 +124,12 @@ export const ReaderScreen: React.FC = () => {
   const [selectedVerseNum, setSelectedVerseNum] = useState<number | null>(null);
   const [activeNoteVerse, setActiveNoteVerse] = useState<string | null>(null);
   const [isReadingAloud, setIsReadingAloud] = useState(false);
+  const [activeAudioVerseNum, setActiveAudioVerseNum] = useState<number | null>(null);
+  const [activeAudioRange, setActiveAudioRange] = useState<{ start: number; end: number } | null>(
+    null,
+  );
+  const audioCancelledRef = useRef(false);
+  const audioVerseRefs = useRef<Record<number, HTMLElement | null>>({});
   const [showChapterRecap, setShowChapterRecap] = useState(false);
   const [showGroupStudyModal, setShowGroupStudyModal] = useState(false);
   const [deepDiveTab, setDeepDiveTab] = useState<'guide' | 'words' | null>(null);
@@ -171,9 +177,12 @@ export const ReaderScreen: React.FC = () => {
     setLastSeenChapterId(currentChapterId);
     setSelectedVerseNum(null);
     setIsReadingAloud(false);
+    setActiveAudioVerseNum(null);
+    setActiveAudioRange(null);
   }
 
   useEffect(() => {
+    audioCancelledRef.current = true;
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }
@@ -181,6 +190,7 @@ export const ReaderScreen: React.FC = () => {
 
   useEffect(() => {
     return () => {
+      audioCancelledRef.current = true;
       if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
         window.speechSynthesis.cancel();
       }
@@ -190,31 +200,65 @@ export const ReaderScreen: React.FC = () => {
   const toggleReadChapterAloud = () => {
     if (typeof window === 'undefined' || !('speechSynthesis' in window) || !chapterData) return;
     if (isReadingAloud) {
+      audioCancelledRef.current = true;
       window.speechSynthesis.cancel();
       setIsReadingAloud(false);
+      setActiveAudioVerseNum(null);
+      setActiveAudioRange(null);
       return;
     }
     if (!consumeAudioSession()) return;
+    audioCancelledRef.current = false;
     window.speechSynthesis.cancel();
     const rate = preferences.audioSpeechRate || 1.0;
     const verses = chapterData.verses || [];
     if (verses.length === 0) return;
 
     setIsReadingAloud(true);
-    verses.forEach((v, idx) => {
+
+    const speakVerse = (idx: number) => {
+      if (audioCancelledRef.current || idx >= verses.length) {
+        setIsReadingAloud(false);
+        setActiveAudioVerseNum(null);
+        setActiveAudioRange(null);
+        return;
+      }
+      const v = verses[idx];
       const extText = externalVerses?.[v.verseNumber - 1];
       const spokenText =
         translationMode !== 'WEB' && translationMode !== 'COMPARE' && extText ? extText : v.text;
+
+      setActiveAudioVerseNum(v.verseNumber);
+      setActiveAudioRange(null);
+      audioVerseRefs.current[v.verseNumber]?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center',
+      });
+
       const utt = createNaturalUtterance(spokenText, {
         rate,
         preferredVoiceURI: preferences.preferredVoiceURI,
       });
-      utt.onend = () => {
-        if (idx === verses.length - 1) setIsReadingAloud(false);
+      utt.onboundary = (event) => {
+        if (audioCancelledRef.current) return;
+        if (typeof event.charIndex === 'number') {
+          const len =
+            typeof event.charLength === 'number' && event.charLength > 0
+              ? event.charLength
+              : Math.max(1, spokenText.slice(event.charIndex).search(/\s|$/) || 1);
+          setActiveAudioRange({ start: event.charIndex, end: event.charIndex + len });
+        }
       };
-      utt.onerror = () => setIsReadingAloud(false);
+      utt.onend = () => speakVerse(idx + 1);
+      utt.onerror = () => {
+        setIsReadingAloud(false);
+        setActiveAudioVerseNum(null);
+        setActiveAudioRange(null);
+      };
       window.speechSynthesis.speak(utt);
-    });
+    };
+
+    speakVerse(0);
   };
 
   useEffect(() => {
@@ -283,6 +327,26 @@ export const ReaderScreen: React.FC = () => {
 
   const paragraphs = groupVersesIntoParagraphs(chapterData.verses, chapterData.bookId);
   const isPoetry = POETRY_BOOKS.has(chapterData.bookId);
+
+  const renderSpokenVerseText = (
+    text: string,
+    range: { start: number; end: number } | null,
+  ) => {
+    if (!range) {
+      return <span>{text}</span>;
+    }
+    const safeStart = Math.max(0, Math.min(range.start, text.length));
+    const safeEnd = Math.max(safeStart, Math.min(range.end, text.length));
+    return (
+      <span>
+        {text.slice(0, safeStart)}
+        <mark className="bg-[#8B3A2B] text-[#FBF8F1] px-0.5 rounded-[2px] font-medium">
+          {text.slice(safeStart, safeEnd)}
+        </mark>
+        {text.slice(safeEnd)}
+      </span>
+    );
+  };
 
   const renderInteractiveVerse = (
     text: string,
@@ -661,6 +725,7 @@ export const ReaderScreen: React.FC = () => {
                 const verseRef = `${chapterData.bookName} ${verse.chapterNumber}:${verse.verseNumber}`;
                 const bookmarked = isBookmarked(verseRef);
                 const permanentHighlight = getVerseHighlight(verseRef);
+                const isAudioActive = isReadingAloud && activeAudioVerseNum === verse.verseNumber;
                 const isHighlighted = highlightedVerseNumber === verse.verseNumber;
                 const isSelected = selectedVerseNum === verse.verseNumber;
                 const compareText = externalVerses?.[verse.verseNumber - 1];
@@ -669,11 +734,14 @@ export const ReaderScreen: React.FC = () => {
                   <div
                     key={`${verse.chapterNumber}-${verse.verseNumber}`}
                     ref={(el) => {
+                      audioVerseRefs.current[verse.verseNumber] = el;
                       if (isHighlighted) highlightedRef.current = el;
                     }}
                     onClick={() => setSelectedVerseNum(isSelected ? null : verse.verseNumber)}
                     className={`rounded-xl border p-3.5 sm:p-4 cursor-pointer transition-colors ${
-                      isSelected
+                      isAudioActive
+                        ? 'bg-[#F7E5A3]/45 border-[#8B3A2B] ring-2 ring-[#8B3A2B]/30'
+                        : isSelected
                         ? 'bg-[#EDE3CE] border-[#CBB99B]'
                         : permanentHighlight
                           ? (preferences.sanctuaryMode
@@ -699,7 +767,9 @@ export const ReaderScreen: React.FC = () => {
                       </span>
                     </div>
                     <p className="text-[#24221E]">
-                      {renderInteractiveVerse(verse.text, verse.linkedEntities)}
+                      {isAudioActive
+                        ? renderSpokenVerseText(verse.text, activeAudioRange)
+                        : renderInteractiveVerse(verse.text, verse.linkedEntities)}
                     </p>
                     <div className="mt-2.5 pt-2.5 border-t border-[#E5DFD5]">
                       <div className="font-sans text-[0.625rem] font-semibold uppercase tracking-wider text-[#7A9A82] mb-1">
@@ -739,6 +809,7 @@ export const ReaderScreen: React.FC = () => {
                     const verseRef = `${chapterData.bookName} ${verse.chapterNumber}:${verse.verseNumber}`;
                     const bookmarked = isBookmarked(verseRef);
                     const permanentHighlight = getVerseHighlight(verseRef);
+                    const isAudioActive = isReadingAloud && activeAudioVerseNum === verse.verseNumber;
                     const isHighlighted = highlightedVerseNumber === verse.verseNumber;
                     const isSelected = selectedVerseNum === verse.verseNumber;
                     const isFirstVerseInChapter = pIdx === 0 && vIdx === 0;
@@ -751,13 +822,18 @@ export const ReaderScreen: React.FC = () => {
                       <span
                         key={`${verse.chapterNumber}-${verse.verseNumber}`}
                         ref={(el) => {
+                          audioVerseRefs.current[verse.verseNumber] = el;
                           if (isHighlighted) highlightedRef.current = el;
                         }}
                         onClick={() =>
                           setSelectedVerseNum(isSelected ? null : verse.verseNumber)
                         }
                         className={`cursor-pointer transition-colors rounded-[2px] ${
-                          isSelected
+                          isAudioActive
+                            ? (preferences.sanctuaryMode
+                                ? 'bg-[#8A6722]/65 ring-1 ring-[#E4C28D]/60'
+                                : 'bg-[#F7E5A3]/85 ring-1 ring-[#8B3A2B]/35')
+                            : isSelected
                             ? 'bg-[#EDE3CE]'
                             : permanentHighlight
                               ? (preferences.sanctuaryMode
@@ -779,11 +855,13 @@ export const ReaderScreen: React.FC = () => {
                             title="Bookmarked verse"
                           />
                         )}
-                        {renderInteractiveVerse(
-                          displayText,
-                          verse.linkedEntities,
-                          isExternal
-                        )}{' '}
+                        {isAudioActive
+                          ? renderSpokenVerseText(displayText, activeAudioRange)
+                          : renderInteractiveVerse(
+                              displayText,
+                              verse.linkedEntities,
+                              isExternal
+                            )}{' '}
                       </span>
                     );
                   })}
