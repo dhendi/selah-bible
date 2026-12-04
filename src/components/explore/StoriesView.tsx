@@ -3,6 +3,8 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
+  ChevronDown,
+  ChevronUp,
   Clock,
   HeartHandshake,
   Images,
@@ -38,7 +40,12 @@ export const StoriesView: React.FC = () => {
     selectedExploreItem?.startsWith('story-') ? selectedExploreItem : null,
   );
   const [isReadingAloud, setIsReadingAloud] = useState(false);
+  const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
   const topRef = useRef<HTMLDivElement>(null);
+
+  const toggleGroupCollapsed = (groupId: string) => {
+    setCollapsedGroups((prev) => ({ ...prev, [groupId]: !prev[groupId] }));
+  };
 
   useEffect(() => {
     if (selectedExploreItem && selectedExploreItem.startsWith('story-')) {
@@ -407,70 +414,83 @@ export const StoriesView: React.FC = () => {
   }
 
   // Catalog View (All Illustrated Stories & Parables)
-  const renderStoryCard = (story: (typeof SEED_BIBLE_STORIES)[number]) => {
+  const renderStoryCard = (
+    story: (typeof SEED_BIBLE_STORIES)[number],
+    compact = false,
+  ) => {
     const storySections = getStorySections(story);
     return (
       <button
         key={story.id}
         onClick={() => handleOpenStory(story.id)}
-        className="w-full text-left bg-white rounded-2xl border border-[#E5DFD5] overflow-hidden shadow-xs hover:shadow-md hover:border-[#C8B9A6] transition-all group cursor-pointer"
+        className="w-full h-full flex flex-col text-left bg-white rounded-2xl border border-[#E5DFD5] overflow-hidden shadow-xs hover:shadow-md hover:border-[#C8B9A6] transition-all group cursor-pointer"
       >
-        <div className="relative bg-[#F5EFE4]">
+        <div className="relative bg-[#F5EFE4] shrink-0">
           <img
             src={assetUrl(story.coverImageUrl)}
             alt={story.title}
-            className="w-full aspect-[6/5] sm:aspect-[4/3] object-cover block group-hover:scale-[1.015] transition-transform duration-300"
+            className={`w-full ${compact ? 'aspect-[16/10]' : 'aspect-[6/5] sm:aspect-[4/3]'} object-cover block group-hover:scale-[1.015] transition-transform duration-300`}
             loading="lazy"
           />
-          <div className="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
-            <span className="px-2.5 py-1 rounded-full bg-[#FAF7F2]/95 backdrop-blur-xs text-[0.6875rem] font-bold text-[#2C2C2A] border border-[#E5DFD5]">
-              {getStoryPrimarySection(story)}
-            </span>
-            <span className="px-2.5 py-1 rounded-full bg-[#24221E]/85 text-[#FAF7F2] text-[0.6875rem] font-semibold inline-flex items-center gap-1">
+          <div className="absolute top-2.5 left-2.5 flex flex-wrap items-center gap-1.5">
+            {!compact && (
+              <span className="px-2.5 py-1 rounded-full bg-[#FAF7F2]/95 backdrop-blur-xs text-[0.6875rem] font-bold text-[#2C2C2A] border border-[#E5DFD5]">
+                {getStoryPrimarySection(story)}
+              </span>
+            )}
+            <span className="px-2 py-0.5 rounded-full bg-[#24221E]/85 text-[#FAF7F2] text-[0.625rem] font-semibold inline-flex items-center gap-1">
               <Images className="w-3 h-3" />
               {story.beats.length} Scenes
             </span>
           </div>
         </div>
 
-        <div className="p-4 space-y-2">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[0.6875rem] font-semibold text-[#76746E]">
-            <span className="text-[#8B3A2B] font-bold uppercase tracking-wider">
-              {story.scriptureRange}
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <Clock className="w-3 h-3" />
-              {story.readingTimeMinutes} min read
-            </span>
-          </div>
+        <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between space-y-2">
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[0.6875rem] font-semibold text-[#76746E]">
+              <span className="text-[#8B3A2B] font-bold uppercase tracking-wider">
+                {story.scriptureRange}
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <Clock className="w-3 h-3" />
+                {story.readingTimeMinutes} min
+              </span>
+            </div>
 
-          <div>
-            <h3 className="text-xl font-serif font-bold text-[#2C2C2A] group-hover:text-[#8B3A2B] transition-colors">
-              {story.title}
-            </h3>
-            <p className="text-xs font-serif italic text-[#7A6B5D] mt-0.5">
-              {story.subtitle}
+            <div>
+              <h3
+                className={`${compact ? 'text-base sm:text-lg' : 'text-xl'} font-serif font-bold text-[#2C2C2A] group-hover:text-[#8B3A2B] transition-colors leading-snug`}
+              >
+                {story.title}
+              </h3>
+              <p className="text-xs font-serif italic text-[#7A6B5D] mt-0.5 line-clamp-1">
+                {story.subtitle}
+              </p>
+            </div>
+
+            <p className="text-xs sm:text-sm text-[#484642] leading-relaxed line-clamp-2">
+              {story.summary}
             </p>
           </div>
 
-          <p className="text-sm text-[#484642] leading-relaxed line-clamp-2">
-            {story.summary}
-          </p>
+          <div className="space-y-2 pt-1">
+            {!compact && (
+              <div className="flex flex-wrap gap-1.5">
+                {storySections.map((sec) => (
+                  <span
+                    key={sec}
+                    className="px-2 py-0.5 rounded-full bg-[#F3EFE6] text-[0.625rem] font-semibold text-[#5C5852]"
+                  >
+                    {sec}
+                  </span>
+                ))}
+              </div>
+            )}
 
-          <div className="flex flex-wrap gap-1.5 pt-0.5">
-            {storySections.map((sec) => (
-              <span
-                key={sec}
-                className="px-2 py-0.5 rounded-full bg-[#F3EFE6] text-[0.625rem] font-semibold text-[#5C5852]"
-              >
-                {sec}
-              </span>
-            ))}
-          </div>
-
-          <div className="pt-1 flex items-center justify-between text-xs font-semibold text-[#285842]">
-            <span>Read Story & Lessons Learned</span>
-            <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
+            <div className="flex items-center justify-between text-xs font-semibold text-[#285842]">
+              <span>Read Story</span>
+              <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
+            </div>
           </div>
         </div>
       </button>
@@ -546,32 +566,62 @@ export const StoriesView: React.FC = () => {
 
       {/* Grouped Section Shelves (when viewing All) OR Filtered Story Cards */}
       {categoryFilter === 'all' ? (
-        <div className="space-y-8 pt-1">
-          {groupedSections.map((group) => (
-            <section key={group.id} className="space-y-3">
-              <div className="flex items-end justify-between gap-2 border-b border-[#E5DFD5] pb-2">
-                <div>
-                  <h3 className="text-base font-serif font-bold text-[#2C2C2A]">
-                    {group.id}
-                  </h3>
-                  <p className="text-xs text-[#76746E]">{group.tagline}</p>
+        <div className="space-y-6 pt-1">
+          {groupedSections.map((group) => {
+            const isCollapsed = Boolean(collapsedGroups[group.id]);
+            const totalInTheme = SEED_BIBLE_STORIES.filter((s) =>
+              getStorySections(s).includes(group.id)
+            ).length;
+            return (
+              <section
+                key={group.id}
+                className="rounded-2xl border border-[#E5DFD5] bg-[#FAF7F2]/60 p-3.5 sm:p-4 space-y-3"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <button
+                    onClick={() => toggleGroupCollapsed(group.id)}
+                    className="flex-1 text-left flex items-start gap-2 cursor-pointer group"
+                    aria-expanded={!isCollapsed}
+                  >
+                    <span className="mt-1 text-[#8B3A2B] shrink-0">
+                      {isCollapsed ? (
+                        <ChevronDown className="w-4 h-4" />
+                      ) : (
+                        <ChevronUp className="w-4 h-4" />
+                      )}
+                    </span>
+                    <div>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <h3 className="text-base font-serif font-bold text-[#2C2C2A] group-hover:text-[#8B3A2B] transition-colors">
+                          {group.id}
+                        </h3>
+                        <span className="px-2 py-0.5 rounded-full bg-[#F3EFE6] border border-[#E5DFD5] text-[0.625rem] font-semibold text-[#5C5852]">
+                          {group.stories.length} {group.stories.length === 1 ? 'story' : 'stories'}
+                        </span>
+                      </div>
+                      <p className="text-xs text-[#76746E] mt-0.5">{group.tagline}</p>
+                    </div>
+                  </button>
+                  <button
+                    onClick={() => setCategoryFilter(group.id)}
+                    className="shrink-0 text-xs font-semibold text-[#8B3A2B] hover:underline cursor-pointer pt-0.5"
+                  >
+                    See all ({totalInTheme}) →
+                  </button>
                 </div>
-                <button
-                  onClick={() => setCategoryFilter(group.id)}
-                  className="shrink-0 text-xs font-semibold text-[#8B3A2B] hover:underline cursor-pointer"
-                >
-                  See all ({SEED_BIBLE_STORIES.filter((s) => getStorySections(s).includes(group.id)).length}) →
-                </button>
-              </div>
-              <div className="space-y-4">
-                {group.stories.map((story) => renderStoryCard(story))}
-              </div>
-            </section>
-          ))}
+
+                {!isCollapsed && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+                    {group.stories.map((story) => renderStoryCard(story, true))}
+                  </div>
+                )}
+              </section>
+            );
+          })}
         </div>
       ) : (
-        <div className="space-y-4">
-          {filteredStories.map((story) => renderStoryCard(story))}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {filteredStories.map((story) => renderStoryCard(story, false))}
         </div>
       )}
     </div>
