@@ -25,6 +25,7 @@ import { parseBookIdFromChapter } from '../../data/bookGroups';
 import { useChapterData } from '../../data/bookLoader';
 import { useStudyStore } from '../../store/useStudyStore';
 import { assetUrl } from '../../utils/assetUrl';
+import { STORY_AUDIO_MANIFEST } from '../../data/storyAudioManifest';
 import { createNaturalUtterance } from '../../utils/speechVoice';
 import { ChapterDeepDiveModal } from '../reader/ChapterDeepDiveModal';
 import { StoryQuizCard } from './StoryQuizCard';
@@ -66,7 +67,28 @@ export const StoriesView: React.FC = () => {
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
   const topRef = useRef<HTMLDivElement>(null);
   const audioCancelledRef = useRef(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const lastAudioBeatRef = useRef<number | null>(null);
   const beatRefs = useRef<Record<number, HTMLElement | null>>({});
+
+  const stopStoryAudio = () => {
+    audioCancelledRef.current = true;
+    if (audioRef.current) {
+      audioRef.current.onended = null;
+      audioRef.current.onerror = null;
+      audioRef.current.ontimeupdate = null;
+      audioRef.current.pause();
+      audioRef.current.src = '';
+      audioRef.current = null;
+    }
+    lastAudioBeatRef.current = null;
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    setIsReadingAloud(false);
+    setActiveAudioBeatIndex(null);
+    setActiveAudioCharRange(null);
+  };
 
   const toggleGroupCollapsed = (groupId: string) => {
     setCollapsedGroups((prev) => ({ ...prev, [groupId]: !prev[groupId] }));
@@ -85,13 +107,7 @@ export const StoriesView: React.FC = () => {
       topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     return () => {
-      audioCancelledRef.current = true;
-      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
-      setIsReadingAloud(false);
-      setActiveAudioBeatIndex(null);
-      setActiveAudioCharRange(null);
+      stopStoryAudio();
     };
   }, [activeStoryId]);
 
@@ -130,92 +146,149 @@ export const StoriesView: React.FC = () => {
   };
 
   const handleBackToStories = () => {
-    audioCancelledRef.current = true;
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-    }
-    setIsReadingAloud(false);
-    setActiveAudioBeatIndex(null);
-    setActiveAudioCharRange(null);
+    stopStoryAudio();
     setActiveStoryId(null);
     setExploreView('stories', null);
   };
 
   const toggleReadStoryAloud = () => {
-    if (!activeStory || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    if (!activeStory || typeof window === 'undefined') return;
     if (isReadingAloud) {
-      audioCancelledRef.current = true;
-      window.speechSynthesis.cancel();
-      setIsReadingAloud(false);
-      setActiveAudioBeatIndex(null);
-      setActiveAudioCharRange(null);
+      stopStoryAudio();
       return;
     }
     if (!consumeAudioSession()) return;
 
     audioCancelledRef.current = false;
-    window.speechSynthesis.cancel();
+    lastAudioBeatRef.current = null;
 
-    const segments: Array<{ text: string; beatIdx: number | null; titleOffset: number }> = [
-      {
-        text: `${activeStory.title}. ${activeStory.subtitle}. ${activeStory.summary}`,
-        beatIdx: null,
-        titleOffset: 0,
-      },
-      ...activeStory.beats.map((b, idx) => ({
-        text: `${b.title}. ${b.narrative.replace(/\n+/g, ' ')}`,
-        beatIdx: idx,
-        titleOffset: `${b.title}. `.length,
-      })),
-      {
-        text: `Lessons Learned. ${activeStory.lessonsLearned
-          .map((l, idx) => `${idx + 1}. ${l.title}. ${l.description}`)
-          .join(' ')}`,
-        beatIdx: null,
-        titleOffset: 0,
-      },
-    ];
-
-    setIsReadingAloud(true);
-
-    const speakSegment = (segIdx: number) => {
-      if (audioCancelledRef.current || segIdx >= segments.length) {
-        setIsReadingAloud(false);
-        setActiveAudioBeatIndex(null);
-        setActiveAudioCharRange(null);
+    const startWebSpeechFallback = () => {
+      if (audioCancelledRef.current || !('speechSynthesis' in window)) {
+        stopStoryAudio();
         return;
       }
-      const seg = segments[segIdx];
-      setActiveAudioBeatIndex(seg.beatIdx);
-      setActiveAudioCharRange(null);
-      if (seg.beatIdx !== null) {
-        beatRefs.current[seg.beatIdx]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-      const utterance = createNaturalUtterance(seg.text, {
-        rate: preferences.audioSpeechRate || 1.0,
-        preferredVoiceURI: preferences.preferredVoiceURI,
-      });
-      utterance.onboundary = (event) => {
-        if (audioCancelledRef.current || seg.beatIdx === null) return;
-        if (typeof event.charIndex === 'number' && event.charIndex >= seg.titleOffset) {
-          const relStart = event.charIndex - seg.titleOffset;
-          const len =
-            typeof event.charLength === 'number' && event.charLength > 0
-              ? event.charLength
-              : Math.max(1, seg.text.slice(event.charIndex).search(/\s|$/) || 1);
-          setActiveAudioCharRange({ start: relStart, end: relStart + len });
+      window.speechSynthesis.cancel();
+
+      const segments: Array<{ text: string; beatIdx: number | null; titleOffset: number }> = [
+        {
+          text: `${activeStory.title}. ${activeStory.subtitle}. ${activeStory.summary}`,
+          beatIdx: null,
+          titleOffset: 0,
+        },
+        ...activeStory.beats.map((b, idx) => ({
+          text: `${b.title}. ${b.narrative.replace(/\n+/g, ' ')}`,
+          beatIdx: idx,
+          titleOffset: `${b.title}. `.length,
+        })),
+        {
+          text: `Lessons Learned. ${activeStory.lessonsLearned
+            .map((l, idx) => `${idx + 1}. ${l.title}. ${l.description}`)
+            .join(' ')}`,
+          beatIdx: null,
+          titleOffset: 0,
+        },
+      ];
+
+      setIsReadingAloud(true);
+
+      const speakSegment = (segIdx: number) => {
+        if (audioCancelledRef.current || segIdx >= segments.length) {
+          stopStoryAudio();
+          return;
         }
-      };
-      utterance.onend = () => speakSegment(segIdx + 1);
-      utterance.onerror = () => {
-        setIsReadingAloud(false);
-        setActiveAudioBeatIndex(null);
+        const seg = segments[segIdx];
+        setActiveAudioBeatIndex(seg.beatIdx);
         setActiveAudioCharRange(null);
+        if (seg.beatIdx !== null) {
+          beatRefs.current[seg.beatIdx]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        const utterance = createNaturalUtterance(seg.text, {
+          rate: preferences.audioSpeechRate || 1.0,
+          preferredVoiceURI: preferences.preferredVoiceURI,
+        });
+        utterance.onboundary = (event) => {
+          if (audioCancelledRef.current || seg.beatIdx === null) return;
+          if (typeof event.charIndex === 'number' && event.charIndex >= seg.titleOffset) {
+            const relStart = event.charIndex - seg.titleOffset;
+            const len =
+              typeof event.charLength === 'number' && event.charLength > 0
+                ? event.charLength
+                : Math.max(1, seg.text.slice(event.charIndex).search(/\s|$/) || 1);
+            setActiveAudioCharRange({ start: relStart, end: relStart + len });
+          }
+        };
+        utterance.onend = () => speakSegment(segIdx + 1);
+        utterance.onerror = () => {
+          if (!audioCancelledRef.current) {
+            stopStoryAudio();
+          }
+        };
+        window.speechSynthesis.speak(utterance);
       };
-      window.speechSynthesis.speak(utterance);
+
+      speakSegment(0);
     };
 
-    speakSegment(0);
+    const manifestEntry = STORY_AUDIO_MANIFEST[activeStory.id];
+    if (manifestEntry?.url) {
+      const audio = new Audio(manifestEntry.url);
+      audio.playbackRate = preferences.audioSpeechRate || 1.0;
+      audioRef.current = audio;
+      setIsReadingAloud(true);
+
+      audio.ontimeupdate = () => {
+        if (audioCancelledRef.current) return;
+        const duration =
+          audio.duration && Number.isFinite(audio.duration)
+            ? audio.duration
+            : manifestEntry.durationSec;
+        if (!duration || duration <= 0) return;
+        const ratio = audio.currentTime / duration;
+        const hit = manifestEntry.timings.find(
+          (t) => ratio >= t.startRatio && ratio < t.endRatio
+        );
+        const nextBeat = hit ? hit.beatIndex : null;
+        if (nextBeat !== lastAudioBeatRef.current) {
+          lastAudioBeatRef.current = nextBeat;
+          setActiveAudioBeatIndex(nextBeat);
+          if (nextBeat !== null) {
+            beatRefs.current[nextBeat]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+        if (hit && activeStory.beats[hit.beatIndex]) {
+          const beatNarr = activeStory.beats[hit.beatIndex].narrative;
+          const beatSpan = Math.max(0.001, hit.endRatio - hit.startRatio);
+          const beatProgress = Math.min(1, Math.max(0, (ratio - hit.startRatio) / beatSpan));
+          const approxIdx = Math.floor(beatProgress * beatNarr.length);
+          const leftSpace = beatNarr.lastIndexOf(' ', approxIdx);
+          const wordStart = leftSpace === -1 ? 0 : leftSpace + 1;
+          const rightSpace = beatNarr.indexOf(' ', wordStart);
+          const wordEnd = rightSpace === -1 ? beatNarr.length : rightSpace;
+          setActiveAudioCharRange({ start: wordStart, end: wordEnd });
+        } else {
+          setActiveAudioCharRange(null);
+        }
+      };
+
+      audio.onended = () => {
+        stopStoryAudio();
+      };
+
+      audio.onerror = () => {
+        if (!audioCancelledRef.current) {
+          startWebSpeechFallback();
+        }
+      };
+
+      audio.play().catch(() => {
+        if (!audioCancelledRef.current) {
+          startWebSpeechFallback();
+        }
+      });
+      return;
+    }
+
+    startWebSpeechFallback();
   };
 
   if (activeStory) {
