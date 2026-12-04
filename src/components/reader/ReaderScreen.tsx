@@ -16,6 +16,8 @@ import {
   Moon,
   Sun,
   Users,
+  Compass,
+  Languages,
 } from 'lucide-react';
 import { useStudyStore } from '../../store/useStudyStore';
 import { preloadBookForChapter, useChapterData } from '../../data/bookLoader';
@@ -37,6 +39,7 @@ import { StoryIllustration } from '../illustrations/StoryIllustration';
 import { AddNoteModal } from './AddNoteModal';
 import { MiniQuizModal } from '../quiz/MiniQuizModal';
 import { GroupStudyRecapModal } from '../church/GroupStudyRecapModal';
+import { ChapterDeepDiveModal } from './ChapterDeepDiveModal';
 import { triggerLightHaptic } from '../../native/capacitorBridge';
 
 const POETRY_BOOKS = new Set(['JOB', 'PSA', 'PRO', 'ECC', 'SNG', 'LAM']);
@@ -82,6 +85,7 @@ export const ReaderScreen: React.FC = () => {
   const [isReadingAloud, setIsReadingAloud] = useState(false);
   const [showChapterRecap, setShowChapterRecap] = useState(false);
   const [showGroupStudyModal, setShowGroupStudyModal] = useState(false);
+  const [deepDiveTab, setDeepDiveTab] = useState<'guide' | 'words' | null>(null);
 
   const isPureTextMode = activeTab === 'bible';
   const translationMode = preferences.translationMode ?? 'WEB';
@@ -492,6 +496,22 @@ export const ReaderScreen: React.FC = () => {
                     {showBookLine ? `${bookIntro!.bigPictureText} ` : ''}
                     {chapterData.bigPictureText || chapterData.subtitle}
                   </p>
+                  <div className="mt-2.5 pt-2 border-t border-[#E2DACB] flex flex-wrap items-center gap-2">
+                    <button
+                      onClick={() => setDeepDiveTab('guide')}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#FBF8F1] border border-[#D6CCBA] hover:border-[#8B3A2B] text-[0.6875rem] font-semibold text-[#24221E] transition-colors cursor-pointer"
+                    >
+                      <Compass className="w-3 h-3 text-[#8B3A2B]" />
+                      <span>Chapter Deep Dive</span>
+                    </button>
+                    <button
+                      onClick={() => setDeepDiveTab('words')}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#EBF2ED] border border-[#C3D6C8] hover:bg-[#DFECE3] text-[0.6875rem] font-semibold text-[#285842] transition-colors cursor-pointer"
+                    >
+                      <Languages className="w-3 h-3" />
+                      <span>Original Words (Heb/Grk)</span>
+                    </button>
+                  </div>
                 </div>
               );
             })()}
@@ -751,6 +771,14 @@ export const ReaderScreen: React.FC = () => {
                 </button>
 
                 <button
+                  onClick={() => setDeepDiveTab('guide')}
+                  className="px-3.5 py-2 border border-[#D6CCBA] bg-[#F4EFE4] hover:bg-[#ECE4D4] text-[#24221E] text-xs font-medium rounded-[3px] flex items-center gap-1.5 transition-colors cursor-pointer"
+                >
+                  <Compass className="w-3.5 h-3.5 text-[#8B3A2B]" />
+                  <span>Chapter Deep Dive</span>
+                </button>
+
+                <button
                   onClick={() => setShowChapterRecap(true)}
                   className="px-3.5 py-2 border border-[#7A9A82]/60 bg-[#EBF2ED] hover:bg-[#DFECE3] text-[#285842] text-xs font-semibold rounded-[3px] flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
@@ -908,6 +936,15 @@ export const ReaderScreen: React.FC = () => {
         selectedVerseText={selectedVerse?.text}
         illustrationId={getChapterIllustrationId()}
       />
+      {deepDiveTab && (
+        <ChapterDeepDiveModal
+          open={Boolean(deepDiveTab)}
+          onClose={() => setDeepDiveTab(null)}
+          chapter={chapterData}
+          initialTab={deepDiveTab}
+          illustrationId={getChapterIllustrationId()}
+        />
+      )}
     </div>
   );
 };
