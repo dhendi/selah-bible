@@ -4,6 +4,7 @@ import { useStudyStore } from '../../store/useStudyStore';
 import { SEED_ENTITIES } from '../../data/seedEntities';
 import { parseBookIdFromChapter, resolvePassageFromReference } from '../../data/bookGroups';
 import { EntityThumbnail } from '../illustrations/EntityThumbnails';
+import { createNaturalUtterance } from '../../utils/speechVoice';
 
 export const ContextualBottomSheet: React.FC = () => {
   const {
@@ -32,8 +33,10 @@ export const ContextualBottomSheet: React.FC = () => {
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
       const textToSpeak = `${entity.title}. ${entity.shortDefinition}`;
-      const utterance = new SpeechSynthesisUtterance(textToSpeak);
-      utterance.rate = 0.95;
+      const utterance = createNaturalUtterance(textToSpeak, {
+        rate: preferences.audioSpeechRate || 0.95,
+        preferredVoiceURI: preferences.preferredVoiceURI,
+      });
       window.speechSynthesis.speak(utterance);
     }
   };

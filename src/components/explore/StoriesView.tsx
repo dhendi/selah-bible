@@ -25,6 +25,7 @@ import { parseBookIdFromChapter } from '../../data/bookGroups';
 import { useChapterData } from '../../data/bookLoader';
 import { useStudyStore } from '../../store/useStudyStore';
 import { assetUrl } from '../../utils/assetUrl';
+import { createNaturalUtterance } from '../../utils/speechVoice';
 import { ChapterDeepDiveModal } from '../reader/ChapterDeepDiveModal';
 import { StoryQuizCard } from './StoryQuizCard';
 
@@ -178,8 +179,10 @@ export const StoriesView: React.FC = () => {
       if (seg.beatIdx !== null) {
         beatRefs.current[seg.beatIdx]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
-      const utterance = new SpeechSynthesisUtterance(seg.text);
-      utterance.rate = preferences.audioSpeechRate || 1.0;
+      const utterance = createNaturalUtterance(seg.text, {
+        rate: preferences.audioSpeechRate || 1.0,
+        preferredVoiceURI: preferences.preferredVoiceURI,
+      });
       utterance.onend = () => speakSegment(segIdx + 1);
       utterance.onerror = () => {
         setIsReadingAloud(false);

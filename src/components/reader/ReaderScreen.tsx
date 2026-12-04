@@ -43,6 +43,7 @@ import { MiniQuizModal } from '../quiz/MiniQuizModal';
 import { GroupStudyRecapModal } from '../church/GroupStudyRecapModal';
 import { ChapterDeepDiveModal } from './ChapterDeepDiveModal';
 import { triggerLightHaptic } from '../../native/capacitorBridge';
+import { createNaturalUtterance } from '../../utils/speechVoice';
 
 const POETRY_BOOKS = new Set(['JOB', 'PSA', 'PRO', 'ECC', 'SNG', 'LAM']);
 
@@ -167,8 +168,10 @@ export const ReaderScreen: React.FC = () => {
       const extText = externalVerses?.[v.verseNumber - 1];
       const spokenText =
         translationMode !== 'WEB' && translationMode !== 'COMPARE' && extText ? extText : v.text;
-      const utt = new SpeechSynthesisUtterance(spokenText);
-      utt.rate = rate;
+      const utt = createNaturalUtterance(spokenText, {
+        rate,
+        preferredVoiceURI: preferences.preferredVoiceURI,
+      });
       utt.onend = () => {
         if (idx === verses.length - 1) setIsReadingAloud(false);
       };

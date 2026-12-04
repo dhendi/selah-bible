@@ -57,6 +57,7 @@ const DEFAULT_PREFERENCES: ReaderPreferences = {
   sanctuaryMode: false,
   highlightConnections: true,
   audioSpeechRate: 1.0,
+  preferredVoiceURI: '',
   uiScale: 'normal',
   translationMode: 'WEB',
   compareTranslation: 'KJV',

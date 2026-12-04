@@ -223,6 +223,7 @@ export interface ReaderPreferences {
   sanctuaryMode?: boolean;
   highlightConnections: boolean;
   audioSpeechRate: number;
+  preferredVoiceURI?: string;
   uiScale?: 'normal' | 'large' | 'xlarge';
   translationMode?: 'WEB' | 'BSB' | 'KJV' | 'ASV' | 'YLT' | 'DARBY' | 'BBE' | 'COMPARE';
   compareTranslation?: 'BSB' | 'KJV' | 'ASV' | 'YLT' | 'DARBY' | 'BBE';

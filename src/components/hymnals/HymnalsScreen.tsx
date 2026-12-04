@@ -20,6 +20,7 @@ import {
   Volume2,
   X,
 } from 'lucide-react';
+import { createNaturalUtterance } from '../../utils/speechVoice';
 import {
   HYMNAL_SECTIONS,
   PUBLIC_DOMAIN_HYMNS,
@@ -230,8 +231,10 @@ export const HymnalsScreen: React.FC = () => {
       }
     });
 
-    const utterance = new SpeechSynthesisUtterance(parts.join(' '));
-    utterance.rate = preferences.audioSpeechRate || 1.0;
+    const utterance = createNaturalUtterance(parts.join(' '), {
+      rate: preferences.audioSpeechRate || 1.0,
+      preferredVoiceURI: preferences.preferredVoiceURI,
+    });
     utterance.onend = () => setIsSpeaking(false);
     utterance.onerror = () => setIsSpeaking(false);
     setIsSpeaking(true);
