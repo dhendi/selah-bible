@@ -36,7 +36,7 @@ import { SEED_STORY_MODULES } from '../../data/seedStoryModules';
 import { SEED_BIBLE_STORIES } from '../../data/seedBibleStories';
 import { SEED_BOOKS } from '../../data/seedBooks';
 import { formatChapterTitle, getAdjacentChapters } from '../../data/bookGroups';
-import type { Verse } from '../../types/bible';
+import type { HighlightColor, Verse } from '../../types/bible';
 import { StoryIllustration } from '../illustrations/StoryIllustration';
 import { AddNoteModal } from './AddNoteModal';
 import { MiniQuizModal } from '../quiz/MiniQuizModal';
@@ -46,6 +46,41 @@ import { triggerLightHaptic } from '../../native/capacitorBridge';
 import { createNaturalUtterance } from '../../utils/speechVoice';
 
 const POETRY_BOOKS = new Set(['JOB', 'PSA', 'PRO', 'ECC', 'SNG', 'LAM']);
+
+const HIGHLIGHT_CARD_BG: Record<HighlightColor, string> = {
+  gold: 'bg-[#FBF0C9] border-[#E5C97B]',
+  sage: 'bg-[#E2EFE5] border-[#9EC2A6]',
+  rose: 'bg-[#F8E4E0] border-[#DDA89E]',
+  sky: 'bg-[#E3EEF7] border-[#9EC0DB]',
+};
+
+const HIGHLIGHT_CARD_BG_DARK: Record<HighlightColor, string> = {
+  gold: 'bg-[#5A451B]/55 border-[#B58B3B]/60',
+  sage: 'bg-[#264A34]/55 border-[#6F9B7B]/60',
+  rose: 'bg-[#5D2922]/55 border-[#C97162]/60',
+  sky: 'bg-[#23435E]/55 border-[#6A9AC4]/60',
+};
+
+const HIGHLIGHT_SPAN_BG: Record<HighlightColor, string> = {
+  gold: 'bg-[#F7E5A3]/75',
+  sage: 'bg-[#CFE6D5]/80',
+  rose: 'bg-[#F3D1CA]/80',
+  sky: 'bg-[#CFE3F4]/80',
+};
+
+const HIGHLIGHT_SPAN_BG_DARK: Record<HighlightColor, string> = {
+  gold: 'bg-[#8A6722]/55',
+  sage: 'bg-[#2E6241]/55',
+  rose: 'bg-[#85362B]/55',
+  sky: 'bg-[#2E577A]/55',
+};
+
+const HIGHLIGHT_OPTIONS: Array<{ color: HighlightColor; label: string; swatch: string }> = [
+  { color: 'gold', label: 'Highlight gold', swatch: 'bg-[#E6B84C]' },
+  { color: 'sage', label: 'Highlight sage', swatch: 'bg-[#6F9B7B]' },
+  { color: 'rose', label: 'Highlight rose', swatch: 'bg-[#C97162]' },
+  { color: 'sky', label: 'Highlight sky', swatch: 'bg-[#6A9AC4]' },
+];
 
 function groupVersesIntoParagraphs(verses: Verse[], bookId: string): Verse[][] {
   const isPoetry = POETRY_BOOKS.has(bookId);
@@ -78,6 +113,8 @@ export const ReaderScreen: React.FC = () => {
     highlightedVerseNumber,
     toggleBookmark,
     isBookmarked,
+    getVerseHighlight,
+    setVerseHighlight,
     setActiveTab,
     activeTab,
     consumeAudioSession,
@@ -623,6 +660,7 @@ export const ReaderScreen: React.FC = () => {
               {chapterData.verses.map((verse) => {
                 const verseRef = `${chapterData.bookName} ${verse.chapterNumber}:${verse.verseNumber}`;
                 const bookmarked = isBookmarked(verseRef);
+                const permanentHighlight = getVerseHighlight(verseRef);
                 const isHighlighted = highlightedVerseNumber === verse.verseNumber;
                 const isSelected = selectedVerseNum === verse.verseNumber;
                 const compareText = externalVerses?.[verse.verseNumber - 1];
@@ -637,9 +675,13 @@ export const ReaderScreen: React.FC = () => {
                     className={`rounded-xl border p-3.5 sm:p-4 cursor-pointer transition-colors ${
                       isSelected
                         ? 'bg-[#EDE3CE] border-[#CBB99B]'
-                        : isHighlighted
-                          ? 'bg-[#F3E9D2] border-[#DDD0B6]'
-                          : 'bg-[#FAF7F2] border-[#E5DFD5] hover:bg-[#F5EFE2]/70'
+                        : permanentHighlight
+                          ? (preferences.sanctuaryMode
+                              ? HIGHLIGHT_CARD_BG_DARK[permanentHighlight.color]
+                              : HIGHLIGHT_CARD_BG[permanentHighlight.color])
+                          : isHighlighted
+                            ? 'bg-[#F3E9D2] border-[#DDD0B6]'
+                            : 'bg-[#FAF7F2] border-[#E5DFD5] hover:bg-[#F5EFE2]/70'
                     }`}
                   >
                     <div className="flex items-baseline gap-2 mb-1.5">
@@ -696,6 +738,7 @@ export const ReaderScreen: React.FC = () => {
                   {paraVerses.map((verse, vIdx) => {
                     const verseRef = `${chapterData.bookName} ${verse.chapterNumber}:${verse.verseNumber}`;
                     const bookmarked = isBookmarked(verseRef);
+                    const permanentHighlight = getVerseHighlight(verseRef);
                     const isHighlighted = highlightedVerseNumber === verse.verseNumber;
                     const isSelected = selectedVerseNum === verse.verseNumber;
                     const isFirstVerseInChapter = pIdx === 0 && vIdx === 0;
@@ -716,9 +759,13 @@ export const ReaderScreen: React.FC = () => {
                         className={`cursor-pointer transition-colors rounded-[2px] ${
                           isSelected
                             ? 'bg-[#EDE3CE]'
-                            : isHighlighted
-                            ? 'bg-[#F3E9D2]'
-                            : 'hover:bg-[#F3EDE0]/70'
+                            : permanentHighlight
+                              ? (preferences.sanctuaryMode
+                                  ? HIGHLIGHT_SPAN_BG_DARK[permanentHighlight.color]
+                                  : HIGHLIGHT_SPAN_BG[permanentHighlight.color])
+                              : isHighlighted
+                                ? 'bg-[#F3E9D2]'
+                                : 'hover:bg-[#F3EDE0]/70'
                         }`}
                       >
                         {!isFirstVerseInChapter && (
@@ -896,6 +943,32 @@ export const ReaderScreen: React.FC = () => {
               >
                 <MessageSquarePlus className="w-4 h-4" />
               </button>
+
+              <div
+                className="flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-white/10"
+                role="group"
+                aria-label="Highlight verse"
+              >
+                {HIGHLIGHT_OPTIONS.map((opt) => {
+                  const isActiveColor = getVerseHighlight(vRef)?.color === opt.color;
+                  return (
+                    <button
+                      key={opt.color}
+                      onClick={() => {
+                        void triggerLightHaptic();
+                        setVerseHighlight(vRef, chapterData.bookId, activeVerseText, opt.color);
+                      }}
+                      className={`w-4 h-4 rounded-full ${opt.swatch} transition-transform cursor-pointer ${
+                        isActiveColor
+                          ? 'ring-2 ring-white scale-110'
+                          : 'opacity-80 hover:opacity-100 hover:scale-105'
+                      }`}
+                      title={isActiveColor ? 'Remove highlight' : opt.label}
+                      aria-label={isActiveColor ? 'Remove highlight' : opt.label}
+                    />
+                  );
+                })}
+              </div>
 
               <button
                 onClick={() => {

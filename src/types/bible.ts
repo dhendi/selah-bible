@@ -204,6 +204,16 @@ export interface Flashcard {
   lastScore?: number; // 0-5
 }
 
+export type HighlightColor = 'gold' | 'sage' | 'rose' | 'sky';
+
+export interface VerseHighlight {
+  verseRef: string; // e.g., 'Genesis 1:1' or 'Psalms 23:1'
+  bookId: string;   // e.g., 'GEN', 'PSA'
+  verseText: string;
+  color: HighlightColor;
+  createdAt: string;
+}
+
 export interface UserVerseNote {
   id: string;
   verseRef: string; // e.g. "Genesis 1:1"

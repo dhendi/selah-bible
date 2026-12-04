@@ -3,6 +3,8 @@ import type {
   ReaderPreferences,
   UserStudyProgress,
   UserVerseNote,
+  VerseHighlight,
+  HighlightColor,
   Flashcard,
   JournalEntry,
   SelahSubscriptionState,
@@ -17,6 +19,7 @@ const STORAGE_KEYS = {
   PREFS: 'selah_bible_preferences_v1',
   PROGRESS: 'selah_bible_progress_v1',
   NOTES: 'selah_bible_notes_v1',
+  HIGHLIGHTS: 'selah_bible_highlights_v1',
   CARDS: 'selah_bible_flashcards_v1',
   CURRENT_CHAPTER: 'selah_bible_current_chapter_v1',
   JOURNAL: 'selah_bible_journal_v1',
@@ -135,6 +138,7 @@ class StudyStore {
   private preferences: ReaderPreferences;
   private progress: UserStudyProgress;
   private notes: UserVerseNote[];
+  private highlights: VerseHighlight[];
   private flashcards: Flashcard[];
   private journalEntries: JournalEntry[];
   private favoriteHymns: number[];
@@ -165,6 +169,7 @@ class StudyStore {
     applyAccessibilityDOM(this.preferences);
     this.progress = this.loadFromStorage(STORAGE_KEYS.PROGRESS, DEFAULT_PROGRESS);
     this.notes = this.loadFromStorage(STORAGE_KEYS.NOTES, DEFAULT_NOTES);
+    this.highlights = this.loadFromStorage<VerseHighlight[]>(STORAGE_KEYS.HIGHLIGHTS, []);
     this.flashcards = this.loadFromStorage<Flashcard[]>(STORAGE_KEYS.CARDS, []);
     this.journalEntries = this.loadFromStorage(STORAGE_KEYS.JOURNAL, DEFAULT_JOURNAL_ENTRIES);
     this.favoriteHymns = this.loadFromStorage<number[]>(STORAGE_KEYS.FAVORITE_HYMNS, []).filter(
@@ -616,6 +621,47 @@ class StudyStore {
     return this.progress.savedPassageBookmarks.includes(verseRef);
   }
 
+  public getHighlights(): VerseHighlight[] {
+    return this.highlights;
+  }
+
+  public getVerseHighlight(verseRef: string): VerseHighlight | undefined {
+    return this.highlights.find((h) => h.verseRef === verseRef);
+  }
+
+  public setVerseHighlight(
+    verseRef: string,
+    bookId: string,
+    verseText: string,
+    color: HighlightColor,
+  ) {
+    const existing = this.highlights.find((h) => h.verseRef === verseRef);
+    if (existing && existing.color === color) {
+      this.highlights = this.highlights.filter((h) => h.verseRef !== verseRef);
+    } else if (existing) {
+      this.highlights = this.highlights.map((h) =>
+        h.verseRef === verseRef ? { ...h, color, verseText } : h,
+      );
+    } else {
+      const entry: VerseHighlight = {
+        verseRef,
+        bookId,
+        verseText,
+        color,
+        createdAt: new Date().toISOString(),
+      };
+      this.highlights = [entry, ...this.highlights];
+    }
+    this.saveToStorage(STORAGE_KEYS.HIGHLIGHTS, this.highlights);
+    this.notify();
+  }
+
+  public removeVerseHighlight(verseRef: string) {
+    this.highlights = this.highlights.filter((h) => h.verseRef !== verseRef);
+    this.saveToStorage(STORAGE_KEYS.HIGHLIGHTS, this.highlights);
+    this.notify();
+  }
+
   public addVerseNote(verseRef: string, bookId: string, noteText: string, tag?: string) {
     const newNote: UserVerseNote = {
       id: `note-${Date.now()}`,
@@ -802,6 +848,7 @@ class StudyStore {
 
   public clearAllStudyData() {
     this.notes = [];
+    this.highlights = [];
     this.journalEntries = [];
     this.flashcards = [];
     this.favoriteHymns = [];
@@ -812,6 +859,7 @@ class StudyStore {
     };
     this.currentChapterId = 'GEN-1';
     this.saveToStorage(STORAGE_KEYS.NOTES, this.notes);
+    this.saveToStorage(STORAGE_KEYS.HIGHLIGHTS, this.highlights);
     this.saveToStorage(STORAGE_KEYS.JOURNAL, this.journalEntries);
     this.saveToStorage(STORAGE_KEYS.CARDS, this.flashcards);
     this.saveToStorage(STORAGE_KEYS.FAVORITE_HYMNS, this.favoriteHymns);
@@ -1180,6 +1228,7 @@ export function useStudyStore() {
     preferences: globalStore.getPreferences(),
     progress: globalStore.getProgress(),
     notes: globalStore.getNotes(),
+    highlights: globalStore.getHighlights(),
     flashcards: globalStore.getFlashcards(),
     journalEntries: globalStore.getJournalEntries(),
     favoriteHymns: globalStore.getFavoriteHymns(),
@@ -1232,6 +1281,10 @@ export function useStudyStore() {
     resetOnboarding: () => globalStore.resetOnboarding(),
     toggleBookmark: (ref: string) => globalStore.toggleBookmark(ref),
     isBookmarked: (ref: string) => globalStore.isBookmarked(ref),
+    getVerseHighlight: (ref: string) => globalStore.getVerseHighlight(ref),
+    setVerseHighlight: (ref: string, bookId: string, verseText: string, color: HighlightColor) =>
+      globalStore.setVerseHighlight(ref, bookId, verseText, color),
+    removeVerseHighlight: (ref: string) => globalStore.removeVerseHighlight(ref),
     addVerseNote: (ref: string, bookId: string, text: string, tag?: string) => globalStore.addVerseNote(ref, bookId, text, tag),
     updateVerseNote: (id: string, text: string, tag?: string) => globalStore.updateVerseNote(id, text, tag),
     deleteVerseNote: (id: string) => globalStore.deleteVerseNote(id),

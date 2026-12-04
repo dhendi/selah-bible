@@ -10,7 +10,9 @@ import {
   Upload,
   FileText,
   Sparkles,
+  Trash2,
 } from 'lucide-react';
+import type { HighlightColor } from '../../types/bible';
 import { useStudyStore } from '../../store/useStudyStore';
 import { FREE_DAILY_QUOTAS } from '../../services/billingAdapter';
 import { HandUnderline } from '../ui/HandcraftedOrnaments';
@@ -35,11 +37,13 @@ export const LibraryScreen: React.FC = () => {
   const {
     progress,
     notes,
+    highlights,
     flashcards,
     journalEntries,
     favoriteHymns,
     clearAllStudyData,
     navigateToPassage,
+    removeVerseHighlight,
     exportStudyBackup,
     importStudyBackup,
     exportStudyMarkdown,
@@ -158,9 +162,9 @@ export const LibraryScreen: React.FC = () => {
             <div className="bg-[#FAF7F2] p-3 rounded-[4px] border border-[#E2DACB] text-center">
               <Bookmark className="w-4 h-4 text-[#8B3A2B] mx-auto mb-1" />
               <div className="text-base font-serif font-bold text-[#2C2C2A]">
-                {progress.savedPassageBookmarks.length}
+                {progress.savedPassageBookmarks.length + highlights.length}
               </div>
-              <div className="text-[0.625rem] text-[#76746E]">Saved Verses</div>
+              <div className="text-[0.625rem] text-[#76746E]">Saved &amp; Highlighted</div>
             </div>
 
             <div className="bg-[#FAF7F2] p-3 rounded-[4px] border border-[#E2DACB] text-center">
@@ -229,7 +233,9 @@ export const LibraryScreen: React.FC = () => {
           }`}
         >
           <CheckCircle className="w-3.5 h-3.5 text-[#5D7CA8] flex-shrink-0" />
-          <span className="whitespace-nowrap">Saved ({progress.savedPassageBookmarks.length})</span>
+          <span className="whitespace-nowrap">
+            Saved ({progress.savedPassageBookmarks.length + highlights.length})
+          </span>
         </button>
       </div>
 
@@ -239,35 +245,96 @@ export const LibraryScreen: React.FC = () => {
         {activeSubTab === 'flashcards' && <FlashcardDeck />}
         {activeSubTab === 'notes' && <NotesManager />}
         {activeSubTab === 'bookmarks' && (
-          <div className="space-y-3">
-            <div className="text-xs font-semibold text-[#76746E] px-1">
-              Bookmarked Verses
+          <div className="space-y-6">
+            {/* Highlighted Verses */}
+            <div className="space-y-3">
+              <div className="text-xs font-semibold text-[#76746E] px-1">
+                Highlighted Verses ({highlights.length})
+              </div>
+              {highlights.length === 0 ? (
+                <div className="bg-[#F3EFE6] rounded-3xl p-6 text-center border border-[#E5DFD5] text-xs text-[#76746E]">
+                  No highlighted verses yet. Tap any verse while reading and pick a highlight color.
+                </div>
+              ) : (
+                <div className="space-y-2.5">
+                  {highlights.map((hl) => {
+                    const swatchMap: Record<HighlightColor, string> = {
+                      gold: 'bg-[#E6B84C]',
+                      sage: 'bg-[#6F9B7B]',
+                      rose: 'bg-[#C97162]',
+                      sky: 'bg-[#6A9AC4]',
+                    };
+                    return (
+                      <div
+                        key={hl.verseRef}
+                        className="bg-[#FAF7F2] p-3.5 rounded-2xl border border-[#E5DFD5] flex items-start justify-between gap-3"
+                      >
+                        <button
+                          onClick={() => handleJumpToBookmark(hl.verseRef)}
+                          className="text-left flex-1 min-w-0 group cursor-pointer"
+                        >
+                          <div className="flex items-center gap-2">
+                            <span
+                              className={`w-2.5 h-2.5 rounded-full shrink-0 ${swatchMap[hl.color]}`}
+                              aria-hidden="true"
+                            />
+                            <span className="text-sm font-serif font-bold text-[#2C2C2A] group-hover:text-[#8B3A2B]">
+                              {formatBookmarkTitle(hl.verseRef)}
+                            </span>
+                            <span className="text-[0.6875rem] text-[#7A9A82] font-medium">
+                              Read →
+                            </span>
+                          </div>
+                          <p className="text-xs font-serif text-[#484642] mt-1.5 leading-relaxed line-clamp-3">
+                            “{hl.verseText}”
+                          </p>
+                        </button>
+                        <button
+                          onClick={() => removeVerseHighlight(hl.verseRef)}
+                          className="p-1.5 rounded-lg text-[#8C867B] hover:text-[#8B3A2B] hover:bg-[#F3EFE6] transition-colors cursor-pointer shrink-0"
+                          title="Remove highlight"
+                          aria-label={`Remove highlight for ${hl.verseRef}`}
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
             </div>
-            {progress.savedPassageBookmarks.length === 0 ? (
-              <div className="bg-[#F3EFE6] rounded-3xl p-6 text-center border border-[#E5DFD5] text-xs text-[#76746E]">
-                No verses bookmarked yet. Tap the bookmark icon while reading.
+
+            {/* Bookmarked Verses */}
+            <div className="space-y-3">
+              <div className="text-xs font-semibold text-[#76746E] px-1">
+                Bookmarked Verses ({progress.savedPassageBookmarks.length})
               </div>
-            ) : (
-              <div className="space-y-2">
-                {progress.savedPassageBookmarks.map((ref) => (
-                  <button
-                    key={ref}
-                    onClick={() => handleJumpToBookmark(ref)}
-                    className="w-full text-left bg-[#FAF7F2] hover:bg-[#F3EFE6] p-3.5 rounded-2xl border border-[#E5DFD5] flex items-center justify-between transition-colors group cursor-pointer"
-                  >
-                    <div>
-                      <div className="text-sm font-serif font-bold text-[#2C2C2A] group-hover:text-[#7A9A82]">
-                        {formatBookmarkTitle(ref)}
+              {progress.savedPassageBookmarks.length === 0 ? (
+                <div className="bg-[#F3EFE6] rounded-3xl p-6 text-center border border-[#E5DFD5] text-xs text-[#76746E]">
+                  No verses bookmarked yet. Tap the bookmark icon while reading.
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  {progress.savedPassageBookmarks.map((ref) => (
+                    <button
+                      key={ref}
+                      onClick={() => handleJumpToBookmark(ref)}
+                      className="w-full text-left bg-[#FAF7F2] hover:bg-[#F3EFE6] p-3.5 rounded-2xl border border-[#E5DFD5] flex items-center justify-between transition-colors group cursor-pointer"
+                    >
+                      <div>
+                        <div className="text-sm font-serif font-bold text-[#2C2C2A] group-hover:text-[#7A9A82]">
+                          {formatBookmarkTitle(ref)}
+                        </div>
+                        <div className="text-xs text-[#76746E] mt-0.5">
+                          Saved reading bookmark
+                        </div>
                       </div>
-                      <div className="text-xs text-[#76746E] mt-0.5">
-                        Saved reading bookmark
-                      </div>
-                    </div>
-                    <span className="text-xs text-[#7A9A82] font-medium ml-2">Read →</span>
-                  </button>
-                ))}
-              </div>
-            )}
+                      <span className="text-xs text-[#7A9A82] font-medium ml-2">Read →</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         )}
       </main>
