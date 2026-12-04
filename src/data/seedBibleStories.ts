@@ -1,4 +1,5 @@
 import type { BibleStory, StorySection } from '../types/bible';
+import { UPCOMING_BIBLE_STORIES } from './upcomingBibleStories';
 
 export interface StorySectionConfig {
   id: StorySection;
@@ -112,6 +113,14 @@ const STORY_SECTION_MAP: Record<
   'story-burning-bush': {
     primary: 'Courage & Faith',
     all: ['Courage & Faith', 'Perseverance & Trials'],
+  },
+  'story-empty-tomb': {
+    primary: 'Jesus & Miracles',
+    all: ['Jesus & Miracles', 'Courage & Faith'],
+  },
+  'story-pentecost': {
+    primary: 'Courage & Faith',
+    all: ['Courage & Faith', 'Jesus & Miracles'],
   },
 };
 
@@ -3080,4 +3089,5 @@ export const SEED_BIBLE_STORIES: BibleStory[] = [
     reflectionPrompt:
       'What ordinary skill, habit, or “shepherd’s staff” is already in your hand that God might want to use for good?',
   },
+  ...UPCOMING_BIBLE_STORIES,
 ];

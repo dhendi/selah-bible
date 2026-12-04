@@ -7,17 +7,17 @@ const root = process.cwd();
 const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
 
 test('All published stories have existing cover & beat WebP assets, coverMap entries, and curated quizzes', () => {
-  const storiesSrc = read('src/data/seedBibleStories.ts');
+  const storiesSrc = read('src/data/seedBibleStories.ts') + '\n' + read('src/data/upcomingBibleStories.ts');
   const quizzesSrc = read('src/data/storyQuizzes.ts');
   const illSrc = read('src/utils/storyIllustrationAsset.ts');
 
   const storyIds = [...storiesSrc.matchAll(/^\s+id:\s*'(story-[a-z0-9-]+)'/gm)].map((m) => m[1]);
-  assert.ok(storyIds.length >= 26, `Expected at least 26 stories, found ${storyIds.length}`);
+  assert.ok(storyIds.length >= 28, `Expected at least 28 stories, found ${storyIds.length}`);
 
   const imgPaths = [...storiesSrc.matchAll(/(?:coverImageUrl|imageUrl):\s*'(\/images\/stories\/[^']+)'/g)].map(
     (m) => m[1],
   );
-  assert.ok(imgPaths.length >= 26 * 7, `Expected >= 182 image refs, found ${imgPaths.length}`);
+  assert.ok(imgPaths.length >= 28 * 7, `Expected >= 196 image refs, found ${imgPaths.length}`);
 
   for (const relUrl of imgPaths) {
     const diskPath = path.join(root, 'public', relUrl.replace(/^\//, ''));
