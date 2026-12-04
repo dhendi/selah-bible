@@ -68,11 +68,17 @@ export const StoriesView: React.FC = () => {
   const topRef = useRef<HTMLDivElement>(null);
   const audioCancelledRef = useRef(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const audioRafRef = useRef<number | null>(null);
   const lastAudioBeatRef = useRef<number | null>(null);
+  const lastWordStartRef = useRef<number>(-1);
   const beatRefs = useRef<Record<number, HTMLElement | null>>({});
 
   const stopStoryAudio = () => {
     audioCancelledRef.current = true;
+    if (audioRafRef.current !== null) {
+      cancelAnimationFrame(audioRafRef.current);
+      audioRafRef.current = null;
+    }
     if (audioRef.current) {
       audioRef.current.onended = null;
       audioRef.current.onerror = null;
@@ -82,6 +88,7 @@ export const StoriesView: React.FC = () => {
       audioRef.current = null;
     }
     lastAudioBeatRef.current = null;
+    lastWordStartRef.current = -1;
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }
@@ -231,43 +238,87 @@ export const StoriesView: React.FC = () => {
 
     const manifestEntry = STORY_AUDIO_MANIFEST[activeStory.id];
     if (manifestEntry?.url) {
+      // Precompute punctuation-weighted word timelines for each beat's narrative
+      const beatWordTimelines = activeStory.beats.map((b) => {
+        const text = b.narrative;
+        const words: Array<{ start: number; end: number; cumStart: number; cumEnd: number }> = [];
+        const regex = /\S+/g;
+        let match: RegExpExecArray | null;
+        let totalWeight = 0;
+        const raw: Array<{ start: number; end: number; weight: number }> = [];
+        while ((match = regex.exec(text)) !== null) {
+          const tok = match[0];
+          const start = match.index;
+          const end = start + tok.length;
+          let w = Math.max(2, tok.length) + 1.8;
+          if (/[.!?]["”’']?$/.test(tok)) w += 5.5;
+          else if (/[,;:—]["”’']?$/.test(tok)) w += 3.0;
+          if (text[end] === '\n') w += 4.5;
+          raw.push({ start, end, weight: w });
+          totalWeight += w;
+        }
+        let acc = 0;
+        const denom = Math.max(1, totalWeight);
+        for (const item of raw) {
+          const cumStart = acc / denom;
+          acc += item.weight;
+          const cumEnd = acc / denom;
+          words.push({ start: item.start, end: item.end, cumStart, cumEnd });
+        }
+        return words;
+      });
+
       const audio = new Audio(manifestEntry.url);
       audio.playbackRate = preferences.audioSpeechRate || 1.0;
       audioRef.current = audio;
+      lastWordStartRef.current = -1;
       setIsReadingAloud(true);
 
-      audio.ontimeupdate = () => {
-        if (audioCancelledRef.current) return;
+      const syncHighlight = () => {
+        if (audioCancelledRef.current || audioRef.current !== audio) return;
         const duration =
           audio.duration && Number.isFinite(audio.duration)
             ? audio.duration
             : manifestEntry.durationSec;
-        if (!duration || duration <= 0) return;
-        const ratio = audio.currentTime / duration;
-        const hit = manifestEntry.timings.find(
-          (t) => ratio >= t.startRatio && ratio < t.endRatio
-        );
-        const nextBeat = hit ? hit.beatIndex : null;
-        if (nextBeat !== lastAudioBeatRef.current) {
-          lastAudioBeatRef.current = nextBeat;
-          setActiveAudioBeatIndex(nextBeat);
-          if (nextBeat !== null) {
-            beatRefs.current[nextBeat]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (duration && duration > 0) {
+          const ratio = audio.currentTime / duration;
+          const hit = manifestEntry.timings.find(
+            (t) => ratio >= t.startRatio && ratio < t.endRatio
+          );
+          const nextBeat = hit ? hit.beatIndex : null;
+          if (nextBeat !== lastAudioBeatRef.current) {
+            lastAudioBeatRef.current = nextBeat;
+            lastWordStartRef.current = -1;
+            setActiveAudioBeatIndex(nextBeat);
+            if (nextBeat !== null) {
+              beatRefs.current[nextBeat]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          }
+          if (hit && ratio >= hit.narrStartRatio) {
+            const timeline = beatWordTimelines[hit.beatIndex] ?? [];
+            const narrSpan = Math.max(0.0005, hit.endRatio - hit.narrStartRatio);
+            const progress = Math.min(1, Math.max(0, (ratio - hit.narrStartRatio) / narrSpan));
+            const word =
+              timeline.find((w) => progress >= w.cumStart && progress <= w.cumEnd) ??
+              timeline[timeline.length - 1];
+            if (word && word.start !== lastWordStartRef.current) {
+              lastWordStartRef.current = word.start;
+              setActiveAudioCharRange({ start: word.start, end: word.end });
+            }
+          } else if (lastWordStartRef.current !== -1) {
+            lastWordStartRef.current = -1;
+            setActiveAudioCharRange(null);
           }
         }
-        if (hit && activeStory.beats[hit.beatIndex]) {
-          const beatNarr = activeStory.beats[hit.beatIndex].narrative;
-          const beatSpan = Math.max(0.001, hit.endRatio - hit.startRatio);
-          const beatProgress = Math.min(1, Math.max(0, (ratio - hit.startRatio) / beatSpan));
-          const approxIdx = Math.floor(beatProgress * beatNarr.length);
-          const leftSpace = beatNarr.lastIndexOf(' ', approxIdx);
-          const wordStart = leftSpace === -1 ? 0 : leftSpace + 1;
-          const rightSpace = beatNarr.indexOf(' ', wordStart);
-          const wordEnd = rightSpace === -1 ? beatNarr.length : rightSpace;
-          setActiveAudioCharRange({ start: wordStart, end: wordEnd });
-        } else {
-          setActiveAudioCharRange(null);
+        if (!audio.paused && !audio.ended) {
+          audioRafRef.current = requestAnimationFrame(syncHighlight);
         }
+      };
+
+      audio.ontimeupdate = syncHighlight;
+      audio.onplay = () => {
+        if (audioRafRef.current !== null) cancelAnimationFrame(audioRafRef.current);
+        audioRafRef.current = requestAnimationFrame(syncHighlight);
       };
 
       audio.onended = () => {
