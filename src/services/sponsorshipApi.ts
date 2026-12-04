@@ -1,14 +1,96 @@
 import type {
   AdminAnalyticsRow,
   PublicSponsorshipFeed,
+  SponsorProfile,
+  SponsoredEvent,
   SponsoredStudy,
   SponsorshipTier,
 } from '../types/sponsorship';
 
-const CACHE_KEY = 'selah_sponsorship_feed_v1';
+const CACHE_KEY = 'selah_sponsorship_feed_v2';
 const API_BASE =
   (import.meta.env.VITE_SPONSORSHIP_API_URL as string | undefined)?.replace(/\/+$/, '') ||
   'https://selah-sponsorship.dhendpanda.workers.dev';
+
+function getNextSaturdayIso(hourLocal: number, minuteLocal: number): string {
+  const now = new Date();
+  const daysUntilSaturday = (6 - now.getDay() + 7) % 7;
+  const target = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate() + daysUntilSaturday,
+    hourLocal,
+    minuteLocal,
+    0,
+  );
+  if (target.getTime() < now.getTime()) {
+    target.setDate(target.getDate() + 7);
+  }
+  return target.toISOString();
+}
+
+export const PERMANENT_PRIMARY_SPONSOR: SponsorProfile = {
+  id: 'sp-faith-filipino-adventist',
+  slug: 'faith-filipino-adventist-church',
+  name: 'Faith Filipino Adventist Church',
+  category: 'church',
+  denomination: 'Seventh-day Adventist',
+  address: '89 Centre Ave, Toronto, ON',
+  shortDescription:
+    'A welcoming Seventh-day Adventist church family in Toronto, ON gathering every Saturday for Worship (9:30 AM) and Bible Study (11:00 AM).',
+  fullDescription:
+    'At Faith Filipino Adventist Church (89 Centre Ave, Toronto, ON), our mission is simple: to help people find and follow Jesus. Built on grace, compassion, and the love of Christ, we offer gatherings for every stage of life—from infants to seniors—and welcome everyone every Saturday for Worship Service at 9:30 AM and Bible Study at 11:00 AM.',
+  missionStatement:
+    'To help people find and follow Jesus in a welcoming church family built on grace, compassion, and the love of Christ.',
+  ministryPrograms: [
+    'Every Saturday · Worship Service at 9:30 AM',
+    'Every Saturday · Bible Study at 11:00 AM',
+    'Programs & Fellowship for All Ages (Infants to Seniors)',
+    'Toronto Community Outreach & Bible Studies',
+  ],
+  websiteUrl: 'https://faithfilipinoadventist.ca/',
+  publicContactEmail: 'faithfilipinoadventist@gmail.com',
+  publicContactPhone: '647-884-2788',
+  socialLinks: {},
+  tierId: 'tier-featured',
+  tierName: 'Permanent Founding Sponsor',
+  tierSlug: 'permanent-founding-sponsor',
+  isPaidSponsor: true,
+  isFeaturedExplore: true,
+  isSpotlight: true,
+};
+
+export const PERMANENT_SATURDAY_EVENT: SponsoredEvent = {
+  id: 'evt-faith-filipino-saturday-gathering',
+  sponsorId: PERMANENT_PRIMARY_SPONSOR.id,
+  sponsorName: PERMANENT_PRIMARY_SPONSOR.name,
+  sponsorSlug: PERMANENT_PRIMARY_SPONSOR.slug,
+  isPaidSponsor: true,
+  title: 'Every Saturday · Sabbath Worship & Bible Study',
+  description:
+    'Join Faith Filipino Adventist Church every Saturday in Toronto for Worship Service at 9:30 AM and Bible Study at 11:00 AM. All ages and visitors are warmly welcome.',
+  eventType: 'service',
+  startsAt: getNextSaturdayIso(9, 30),
+  endsAt: getNextSaturdayIso(12, 30),
+  locationText: '89 Centre Ave, Toronto, ON · Worship 9:30 AM · Bible Study 11:00 AM',
+  registrationUrl: 'https://faithfilipinoadventist.ca/',
+  expiresAt: '2030-12-31T23:59:59Z',
+};
+
+function withPermanentSponsor(feed: PublicSponsorshipFeed): PublicSponsorshipFeed {
+  const otherPartners = (feed.partners || []).filter(
+    (p) => p.id !== PERMANENT_PRIMARY_SPONSOR.id && p.slug !== PERMANENT_PRIMARY_SPONSOR.slug,
+  );
+  const otherEvents = (feed.events || []).filter(
+    (e) => e.id !== PERMANENT_SATURDAY_EVENT.id,
+  );
+  return {
+    ...feed,
+    spotlight: PERMANENT_PRIMARY_SPONSOR,
+    partners: [PERMANENT_PRIMARY_SPONSOR, ...otherPartners],
+    events: [PERMANENT_SATURDAY_EVENT, ...otherEvents],
+  };
+}
 
 export const DEFAULT_SPONSORSHIP_FEED: PublicSponsorshipFeed = {
   source: 'fallback',
@@ -21,45 +103,15 @@ export const DEFAULT_SPONSORSHIP_FEED: PublicSponsorshipFeed = {
     verseText: 'Thy word is a lamp unto my feet, and a light unto my path.',
     reflection:
       'Scripture rarely illuminates ten miles down the road at once—it gives faithful light for the very next step. Slow down today and let one clear verse steady your footing.',
-    sponsorId: 'sp-grace-chapel',
-    sponsorName: 'Grace Heritage Fellowship',
-    sponsorSlug: 'grace-heritage-fellowship',
-    sponsorLabel: 'Supported by Grace Heritage Fellowship',
+    sponsorId: PERMANENT_PRIMARY_SPONSOR.id,
+    sponsorName: PERMANENT_PRIMARY_SPONSOR.name,
+    sponsorSlug: PERMANENT_PRIMARY_SPONSOR.slug,
+    sponsorLabel: `Supported by ${PERMANENT_PRIMARY_SPONSOR.name}`,
     isPaidSponsor: true,
   },
-  spotlight: {
-    id: 'sp-grace-chapel',
-    slug: 'grace-heritage-fellowship',
-    name: 'Grace Heritage Fellowship',
-    category: 'church',
-    denomination: 'Protestant / Non-Denominational',
-    shortDescription:
-      'A neighborhood Scripture-teaching church supporting weekly family Bible literacy and local mercy outreach.',
-    fullDescription:
-      'Grace Heritage Fellowship gathers weekly for verse-by-verse teaching, choral hymn singing, and neighborhood care. Through Selah, we help keep ad-free Scripture reading accessible for families and students.',
-    missionStatement:
-      'Equipping households to read, sing, and practice Scripture together every day.',
-    ministryPrograms: [
-      'Sunday Morning Worship & Verse-by-Verse Teaching',
-      'Wednesday Evening Psalms & Prayer',
-      'Youth Scripture Memory Fellowship',
-      'Neighborhood Food & Care Pantry',
-    ],
-    websiteUrl: 'https://example.org/grace-heritage',
-    livestreamUrl: 'https://example.org/grace-heritage/live',
-    publicContactEmail: 'hello@graceheritage.example.org',
-    socialLinks: {
-      youtube: 'https://youtube.com',
-      instagram: 'https://instagram.com',
-    },
-    tierId: 'tier-featured',
-    tierName: 'Featured Ministry Partner',
-    tierSlug: 'featured-ministry-partner',
-    isPaidSponsor: true,
-    isFeaturedExplore: true,
-    isSpotlight: true,
-  },
+  spotlight: PERMANENT_PRIMARY_SPONSOR,
   partners: [
+    PERMANENT_PRIMARY_SPONSOR,
     {
       id: 'sp-grace-chapel',
       slug: 'grace-heritage-fellowship',
@@ -222,13 +274,13 @@ export async function fetchPublicSponsorshipFeed(): Promise<PublicSponsorshipFee
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = (await res.json()) as Omit<PublicSponsorshipFeed, 'source'>;
-    const feed: PublicSponsorshipFeed = {
+    const feed: PublicSponsorshipFeed = withPermanentSponsor({
       scriptureOfTheWeek: data.scriptureOfTheWeek ?? null,
       spotlight: data.spotlight ?? null,
       partners: Array.isArray(data.partners) ? data.partners : [],
       events: Array.isArray(data.events) ? data.events : [],
       source: 'api',
-    };
+    });
     try {
       localStorage.setItem(CACHE_KEY, JSON.stringify(feed));
     } catch {
@@ -240,12 +292,12 @@ export async function fetchPublicSponsorshipFeed(): Promise<PublicSponsorshipFee
       const cached = localStorage.getItem(CACHE_KEY);
       if (cached) {
         const parsed = JSON.parse(cached) as PublicSponsorshipFeed;
-        return { ...parsed, source: 'cache' };
+        return withPermanentSponsor({ ...parsed, source: 'cache' });
       }
     } catch {
       // Ignore malformed cache
     }
-    return DEFAULT_SPONSORSHIP_FEED;
+    return withPermanentSponsor(DEFAULT_SPONSORSHIP_FEED);
   }
 }
 

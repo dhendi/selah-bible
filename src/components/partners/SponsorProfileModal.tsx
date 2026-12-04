@@ -234,6 +234,18 @@ export const SponsorProfileModal: React.FC<SponsorProfileModalProps> = ({
               <span>{partner.publicContactPhone}</span>
             </a>
           )}
+
+          {partner.address && (
+            <a
+              href={`https://maps.google.com/?q=${encodeURIComponent(partner.address)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-[3px] bg-[#FAF7F2] hover:bg-[#F3EFE6] border border-[#D6CBB8] text-[#24221E] text-xs font-semibold transition-colors"
+            >
+              <MapPin className="w-3.5 h-3.5 text-[#8B3A2B]" />
+              <span>{partner.address}</span>
+            </a>
+          )}
         </div>
 
         {/* About & Illuminated Mission Bookplate */}

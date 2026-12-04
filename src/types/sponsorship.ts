@@ -42,6 +42,7 @@ export interface SponsorProfile {
   livestreamUrl?: string;
   publicContactEmail?: string;
   publicContactPhone?: string;
+  address?: string;
   socialLinks: Record<string, string>;
   tierId: string;
   tierName: string;
