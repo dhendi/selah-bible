@@ -156,6 +156,381 @@ const CURATED_CHAPTER_DEEP_DIVES: Record<string, ChapterDeepDive> = {
       'What are you feeding your mind on (v. 8) this week—and what one small shift would bring more peace?',
     ],
   },
+  'GEN-3': {
+    chapterId: 'GEN-3',
+    authorAndSetting:
+      'Set in the Garden of Eden immediately after Creation’s harmony, Genesis 3 traces how suspicion toward God’s goodness fractured trust—and how God responded with both honest consequences and the very first promise of redemption.',
+    outline: [
+      { range: 'vv. 1–7', heading: 'Temptation & Broken Trust', summary: 'The serpent twists God’s generous word into suspicion, and Adam and Eve hide in shame.' },
+      { range: 'vv. 8–13', heading: '“Where Are You?”', summary: 'God walks into the garden looking for His hiding children, inviting confession rather than excuses.' },
+      { range: 'vv. 14–24', heading: 'Mercy Amid Exile', summary: 'Even as pain enters the world, God promises a coming Deliverer (v. 15) and gently clothes them.' },
+    ],
+    keyThemes: ['Trust vs. Suspicion', 'Hiding & Shame', 'God’s Seeking Grace', 'First Gospel Promise'],
+    discussionQuestions: [
+      'Why do you think God’s very first question after the Fall is “Where are you?” rather than an angry accusation?',
+      'Notice v. 21: God Himself makes garments to cover their shame. Where have you experienced God’s gentle covering after a mistake?',
+    ],
+  },
+  'GEN-12': {
+    chapterId: 'GEN-12',
+    authorAndSetting:
+      'In Mesopotamia (Ur and Haran), God calls 75-year-old Abram out of comfortable familiarity into an unnamed land—launching the covenant family through whom every nation on earth will be blessed.',
+    outline: [
+      { range: 'vv. 1–3', heading: 'Call & Sevenfold Blessing', summary: 'God calls Abram to leave and promises to make him a blessing to all families of the earth.' },
+      { range: 'vv. 4–9', heading: 'Altars Along the Road', summary: 'Abram obeys in faith, building altars in Canaan even before owning a single acre.' },
+      { range: 'vv. 10–20', heading: 'Famine & Flawed Faith in Egypt', summary: 'Fear leads Abram to deceive Pharaoh, yet God faithfully protects the promise anyway.' },
+    ],
+    keyThemes: ['Blessed to Be a Blessing', 'Pilgrim Faith', 'Worship Before Arrival', 'God’s Steadfast Promise'],
+    discussionQuestions: [
+      'God told Abram to go *before* showing him the destination (v. 1). What step of obedience is God asking you to take without seeing the whole map?',
+      'How does Abram’s stumble in Egypt (vv. 10–20) encourage you about God’s patience with imperfect people?',
+    ],
+  },
+  'EXO-3': {
+    chapterId: 'EXO-3',
+    authorAndSetting:
+      'After forty years as an exiled shepherd in Midian, Moses encounters the living God at Mount Horeb (Sinai) in an unconsumed burning bush—receiving both Israel’s rescue mission and God’s covenant name, Yahweh (“I AM”).',
+    outline: [
+      { range: 'vv. 1–6', heading: 'Holy Ground in the Desert', summary: 'God calls Moses by name from a blazing acacia bush and asks him to remove his sandals.' },
+      { range: 'vv. 7–12', heading: '“I Have Seen & I Will Be With You”', summary: 'God hears Israel’s cries and answers Moses’s “Who am I?” with “I will be with you.”' },
+      { range: 'vv. 13–22', heading: 'The Name “I AM”', summary: 'God reveals His eternal, covenant-keeping name (Yahweh) and promises deliverance.' },
+    ],
+    keyThemes: ['Holy Ground', 'God Hears the Oppressed', 'I AM WHO I AM', 'Presence Over Adequacy'],
+    discussionQuestions: [
+      'Notice God didn’t tell Moses “You’re qualified”—He said “I will be with you” (v. 12). Where do you need that promise today?',
+      'What ordinary place in your daily routine might actually be “holy ground” if you pause to notice God?',
+    ],
+  },
+  'EXO-14': {
+    chapterId: 'EXO-14',
+    authorAndSetting:
+      'Trapped between Pharaoh’s pursuing chariots and the deep waters of the Red Sea, newly freed Israel faces impossible odds—and learns that the Lord Himself fights for His people.',
+    outline: [
+      { range: 'vv. 1–14', heading: 'Trapped at the Sea', summary: 'Panic erupts as chariots close in, yet Moses cries: “Stand firm and see the salvation of the Lord!”' },
+      { range: 'vv. 15–22', heading: 'A Path Through the Waters', summary: 'An east wind drives back the sea all night so Israel walks across on dry ground.' },
+      { range: 'vv. 23–31', heading: 'Deliverance at Dawn', summary: 'The waters return over Egypt’s army, and Israel sees God’s mighty hand and trusts Him.' },
+    ],
+    keyThemes: ['The Lord Fights for You', 'Dry Ground in Deep Waters', 'Fear vs. Faith', 'Redemption'],
+    discussionQuestions: [
+      'Why does God sometimes lead His people into tight places where only He can make a way?',
+      'Which word in v. 13–14 (“Do not be afraid,” “Stand firm,” “Be still”) speaks most directly to your current situation?',
+    ],
+  },
+  'EXO-20': {
+    chapterId: 'EXO-20',
+    authorAndSetting:
+      'Three months after leaving Egypt, Israel camps at the foot of Mount Sinai. Notice the order: God rescues them *first* (v. 2), and *then* gives the Ten Commandments as a blueprint for living as a free, loving community.',
+    outline: [
+      { range: 'vv. 1–11', heading: 'Loving God Wholeheartedly', summary: 'No rival gods, no carved idols, honoring God’s name, and keeping Sabbath rest.' },
+      { range: 'vv. 12–17', heading: 'Loving Neighbor Faithfully', summary: 'Honoring parents and protecting life, marriage, property, truth, and contentment.' },
+      { range: 'vv. 18–26', heading: 'Awe & Simple Altars', summary: 'Israel trembles at Sinai’s thunder, and Moses reminds them God’s awe keeps them from sin.' },
+    ],
+    keyThemes: ['Grace Before Law', 'Sabbath Rhythm', 'Honoring Neighbors', 'Whole-Life Worship'],
+    discussionQuestions: [
+      'Why does it matter that v. 2 (“I brought you out of slavery”) comes *before* any command?',
+      'Which commandment—especially Sabbath rest or contentment—feels most countercultural in your week?',
+    ],
+  },
+  'RUT-1': {
+    chapterId: 'RUT-1',
+    authorAndSetting:
+      'During the dark, chaotic days of the Judges, famine drives Naomi’s family from Bethlehem to Moab. Bereaved of husband and sons, Naomi expects bitterness—until her Moabite daughter-in-law Ruth clings to her with extraordinary loyal love (chesed).',
+    outline: [
+      { range: 'vv. 1–7', heading: 'Famine & Threefold Loss', summary: 'Naomi loses her husband and two sons in Moab and sets out empty-handed for Judah.' },
+      { range: 'vv. 8–18', heading: 'Ruth’s Unbreakable Vow', summary: 'Ruth refuses to turn back: “Where you go I will go… your people will be my people and your God my God.”' },
+      { range: 'vv. 19–22', heading: 'Arrival at Barley Harvest', summary: 'Naomi names her grief (“Mara”), yet they arrive in Bethlehem just as the barley harvest begins.' },
+    ],
+    keyThemes: ['Covenant Loyalty (Chesed)', 'Grief & Honesty', 'Welcoming the Outsider', 'Quiet Providence'],
+    discussionQuestions: [
+      'What makes Ruth’s loyalty in vv. 16–17 so rare when she had nothing practical to gain from staying with Naomi?',
+      'Notice the chapter ends with “the beginning of the barley harvest” (v. 22). How has God planted small seeds of hope during your hardest seasons?',
+    ],
+  },
+  '1SA-17': {
+    chapterId: '1SA-17',
+    authorAndSetting:
+      'In the Valley of Elah, Israel’s army freezes in terror before the nine-foot Philistine champion Goliath—until a young shepherd named David arrives carrying bread for his brothers and fierce confidence in the living God.',
+    outline: [
+      { range: 'vv. 1–11', heading: 'Forty Days of Fear', summary: 'Goliath taunts Israel morning and evening, and Saul’s army is paralyzed.' },
+      { range: 'vv. 12–40', heading: 'Five Smooth Stones', summary: 'David refuses Saul’s heavy armor and steps forward with the shepherd’s sling God already proved with lion and bear.' },
+      { range: 'vv. 41–58', heading: 'The Battle Is the Lord’s', summary: 'One stone brings Goliath down so all the earth may know there is a God in Israel.' },
+    ],
+    keyThemes: ['The Battle Is the Lord’s', 'Faith Over Armor', 'God Uses Ordinary Tools', 'Courage Rooted in Memory'],
+    discussionQuestions: [
+      'David remembered how God helped him with lions and bears before facing Goliath (v. 37). What past faithfulness can you remember today?',
+      'Why was it important that David didn’t wear Saul’s armor (vv. 38–39)?',
+    ],
+  },
+  '1KI-18': {
+    chapterId: '1KI-18',
+    authorAndSetting:
+      'After three years of drought under King Ahab and Jezebel, the prophet Elijah summons 450 prophets of Baal to Mount Carmel to settle once and for all who is the true God of Israel.',
+    outline: [
+      { range: 'vv. 1–19', heading: 'Elijah Confronts Ahab', summary: 'Faithful Obadiah risks his life hiding prophets, and Elijah steps out to meet the king.' },
+      { range: 'vv. 20–29', heading: 'The Prophets of Baal', summary: 'All day long Baal’s prophets shout and cut themselves—yet “there was no one to answer.”' },
+      { range: 'vv. 30–46', heading: 'Fire From Heaven & Rain', summary: 'Elijah repairs the Lord’s altar, drenches it in water, prays simply, and God answers with fire—followed by rain.' },
+    ],
+    keyThemes: ['No Divided Loyalty', 'Simple Prayer vs. Spectacle', 'God Answers Fire & Rain', 'Courage Alone'],
+    discussionQuestions: [
+      'Elijah asks Israel: “How long will you waver between two opinions?” (v. 21). Where do we feel pulled between divided loyalties?',
+      'Compare the frantic hours of Baal’s prophets with Elijah’s calm 60-second prayer (vv. 36–37). What does that teach us about prayer?',
+    ],
+  },
+  'ISA-53': {
+    chapterId: 'ISA-53',
+    authorAndSetting:
+      'Written by Isaiah centuries before Jesus’ earthly ministry, this fourth “Servant Song” paints an astonishingly clear portrait of a suffering Messiah who bears the grief, guilt, and healing of His people.',
+    outline: [
+      { range: 'vv. 1–3', heading: 'Despised & Acquainted With Grief', summary: 'The Servant comes without worldly glamour and carries our deepest sorrows.' },
+      { range: 'vv. 4–6', heading: 'Pierced for Our Peace', summary: '“The punishment that brought us peace was on him, and by his wounds we are healed.”' },
+      { range: 'vv. 7–12', heading: 'Silent Lamb & Risen Victor', summary: 'Led gently like a lamb, poured out for many, yet seeing light and justifying countless souls.' },
+    ],
+    keyThemes: ['Vicarious Suffering', 'Healing Through Wounds', 'Silence Before Accusers', 'Redeeming Love'],
+    discussionQuestions: [
+      'Which line in vv. 4–6 feels most personal to you right now—knowing Jesus carried your sorrows or brought your peace?',
+      'How does reading Isaiah 53 deepen your gratitude when you read the Gospels’ account of the Cross?',
+    ],
+  },
+  'DAN-3': {
+    chapterId: 'DAN-3',
+    authorAndSetting:
+      'In exile in Babylon, King Nebuchadnezzar erects a 90-foot golden statue and commands every official to bow at the sound of music—forcing Shadrach, Meshach, and Abednego to choose between compromise and the fiery furnace.',
+    outline: [
+      { range: 'vv. 1–12', heading: 'The Golden Image', summary: 'Everyone bows across the plain of Dura—except three young Jewish exiles.' },
+      { range: 'vv. 13–18', heading: '“Even If He Does Not”', summary: 'They declare God *can* rescue them—and even if He doesn’t, they still won’t bow to idols.' },
+      { range: 'vv. 19–30', heading: 'A Fourth Figure in the Fire', summary: 'Thrown bound into the furnace, they walk unbound with a fourth figure like a son of the gods.' },
+    ],
+    keyThemes: ['“Even If Not” Faith', 'Courageous Nonconformity', 'God Inside the Fire', 'Unburned Integrity'],
+    discussionQuestions: [
+      'What makes “Even if He does not…” (v. 18) one of the bravest sentences in the whole Bible?',
+      'Notice God didn’t keep them *out* of the furnace—He met them *inside* it (v. 25). When has God met you right in the middle of a trial?',
+    ],
+  },
+  'DAN-6': {
+    chapterId: 'DAN-6',
+    authorAndSetting:
+      'Now in his eighties under Persian King Darius, Daniel’s integrity sparks jealousy among rival officials, who trap him with a 30-day ban on praying to anyone except the king.',
+    outline: [
+      { range: 'vv. 1–9', heading: 'Integrity Attracts a Trap', summary: 'Rivals find zero corruption in Daniel’s work, so they target his faithful prayer life.' },
+      { range: 'vv. 10–18', heading: 'Windows Open Toward Jerusalem', summary: 'Daniel calmly kneels three times a day as he had always done, and is cast into the lions’ den.' },
+      { range: 'vv. 19–28', heading: 'Dawn at the Lions’ Den', summary: 'God’s angel shuts the lions’ mouths, and Darius proclaims the living God endures forever.' },
+    ],
+    keyThemes: ['Daily Prayer Habits', 'Quiet Integrity', 'Angel in the Den', 'God’s Enduring Kingdom'],
+    discussionQuestions: [
+      'Daniel didn’t start praying *because* of the crisis—he kept the rhythm he already practiced (v. 10). What daily anchor keeps your soul steady?',
+      'How does integrity in ordinary work (v. 4) speak loudly about God?',
+    ],
+  },
+  'JON-1': {
+    chapterId: 'JON-1',
+    authorAndSetting:
+      'Commissioned to preach repentance to Assyria’s violent capital Nineveh, the prophet Jonah instead boards a ship heading the opposite direction toward Tarshish—only to discover God’s mercy pursues both runaway prophets and pagan sailors.',
+    outline: [
+      { range: 'vv. 1–3', heading: 'Running From Compassion', summary: 'God says “Go to Nineveh,” and Jonah buys a ticket in the opposite direction.' },
+      { range: 'vv. 4–16', heading: 'Storm on the Sea', summary: 'A violent storm awakens the sailors to pray, and Jonah admits he is fleeing the Lord of sea and dry land.' },
+      { range: 'v. 17', heading: 'Grace Beneath the Waves', summary: 'Even in Jonah’s rebellion, God appoints a great fish—not to destroy him, but to rescue him.' },
+    ],
+    keyThemes: ['Running From God’s Call', 'God’s Pursuing Mercy', 'Sailors’ Awakening', 'Rescue in the Deep'],
+    discussionQuestions: [
+      'Why is it tempting to run away when God asks us to love or forgive people we dislike?',
+      'Notice the great fish in v. 17 is an act of *rescue*, not punishment. Where has God’s “interruption” actually protected you?',
+    ],
+  },
+  'MAT-6': {
+    chapterId: 'MAT-6',
+    authorAndSetting:
+      'At the heart of the Sermon on the Mount overlooking Galilee, Jesus contrasts performative religion with quiet intimacy before “your Father who sees in secret”—giving us the Lord’s Prayer and freedom from anxious hoarding.',
+    outline: [
+      { range: 'vv. 1–18', heading: 'Seen by Your Father in Secret', summary: 'Give, pray, and fast for God’s gaze rather than human applause—and pray “Our Father…”' },
+      { range: 'vv. 19–24', heading: 'Where Your Treasure Is', summary: 'Store treasure in heaven, keep single-hearted vision, and serve God rather than money.' },
+      { range: 'vv. 25–34', heading: 'Birds, Lilies & Today’s Grace', summary: 'Look at sparrows and wildflowers—seek God’s kingdom first, and let tomorrow worry about itself.' },
+    ],
+    keyThemes: ['Secret Integrity', 'The Lord’s Prayer', 'Treasure in Heaven', 'Freedom From Anxiety'],
+    discussionQuestions: [
+      'Which phrase of the Lord’s Prayer (vv. 9–13) do you need to pray slowly today?',
+      'When Jesus says “Look at the birds… consider the lilies” (vv. 26, 28), what worry is He gently asking you to set down?',
+    ],
+  },
+  'MAT-28': {
+    chapterId: 'MAT-28',
+    authorAndSetting:
+      'From the dawn earthquake at the empty tomb in Jerusalem to a Galilean mountainside, Matthew’s Gospel closes with resurrection joy, worship (even amid lingering doubt), and the Great Commission.',
+    outline: [
+      { range: 'vv. 1–10', heading: '“Do Not Be Afraid—He Has Risen”', summary: 'An angel rolls back the stone, and the risen Jesus meets the women with “Greetings!”' },
+      { range: 'vv. 11–15', heading: 'Truth vs. Rumor', summary: 'While guards are bribed to spread a cover story, the women carry eyewitness joy.' },
+      { range: 'vv. 16–20', heading: 'The Great Commission', summary: 'With all authority in heaven and earth, Jesus sends His disciples to all nations: “I am with you always.”' },
+    ],
+    keyThemes: ['Resurrection Joy', 'All Authority', 'Making Disciples', '“I Am With You Always”'],
+    discussionQuestions: [
+      'Verse 17 says “they worshiped him, but some doubted”—and Jesus commissioned them anyway! How does that comfort you?',
+      'How does “I am with you always” (v. 20) reframe the rest of your week?',
+    ],
+  },
+  'MRK-4': {
+    chapterId: 'MRK-4',
+    authorAndSetting:
+      'Teaching from a boat off the Sea of Galilee and then crossing the lake at dusk, Jesus reveals how God’s kingdom grows quietly like seeds—and proves His authority over a sudden, terrifying gale.',
+    outline: [
+      { range: 'vv. 1–20', heading: 'Four Soils of the Heart', summary: 'The Sower scatters seed generously; only receptive, persevering soil bears thirty, sixty, a hundredfold.' },
+      { range: 'vv. 21–34', heading: 'Growing Seed & Mustard Seed', summary: 'God’s kingdom starts tiny and grows mysteriously while we sleep.' },
+      { range: 'vv. 35–41', heading: '“Peace! Be Still!”', summary: 'Awakened in a sinking boat, Jesus calms wind and waves with a word: “Why are you so afraid?”' },
+    ],
+    keyThemes: ['Receptive Hearts', 'Hidden Growth', 'Authority Over Storms', 'Presence in the Boat'],
+    discussionQuestions: [
+      'Which of the four soils (path, rocky, thorny, good) best describes your heart’s bandwidth this month?',
+      'In vv. 35–41, Jesus is *right there in the boat* during the storm. How do we confuse God’s quietness with indifference?',
+    ],
+  },
+  'LUK-2': {
+    chapterId: 'LUK-2',
+    authorAndSetting:
+      'Set under Caesar Augustus’s empire-wide census, Luke tells how heaven’s King arrived not in Rome’s palaces, but in a Bethlehem manger—announced first to night-shift shepherds and later recognized by Simeon and Anna in the Temple.',
+    outline: [
+      { range: 'vv. 1–7', heading: 'Wrapped in Cloths in a Manger', summary: 'Joseph and Mary travel to Bethlehem, where Jesus is born in humble simplicity.' },
+      { range: 'vv. 8–20', heading: 'Good News to Shepherds', summary: 'Angels fill the night sky with “Glory to God in the highest,” and shepherds hurry to see.' },
+      { range: 'vv. 21–52', heading: 'Simeon’s Song & Growing in Wisdom', summary: 'Elderly Simeon holds the child as “a light for revelation,” and young Jesus amazes Temple teachers.' },
+    ],
+    keyThemes: ['Humble Incarnation', 'Good News for the Lowly', 'Mary’s Treasured Memories', 'Light for All Nations'],
+    discussionQuestions: [
+      'Why do you think God sent the angel choir to ordinary night-shift shepherds first?',
+      'Verse 19 says Mary “treasured up all these things and pondered them in her heart.” What quiet blessing do you want to treasure this week?',
+    ],
+  },
+  'LUK-15': {
+    chapterId: 'LUK-15',
+    authorAndSetting:
+      'When religious leaders grumble that Jesus welcomes tax collectors and sinners to dinner, Jesus responds with three escalating stories—a lost sheep, a lost coin, and two lost sons—to unveil the Father’s celebrating heart.',
+    outline: [
+      { range: 'vv. 1–7', heading: 'The Lost Sheep', summary: 'A shepherd leaves ninety-nine to carry one wandering sheep home on his shoulders.' },
+      { range: 'vv. 8–10', heading: 'The Lost Coin', summary: 'A woman sweeps her house with a lamp and throws a party when one silver coin is found.' },
+      { range: 'vv. 11–32', heading: 'The Prodigal Son & Elder Brother', summary: 'The Father runs to embrace the returning younger son—and gently pleads with the resentful older brother to join the feast.' },
+    ],
+    keyThemes: ['Heaven’s Joy Over Repentance', 'The Running Father', 'Grace for Both Brothers', 'Welcoming Table'],
+    discussionQuestions: [
+      'Do you relate more today to the reckless younger son or the duty-bound older brother (vv. 25–30)?',
+      'What does the image of the Father *running* while his son was “still a long way off” (v. 20) reveal about God’s heart?',
+    ],
+  },
+  'JHN-6': {
+    chapterId: 'JHN-6',
+    authorAndSetting:
+      'Beside the Sea of Galilee near Passover, Jesus multiplies five barley loaves and two small fish for a massive crowd, walks across stormy midnight waves, and declares Himself “the Bread of Life.”',
+    outline: [
+      { range: 'vv. 1–15', heading: 'Five Loaves, Twelve Baskets', summary: 'A boy’s small lunch becomes more than enough in Jesus’ thankful hands.' },
+      { range: 'vv. 16–24', heading: 'Walking on the Sea', summary: 'In the dark wind, Jesus steps across the waves: “It is I; do not be afraid.”' },
+      { range: 'vv. 25–71', heading: 'The Bread of Life', summary: 'Jesus offers Himself—not just a free meal—as eternal nourishment, and Peter confesses: “You have the words of eternal life.”' },
+    ],
+    keyThemes: ['Abundance From Little', '“It Is I; Don’t Be Afraid”', 'Bread of Life', 'Words of Eternal Life'],
+    discussionQuestions: [
+      'Why does Jesus ask Philip where to buy bread when He already knew what He would do (vv. 5–6)?',
+      'When others walk away in v. 68, Peter says, “Lord, to whom shall we go?” What keeps you anchored to Jesus?',
+    ],
+  },
+  'JHN-14': {
+    chapterId: 'JHN-14',
+    authorAndSetting:
+      'In the Upper Room on the night before the Cross, sensing His disciples’ panic at His coming departure, Jesus speaks tender reassurance—promising a prepared home, the Helper (Holy Spirit), and His own peace.',
+    outline: [
+      { range: 'vv. 1–14', heading: '“Do Not Let Your Hearts Be Troubled”', summary: 'Jesus is preparing a place for us—and is Himself “the way and the truth and the life.”' },
+      { range: 'vv. 15–26', heading: 'The Promised Spirit (Paraclete)', summary: 'Jesus will not leave His friends as orphans; the Spirit will dwell within and remind them of His words.' },
+      { range: 'vv. 27–31', heading: 'My Peace I Give You', summary: 'Not the fragile peace the world sells, but Christ’s steady peace in the face of trouble.' },
+    ],
+    keyThemes: ['Untroubled Hearts', 'The Way, Truth & Life', 'Indwelling Spirit', 'Christ’s Gift of Peace'],
+    discussionQuestions: [
+      'How is the peace Jesus gives (v. 27) different from simply having zero problems in life?',
+      'What does it mean to you that Jesus promised not to leave His followers as “orphans” (v. 18)?',
+    ],
+  },
+  'ACT-2': {
+    chapterId: 'ACT-2',
+    authorAndSetting:
+      'Fifty days after Passover during the Jewish harvest festival of Pentecost in Jerusalem, 120 praying believers receive the promised Holy Spirit—launching a multi-lingual, generous, Spirit-empowered church.',
+    outline: [
+      { range: 'vv. 1–13', heading: 'Rushing Wind & Tongues of Fire', summary: 'The Spirit fills the house, and Galileans declare God’s wonders in every visitor’s native tongue.' },
+      { range: 'vv. 14–41', heading: 'Peter’s Bold Sermon', summary: 'Quoting Joel and Psalms, Peter proclaims the risen Jesus, and 3,000 people are baptized.' },
+      { range: 'vv. 42–47', heading: 'A Generous, Joyful Community', summary: 'Believers devote themselves to Scripture, fellowship, breaking bread, and sharing with anyone in need.' },
+    ],
+    keyThemes: ['Pentecost Power', 'Every Language Heard', 'Bold Witness', 'Shared-Table Community'],
+    discussionQuestions: [
+      'Notice the Spirit empowered people to speak so *others* could understand in their own language (vv. 6–11). How can our faith be more understandable and welcoming to neighbors?',
+      'Which rhythm of the early church in v. 42 (teaching, fellowship, breaking bread, prayer) do you crave more of?',
+    ],
+  },
+  'ACT-16': {
+    chapterId: 'ACT-16',
+    authorAndSetting:
+      'Crossing into Europe for the first time in Philippi, Paul and Silas meet businesswoman Lydia by a riverside prayer spot—and soon end up bruised and shackled in an inner prison cell, singing hymns at midnight.',
+    outline: [
+      { range: 'vv. 1–15', heading: 'Macedonian Call & Lydia’s Open Heart', summary: 'The Lord opens Lydia’s heart by the river, and her home becomes Philippi’s first church.' },
+      { range: 'vv. 16–24', heading: 'Beaten & Shackled', summary: 'Delivering an exploited servant girl provokes a riot, landing Paul and Silas in maximum-security stocks.' },
+      { range: 'vv. 25–40', heading: 'Midnight Songs & A Jailer Saved', summary: 'At midnight they pray and sing; an earthquake opens every door, yet Paul stays to save the jailer’s life and family.' },
+    ],
+    keyThemes: ['Open Doors & Open Hearts', 'Midnight Praise', 'Integrity When Free', 'Whole-Household Grace'],
+    discussionQuestions: [
+      'Why do you think “the other prisoners were listening” (v. 25) to Paul and Silas singing in the dark?',
+      'Even after the earthquake broke their chains, Paul stayed so the jailer wouldn’t lose his life (v. 28). How does love outshine mere escape?',
+    ],
+  },
+  '1CO-13': {
+    chapterId: '1CO-13',
+    authorAndSetting:
+      'Writing to a gifted but divided church in Corinth that prized flashy spiritual gifts, Paul places this poetic “Hymn to Love (Agape)” right in the middle of his teaching—proving love is the measure of everything.',
+    outline: [
+      { range: 'vv. 1–3', heading: 'Nothing Without Love', summary: 'Eloquent tongues, prophecy, and sacrifice ring hollow like a clanging gong without agape love.' },
+      { range: 'vv. 4–7', heading: 'Portrait of Agape', summary: 'Love is patient, kind, humble, forgiving, truthful—never boasting, keeping score, or giving up.' },
+      { range: 'vv. 8–13', heading: 'Love Never Ends', summary: 'Gifts are temporary scaffolding; faith, hope, and love remain—and the greatest is love.' },
+    ],
+    keyThemes: ['Agape Self-Giving Love', 'Patience & Kindness', 'No Scorekeeping', 'Eternal Permanence'],
+    discussionQuestions: [
+      'Read vv. 4–7 slowly and replace the word “love” with your own name. Which line challenges you most gently today?',
+      'Why does Paul say love is even greater than faith and hope (v. 13)?',
+    ],
+  },
+  'EPH-6': {
+    chapterId: 'EPH-6',
+    authorAndSetting:
+      'Closing his letter from prison, Paul transforms everyday Roman soldier gear into a vivid picture of spiritual resilience—reminding believers our real struggle isn’t against people, and our strength is God’s own armor.',
+    outline: [
+      { range: 'vv. 1–9', heading: 'Christlike Homes & Workplaces', summary: 'Mutual respect between children, parents, workers, and leaders under one Master in heaven.' },
+      { range: 'vv. 10–17', heading: 'The Whole Armor of God', summary: 'Belt of truth, breastplate of righteousness, shoes of peace, shield of faith, helmet of salvation, sword of the Spirit.' },
+      { range: 'vv. 18–24', heading: 'Alert in All Prayer', summary: 'Pray at all times in the Spirit—and ask for bold words to share the gospel.' },
+    ],
+    keyThemes: ['Stand Firm in God’s Strength', 'Truth & Peace', 'Shield of Faith', 'Unceasing Prayer'],
+    discussionQuestions: [
+      'Notice the “shoes” are fitted with the *readiness of the gospel of peace* (v. 15). How do you carry peace into tense rooms?',
+      'Which piece of armor (truth, righteousness, peace, faith, salvation, God’s Word) feels most needed in your week?',
+    ],
+  },
+  'HEB-11': {
+    chapterId: 'HEB-11',
+    authorAndSetting:
+      'Written to tired Jewish believers tempted to drift back under pressure, Hebrews 11 walks through Israel’s “Hall of Faith”—from Abel and Noah to Abraham, Moses, and Rahab—showing faith is steady trust in God’s unseen promise.',
+    outline: [
+      { range: 'vv. 1–7', heading: 'What Faith Is', summary: 'Conviction of things unseen; Abel, Enoch, and Noah trusted God before seeing a drop of rain.' },
+      { range: 'vv. 8–22', heading: 'Pilgrims Seeking a Better Country', summary: 'Abraham and Sarah lived in tents, looking forward to a city whose architect is God.' },
+      { range: 'vv. 23–40', heading: 'Courageous Endurance', summary: 'From Moses and Rahab to unnamed sufferers, the world was not worthy of them—and we finish the race together.' },
+    ],
+    keyThemes: ['Confidence in the Unseen', 'Pilgrim Perspective', 'Imperfect Heroes', 'Shared Finish Line'],
+    discussionQuestions: [
+      'Which flawed person in Hebrews 11 gives you the most encouragement that God honors real, imperfect faith?',
+      'What does it look like to live as a “pilgrim” (vv. 13–16) with hope anchored beyond today’s headlines?',
+    ],
+  },
+  'REV-21': {
+    chapterId: 'REV-21',
+    authorAndSetting:
+      'Exiled on the rocky island of Patmos, the apostle John receives a culminating vision of the New Heaven and New Earth—not an escape to clouds, but God’s radiant city coming down to heal creation forever.',
+    outline: [
+      { range: 'vv. 1–8', heading: 'Every Tear Wiped Away', summary: '“Look! God’s dwelling place is now among the people”—no more death, mourning, crying, or pain.' },
+      { range: 'vv. 9–21', heading: 'The Radiant New Jerusalem', summary: 'Twelve foundations and twelve open gates—a cube-shaped Holy of Holies large enough for the nations.' },
+      { range: 'vv. 22–27', heading: 'No Temple, No Night', summary: 'The Lord God and the Lamb are its light; its gates never shut, and nothing broken remains.' },
+    ],
+    keyThemes: ['“I Am Making Everything New”', 'God Dwelling With Us', 'No More Tears', 'Gates Never Shut'],
+    discussionQuestions: [
+      'Notice in v. 3 that heaven isn’t us leaving earth—it’s *God’s home coming to dwell with humanity*. How does that change how you view creation and daily life?',
+      'What part of v. 4 (“no more death or mourning or crying or pain”) brings your heart the deepest hope today?',
+    ],
+  },
 };
 
 function getChapterKey(chapter: ChapterData): string {

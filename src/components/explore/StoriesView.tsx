@@ -6,6 +6,7 @@ import {
   ChevronDown,
   ChevronUp,
   Clock,
+  Compass,
   HeartHandshake,
   Images,
   PenLine,
@@ -20,8 +21,10 @@ import {
 } from '../../data/seedBibleStories';
 import type { StorySection } from '../../types/bible';
 import { parseBookIdFromChapter } from '../../data/bookGroups';
+import { useChapterData } from '../../data/bookLoader';
 import { useStudyStore } from '../../store/useStudyStore';
 import { assetUrl } from '../../utils/assetUrl';
+import { ChapterDeepDiveModal } from '../reader/ChapterDeepDiveModal';
 
 type StoryFilter = 'all' | 'OT' | 'NT' | StorySection;
 
@@ -40,6 +43,7 @@ export const StoriesView: React.FC = () => {
     selectedExploreItem?.startsWith('story-') ? selectedExploreItem : null,
   );
   const [isReadingAloud, setIsReadingAloud] = useState(false);
+  const [showDeepDiveModal, setShowDeepDiveModal] = useState(false);
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
   const topRef = useRef<HTMLDivElement>(null);
 
@@ -85,6 +89,7 @@ export const StoriesView: React.FC = () => {
     ? SEED_BIBLE_STORIES.findIndex((s) => s.id === activeStoryId)
     : -1;
   const activeStory = activeStoryIndex >= 0 ? SEED_BIBLE_STORIES[activeStoryIndex] : null;
+  const { chapterData: activeChapterData } = useChapterData(activeStory?.primaryChapterId ?? '');
 
   const fontClass =
     preferences.isDyslexicFont || preferences.fontFamily === 'dyslexic'
@@ -175,6 +180,14 @@ export const StoriesView: React.FC = () => {
                   <span>Listen to Story</span>
                 </>
               )}
+            </button>
+
+            <button
+              onClick={() => setShowDeepDiveModal(true)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FBF8F1] border border-[#D6CCBA] hover:border-[#8B3A2B] text-[#24221E] text-xs font-semibold transition-colors cursor-pointer"
+            >
+              <Compass className="w-3.5 h-3.5 text-[#8B3A2B]" />
+              <span>Deep Dive</span>
             </button>
 
             <button
@@ -409,6 +422,15 @@ export const StoriesView: React.FC = () => {
             <div className="flex-1" />
           )}
         </div>
+
+        {activeChapterData && (
+          <ChapterDeepDiveModal
+            open={showDeepDiveModal}
+            onClose={() => setShowDeepDiveModal(false)}
+            chapter={activeChapterData}
+            illustrationId={activeChapterData.illustrationId || 'ill-creation'}
+          />
+        )}
       </div>
     );
   }

@@ -18,6 +18,7 @@ import {
   Users,
   Compass,
   Languages,
+  Images,
 } from 'lucide-react';
 import { useStudyStore } from '../../store/useStudyStore';
 import { preloadBookForChapter, useChapterData } from '../../data/bookLoader';
@@ -32,6 +33,7 @@ import {
 import { enrichVerseLinks } from '../../data/wordLens';
 import { resolveQuizId } from '../../data/quizResolver';
 import { SEED_STORY_MODULES } from '../../data/seedStoryModules';
+import { SEED_BIBLE_STORIES } from '../../data/seedBibleStories';
 import { SEED_BOOKS } from '../../data/seedBooks';
 import { formatChapterTitle, getAdjacentChapters } from '../../data/bookGroups';
 import type { Verse } from '../../types/bible';
@@ -78,6 +80,7 @@ export const ReaderScreen: React.FC = () => {
     setActiveTab,
     activeTab,
     consumeAudioSession,
+    navigateToStory,
   } = useStudyStore();
 
   const [selectedVerseNum, setSelectedVerseNum] = useState<number | null>(null);
@@ -102,6 +105,15 @@ export const ReaderScreen: React.FC = () => {
     activeTranslation !== 'WEB'
   );
   const matchingStory = SEED_STORY_MODULES.find((s) => s.chapterId === targetChapterId);
+  const matchingIllustratedStory = useMemo(
+    () =>
+      SEED_BIBLE_STORIES.find(
+        (s) =>
+          s.primaryChapterId === targetChapterId ||
+          s.beats.some((b) => b.scriptureRefs.some((r) => r.chapterId === targetChapterId))
+      ),
+    [targetChapterId]
+  );
 
   const { prevChapterId, nextChapterId } = useMemo(
     () =>
@@ -511,6 +523,15 @@ export const ReaderScreen: React.FC = () => {
                       <Languages className="w-3 h-3" />
                       <span>Original Words (Heb/Grk)</span>
                     </button>
+                    {matchingIllustratedStory && (
+                      <button
+                        onClick={() => navigateToStory(matchingIllustratedStory.id)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#F5ECE8] border border-[#DFC6BA] hover:bg-[#EFE1DA] text-[0.6875rem] font-semibold text-[#8B3A2B] transition-colors cursor-pointer"
+                      >
+                        <Images className="w-3 h-3" />
+                        <span>Story: {matchingIllustratedStory.title}</span>
+                      </button>
+                    )}
                   </div>
                 </div>
               );
