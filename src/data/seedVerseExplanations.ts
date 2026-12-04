@@ -2088,6 +2088,96 @@ export const SEED_VERSE_EXPLANATIONS: Record<string, VerseExplanation> = {
     tryThisAction: 'End today’s prayers with the Bible’s final hopeful greeting: “Amen. Come, Lord Jesus!”',
     kidFriendlySummary: 'The very last page of the Bible ends with a warm promise from Jesus: “Wait cheerfully—I’m coming soon!”',
   },
+  'PSA-23:4': {
+    verseId: 'PSA-23:4',
+    verseRef: 'Psalm 23:4',
+    whatThisMeans:
+      'Notice the pronoun shifts from “He” to “You”—when life enters the darkest valley, God isn’t a distant manager; He walks right beside you with shepherd’s protection.',
+    lessonForYou: 'God’s nearness, not the absence of valleys, is what drives out fear.',
+    tryThisAction: 'Whenever anxious thoughts flare today, whisper: “You are with me.”',
+    kidFriendlySummary: 'Even on scary dark nights, the Good Shepherd walks right next to you so you are never alone!',
+  },
+  'PSA-91:1': {
+    verseId: 'PSA-91:1',
+    verseRef: 'Psalm 91:1',
+    whatThisMeans:
+      '“Dwelling in the shelter of the Most High” means making God’s presence your everyday home, not just an emergency umbrella during storms.',
+    lessonForYou: 'Deep peace comes from staying close to God before trouble even starts.',
+    tryThisAction: 'Take two quiet minutes right now simply resting in God’s presence without rushing.',
+    kidFriendlySummary: 'God is like the safest, warmest tent in the world—staying close to Him keeps your heart calm!',
+  },
+  'PRO-3:6': {
+    verseId: 'PRO-3:6',
+    verseRef: 'Proverbs 3:6',
+    whatThisMeans:
+      '“In all your ways acknowledge Him” means inviting God into ordinary decisions—work, errands, conversations—trusting Him to clear the path step by step.',
+    lessonForYou: 'You don’t need to see the whole 10-year map when God promises to guide your next step.',
+    tryThisAction: 'Pray a 5-second prayer over the very next decision or task on your calendar today.',
+    kidFriendlySummary: 'When you ask God to help you in big and small choices, He helps show you the right way to go!',
+  },
+  'MAT-5:9': {
+    verseId: 'MAT-5:9',
+    verseRef: 'Matthew 5:9',
+    whatThisMeans:
+      'Peacemakers aren’t passive peace-keepers who ignore hurt; they actively step into tension with gentleness and truth to mend broken relationships.',
+    lessonForYou: 'Choosing reconciliation over winning an argument reflects the Father’s own heart.',
+    tryThisAction: 'Send one kind, bridge-building message to someone you’ve been distant from.',
+    kidFriendlySummary: 'Jesus says kids and grown-ups who help people forgive and be friends again look just like God!',
+  },
+  'MAT-5:14': {
+    verseId: 'MAT-5:14',
+    verseRef: 'Matthew 5:14',
+    whatThisMeans:
+      'A city built on a limestone hilltop at night can’t hide its warm oil lamps. Ordinary kindness, honesty, and hope naturally shine in a tired world.',
+    lessonForYou: 'You don’t have to be loud or famous to shine Jesus’ light—quiet faithfulness is visible.',
+    tryThisAction: 'Do one thoughtful, unnoticed kindness today that leaves someone’s day brighter.',
+    kidFriendlySummary: 'Like a bright lamp on a dark hill, your kindness helps people see how loving Jesus is!',
+  },
+  'LUK-24:27': {
+    verseId: 'LUK-24:27',
+    verseRef: 'Luke 24:27',
+    whatThisMeans:
+      'On the Emmaus road, the risen Jesus showed that Moses, the Psalms, and the Prophets aren’t disconnected ancient rules—they all point to His rescuing love.',
+    lessonForYou: 'Every part of the Bible makes deeper sense when read through Jesus’ grace.',
+    tryThisAction: 'Notice how an Old Testament story you read this week connects to Jesus.',
+    kidFriendlySummary: 'Jesus showed His friends that the whole Bible—from the very first page—is one big story leading to Him!',
+  },
+  'LUK-24:32': {
+    verseId: 'LUK-24:32',
+    verseRef: 'Luke 24:32',
+    whatThisMeans:
+      'The disciples’ hearts “burned within them” before they even recognized Jesus—Scripture opened by Christ warms cold, discouraged hearts back to life.',
+    lessonForYou: 'Even when you feel numb or confused, lingering in Scripture with Jesus rekindles hope.',
+    tryThisAction: 'Read one short Gospel paragraph slowly today and ask Jesus to warm your heart.',
+    kidFriendlySummary: 'Listening to Jesus explain God’s Word filled His sad friends’ hearts with warm, happy hope again!',
+  },
+  'JHN-3:17': {
+    verseId: 'JHN-3:17',
+    verseRef: 'John 3:17',
+    whatThisMeans:
+      'Right after John 3:16, Jesus underlines His mission: God didn’t send His Son into the world as a harsh prosecutor, but as a loving Rescuer.',
+    lessonForYou: 'Jesus came toward us in mercy, not to push struggling people away.',
+    tryThisAction: 'Release one nagging sense of shame today and receive Jesus’ rescuing grace.',
+    kidFriendlySummary: 'Jesus didn’t come to scold us—He came to rescue us because God loves the world so much!',
+  },
+  'JHN-14:27': {
+    verseId: 'JHN-14:27',
+    verseRef: 'John 14:27',
+    whatThisMeans:
+      'The world’s peace depends on circumstances going smoothly; Jesus’ peace is an inner steadiness He gives right inside an uncertain week.',
+    lessonForYou: 'Peace is a gift Jesus leaves with you, not something you have to manufacture alone.',
+    tryThisAction: 'Breathe slowly and hand over one worry to Jesus: “Do not let my heart be troubled.”',
+    kidFriendlySummary: 'Jesus gives a special calm inside our hearts that doesn’t go away even when things feel noisy!',
+  },
+  'ROM-8:18': {
+    verseId: 'ROM-8:18',
+    verseRef: 'Romans 8:18',
+    whatThisMeans:
+      'Paul never minimizes real pain—he knew beatings and prison—yet compares present suffering to a temporary shadow beside the weight of coming glory.',
+    lessonForYou: 'Hard chapters are real, but they are never the final chapter in Christ.',
+    tryThisAction: 'Encourage someone walking through a heavy week with gentle presence today.',
+    kidFriendlySummary: 'Hard days won’t last forever—the wonderful joy God has planned is way bigger!',
+  },
 };
 
 interface BookExplanationTemplate {

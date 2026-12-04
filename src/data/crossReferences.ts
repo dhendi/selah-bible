@@ -224,6 +224,86 @@ const VERSE_DEEP_CONTEXT: Record<string, VerseDeepContext> = {
       },
     ],
   },
+  'PSA-23:4': {
+    historicalContext:
+      'Judean shepherds carried both a heavy wooden rod (to fend off wolves and robbers) and a long curved staff (to guide and rescue straying sheep out of rocky ravines).',
+    crossReferences: [
+      { verseId: 'ISA-43:2', verseRef: 'Isaiah 43:2', connectionNote: '"When you pass through the waters, I will be with you."' },
+      { verseId: 'JHN-10:11', verseRef: 'John 10:11–14', connectionNote: 'Jesus claims the Shepherd’s role, laying down His life for His sheep.' },
+    ],
+  },
+  'PSA-91:1': {
+    historicalContext:
+      'In ancient Near Eastern poetry, "under the shadow of His wings" evokes both a mother bird shielding her young and the golden cherubim wings stretching over the Ark in the Holy of Holies.',
+    crossReferences: [
+      { verseId: 'PSA-27:5', verseRef: 'Psalm 27:5', connectionNote: '"In the day of trouble He will keep me safe in His dwelling."' },
+      { verseId: 'MAT-23:37', verseRef: 'Matthew 23:37', connectionNote: 'Jesus longs to gather Jerusalem like a hen gathers her chicks under her wings.' },
+    ],
+  },
+  'MAT-6:9': {
+    historicalContext:
+      'Addressing God directly as "Our Father" (Aramaic *Abba*) in daily prayer was startlingly intimate—inviting ordinary followers into the family closeness Jesus Himself shared with the Father.',
+    crossReferences: [
+      { verseId: 'ROM-8:15', verseRef: 'Romans 8:15', connectionNote: 'The Spirit enables believers to cry out "Abba, Father!"' },
+      { verseId: 'LUK-11:2', verseRef: 'Luke 11:2–4', connectionNote: 'Luke’s companion account when the disciples asked, "Lord, teach us to pray."' },
+    ],
+  },
+  'MAT-11:28': {
+    historicalContext:
+      'Rabbis called their body of legal rules a "yoke." Unlike exhausting human expectations, Jesus offers an "easy" (well-fitting) wooden yoke because He walks alongside us bearing the weight.',
+    crossReferences: [
+      { verseId: 'JER-6:16', verseRef: 'Jeremiah 6:16', connectionNote: '"Walk in the good way, and you will find rest for your souls."' },
+      { verseId: '1PE-5:7', verseRef: '1 Peter 5:7', connectionNote: 'Cast every burden onto Him because He cares for you.' },
+    ],
+  },
+  'LUK-2:10': {
+    historicalContext:
+      'Roman emperors used the Greek word *euangelion* ("good news") for royal birthdays and military victories. Angels announced that true *euangelion* to lowly night-shift shepherds outside Bethlehem.',
+    crossReferences: [
+      { verseId: 'ISA-9:6', verseRef: 'Isaiah 9:6', connectionNote: 'Prophesies the Child born as Wonderful Counselor and Prince of Peace.' },
+      { verseId: 'JHN-1:14', verseRef: 'John 1:14', connectionNote: 'The Word became flesh and dwelt among us, full of grace and truth.' },
+    ],
+  },
+  'LUK-24:32': {
+    historicalContext:
+      'Sharing bread in a 1st-century Jewish home began with the host taking the loaf, speaking a blessing, breaking it, and handing it out—the exact gesture Jesus used at the Last Supper.',
+    crossReferences: [
+      { verseId: 'LUK-22:19', verseRef: 'Luke 22:19', connectionNote: 'Jesus took bread, gave thanks, and broke it at the Last Supper.' },
+      { verseId: 'ACT-2:42', verseRef: 'Acts 2:42', connectionNote: 'The early church devoted itself to Scripture and the breaking of bread.' },
+    ],
+  },
+  'JHN-14:6': {
+    historicalContext:
+      'Spoken on Passover eve in the upper room, Jesus answered Thomas’ honest question ("we don’t know where you are going") not with a map, but with Himself.',
+    crossReferences: [
+      { verseId: 'JHN-10:9', verseRef: 'John 10:9', connectionNote: '"I am the door; whoever enters through Me will be saved."' },
+      { verseId: 'HEB-10:19', verseRef: 'Hebrews 10:19–20', connectionNote: 'We have confidence to enter God’s presence by the new and living way.' },
+    ],
+  },
+  'ROM-8:1': {
+    historicalContext:
+      'In Roman law, "condemnation" (*katakrima*) was the final guilty verdict carried out at sentencing. Paul declares that for anyone united to Christ, that gavel has already been permanently lifted.',
+    crossReferences: [
+      { verseId: 'JHN-3:17', verseRef: 'John 3:17–18', connectionNote: 'God sent His Son not to condemn the world, but to save it.' },
+      { verseId: '2CO-5:17', verseRef: '2 Corinthians 5:17', connectionNote: 'In Christ, the old has gone and the new creation has come.' },
+    ],
+  },
+  'ROM-8:38': {
+    historicalContext:
+      'Paul lists the greatest terrors of the ancient Mediterranean world—persecution, famine, sword, spiritual powers, even death—and insists none can sever God’s love.',
+    crossReferences: [
+      { verseId: 'JHN-10:28', verseRef: 'John 10:28–29', connectionNote: '"No one can snatch them out of My Father’s hand."' },
+      { verseId: '1JN-4:18', verseRef: '1 John 4:18', connectionNote: 'Perfect love drives out fear.' },
+    ],
+  },
+  'ISA-40:31': {
+    historicalContext:
+      'Written to exhausted exiles who felt forgotten in Babylon, Isaiah contrasts human stamina (even young athletes stumble) with the limitless renewal given to those who wait on the Lord.',
+    crossReferences: [
+      { verseId: '2CO-12:9', verseRef: '2 Corinthians 12:9', connectionNote: '"My grace is sufficient for you, for My power is made perfect in weakness."' },
+      { verseId: 'PHP-4:13', verseRef: 'Philippians 4:13', connectionNote: 'I can do all things through Him who strengthens me.' },
+    ],
+  },
 };
 
 const BOOK_DEFAULT_CONTEXT: Record<string, VerseDeepContext> = {

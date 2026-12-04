@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowRight, BookOpen, Moon, Sun, X } from 'lucide-react';
+import { ArrowRight, BookOpen, Check, Moon, Share2, Sun, X } from 'lucide-react';
 import { useStudyStore } from '../../store/useStudyStore';
 import {
   getSeasonalDefaultReadingSet,
   SUNDAY_LECTIONARY_SETS,
 } from '../../data/sundayReadings';
+import { shareWithNativeFallback } from '../../native/capacitorBridge';
 import { HandUnderline, OliveSprigDivider } from '../ui/HandcraftedOrnaments';
 
 interface SundayReadingsModalProps {
@@ -18,11 +19,36 @@ export const SundayReadingsModal: React.FC<SundayReadingsModalProps> = ({ open, 
   const [selectedSetId, setSelectedSetId] = useState<string>(
     () => getSeasonalDefaultReadingSet().id
   );
+  const [shareCopied, setShareCopied] = useState(false);
 
   if (!open) return null;
 
   const activeSet =
     SUNDAY_LECTIONARY_SETS.find((s) => s.id === selectedSetId) ?? SUNDAY_LECTIONARY_SETS[0];
+
+  const handleShareSundaySheet = async () => {
+    const lines = [
+      `Selah Sunday & Mass Readings — ${activeSet.title} (${activeSet.seasonLabel})`,
+      ...activeSet.readings.map((r, i) => {
+        const refrain = r.psalmRefrain ? `\n   Refrain: "${r.psalmRefrain}"` : '';
+        return `${i + 1}. ${r.partLabel}: ${r.reference}${refrain}`;
+      }),
+    ];
+    const gospel = activeSet.readings[activeSet.readings.length - 1];
+    const gospelLink =
+      typeof window !== 'undefined' && gospel
+        ? `${window.location.origin}${window.location.pathname}?read=${gospel.chapterId}:${gospel.verseStart}`
+        : undefined;
+    const res = await shareWithNativeFallback({
+      title: `Selah Sunday Readings · ${activeSet.title}`,
+      text: lines.join('\n'),
+      url: gospelLink,
+    });
+    if (res === 'copied' || res === 'shared') {
+      setShareCopied(true);
+      setTimeout(() => setShareCopied(false), 2200);
+    }
+  };
 
   const content = (
     <div
@@ -39,6 +65,24 @@ export const SundayReadingsModal: React.FC<SundayReadingsModalProps> = ({ open, 
           </div>
 
           <div className="flex items-center gap-2">
+            <button
+              onClick={handleShareSundaySheet}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[3px] border border-[#D8CCB6] bg-[#F4EFE4] text-[0.6875rem] font-semibold text-[#24221E] cursor-pointer"
+              title="Share Sunday readings with your church or study group"
+            >
+              {shareCopied ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-[#285842]" />
+                  <span>Copied</span>
+                </>
+              ) : (
+                <>
+                  <Share2 className="w-3.5 h-3.5 text-[#8B3A2B]" />
+                  <span className="hidden sm:inline">Share</span>
+                </>
+              )}
+            </button>
+
             <button
               onClick={() =>
                 updatePreferences({
