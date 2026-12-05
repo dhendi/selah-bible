@@ -3089,5 +3089,220 @@ export const SEED_BIBLE_STORIES: BibleStory[] = [
     reflectionPrompt:
       'What ordinary skill, habit, or “shepherd’s staff” is already in your hand that God might want to use for good?',
   },
+  {
+    id: 'story-mount-sinai',
+    slug: 'mount-sinai-ten-commandments',
+    title: 'Mount Sinai & The Ten Commandments',
+    subtitle: 'A Covenant of Freedom & Love Written in Stone',
+    testament: 'OT',
+    category: 'Old Testament Classics',
+    primarySection: 'Courage & Faith',
+    sections: ['Courage & Faith', 'Love & Kindness'],
+    scriptureRange: 'Exodus 19–20; 24:1–18',
+    readingTimeMinutes: 6,
+    coverImageUrl: '/images/stories/sinai-3.webp',
+    primaryChapterId: 'EXO-20',
+    summary:
+      'Three months after crossing the Red Sea, Israel camped before rugged Mount Sinai—where God met His people in cloud and fire, spoke ten enduring words of love and freedom, and invited them into a living covenant.',
+    beats: [
+      {
+        id: 'sinai-1',
+        beatNumber: 1,
+        title: 'Camped Beneath the Mountain',
+        narrative:
+          'Three months after leaving Egypt behind, the families of Israel pitched their woven tents across the wide desert plain in front of jagged Mount Sinai.\n\nAt sunrise, God reminded Moses how He had carried them on eagles’ wings—and promised that if they treasured His covenant, they would be His cherished people among all the earth.',
+        imageUrl: '/images/stories/sinai-1.webp',
+        imageAlt: 'Israelite linen tents encamped across the golden desert plain beneath Mount Sinai at sunrise',
+        scriptureRefs: [
+          { label: 'Exodus 19:1–6', chapterId: 'EXO-19', verseNumber: 4 },
+        ],
+      },
+      {
+        id: 'sinai-2',
+        beatNumber: 2,
+        title: 'Cloud, Thunder, and Holy Awe',
+        narrative:
+          'On the third morning, thick luminous clouds settled over the summit with flashes of lightning, gentle thunder, and the long sound of a trumpet.\n\nMoses climbed the rocky trail toward the cloud-wrapped peak while the camp stood quietly below in reverent awe.',
+        imageUrl: '/images/stories/sinai-2.webp',
+        imageAlt: 'Mount Sinai wrapped in luminous clouds and golden fire as Moses climbs the mountain trail',
+        scriptureRefs: [
+          { label: 'Exodus 19:16–20', chapterId: 'EXO-19', verseNumber: 18 },
+        ],
+      },
+      {
+        id: 'sinai-3',
+        beatNumber: 3,
+        title: 'Ten Words of Life and Freedom',
+        narrative:
+          'Before giving a single command, God reminded Israel who He was: “I am the Lord your God, who brought you out of slavery.”\n\nThen He spoke ten clear words—teaching them to love God wholeheartedly, honor Sabbath rest, cherish parents, tell the truth, and protect every neighbor’s life and dignity.',
+        imageUrl: '/images/stories/sinai-3.webp',
+        imageAlt: 'Two smooth limestone tablets resting on the summit of Mount Sinai bathed in golden light',
+        scriptureRefs: [
+          { label: 'Exodus 20:1–17', chapterId: 'EXO-20', verseNumber: 1 },
+        ],
+      },
+      {
+        id: 'sinai-4',
+        beatNumber: 4,
+        title: 'Carrying the Tablets Down the Trail',
+        narrative:
+          'After forty days on the mountain receiving wisdom for worship, justice, and compassion, Moses turned back down the sunlit desert path.\n\nIn his arms he carried two smooth stone tablets—a lasting reminder that God’s guidance was meant to guard joy, not steal it.',
+        imageUrl: '/images/stories/sinai-4.webp',
+        imageAlt: 'Moses descending the sunlit desert mountain path carrying two stone tablets',
+        scriptureRefs: [
+          { label: 'Exodus 24:12–18', chapterId: 'EXO-24', verseNumber: 12 },
+          { label: 'Exodus 31:18', chapterId: 'EXO-31', verseNumber: 18 },
+        ],
+      },
+      {
+        id: 'sinai-5',
+        beatNumber: 5,
+        title: 'The Covenant Read Aloud',
+        narrative:
+          'At the base of the mountain, Moses built an altar with twelve standing stones—one for each tribe of Israel.\n\nHe unrolled the Book of the Covenant and read God’s promises aloud while parents and children answered together with one voice.',
+        imageUrl: '/images/stories/sinai-5.webp',
+        imageAlt: 'Moses beside a stone altar reading from a parchment scroll to gathered Israelite families',
+        scriptureRefs: [
+          { label: 'Exodus 24:3–8', chapterId: 'EXO-24', verseNumber: 7 },
+        ],
+      },
+      {
+        id: 'sinai-6',
+        beatNumber: 6,
+        title: 'A Sanctuary to Dwell With Them',
+        narrative:
+          'Inside a peaceful linen-draped tabernacle at the heart of the camp, the stone tablets were placed safely inside the golden Ark of the Covenant.\n\nGod did not stay distant on a mountain peak—He chose to pitch His tent right in the middle of His people.',
+        imageUrl: '/images/stories/sinai-6.webp',
+        imageAlt: 'The golden Ark of the Covenant resting in soft amber lamplight inside the desert tabernacle',
+        scriptureRefs: [
+          { label: 'Exodus 25:8–22', chapterId: 'EXO-25', verseNumber: 8 },
+          { label: 'Exodus 40:34–38', chapterId: 'EXO-40', verseNumber: 34 },
+        ],
+      },
+    ],
+    lessonsLearned: [
+      {
+        title: 'Grace always comes before obedience',
+        description:
+          'God rescued Israel from Egypt first, and only then gave His commandments—showing that obedience is a thankful response to love, never a way to earn it.',
+        anchorRef: { label: 'Exodus 20:2', chapterId: 'EXO-20', verseNumber: 2 },
+      },
+      {
+        title: 'God wants to dwell close to His people',
+        description:
+          'From Mount Sinai to the tabernacle, God’s heart has always been to live right among everyday families.',
+        anchorRef: { label: 'Exodus 25:8', chapterId: 'EXO-25', verseNumber: 8 },
+      },
+    ],
+    reflectionPrompt:
+      'Which of God’s ten words feels most like a gift of rest or protection for your life right now?',
+  },
+  {
+    id: 'story-lazarus-raised',
+    slug: 'lazarus-come-out',
+    title: 'Lazarus: Come Out!',
+    subtitle: 'Jesus Weeps With Friends and Calls Life From the Grave',
+    testament: 'NT',
+    category: 'Miracles of Jesus',
+    primarySection: 'Jesus & Miracles',
+    sections: ['Jesus & Miracles', 'Courage & Faith'],
+    scriptureRange: 'John 11:1–45; 12:1–3',
+    readingTimeMinutes: 6,
+    coverImageUrl: '/images/stories/lazarus-5.webp',
+    primaryChapterId: 'JHN-11',
+    summary:
+      'When Jesus’ dear friend Lazarus died in Bethany, Martha and Mary were heartbroken—yet Jesus wept beside them, declared Himself the Resurrection and the Life, and called Lazarus out of the tomb.',
+    beats: [
+      {
+        id: 'laz-1',
+        beatNumber: 1,
+        title: 'Grief in Bethany',
+        narrative:
+          'In the quiet hillside village of Bethany, sisters Martha and Mary sent an urgent message to Jesus: “Lord, the one You love is sick.”\n\nBefore Jesus arrived, their brother Lazarus passed away. For four long days the sisters sat in quiet sorrow beside their limestone courtyard as neighbors came to comfort them.',
+        imageUrl: '/images/stories/lazarus-1.webp',
+        imageAlt: 'Martha and Mary sitting in quiet sorrow beside their Bethany courtyard house at twilight',
+        scriptureRefs: [
+          { label: 'John 11:1–6', chapterId: 'JHN-11', verseNumber: 3 },
+          { label: 'John 11:17–19', chapterId: 'JHN-11', verseNumber: 17 },
+        ],
+      },
+      {
+        id: 'laz-2',
+        beatNumber: 2,
+        title: '“I Am the Resurrection and the Life”',
+        narrative:
+          'Hearing that Jesus was approaching the village, Martha hurried down the olive-lined path to meet Him.\n\nEven through her tears, she trusted Him—and Jesus gently spoke one of Scripture’s greatest promises: “I am the resurrection and the life. Whoever believes in Me will live, even though they die.”',
+        imageUrl: '/images/stories/lazarus-2.webp',
+        imageAlt: 'Jesus speaking tenderly with Martha on a dusty olive-lined path outside Bethany',
+        scriptureRefs: [
+          { label: 'John 11:20–27', chapterId: 'JHN-11', verseNumber: 25 },
+        ],
+      },
+      {
+        id: 'laz-3',
+        beatNumber: 3,
+        title: 'Jesus Wept',
+        narrative:
+          'When Mary came weeping to Jesus’ feet and neighbors cried beside the hillside tomb, Jesus was deeply moved in spirit.\n\nStanding in the gentle afternoon light outside the cave, the Son of God wept—showing forever that God never stands coldly above our sorrow, but cries right beside us.',
+        imageUrl: '/images/stories/lazarus-3.webp',
+        imageAlt: 'Jesus standing quietly and weeping near the hillside cave tomb with mourning friends',
+        scriptureRefs: [
+          { label: 'John 11:32–36', chapterId: 'JHN-11', verseNumber: 35 },
+        ],
+      },
+      {
+        id: 'laz-4',
+        beatNumber: 4,
+        title: 'Rolling Away the Stone',
+        narrative:
+          '“Take away the stone,” Jesus said. Even though four days had passed, men stepped forward and rolled the heavy round stone away from the tomb opening.\n\nJesus lifted His eyes heavenward and thanked His Father aloud, so everyone watching would know whose power brings life.',
+        imageUrl: '/images/stories/lazarus-4.webp',
+        imageAlt: 'Men rolling away the stone from the cave tomb while Jesus prays looking heavenward',
+        scriptureRefs: [
+          { label: 'John 11:38–42', chapterId: 'JHN-11', verseNumber: 41 },
+        ],
+      },
+      {
+        id: 'laz-5',
+        beatNumber: 5,
+        title: '“Lazarus, Come Out!”',
+        narrative:
+          'Then Jesus called out in a clear, steady voice: “Lazarus, come out!”\n\nInto the golden sunlight stepped the man who had been dead, still wrapped in linen burial strips—and Martha, Mary, and the whole crowd gasped in tears of pure joy as Jesus said, “Unbind him and let him go.”',
+        imageUrl: '/images/stories/lazarus-5.webp',
+        imageAlt: 'Lazarus emerging in white linen cloths from the sunlit tomb as Jesus gestures and Martha and Mary rejoice',
+        scriptureRefs: [
+          { label: 'John 11:43–45', chapterId: 'JHN-11', verseNumber: 43 },
+        ],
+      },
+      {
+        id: 'laz-6',
+        beatNumber: 6,
+        title: 'Supper Together in Bethany',
+        narrative:
+          'Days later, warm oil-lamplight filled the home in Bethany as friends gathered around the table for a joyful supper.\n\nLazarus reclined right beside Jesus, living proof that sorrow never gets the final word when Christ is near.',
+        imageUrl: '/images/stories/lazarus-6.webp',
+        imageAlt: 'Jesus, Lazarus, Martha, and Mary sharing a warm evening meal by oil-lamp light in Bethany',
+        scriptureRefs: [
+          { label: 'John 12:1–3', chapterId: 'JHN-12', verseNumber: 2 },
+        ],
+      },
+    ],
+    lessonsLearned: [
+      {
+        title: 'Jesus shares our tears before He fixes our pain',
+        description:
+          'Even knowing He would raise Lazarus in moments, Jesus still wept with Mary and Martha—showing His deep tenderness toward human grief.',
+        anchorRef: { label: 'John 11:35', chapterId: 'JHN-11', verseNumber: 35 },
+      },
+      {
+        title: 'Death does not have the final word',
+        description:
+          'Because Jesus is the Resurrection and the Life, hope reaches even beyond the darkest tomb.',
+        anchorRef: { label: 'John 11:25–26', chapterId: 'JHN-11', verseNumber: 25 },
+      },
+    ],
+    reflectionPrompt:
+      'What area of your life feels “four days too late” that you can place back into Jesus’ hands today?',
+  },
   ...UPCOMING_BIBLE_STORIES,
 ];

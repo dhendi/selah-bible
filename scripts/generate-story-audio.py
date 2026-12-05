@@ -62,6 +62,8 @@ STORY_VOICE_PROFILES: dict[str, tuple[str, str]] = {
     'story-paul-silas': ('Orus', 'warm, steady narrator, calm resilience in the night and quiet joy in freedom'),
     'story-jericho-walls': ('Fenrir', 'steady, measured narrator with quiet anticipation'),
     'story-elijah-carmel': ('Orus', 'grounded, composed narrator with steady clarity'),
+    'story-mount-sinai': ('Orus', 'calm, reverent narrator with quiet awe and steady clarity'),
+    'story-lazarus-raised': ('Kore', 'soft, empathetic narrator, gently sorrowful at the tomb and warmly joyful at life'),
 }
 DEFAULT_PROFILE = ('Aoede', 'warm, natural, unhurried storyteller')
 

@@ -1106,6 +1106,90 @@ export const STORY_AUDIO_MANIFEST: Record<string, StoryAudioEntry> = {
       }
     ]
   },
+  "story-mount-sinai": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-mount-sinai.mp3",
+    "durationSec": 181.8,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.12255,
+        "narrStartRatio": 0.13707,
+        "endRatio": 0.25512
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.25512,
+        "narrStartRatio": 0.26568,
+        "endRatio": 0.36557
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.36557,
+        "narrStartRatio": 0.38086,
+        "endRatio": 0.49318
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.49318,
+        "narrStartRatio": 0.50847,
+        "endRatio": 0.60627
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.60627,
+        "narrStartRatio": 0.61848,
+        "endRatio": 0.77767
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.77767,
+        "narrStartRatio": 0.78388,
+        "endRatio": 0.82827
+      }
+    ]
+  },
+  "story-lazarus-raised": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-lazarus-raised.mp3",
+    "durationSec": 195.64,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.11981,
+        "narrStartRatio": 0.13382,
+        "endRatio": 0.25567
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.25567,
+        "narrStartRatio": 0.27643,
+        "endRatio": 0.38714
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.38714,
+        "narrStartRatio": 0.39215,
+        "endRatio": 0.51114
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.51114,
+        "narrStartRatio": 0.52484,
+        "endRatio": 0.62676
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.62676,
+        "narrStartRatio": 0.63709,
+        "endRatio": 0.79207
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.79207,
+        "narrStartRatio": 0.80067,
+        "endRatio": 0.86312
+      }
+    ]
+  },
   "story-empty-tomb": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-empty-tomb.mp3",
     "durationSec": 161.96,

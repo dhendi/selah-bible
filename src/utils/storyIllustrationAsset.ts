@@ -740,6 +740,8 @@ export function resolveStoryIllustrationAsset(
       'story-burning-bush': { src: '/images/stories/burning-bush-2.webp', alt: 'Moses and the Burning Bush' },
       'story-empty-tomb': { src: '/images/stories/empty-tomb-1.webp', alt: 'The Empty Tomb and Resurrection Morning' },
       'story-pentecost': { src: '/images/stories/pentecost-2.webp', alt: 'Pentecost: Wind and Tongues of Fire' },
+      'story-mount-sinai': { src: '/images/stories/sinai-3.webp', alt: 'Mount Sinai and the Ten Commandments' },
+      'story-lazarus-raised': { src: '/images/stories/lazarus-5.webp', alt: 'Lazarus: Come Out!' },
     };
     if (coverMap[key]) return coverMap[key];
   }

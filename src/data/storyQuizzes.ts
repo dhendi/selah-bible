@@ -898,6 +898,77 @@ const CURATED_STORY_QUIZZES: Record<string, StoryQuizQuestion[]> = {
       explanation: 'Acts 2:42–47 paints a joyful community breaking bread from house to house with sincere hearts.',
     },
   ],
+  'story-mount-sinai': [
+    {
+      id: 'sinai-q1',
+      question: 'What did God remind Israel of right before speaking the Ten Commandments?',
+      options: [
+        'That they had to earn their freedom first',
+        'That He had already rescued them from slavery in Egypt',
+        'That they should build a palace',
+        'That only priests could pray',
+      ],
+      correctIndex: 1,
+      explanation: 'Exodus 20:2 begins with grace: "I am the Lord your God, who brought you out of the land of Egypt, out of the house of slavery."',
+    },
+    {
+      id: 'sinai-q2',
+      question: 'Where were the stone tablets of the covenant placed inside the tabernacle?',
+      options: [
+        'Under the outer gate',
+        'Inside the golden Ark of the Covenant',
+        'On top of the altar',
+        'In Moses’s personal tent',
+      ],
+      correctIndex: 1,
+      explanation: 'In Exodus 25:16 and 40:20, the tablets were placed inside the Ark of the Covenant at the center of the camp.',
+    },
+    {
+      id: 'sinai-q3',
+      question: 'Why did Moses build an altar with twelve pillars at the foot of Mount Sinai?',
+      options: [
+        'To mark the border of Egypt',
+        'To represent all twelve tribes of Israel entering the covenant together',
+        'To count the days of the month',
+        'To hold water jars',
+      ],
+      correctIndex: 1,
+      explanation: 'Exodus 24:4–7 shows Moses building an altar with twelve pillars for the twelve tribes as the covenant was read aloud.',
+    },
+  ],
+  'story-lazarus-raised': [
+    {
+      id: 'laz-q1',
+      question: 'How long had Lazarus been in the tomb when Jesus arrived in Bethany?',
+      options: ['One night', 'Two days', 'Four days', 'Seven days'],
+      correctIndex: 2,
+      explanation: 'John 11:17 records that Lazarus had already been in the tomb four days when Jesus arrived.',
+    },
+    {
+      id: 'laz-q2',
+      question: 'What did Jesus do when He saw Mary and her friends weeping outside the tomb?',
+      options: [
+        'He told them not to cry and walked away',
+        'He wept with them',
+        'He waited until the next morning',
+        'He stayed in Jerusalem',
+      ],
+      correctIndex: 1,
+      explanation: 'John 11:35 records the shortest and one of the tenderest verses in Scripture: "Jesus wept."',
+    },
+    {
+      id: 'laz-q3',
+      question: 'What promise did Jesus speak to Martha before raising Lazarus?',
+      options: [
+        '"I am the resurrection and the life"',
+        '"Build a monument in Bethany"',
+        '"Wait until the harvest"',
+        '"Return to Galilee tomorrow"',
+      ],
+      correctIndex: 0,
+      explanation: 'In John 11:25, Jesus told Martha, "I am the resurrection and the life."',
+    },
+  ],
 };
 
 export function getStoryQuiz(story: BibleStory): StoryQuizQuestion[] {
