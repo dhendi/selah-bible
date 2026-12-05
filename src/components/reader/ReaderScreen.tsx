@@ -17,10 +17,20 @@ import {
   Sun,
   Users,
   Compass,
+  Download,
+  Check,
   Languages,
   Images,
 } from 'lucide-react';
 import { useStudyStore } from '../../store/useStudyStore';
+import { globalAudioPlayer, useAudioPlayer } from '../../store/useAudioPlayer';
+import {
+  cacheAudioUrl,
+  getKjvChapterAudioUrl,
+  getKjvChapterTimingsUrl,
+  isAudioCached,
+  uncacheAudioUrl,
+} from '../../utils/offlineAudio';
 import { preloadBookForChapter, useChapterData } from '../../data/bookLoader';
 import {
   EXTERNAL_TRANSLATIONS,
@@ -123,45 +133,34 @@ export const ReaderScreen: React.FC = () => {
 
   const [selectedVerseNum, setSelectedVerseNum] = useState<number | null>(null);
   const [activeNoteVerse, setActiveNoteVerse] = useState<string | null>(null);
-  const [isReadingAloud, setIsReadingAloud] = useState(false);
-  const [activeAudioVerseNum, setActiveAudioVerseNum] = useState<number | null>(null);
-  const [activeAudioRange, setActiveAudioRange] = useState<{ start: number; end: number } | null>(
+  const [isSpeechPlaying, setIsSpeechPlaying] = useState(false);
+  const [speechAudioVerseNum, setSpeechAudioVerseNum] = useState<number | null>(null);
+  const [speechAudioRange, setSpeechAudioRange] = useState<{ start: number; end: number } | null>(
     null,
   );
+  const [exactVerseTimings, setExactVerseTimings] = useState<
+    Array<{ v: number; s: number; e: number }> | null
+  >(null);
+  const [isChapterCached, setIsChapterCached] = useState(false);
+  const [isCachingChapter, setIsCachingChapter] = useState(false);
   const audioCancelledRef = useRef(false);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const audioRafRef = useRef<number | null>(null);
-  const lastAudioVerseRef = useRef<number | null>(null);
-  const lastAudioWordStartRef = useRef<number>(-1);
+  const lastScrolledVerseRef = useRef<number | null>(null);
   const audioVerseRefs = useRef<Record<number, HTMLElement | null>>({});
+  const audioPlayer = useAudioPlayer();
 
-  const cancelExternalAudio = () => {
+  const cancelSpeechAudio = () => {
     audioCancelledRef.current = true;
-    if (audioRafRef.current !== null) {
-      cancelAnimationFrame(audioRafRef.current);
-      audioRafRef.current = null;
-    }
-    if (audioRef.current) {
-      audioRef.current.onended = null;
-      audioRef.current.onerror = null;
-      audioRef.current.ontimeupdate = null;
-      audioRef.current.onplay = null;
-      audioRef.current.pause();
-      audioRef.current.src = '';
-      audioRef.current = null;
-    }
-    lastAudioVerseRef.current = null;
-    lastAudioWordStartRef.current = -1;
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }
   };
 
   const stopChapterAudio = () => {
-    cancelExternalAudio();
-    setIsReadingAloud(false);
-    setActiveAudioVerseNum(null);
-    setActiveAudioRange(null);
+    cancelSpeechAudio();
+    globalAudioPlayer.stop();
+    setIsSpeechPlaying(false);
+    setSpeechAudioVerseNum(null);
+    setSpeechAudioRange(null);
   };
   const [showChapterRecap, setShowChapterRecap] = useState(false);
   const [showGroupStudyModal, setShowGroupStudyModal] = useState(false);
@@ -209,16 +208,237 @@ export const ReaderScreen: React.FC = () => {
   if (currentChapterId !== lastSeenChapterId) {
     setLastSeenChapterId(currentChapterId);
     setSelectedVerseNum(null);
-    setIsReadingAloud(false);
-    setActiveAudioVerseNum(null);
-    setActiveAudioRange(null);
+    setIsSpeechPlaying(false);
+    setSpeechAudioVerseNum(null);
+    setSpeechAudioRange(null);
+    setExactVerseTimings(null);
   }
 
   useEffect(() => {
     return () => {
-      cancelExternalAudio();
+      cancelSpeechAudio();
     };
   }, [currentChapterId]);
+
+  useEffect(() => {
+    if (translationMode !== 'KJV') return;
+    let cancelled = false;
+    isAudioCached(getKjvChapterAudioUrl(targetChapterId)).then((cached) => {
+      if (!cancelled) setIsChapterCached(cached);
+    });
+    fetch(getKjvChapterTimingsUrl(targetChapterId))
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled && Array.isArray(data)) {
+          setExactVerseTimings(data);
+        }
+      })
+      .catch(() => {
+        // Optional timing file; fall back to weighted estimation
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [targetChapterId, translationMode]);
+
+  const isGlobalChapterActive =
+    audioPlayer.track?.kind === 'chapter' &&
+    audioPlayer.track.id === targetChapterId &&
+    (audioPlayer.isPlaying || audioPlayer.isLoading);
+  const isReadingAloud = isSpeechPlaying || isGlobalChapterActive;
+
+  const verseTimings = useMemo(() => {
+    const verses = chapterData?.verses || [];
+    if (verses.length === 0) return [];
+    const verseItems = verses.map((v) => {
+      const extText = externalVerses?.[v.verseNumber - 1];
+      const text = extText || v.text;
+      const words: Array<{ start: number; end: number; cumStart: number; cumEnd: number }> = [];
+      const regex = /\S+/g;
+      let match: RegExpExecArray | null;
+      let verseWeight = 0;
+      const rawWords: Array<{ start: number; end: number; w: number }> = [];
+      while ((match = regex.exec(text)) !== null) {
+        const tok = match[0];
+        const start = match.index;
+        const end = start + tok.length;
+        let w = Math.max(2, tok.length) + 1.8;
+        if (/[.!?]["”’']?$/.test(tok)) w += 5.0;
+        else if (/[,;:—]["”’']?$/.test(tok)) w += 2.8;
+        rawWords.push({ start, end, w });
+        verseWeight += w;
+      }
+      verseWeight = Math.max(4, verseWeight + 3.0);
+      let accW = 0;
+      const wDenom = Math.max(1, rawWords.reduce((s, r) => s + r.w, 0));
+      for (const rw of rawWords) {
+        const cumStart = accW / wDenom;
+        accW += rw.w;
+        const cumEnd = accW / wDenom;
+        words.push({ start: rw.start, end: rw.end, cumStart, cumEnd });
+      }
+      return { verseNumber: v.verseNumber, verseWeight, words };
+    });
+
+    const totalWeight = verseItems.reduce((sum, item) => sum + item.verseWeight, 0);
+
+    let accV = 0;
+    const vDenom = Math.max(1, totalWeight);
+    const out: Array<(typeof verseItems)[number] & { startRatio: number; endRatio: number }> = [];
+    for (const item of verseItems) {
+      const startRatio = accV / vDenom;
+      accV += item.verseWeight;
+      const endRatio = accV / vDenom;
+      out.push({ ...item, startRatio, endRatio });
+    }
+    return out;
+  }, [chapterData, externalVerses]);
+
+  const globalSync = useMemo(() => {
+    if (
+      audioPlayer.track?.kind !== 'chapter' ||
+      audioPlayer.track.id !== targetChapterId ||
+      verseTimings.length === 0
+    ) {
+      return { verseNum: null as number | null, range: null as { start: number; end: number } | null };
+    }
+    const { currentTime, duration } = audioPlayer;
+    if (!duration || duration <= 0) return { verseNum: null, range: null };
+
+    // Use exact Whisper verse timestamps if available
+    if (exactVerseTimings && exactVerseTimings.length > 0) {
+      const exactHit = exactVerseTimings.find(
+        (t) => currentTime >= t.s && currentTime < t.e,
+      );
+      if (!exactHit) return { verseNum: null, range: null };
+      const vItem = verseTimings.find((vt) => vt.verseNumber === exactHit.v);
+      if (!vItem) return { verseNum: exactHit.v, range: null };
+      const span = Math.max(0.1, exactHit.e - exactHit.s);
+      const vProg = Math.min(1, Math.max(0, (currentTime - exactHit.s) / span));
+      const word =
+        vItem.words.find((w) => vProg >= w.cumStart && vProg <= w.cumEnd) ??
+        vItem.words[vItem.words.length - 1];
+      return {
+        verseNum: exactHit.v,
+        range: word ? { start: word.start, end: word.end } : null,
+      };
+    }
+
+    const introSec = Math.min(2.3, duration * 0.04);
+    if (currentTime < introSec) return { verseNum: null, range: null };
+    const bodySec = Math.max(0.5, duration - introSec);
+    const bodyRatio = Math.min(0.9999, Math.max(0, (currentTime - introSec) / bodySec));
+    const hit =
+      verseTimings.find((vt) => bodyRatio >= vt.startRatio && bodyRatio < vt.endRatio) ??
+      verseTimings[verseTimings.length - 1];
+    if (!hit) return { verseNum: null, range: null };
+    const span = Math.max(0.0005, hit.endRatio - hit.startRatio);
+    const vProg = Math.min(1, Math.max(0, (bodyRatio - hit.startRatio) / span));
+    const word =
+      hit.words.find((w) => vProg >= w.cumStart && vProg <= w.cumEnd) ??
+      hit.words[hit.words.length - 1];
+    return {
+      verseNum: hit.verseNumber,
+      range: word ? { start: word.start, end: word.end } : null,
+    };
+  }, [audioPlayer, targetChapterId, verseTimings, exactVerseTimings]);
+
+  const activeAudioVerseNum = isSpeechPlaying ? speechAudioVerseNum : globalSync.verseNum;
+  const activeAudioRange = isSpeechPlaying ? speechAudioRange : globalSync.range;
+
+  useEffect(() => {
+    if (globalSync.verseNum !== null && globalSync.verseNum !== lastScrolledVerseRef.current) {
+      lastScrolledVerseRef.current = globalSync.verseNum;
+      audioVerseRefs.current[globalSync.verseNum]?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center',
+      });
+    } else if (globalSync.verseNum === null) {
+      lastScrolledVerseRef.current = null;
+    }
+  }, [globalSync.verseNum]);
+
+  const startWebSpeechFallback = (chData = chapterData) => {
+    const verses = chData?.verses || [];
+    if (audioCancelledRef.current || !('speechSynthesis' in window) || verses.length === 0) {
+      stopChapterAudio();
+      return;
+    }
+    window.speechSynthesis.cancel();
+    setIsSpeechPlaying(true);
+
+    const rate = preferences.audioSpeechRate || 1.0;
+    const speakVerse = (idx: number) => {
+      if (audioCancelledRef.current || idx >= verses.length) {
+        stopChapterAudio();
+        return;
+      }
+      const v = verses[idx];
+      const extText = externalVerses?.[v.verseNumber - 1];
+      const spokenText =
+        translationMode !== 'WEB' && translationMode !== 'COMPARE' && extText ? extText : v.text;
+
+      setSpeechAudioVerseNum(v.verseNumber);
+      setSpeechAudioRange(null);
+      audioVerseRefs.current[v.verseNumber]?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center',
+      });
+
+      const utt = createNaturalUtterance(spokenText, {
+        rate,
+        preferredVoiceURI: preferences.preferredVoiceURI,
+      });
+      utt.onboundary = (event) => {
+        if (audioCancelledRef.current) return;
+        if (typeof event.charIndex === 'number') {
+          const len =
+            typeof event.charLength === 'number' && event.charLength > 0
+              ? event.charLength
+              : Math.max(1, spokenText.slice(event.charIndex).search(/\s|$/) || 1);
+          setSpeechAudioRange({ start: event.charIndex, end: event.charIndex + len });
+        }
+      };
+      utt.onend = () => speakVerse(idx + 1);
+      utt.onerror = () => {
+        if (!audioCancelledRef.current) {
+          stopChapterAudio();
+        }
+      };
+      window.speechSynthesis.speak(utt);
+    };
+
+    speakVerse(0);
+  };
+
+  const playKjvChapter = (chId: string) => {
+    const kjvUrl = getKjvChapterAudioUrl(chId);
+    void globalAudioPlayer.playTrack(
+      {
+        kind: 'chapter',
+        id: chId,
+        title: `${formatChapterTitle(chId)} (KJV)`,
+        url: kjvUrl,
+      },
+      {
+        playbackRate: preferences.audioSpeechRate || 1.0,
+        onChapterEnded: (finishedId) => {
+          const { nextChapterId: nextId } = getAdjacentChapters(finishedId);
+          if (nextId) {
+            setCurrentChapterId(nextId);
+            playKjvChapter(nextId);
+          } else {
+            globalAudioPlayer.stop();
+          }
+        },
+        onErrorFallback: () => {
+          if (!audioCancelledRef.current && chId === targetChapterId) {
+            startWebSpeechFallback();
+          }
+        },
+      },
+    );
+  };
 
   const toggleReadChapterAloud = () => {
     if (typeof window === 'undefined' || !chapterData) return;
@@ -228,172 +448,33 @@ export const ReaderScreen: React.FC = () => {
     }
     if (!consumeAudioSession()) return;
     audioCancelledRef.current = false;
-    const rate = preferences.audioSpeechRate || 1.0;
-    const verses = chapterData.verses || [];
-    if (verses.length === 0) return;
-
-    const startWebSpeechFallback = () => {
-      if (audioCancelledRef.current || !('speechSynthesis' in window)) {
-        stopChapterAudio();
-        return;
-      }
-      window.speechSynthesis.cancel();
-      setIsReadingAloud(true);
-
-      const speakVerse = (idx: number) => {
-        if (audioCancelledRef.current || idx >= verses.length) {
-          stopChapterAudio();
-          return;
-        }
-        const v = verses[idx];
-        const extText = externalVerses?.[v.verseNumber - 1];
-        const spokenText =
-          translationMode !== 'WEB' && translationMode !== 'COMPARE' && extText ? extText : v.text;
-
-        setActiveAudioVerseNum(v.verseNumber);
-        setActiveAudioRange(null);
-        audioVerseRefs.current[v.verseNumber]?.scrollIntoView({
-          behavior: 'smooth',
-          block: 'center',
-        });
-
-        const utt = createNaturalUtterance(spokenText, {
-          rate,
-          preferredVoiceURI: preferences.preferredVoiceURI,
-        });
-        utt.onboundary = (event) => {
-          if (audioCancelledRef.current) return;
-          if (typeof event.charIndex === 'number') {
-            const len =
-              typeof event.charLength === 'number' && event.charLength > 0
-                ? event.charLength
-                : Math.max(1, spokenText.slice(event.charIndex).search(/\s|$/) || 1);
-            setActiveAudioRange({ start: event.charIndex, end: event.charIndex + len });
-          }
-        };
-        utt.onend = () => speakVerse(idx + 1);
-        utt.onerror = () => {
-          if (!audioCancelledRef.current) {
-            stopChapterAudio();
-          }
-        };
-        window.speechSynthesis.speak(utt);
-      };
-
-      speakVerse(0);
-    };
 
     if (translationMode === 'KJV') {
-      const kjvUrl = `https://pub-b521244d963e491aa70558f42bce419f.r2.dev/kjv/${targetChapterId.toLowerCase()}.mp3`;
-      // Build punctuation-weighted verse & word timelines for the KJV recording
-      let totalWeight = 0;
-      const verseItems = verses.map((v) => {
-        const extText = externalVerses?.[v.verseNumber - 1];
-        const text = extText || v.text;
-        const words: Array<{ start: number; end: number; cumStart: number; cumEnd: number }> = [];
-        const regex = /\S+/g;
-        let match: RegExpExecArray | null;
-        let verseWeight = 0;
-        const rawWords: Array<{ start: number; end: number; w: number }> = [];
-        while ((match = regex.exec(text)) !== null) {
-          const tok = match[0];
-          const start = match.index;
-          const end = start + tok.length;
-          let w = Math.max(2, tok.length) + 1.8;
-          if (/[.!?]["”’']?$/.test(tok)) w += 5.0;
-          else if (/[,;:—]["”’']?$/.test(tok)) w += 2.8;
-          rawWords.push({ start, end, w });
-          verseWeight += w;
-        }
-        verseWeight = Math.max(4, verseWeight + 3.0);
-        let accW = 0;
-        const wDenom = Math.max(1, rawWords.reduce((s, r) => s + r.w, 0));
-        for (const rw of rawWords) {
-          const cumStart = accW / wDenom;
-          accW += rw.w;
-          const cumEnd = accW / wDenom;
-          words.push({ start: rw.start, end: rw.end, cumStart, cumEnd });
-        }
-        totalWeight += verseWeight;
-        return { verseNumber: v.verseNumber, verseWeight, words };
-      });
-
-      let accV = 0;
-      const vDenom = Math.max(1, totalWeight);
-      const verseTimings = verseItems.map((item) => {
-        const startRatio = accV / vDenom;
-        accV += item.verseWeight;
-        const endRatio = accV / vDenom;
-        return { ...item, startRatio, endRatio };
-      });
-
-      const audio = new Audio(kjvUrl);
-      audio.playbackRate = rate;
-      audioRef.current = audio;
-      lastAudioVerseRef.current = null;
-      lastAudioWordStartRef.current = -1;
-      setIsReadingAloud(true);
-
-      const syncKjvHighlight = () => {
-        if (audioCancelledRef.current || audioRef.current !== audio) return;
-        const duration = audio.duration;
-        if (duration && Number.isFinite(duration) && duration > 0) {
-          const introSec = Math.min(2.3, duration * 0.04);
-          const bodySec = Math.max(0.5, duration - introSec);
-          const bodyRatio = Math.min(0.9999, Math.max(0, (audio.currentTime - introSec) / bodySec));
-          if (audio.currentTime >= introSec) {
-            const hit =
-              verseTimings.find((vt) => bodyRatio >= vt.startRatio && bodyRatio < vt.endRatio) ??
-              verseTimings[verseTimings.length - 1];
-            if (hit) {
-              if (hit.verseNumber !== lastAudioVerseRef.current) {
-                lastAudioVerseRef.current = hit.verseNumber;
-                lastAudioWordStartRef.current = -1;
-                setActiveAudioVerseNum(hit.verseNumber);
-                audioVerseRefs.current[hit.verseNumber]?.scrollIntoView({
-                  behavior: 'smooth',
-                  block: 'center',
-                });
-              }
-              const span = Math.max(0.0005, hit.endRatio - hit.startRatio);
-              const vProg = Math.min(1, Math.max(0, (bodyRatio - hit.startRatio) / span));
-              const word =
-                hit.words.find((w) => vProg >= w.cumStart && vProg <= w.cumEnd) ??
-                hit.words[hit.words.length - 1];
-              if (word && word.start !== lastAudioWordStartRef.current) {
-                lastAudioWordStartRef.current = word.start;
-                setActiveAudioRange({ start: word.start, end: word.end });
-              }
-            }
-          }
-        }
-        if (!audio.paused && !audio.ended) {
-          audioRafRef.current = requestAnimationFrame(syncKjvHighlight);
-        }
-      };
-
-      audio.ontimeupdate = syncKjvHighlight;
-      audio.onplay = () => {
-        if (audioRafRef.current !== null) cancelAnimationFrame(audioRafRef.current);
-        audioRafRef.current = requestAnimationFrame(syncKjvHighlight);
-      };
-      audio.onended = () => {
-        stopChapterAudio();
-      };
-      audio.onerror = () => {
-        if (!audioCancelledRef.current) {
-          startWebSpeechFallback();
-        }
-      };
-      audio.play().catch(() => {
-        if (!audioCancelledRef.current) {
-          startWebSpeechFallback();
-        }
-      });
+      cancelSpeechAudio();
+      audioCancelledRef.current = false;
+      playKjvChapter(targetChapterId);
       return;
     }
 
+    globalAudioPlayer.stop();
     startWebSpeechFallback();
+  };
+
+  const handleToggleOfflineChapter = async () => {
+    if (translationMode !== 'KJV' || isCachingChapter) return;
+    const url = getKjvChapterAudioUrl(targetChapterId);
+    setIsCachingChapter(true);
+    try {
+      if (isChapterCached) {
+        await uncacheAudioUrl(url);
+        setIsChapterCached(false);
+      } else {
+        const ok = await cacheAudioUrl(url);
+        if (ok) setIsChapterCached(true);
+      }
+    } finally {
+      setIsCachingChapter(false);
+    }
   };
 
   useEffect(() => {
@@ -656,6 +737,29 @@ export const ReaderScreen: React.FC = () => {
               </>
             )}
           </button>
+
+          {translationMode === 'KJV' && (
+            <button
+              onClick={handleToggleOfflineChapter}
+              disabled={isCachingChapter}
+              title={isChapterCached ? 'Saved for offline listening (click to remove)' : 'Save chapter audio for offline'}
+              aria-label={isChapterCached ? 'Chapter audio saved offline' : 'Save chapter audio offline'}
+              className={`flex items-center gap-1 text-[0.6875rem] font-semibold transition-colors cursor-pointer ${
+                isChapterCached
+                  ? 'text-[#285842]'
+                  : 'text-[#666158] hover:text-[#24221E]'
+              }`}
+            >
+              {isChapterCached ? (
+                <Check className="w-3.5 h-3.5" />
+              ) : (
+                <Download className="w-3.5 h-3.5" />
+              )}
+              <span className="hidden md:inline">
+                {isCachingChapter ? 'Saving…' : isChapterCached ? 'Offline' : 'Save'}
+              </span>
+            </button>
+          )}
 
           {/* Group Follow-Along & Sermon Notes */}
           <button

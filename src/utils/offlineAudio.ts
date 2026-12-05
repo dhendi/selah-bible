@@ -1,0 +1,68 @@
+const OFFLINE_AUDIO_CACHE = 'selah-offline-audio-v1';
+
+export const KJV_AUDIO_BASE_URL = 'https://pub-b521244d963e491aa70558f42bce419f.r2.dev/kjv';
+export const KJV_TIMINGS_BASE_URL = 'https://pub-b521244d963e491aa70558f42bce419f.r2.dev/kjv-timings';
+
+export function getKjvChapterAudioUrl(chapterId: string): string {
+  return `${KJV_AUDIO_BASE_URL}/${chapterId.toLowerCase()}.mp3`;
+}
+
+export function getKjvChapterTimingsUrl(chapterId: string): string {
+  return `${KJV_TIMINGS_BASE_URL}/${chapterId.toLowerCase()}.json`;
+}
+
+export async function isAudioCached(url: string): Promise<boolean> {
+  if (typeof caches === 'undefined') return false;
+  try {
+    const cache = await caches.open(OFFLINE_AUDIO_CACHE);
+    const match = await cache.match(url);
+    return Boolean(match);
+  } catch {
+    return false;
+  }
+}
+
+export async function cacheAudioUrl(url: string): Promise<boolean> {
+  if (typeof caches === 'undefined') return false;
+  try {
+    const res = await fetch(url, { mode: 'cors' });
+    if (!res.ok) return false;
+    const cache = await caches.open(OFFLINE_AUDIO_CACHE);
+    await cache.put(url, res);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export async function uncacheAudioUrl(url: string): Promise<void> {
+  if (typeof caches === 'undefined') return;
+  try {
+    const cache = await caches.open(OFFLINE_AUDIO_CACHE);
+    await cache.delete(url);
+  } catch {
+    // ignore cache errors
+  }
+}
+
+export async function resolvePlayableAudioUrl(
+  url: string,
+): Promise<{ src: string; revoke?: () => void }> {
+  if (typeof caches !== 'undefined') {
+    try {
+      const cache = await caches.open(OFFLINE_AUDIO_CACHE);
+      const cached = await cache.match(url);
+      if (cached) {
+        const blob = await cached.blob();
+        const objectUrl = URL.createObjectURL(blob);
+        return {
+          src: objectUrl,
+          revoke: () => URL.revokeObjectURL(objectUrl),
+        };
+      }
+    } catch {
+      // fall back to network url
+    }
+  }
+  return { src: url };
+}

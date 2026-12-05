@@ -9,6 +9,7 @@ import {
 import { globalStore, useStudyStore } from './store/useStudyStore';
 import { TodayScreen } from './components/today/TodayScreen';
 import { BibleCoverLaunch } from './components/launch/BibleCoverLaunch';
+import { MiniAudioPlayer } from './components/audio/MiniAudioPlayer';
 import { HandUnderline } from './components/ui/HandcraftedOrnaments';
 
 const ContextualBottomSheet = lazy(() =>
@@ -192,6 +193,8 @@ export const App: React.FC = () => {
               {activeTab === 'library' && <LibraryScreen />}
             </Suspense>
           </div>
+
+          <MiniAudioPlayer />
 
           {/* Quiet Editorial Bottom Navigation */}
           <footer ref={footerRef} className="sticky bottom-0 left-0 right-0 z-30 bg-[#FBF8F1]/95 backdrop-blur-xs border-t border-[#DDD3C1] px-1 sm:px-4 pt-0 pb-[max(0.75rem,env(safe-area-inset-bottom))] grid grid-cols-5 sm:flex sm:items-center sm:justify-around select-none">

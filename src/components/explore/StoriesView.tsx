@@ -3,11 +3,13 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
+  Check,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
   Clock,
   Compass,
+  Download,
   HeartHandshake,
   Images,
   PenLine,
@@ -26,6 +28,8 @@ import { useChapterData } from '../../data/bookLoader';
 import { useStudyStore } from '../../store/useStudyStore';
 import { assetUrl } from '../../utils/assetUrl';
 import { STORY_AUDIO_MANIFEST } from '../../data/storyAudioManifest';
+import { globalAudioPlayer, useAudioPlayer } from '../../store/useAudioPlayer';
+import { cacheAudioUrl, isAudioCached, uncacheAudioUrl } from '../../utils/offlineAudio';
 import { createNaturalUtterance } from '../../utils/speechVoice';
 import { ChapterDeepDiveModal } from '../reader/ChapterDeepDiveModal';
 import { StoryQuizCard } from './StoryQuizCard';
@@ -57,44 +61,35 @@ export const StoriesView: React.FC = () => {
   const [activeStoryId, setActiveStoryId] = useState<string | null>(() =>
     selectedExploreItem?.startsWith('story-') ? selectedExploreItem : null,
   );
-  const [isReadingAloud, setIsReadingAloud] = useState(false);
-  const [activeAudioBeatIndex, setActiveAudioBeatIndex] = useState<number | null>(null);
-  const [activeAudioCharRange, setActiveAudioCharRange] = useState<{
+  const [isSpeechPlaying, setIsSpeechPlaying] = useState(false);
+  const [speechAudioBeatIndex, setSpeechAudioBeatIndex] = useState<number | null>(null);
+  const [speechAudioCharRange, setSpeechAudioCharRange] = useState<{
     start: number;
     end: number;
   } | null>(null);
+  const [isStoryCached, setIsStoryCached] = useState(false);
+  const [isCachingStory, setIsCachingStory] = useState(false);
   const [showDeepDiveModal, setShowDeepDiveModal] = useState(false);
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
   const topRef = useRef<HTMLDivElement>(null);
   const audioCancelledRef = useRef(false);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const audioRafRef = useRef<number | null>(null);
-  const lastAudioBeatRef = useRef<number | null>(null);
-  const lastWordStartRef = useRef<number>(-1);
+  const lastScrolledBeatRef = useRef<number | null>(null);
   const beatRefs = useRef<Record<number, HTMLElement | null>>({});
+  const audioPlayer = useAudioPlayer();
 
-  const stopStoryAudio = () => {
+  const cancelSpeechAudio = () => {
     audioCancelledRef.current = true;
-    if (audioRafRef.current !== null) {
-      cancelAnimationFrame(audioRafRef.current);
-      audioRafRef.current = null;
-    }
-    if (audioRef.current) {
-      audioRef.current.onended = null;
-      audioRef.current.onerror = null;
-      audioRef.current.ontimeupdate = null;
-      audioRef.current.pause();
-      audioRef.current.src = '';
-      audioRef.current = null;
-    }
-    lastAudioBeatRef.current = null;
-    lastWordStartRef.current = -1;
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }
-    setIsReadingAloud(false);
-    setActiveAudioBeatIndex(null);
-    setActiveAudioCharRange(null);
+  };
+
+  const stopStoryAudio = () => {
+    cancelSpeechAudio();
+    globalAudioPlayer.stop();
+    setIsSpeechPlaying(false);
+    setSpeechAudioBeatIndex(null);
+    setSpeechAudioCharRange(null);
   };
 
   const toggleGroupCollapsed = (groupId: string) => {
@@ -114,7 +109,20 @@ export const StoriesView: React.FC = () => {
       topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     return () => {
-      stopStoryAudio();
+      cancelSpeechAudio();
+    };
+  }, [activeStoryId]);
+
+  useEffect(() => {
+    if (!activeStoryId) return;
+    const entry = STORY_AUDIO_MANIFEST[activeStoryId];
+    if (!entry?.url) return;
+    let cancelled = false;
+    isAudioCached(entry.url).then((cached) => {
+      if (!cancelled) setIsStoryCached(cached);
+    });
+    return () => {
+      cancelled = true;
     };
   }, [activeStoryId]);
 
@@ -153,10 +161,102 @@ export const StoriesView: React.FC = () => {
   };
 
   const handleBackToStories = () => {
-    stopStoryAudio();
+    cancelSpeechAudio();
+    setIsSpeechPlaying(false);
+    setSpeechAudioBeatIndex(null);
+    setSpeechAudioCharRange(null);
     setActiveStoryId(null);
     setExploreView('stories', null);
   };
+
+  const isGlobalStoryActive =
+    Boolean(activeStory) &&
+    audioPlayer.track?.kind === 'story' &&
+    audioPlayer.track.id === activeStory?.id &&
+    (audioPlayer.isPlaying || audioPlayer.isLoading);
+  const isReadingAloud = isSpeechPlaying || isGlobalStoryActive;
+
+  const beatWordTimelines = useMemo(() => {
+    if (!activeStory) return [];
+    return activeStory.beats.map((b) => {
+      const text = b.narrative;
+      const words: Array<{ start: number; end: number; cumStart: number; cumEnd: number }> = [];
+      const regex = /\S+/g;
+      let match: RegExpExecArray | null;
+      let totalWeight = 0;
+      const raw: Array<{ start: number; end: number; weight: number }> = [];
+      while ((match = regex.exec(text)) !== null) {
+        const tok = match[0];
+        const start = match.index;
+        const end = start + tok.length;
+        let w = Math.max(2, tok.length) + 1.8;
+        if (/[.!?]["”’']?$/.test(tok)) w += 5.5;
+        else if (/[,;:—]["”’']?$/.test(tok)) w += 3.0;
+        if (text[end] === '\n') w += 4.5;
+        raw.push({ start, end, weight: w });
+        totalWeight += w;
+      }
+      let acc = 0;
+      const denom = Math.max(1, totalWeight);
+      for (const item of raw) {
+        const cumStart = acc / denom;
+        acc += item.weight;
+        const cumEnd = acc / denom;
+        words.push({ start: item.start, end: item.end, cumStart, cumEnd });
+      }
+      return words;
+    });
+  }, [activeStory]);
+
+  const globalStorySync = useMemo(() => {
+    if (
+      !activeStory ||
+      audioPlayer.track?.kind !== 'story' ||
+      audioPlayer.track.id !== activeStory.id
+    ) {
+      return { beatIndex: null as number | null, range: null as { start: number; end: number } | null };
+    }
+    const manifestEntry = STORY_AUDIO_MANIFEST[activeStory.id];
+    const duration =
+      audioPlayer.duration > 0 ? audioPlayer.duration : manifestEntry?.durationSec ?? 0;
+    if (!manifestEntry || !duration || duration <= 0) {
+      return { beatIndex: null, range: null };
+    }
+    const ratio = audioPlayer.currentTime / duration;
+    const hit = manifestEntry.timings.find((t) => ratio >= t.startRatio && ratio < t.endRatio);
+    if (!hit) return { beatIndex: null, range: null };
+    if (ratio < hit.narrStartRatio) {
+      return { beatIndex: hit.beatIndex, range: null };
+    }
+    const timeline = beatWordTimelines[hit.beatIndex] ?? [];
+    const narrSpan = Math.max(0.0005, hit.endRatio - hit.narrStartRatio);
+    const progress = Math.min(1, Math.max(0, (ratio - hit.narrStartRatio) / narrSpan));
+    const word =
+      timeline.find((w) => progress >= w.cumStart && progress <= w.cumEnd) ??
+      timeline[timeline.length - 1];
+    return {
+      beatIndex: hit.beatIndex,
+      range: word ? { start: word.start, end: word.end } : null,
+    };
+  }, [activeStory, audioPlayer, beatWordTimelines]);
+
+  const activeAudioBeatIndex = isSpeechPlaying ? speechAudioBeatIndex : globalStorySync.beatIndex;
+  const activeAudioCharRange = isSpeechPlaying ? speechAudioCharRange : globalStorySync.range;
+
+  useEffect(() => {
+    if (
+      globalStorySync.beatIndex !== null &&
+      globalStorySync.beatIndex !== lastScrolledBeatRef.current
+    ) {
+      lastScrolledBeatRef.current = globalStorySync.beatIndex;
+      beatRefs.current[globalStorySync.beatIndex]?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center',
+      });
+    } else if (globalStorySync.beatIndex === null) {
+      lastScrolledBeatRef.current = null;
+    }
+  }, [globalStorySync.beatIndex]);
 
   const toggleReadStoryAloud = () => {
     if (!activeStory || typeof window === 'undefined') return;
@@ -167,7 +267,6 @@ export const StoriesView: React.FC = () => {
     if (!consumeAudioSession()) return;
 
     audioCancelledRef.current = false;
-    lastAudioBeatRef.current = null;
 
     const startWebSpeechFallback = () => {
       if (audioCancelledRef.current || !('speechSynthesis' in window)) {
@@ -196,7 +295,7 @@ export const StoriesView: React.FC = () => {
         },
       ];
 
-      setIsReadingAloud(true);
+      setIsSpeechPlaying(true);
 
       const speakSegment = (segIdx: number) => {
         if (audioCancelledRef.current || segIdx >= segments.length) {
@@ -204,8 +303,8 @@ export const StoriesView: React.FC = () => {
           return;
         }
         const seg = segments[segIdx];
-        setActiveAudioBeatIndex(seg.beatIdx);
-        setActiveAudioCharRange(null);
+        setSpeechAudioBeatIndex(seg.beatIdx);
+        setSpeechAudioCharRange(null);
         if (seg.beatIdx !== null) {
           beatRefs.current[seg.beatIdx]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
@@ -221,7 +320,7 @@ export const StoriesView: React.FC = () => {
               typeof event.charLength === 'number' && event.charLength > 0
                 ? event.charLength
                 : Math.max(1, seg.text.slice(event.charIndex).search(/\s|$/) || 1);
-            setActiveAudioCharRange({ start: relStart, end: relStart + len });
+            setSpeechAudioCharRange({ start: relStart, end: relStart + len });
           }
         };
         utterance.onend = () => speakSegment(segIdx + 1);
@@ -238,108 +337,49 @@ export const StoriesView: React.FC = () => {
 
     const manifestEntry = STORY_AUDIO_MANIFEST[activeStory.id];
     if (manifestEntry?.url) {
-      // Precompute punctuation-weighted word timelines for each beat's narrative
-      const beatWordTimelines = activeStory.beats.map((b) => {
-        const text = b.narrative;
-        const words: Array<{ start: number; end: number; cumStart: number; cumEnd: number }> = [];
-        const regex = /\S+/g;
-        let match: RegExpExecArray | null;
-        let totalWeight = 0;
-        const raw: Array<{ start: number; end: number; weight: number }> = [];
-        while ((match = regex.exec(text)) !== null) {
-          const tok = match[0];
-          const start = match.index;
-          const end = start + tok.length;
-          let w = Math.max(2, tok.length) + 1.8;
-          if (/[.!?]["”’']?$/.test(tok)) w += 5.5;
-          else if (/[,;:—]["”’']?$/.test(tok)) w += 3.0;
-          if (text[end] === '\n') w += 4.5;
-          raw.push({ start, end, weight: w });
-          totalWeight += w;
-        }
-        let acc = 0;
-        const denom = Math.max(1, totalWeight);
-        for (const item of raw) {
-          const cumStart = acc / denom;
-          acc += item.weight;
-          const cumEnd = acc / denom;
-          words.push({ start: item.start, end: item.end, cumStart, cumEnd });
-        }
-        return words;
-      });
-
-      const audio = new Audio(manifestEntry.url);
-      audio.playbackRate = preferences.audioSpeechRate || 1.0;
-      audioRef.current = audio;
-      lastWordStartRef.current = -1;
-      setIsReadingAloud(true);
-
-      const syncHighlight = () => {
-        if (audioCancelledRef.current || audioRef.current !== audio) return;
-        const duration =
-          audio.duration && Number.isFinite(audio.duration)
-            ? audio.duration
-            : manifestEntry.durationSec;
-        if (duration && duration > 0) {
-          const ratio = audio.currentTime / duration;
-          const hit = manifestEntry.timings.find(
-            (t) => ratio >= t.startRatio && ratio < t.endRatio
-          );
-          const nextBeat = hit ? hit.beatIndex : null;
-          if (nextBeat !== lastAudioBeatRef.current) {
-            lastAudioBeatRef.current = nextBeat;
-            lastWordStartRef.current = -1;
-            setActiveAudioBeatIndex(nextBeat);
-            if (nextBeat !== null) {
-              beatRefs.current[nextBeat]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      cancelSpeechAudio();
+      audioCancelledRef.current = false;
+      void globalAudioPlayer.playTrack(
+        {
+          kind: 'story',
+          id: activeStory.id,
+          title: activeStory.title,
+          url: manifestEntry.url,
+          durationSec: manifestEntry.durationSec,
+          timings: manifestEntry.timings,
+        },
+        {
+          playbackRate: preferences.audioSpeechRate || 1.0,
+          onErrorFallback: () => {
+            if (!audioCancelledRef.current) {
+              startWebSpeechFallback();
             }
-          }
-          if (hit && ratio >= hit.narrStartRatio) {
-            const timeline = beatWordTimelines[hit.beatIndex] ?? [];
-            const narrSpan = Math.max(0.0005, hit.endRatio - hit.narrStartRatio);
-            const progress = Math.min(1, Math.max(0, (ratio - hit.narrStartRatio) / narrSpan));
-            const word =
-              timeline.find((w) => progress >= w.cumStart && progress <= w.cumEnd) ??
-              timeline[timeline.length - 1];
-            if (word && word.start !== lastWordStartRef.current) {
-              lastWordStartRef.current = word.start;
-              setActiveAudioCharRange({ start: word.start, end: word.end });
-            }
-          } else if (lastWordStartRef.current !== -1) {
-            lastWordStartRef.current = -1;
-            setActiveAudioCharRange(null);
-          }
-        }
-        if (!audio.paused && !audio.ended) {
-          audioRafRef.current = requestAnimationFrame(syncHighlight);
-        }
-      };
-
-      audio.ontimeupdate = syncHighlight;
-      audio.onplay = () => {
-        if (audioRafRef.current !== null) cancelAnimationFrame(audioRafRef.current);
-        audioRafRef.current = requestAnimationFrame(syncHighlight);
-      };
-
-      audio.onended = () => {
-        stopStoryAudio();
-      };
-
-      audio.onerror = () => {
-        if (!audioCancelledRef.current) {
-          startWebSpeechFallback();
-        }
-      };
-
-      audio.play().catch(() => {
-        if (!audioCancelledRef.current) {
-          startWebSpeechFallback();
-        }
-      });
+          },
+        },
+      );
       return;
     }
 
+    globalAudioPlayer.stop();
     startWebSpeechFallback();
+  };
+
+  const handleToggleOfflineStory = async () => {
+    if (!activeStory || isCachingStory) return;
+    const entry = STORY_AUDIO_MANIFEST[activeStory.id];
+    if (!entry?.url) return;
+    setIsCachingStory(true);
+    try {
+      if (isStoryCached) {
+        await uncacheAudioUrl(entry.url);
+        setIsStoryCached(false);
+      } else {
+        const ok = await cacheAudioUrl(entry.url);
+        if (ok) setIsStoryCached(true);
+      }
+    } finally {
+      setIsCachingStory(false);
+    }
   };
 
   if (activeStory) {
@@ -385,6 +425,27 @@ export const StoriesView: React.FC = () => {
                 </>
               )}
             </button>
+
+            {STORY_AUDIO_MANIFEST[activeStory.id] && (
+              <button
+                onClick={handleToggleOfflineStory}
+                disabled={isCachingStory}
+                aria-label={isStoryCached ? 'Story saved offline' : 'Save story audio offline'}
+                title={isStoryCached ? 'Saved for offline listening (click to remove)' : 'Download story audio for offline'}
+                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border text-xs font-semibold transition-colors cursor-pointer ${
+                  isStoryCached
+                    ? 'bg-[#EBF2ED] border-[#7A9A82] text-[#285842]'
+                    : 'bg-[#FAF7F2] border-[#DED7CB] text-[#484642] hover:bg-[#F3EFE6]'
+                }`}
+              >
+                {isStoryCached ? (
+                  <Check className="w-3.5 h-3.5" />
+                ) : (
+                  <Download className="w-3.5 h-3.5 text-[#7A9A82]" />
+                )}
+                <span>{isCachingStory ? 'Saving…' : isStoryCached ? 'Offline' : 'Save'}</span>
+              </button>
+            )}
 
             <button
               onClick={() => setShowDeepDiveModal(true)}

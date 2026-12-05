@@ -2,12 +2,14 @@ import React, { useEffect, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
+  Calendar,
   Check,
   ChevronDown,
   ChevronUp,
   Compass,
   ExternalLink,
   HeartHandshake,
+  MapPin,
   Moon,
   Share2,
   ShieldCheck,
@@ -15,6 +17,7 @@ import {
   Sun,
   Video,
 } from 'lucide-react';
+import { downloadSabbathIcs, getNextSaturdayService } from '../../utils/sabbathSchedule';
 import { useStudyStore } from '../../store/useStudyStore';
 import { FREE_DAILY_QUOTAS } from '../../services/billingAdapter';
 import { MiniQuizModal } from '../quiz/MiniQuizModal';
@@ -145,7 +148,6 @@ export const TodayScreen: React.FC = () => {
     isSelahPlus,
     usageMeter,
     openSelahPlusModal,
-    resetOnboarding,
   } = useStudyStore();
 
   const [activeQuizPassage, setActiveQuizPassage] = useState<string | null>(null);
@@ -229,10 +231,13 @@ export const TodayScreen: React.FC = () => {
             The Reading Desk
           </h1>
           <button
-            onClick={resetOnboarding}
+            onClick={() => {
+              setActiveTab('explore');
+              setExploreView('search');
+            }}
             className="text-[0.6875rem] font-medium text-[#7A746A] hover:text-[#8B3A2B] underline underline-offset-2 cursor-pointer shrink-0"
           >
-            Welcome Guide
+            Search Bible
           </button>
         </div>
         <HandUnderline className="mt-1.5" />
@@ -877,6 +882,16 @@ export const TodayScreen: React.FC = () => {
               {sponsorshipFeed.spotlight.shortDescription}
             </p>
 
+            {(() => {
+              const sabbath = getNextSaturdayService();
+              return (
+                <div className="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-[#EBF2ED] border border-[#C6DBC9] text-[0.6875rem] font-semibold text-[#285842]">
+                  <Calendar className="w-3 h-3 shrink-0" />
+                  <span>Next Sabbath: {sabbath.countdownLabel}</span>
+                </div>
+              );
+            })()}
+
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <button
                 onClick={() =>
@@ -886,6 +901,36 @@ export const TodayScreen: React.FC = () => {
               >
                 View Ministry Profile
               </button>
+              <button
+                onClick={() => {
+                  const sabbath = getNextSaturdayService();
+                  downloadSabbathIcs({
+                    title: `${sponsorshipFeed.spotlight!.name} — Sabbath Worship & Bible Study`,
+                    description: sponsorshipFeed.spotlight!.shortDescription,
+                    location: sponsorshipFeed.spotlight!.address || 'Toronto, ON',
+                    start: sabbath.start,
+                    end: sabbath.end,
+                  });
+                }}
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-sm bg-[#FAF7F2] border border-[#DDD3C1] text-xs font-medium text-[#285842] hover:border-[#7A9A82] cursor-pointer"
+              >
+                <Calendar className="w-3.5 h-3.5" />
+                Add to Calendar
+              </button>
+              {sponsorshipFeed.spotlight.address && (
+                <a
+                  href={`https://maps.google.com/?q=${encodeURIComponent(sponsorshipFeed.spotlight.address)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackSponsorMetric(sponsorshipFeed.spotlight!.id, 'website_click')
+                  }
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-sm bg-[#FAF7F2] border border-[#DDD3C1] text-xs font-medium text-[#8B3A2B] hover:border-[#8B3A2B]"
+                >
+                  <MapPin className="w-3.5 h-3.5" />
+                  Directions
+                </a>
+              )}
               {safeExternalHref(sponsorshipFeed.spotlight.livestreamUrl) && (
                 <a
                   href={safeExternalHref(sponsorshipFeed.spotlight.livestreamUrl)!}

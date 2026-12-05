@@ -21,6 +21,7 @@ import type {
   SponsoredStudy,
   SponsorProfile,
 } from '../../types/sponsorship';
+import { downloadSabbathIcs, getNextSaturdayService } from '../../utils/sabbathSchedule';
 import {
   resolveMediaUrl,
   safeExternalHref,
@@ -243,9 +244,30 @@ export const SponsorProfileModal: React.FC<SponsorProfileModalProps> = ({
               className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-[3px] bg-[#FAF7F2] hover:bg-[#F3EFE6] border border-[#D6CBB8] text-[#24221E] text-xs font-semibold transition-colors"
             >
               <MapPin className="w-3.5 h-3.5 text-[#8B3A2B]" />
-              <span>{partner.address}</span>
+              <span>Directions · {partner.address}</span>
             </a>
           )}
+
+          {(() => {
+            const sabbath = getNextSaturdayService();
+            return (
+              <button
+                onClick={() =>
+                  downloadSabbathIcs({
+                    title: `${partner.name} — Sabbath Worship & Bible Study`,
+                    description: partner.shortDescription,
+                    location: partner.address || 'Toronto, ON',
+                    start: sabbath.start,
+                    end: sabbath.end,
+                  })
+                }
+                className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-[3px] bg-[#EBF2ED] hover:bg-[#DCE9E0] border border-[#C6DBC9] text-[#285842] text-xs font-semibold transition-colors cursor-pointer"
+              >
+                <Calendar className="w-3.5 h-3.5" />
+                <span>Add Sabbath ({sabbath.countdownLabel})</span>
+              </button>
+            );
+          })()}
         </div>
 
         {/* About & Illuminated Mission Bookplate */}
