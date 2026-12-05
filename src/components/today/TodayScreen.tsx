@@ -882,16 +882,6 @@ export const TodayScreen: React.FC = () => {
               {sponsorshipFeed.spotlight.shortDescription}
             </p>
 
-            {(() => {
-              const sabbath = getNextSaturdayService();
-              return (
-                <div className="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-[#EBF2ED] border border-[#C6DBC9] text-[0.6875rem] font-semibold text-[#285842]">
-                  <Calendar className="w-3 h-3 shrink-0" />
-                  <span>Next Sabbath: {sabbath.countdownLabel}</span>
-                </div>
-              );
-            })()}
-
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <button
                 onClick={() =>

@@ -248,26 +248,22 @@ export const SponsorProfileModal: React.FC<SponsorProfileModalProps> = ({
             </a>
           )}
 
-          {(() => {
-            const sabbath = getNextSaturdayService();
-            return (
-              <button
-                onClick={() =>
-                  downloadSabbathIcs({
-                    title: `${partner.name} — Sabbath Worship & Bible Study`,
-                    description: partner.shortDescription,
-                    location: partner.address || 'Toronto, ON',
-                    start: sabbath.start,
-                    end: sabbath.end,
-                  })
-                }
-                className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-[3px] bg-[#EBF2ED] hover:bg-[#DCE9E0] border border-[#C6DBC9] text-[#285842] text-xs font-semibold transition-colors cursor-pointer"
-              >
-                <Calendar className="w-3.5 h-3.5" />
-                <span>Add Sabbath ({sabbath.countdownLabel})</span>
-              </button>
-            );
-          })()}
+          <button
+            onClick={() => {
+              const sabbath = getNextSaturdayService();
+              downloadSabbathIcs({
+                title: `${partner.name} — Sabbath Worship & Bible Study`,
+                description: partner.shortDescription,
+                location: partner.address || 'Toronto, ON',
+                start: sabbath.start,
+                end: sabbath.end,
+              });
+            }}
+            className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-[3px] bg-[#EBF2ED] hover:bg-[#DCE9E0] border border-[#C6DBC9] text-[#285842] text-xs font-semibold transition-colors cursor-pointer"
+          >
+            <Calendar className="w-3.5 h-3.5" />
+            <span>Add Sabbath to Calendar</span>
+          </button>
         </div>
 
         {/* About & Illuminated Mission Bookplate */}
