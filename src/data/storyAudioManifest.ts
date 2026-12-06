@@ -8,6 +8,7 @@ export interface StoryAudioTiming {
 export interface StoryAudioEntry {
   url: string;
   durationSec: number;
+  voice?: string;
   timings: StoryAudioTiming[];
 }
 
@@ -1696,547 +1697,560 @@ export const STORY_AUDIO_MANIFEST: Record<string, StoryAudioEntry> = {
   },
   "story-temptation-wilderness": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-temptation-wilderness.mp3",
-    "durationSec": 154.95,
+    "durationSec": 150.32,
+    "voice": "am_fenrir",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.1223,
-        "narrStartRatio": 0.14279,
-        "endRatio": 0.25379
+        "startRatio": 0.12074,
+        "narrStartRatio": 0.1402,
+        "endRatio": 0.25511
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.25734,
-        "narrStartRatio": 0.27412,
-        "endRatio": 0.40174
+        "startRatio": 0.25877,
+        "narrStartRatio": 0.2759,
+        "endRatio": 0.40063
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.40529,
-        "narrStartRatio": 0.42159,
-        "endRatio": 0.53695
+        "startRatio": 0.40429,
+        "narrStartRatio": 0.41959,
+        "endRatio": 0.53783
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.5405,
-        "narrStartRatio": 0.55663,
-        "endRatio": 0.6344
+        "startRatio": 0.54149,
+        "narrStartRatio": 0.55729,
+        "endRatio": 0.63812
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.63795,
-        "narrStartRatio": 0.65247,
-        "endRatio": 0.75153
+        "startRatio": 0.64178,
+        "narrStartRatio": 0.65658,
+        "endRatio": 0.75802
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.75508,
-        "narrStartRatio": 0.77283,
-        "endRatio": 0.85334
+        "startRatio": 0.76168,
+        "narrStartRatio": 0.77898,
+        "endRatio": 0.85881
       }
     ]
   },
   "story-nicodemus": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-nicodemus.mp3",
-    "durationSec": 147.1,
+    "durationSec": 156.1,
+    "voice": "bm_george",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.12559,
-        "narrStartRatio": 0.14259,
-        "endRatio": 0.25442
+        "startRatio": 0.12316,
+        "narrStartRatio": 0.1427,
+        "endRatio": 0.25192
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.25816,
-        "narrStartRatio": 0.2743,
-        "endRatio": 0.36965
+        "startRatio": 0.25545,
+        "narrStartRatio": 0.27274,
+        "endRatio": 0.36611
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.37339,
-        "narrStartRatio": 0.3914,
-        "endRatio": 0.51717
+        "startRatio": 0.36963,
+        "narrStartRatio": 0.39013,
+        "endRatio": 0.51345
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.5209,
-        "narrStartRatio": 0.53841,
-        "endRatio": 0.64208
+        "startRatio": 0.51698,
+        "narrStartRatio": 0.5378,
+        "endRatio": 0.6411
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.64582,
-        "narrStartRatio": 0.66366,
-        "endRatio": 0.75816
+        "startRatio": 0.64462,
+        "narrStartRatio": 0.66672,
+        "endRatio": 0.76281
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.7619,
-        "narrStartRatio": 0.77702,
-        "endRatio": 0.86591
+        "startRatio": 0.76634,
+        "narrStartRatio": 0.78315,
+        "endRatio": 0.87316
       }
     ]
   },
   "story-woman-well": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-woman-well.mp3",
-    "durationSec": 123.55,
+    "durationSec": 128.88,
+    "voice": "af_bella",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.13031,
-        "narrStartRatio": 0.14893,
-        "endRatio": 0.23108
+        "startRatio": 0.13113,
+        "narrStartRatio": 0.14976,
+        "endRatio": 0.23046
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.23553,
-        "narrStartRatio": 0.25395,
-        "endRatio": 0.34763
+        "startRatio": 0.23472,
+        "narrStartRatio": 0.25335,
+        "endRatio": 0.34956
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.35208,
-        "narrStartRatio": 0.37212,
-        "endRatio": 0.47612
+        "startRatio": 0.35383,
+        "narrStartRatio": 0.3742,
+        "endRatio": 0.47798
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.48057,
-        "narrStartRatio": 0.50627,
-        "endRatio": 0.59247
+        "startRatio": 0.48225,
+        "narrStartRatio": 0.50902,
+        "endRatio": 0.59728
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.59692,
-        "narrStartRatio": 0.61959,
-        "endRatio": 0.71914
+        "startRatio": 0.60155,
+        "narrStartRatio": 0.62444,
+        "endRatio": 0.72376
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.72359,
-        "narrStartRatio": 0.74605,
-        "endRatio": 0.8359
+        "startRatio": 0.72803,
+        "narrStartRatio": 0.75112,
+        "endRatio": 0.84074
       }
     ]
   },
   "story-paralytic-roof": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-paralytic-roof.mp3",
-    "durationSec": 120.17,
+    "durationSec": 133.55,
+    "voice": "am_michael",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.13023,
-        "narrStartRatio": 0.15124,
-        "endRatio": 0.25234
+        "startRatio": 0.12935,
+        "narrStartRatio": 0.15051,
+        "endRatio": 0.25066
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.25692,
-        "narrStartRatio": 0.27918,
-        "endRatio": 0.38049
+        "startRatio": 0.25477,
+        "narrStartRatio": 0.27799,
+        "endRatio": 0.37851
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.38506,
-        "narrStartRatio": 0.4042,
-        "endRatio": 0.50218
+        "startRatio": 0.38263,
+        "narrStartRatio": 0.40228,
+        "endRatio": 0.50037
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.50676,
-        "narrStartRatio": 0.53006,
-        "endRatio": 0.60454
+        "startRatio": 0.50449,
+        "narrStartRatio": 0.52864,
+        "endRatio": 0.60352
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.60911,
-        "narrStartRatio": 0.632,
-        "endRatio": 0.72353
+        "startRatio": 0.60764,
+        "narrStartRatio": 0.63029,
+        "endRatio": 0.72314
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.7281,
-        "narrStartRatio": 0.75265,
-        "endRatio": 0.82505
+        "startRatio": 0.72726,
+        "narrStartRatio": 0.75328,
+        "endRatio": 0.82853
       }
     ]
   },
   "story-jairus-daughter": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-jairus-daughter.mp3",
-    "durationSec": 122.83,
+    "durationSec": 129.93,
+    "voice": "af_bella",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.1323,
-        "narrStartRatio": 0.15225,
-        "endRatio": 0.24486
+        "startRatio": 0.13046,
+        "narrStartRatio": 0.15086,
+        "endRatio": 0.24476
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.24934,
-        "narrStartRatio": 0.26929,
-        "endRatio": 0.37126
+        "startRatio": 0.24899,
+        "narrStartRatio": 0.26939,
+        "endRatio": 0.37098
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.37574,
-        "narrStartRatio": 0.39955,
-        "endRatio": 0.47507
+        "startRatio": 0.37522,
+        "narrStartRatio": 0.40023,
+        "endRatio": 0.47604
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.47954,
-        "narrStartRatio": 0.50295,
-        "endRatio": 0.60065
+        "startRatio": 0.48028,
+        "narrStartRatio": 0.50529,
+        "endRatio": 0.60343
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.60513,
-        "narrStartRatio": 0.62874,
-        "endRatio": 0.72502
+        "startRatio": 0.60766,
+        "narrStartRatio": 0.63152,
+        "endRatio": 0.72907
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.72949,
-        "narrStartRatio": 0.7527,
-        "endRatio": 0.84063
+        "startRatio": 0.73331,
+        "narrStartRatio": 0.75794,
+        "endRatio": 0.84433
       }
     ]
   },
   "story-centurion-faith": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-centurion-faith.mp3",
-    "durationSec": 117.8,
+    "durationSec": 126.4,
+    "voice": "bm_george",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.13688,
-        "narrStartRatio": 0.15705,
-        "endRatio": 0.26825
+        "startRatio": 0.1339,
+        "narrStartRatio": 0.15585,
+        "endRatio": 0.26266
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.27292,
-        "narrStartRatio": 0.29499,
-        "endRatio": 0.40492
+        "startRatio": 0.26701,
+        "narrStartRatio": 0.29351,
+        "endRatio": 0.40309
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.40959,
-        "narrStartRatio": 0.42827,
-        "endRatio": 0.5225
+        "startRatio": 0.40744,
+        "narrStartRatio": 0.4284,
+        "endRatio": 0.52354
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.52716,
-        "narrStartRatio": 0.54839,
-        "endRatio": 0.61694
+        "startRatio": 0.52789,
+        "narrStartRatio": 0.55202,
+        "endRatio": 0.62045
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.6216,
-        "narrStartRatio": 0.6475,
-        "endRatio": 0.73175
+        "startRatio": 0.6248,
+        "narrStartRatio": 0.65348,
+        "endRatio": 0.73794
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.73642,
-        "narrStartRatio": 0.75722,
-        "endRatio": 0.82683
+        "startRatio": 0.74229,
+        "narrStartRatio": 0.76602,
+        "endRatio": 0.83604
       }
     ]
   },
   "story-clears-temple": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-clears-temple.mp3",
-    "durationSec": 127.08,
+    "durationSec": 124.9,
+    "voice": "am_fenrir",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.14617,
-        "narrStartRatio": 0.16585,
-        "endRatio": 0.26048
+        "startRatio": 0.14432,
+        "narrStartRatio": 0.16353,
+        "endRatio": 0.26021
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.2648,
-        "narrStartRatio": 0.28389,
-        "endRatio": 0.37124
+        "startRatio": 0.26461,
+        "narrStartRatio": 0.28203,
+        "endRatio": 0.36769
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.37557,
-        "narrStartRatio": 0.39917,
-        "endRatio": 0.48928
+        "startRatio": 0.3721,
+        "narrStartRatio": 0.39552,
+        "endRatio": 0.49079
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.49361,
-        "narrStartRatio": 0.51544,
-        "endRatio": 0.59473
+        "startRatio": 0.4952,
+        "narrStartRatio": 0.51601,
+        "endRatio": 0.59448
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.59906,
-        "narrStartRatio": 0.61971,
-        "endRatio": 0.74366
+        "startRatio": 0.59888,
+        "narrStartRatio": 0.6191,
+        "endRatio": 0.7476
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.74798,
-        "narrStartRatio": 0.76746,
-        "endRatio": 0.83789
+        "startRatio": 0.752,
+        "narrStartRatio": 0.77042,
+        "endRatio": 0.84327
       }
     ]
   },
   "story-mary-martha": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-mary-martha.mp3",
-    "durationSec": 111.22,
+    "durationSec": 106.67,
+    "voice": "bf_emma",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.15284,
-        "narrStartRatio": 0.17375,
-        "endRatio": 0.26141
+        "startRatio": 0.14975,
+        "narrStartRatio": 0.17319,
+        "endRatio": 0.25826
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.26635,
-        "narrStartRatio": 0.28771,
-        "endRatio": 0.36165
+        "startRatio": 0.26342,
+        "narrStartRatio": 0.28943,
+        "endRatio": 0.36278
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.3666,
-        "narrStartRatio": 0.39357,
-        "endRatio": 0.47426
+        "startRatio": 0.36794,
+        "narrStartRatio": 0.39958,
+        "endRatio": 0.47738
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.47921,
-        "narrStartRatio": 0.49876,
-        "endRatio": 0.57878
+        "startRatio": 0.48254,
+        "narrStartRatio": 0.50551,
+        "endRatio": 0.58519
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.58373,
-        "narrStartRatio": 0.60351,
-        "endRatio": 0.70915
+        "startRatio": 0.59034,
+        "narrStartRatio": 0.61331,
+        "endRatio": 0.71596
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.71409,
-        "narrStartRatio": 0.73612,
-        "endRatio": 0.83524
+        "startRatio": 0.72112,
+        "narrStartRatio": 0.74689,
+        "endRatio": 0.84322
       }
     ]
   },
   "story-ten-lepers": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-ten-lepers.mp3",
-    "durationSec": 120.05,
+    "durationSec": 125.5,
+    "voice": "af_bella",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.1489,
-        "narrStartRatio": 0.16826,
-        "endRatio": 0.26947
+        "startRatio": 0.14582,
+        "narrStartRatio": 0.16534,
+        "endRatio": 0.26514
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.27405,
-        "narrStartRatio": 0.29967,
-        "endRatio": 0.3611
+        "startRatio": 0.26952,
+        "narrStartRatio": 0.29562,
+        "endRatio": 0.35936
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.36568,
-        "narrStartRatio": 0.38505,
-        "endRatio": 0.48896
+        "startRatio": 0.36375,
+        "narrStartRatio": 0.38287,
+        "endRatio": 0.48705
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.49354,
-        "narrStartRatio": 0.51541,
-        "endRatio": 0.61079
+        "startRatio": 0.49143,
+        "narrStartRatio": 0.51375,
+        "endRatio": 0.60837
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.61537,
-        "narrStartRatio": 0.63411,
-        "endRatio": 0.74469
+        "startRatio": 0.61275,
+        "narrStartRatio": 0.63167,
+        "endRatio": 0.74283
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.74927,
-        "narrStartRatio": 0.77843,
-        "endRatio": 0.84298
+        "startRatio": 0.74721,
+        "narrStartRatio": 0.77769,
+        "endRatio": 0.84462
       }
     ]
   },
   "story-blind-bartimaeus": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-blind-bartimaeus.mp3",
-    "durationSec": 114.05,
+    "durationSec": 125.45,
+    "voice": "am_michael",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.14533,
-        "narrStartRatio": 0.16769,
-        "endRatio": 0.26392
+        "startRatio": 0.14747,
+        "narrStartRatio": 0.17039,
+        "endRatio": 0.26684
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.26874,
-        "narrStartRatio": 0.29263,
-        "endRatio": 0.39149
+        "startRatio": 0.27122,
+        "narrStartRatio": 0.29613,
+        "endRatio": 0.39597
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.39632,
-        "narrStartRatio": 0.41933,
-        "endRatio": 0.51337
+        "startRatio": 0.40036,
+        "narrStartRatio": 0.42367,
+        "endRatio": 0.51694
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.51819,
-        "narrStartRatio": 0.53946,
-        "endRatio": 0.61048
+        "startRatio": 0.52132,
+        "narrStartRatio": 0.54344,
+        "endRatio": 0.61519
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.6153,
-        "narrStartRatio": 0.63547,
-        "endRatio": 0.72402
+        "startRatio": 0.61957,
+        "narrStartRatio": 0.64069,
+        "endRatio": 0.72539
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.72885,
-        "narrStartRatio": 0.75384,
-        "endRatio": 0.83648
+        "startRatio": 0.72977,
+        "narrStartRatio": 0.75568,
+        "endRatio": 0.83798
       }
     ]
   },
   "story-peter-restored": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-peter-restored.mp3",
-    "durationSec": 130.8,
+    "durationSec": 145.0,
+    "voice": "am_michael",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.14507,
-        "narrStartRatio": 0.16418,
-        "endRatio": 0.25497
+        "startRatio": 0.14466,
+        "narrStartRatio": 0.165,
+        "endRatio": 0.25603
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.25917,
-        "narrStartRatio": 0.27695,
-        "endRatio": 0.36086
+        "startRatio": 0.25983,
+        "narrStartRatio": 0.27948,
+        "endRatio": 0.36241
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.36506,
-        "narrStartRatio": 0.38131,
-        "endRatio": 0.51472
+        "startRatio": 0.36621,
+        "narrStartRatio": 0.38259,
+        "endRatio": 0.51793
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.51892,
-        "narrStartRatio": 0.54243,
-        "endRatio": 0.62863
+        "startRatio": 0.52172,
+        "narrStartRatio": 0.545,
+        "endRatio": 0.63224
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.63284,
-        "narrStartRatio": 0.65061,
-        "endRatio": 0.75459
+        "startRatio": 0.63603,
+        "narrStartRatio": 0.65448,
+        "endRatio": 0.75586
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.75879,
-        "narrStartRatio": 0.77771,
-        "endRatio": 0.85531
+        "startRatio": 0.75966,
+        "narrStartRatio": 0.77897,
+        "endRatio": 0.85552
       }
     ]
   },
   "story-doubting-thomas": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-doubting-thomas.mp3",
-    "durationSec": 121.78,
+    "durationSec": 130.32,
+    "voice": "bm_george",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.14473,
-        "narrStartRatio": 0.16629,
-        "endRatio": 0.27079
+        "startRatio": 0.13716,
+        "narrStartRatio": 0.16114,
+        "endRatio": 0.26319
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.2753,
-        "narrStartRatio": 0.29747,
-        "endRatio": 0.39807
+        "startRatio": 0.26741,
+        "narrStartRatio": 0.29273,
+        "endRatio": 0.39363
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.40259,
-        "narrStartRatio": 0.42681,
-        "endRatio": 0.50729
+        "startRatio": 0.39785,
+        "narrStartRatio": 0.42432,
+        "endRatio": 0.50489
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.5118,
-        "narrStartRatio": 0.53562,
-        "endRatio": 0.63149
+        "startRatio": 0.50911,
+        "narrStartRatio": 0.53635,
+        "endRatio": 0.63284
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.63601,
-        "narrStartRatio": 0.6551,
-        "endRatio": 0.73086
+        "startRatio": 0.63706,
+        "narrStartRatio": 0.6597,
+        "endRatio": 0.73413
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.73537,
-        "narrStartRatio": 0.75796,
-        "endRatio": 0.84829
+        "startRatio": 0.73835,
+        "narrStartRatio": 0.76348,
+        "endRatio": 0.85421
       }
     ]
   },
   "story-saul-damascus": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-saul-damascus.mp3",
-    "durationSec": 132.22,
+    "durationSec": 131.72,
+    "voice": "am_fenrir",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.12781,
-        "narrStartRatio": 0.14729,
-        "endRatio": 0.25733
+        "startRatio": 0.12944,
+        "narrStartRatio": 0.14747,
+        "endRatio": 0.25963
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.26149,
-        "narrStartRatio": 0.28039,
-        "endRatio": 0.37077
+        "startRatio": 0.26381,
+        "narrStartRatio": 0.28146,
+        "endRatio": 0.37294
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.37493,
-        "narrStartRatio": 0.3997,
-        "endRatio": 0.48138
+        "startRatio": 0.37711,
+        "narrStartRatio": 0.40084,
+        "endRatio": 0.48434
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.48554,
-        "narrStartRatio": 0.50614,
-        "endRatio": 0.60635
+        "startRatio": 0.48852,
+        "narrStartRatio": 0.50769,
+        "endRatio": 0.60827
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.61051,
-        "narrStartRatio": 0.63339,
-        "endRatio": 0.75269
+        "startRatio": 0.61245,
+        "narrStartRatio": 0.63541,
+        "endRatio": 0.75517
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.75685,
-        "narrStartRatio": 0.77708,
-        "endRatio": 0.86841
+        "startRatio": 0.75935,
+        "narrStartRatio": 0.77833,
+        "endRatio": 0.86999
       }
     ]
   },
@@ -2284,169 +2298,173 @@ export const STORY_AUDIO_MANIFEST: Record<string, StoryAudioEntry> = {
   },
   "story-stephen-faith": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-stephen-faith.mp3",
-    "durationSec": 133.15,
+    "durationSec": 142.18,
+    "voice": "bm_george",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.13162,
-        "narrStartRatio": 0.1519,
-        "endRatio": 0.24653
+        "startRatio": 0.12907,
+        "narrStartRatio": 0.15263,
+        "endRatio": 0.24846
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.25066,
-        "narrStartRatio": 0.26831,
-        "endRatio": 0.34848
+        "startRatio": 0.25233,
+        "narrStartRatio": 0.27255,
+        "endRatio": 0.35186
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.35261,
-        "narrStartRatio": 0.3757,
-        "endRatio": 0.47709
+        "startRatio": 0.35572,
+        "narrStartRatio": 0.38263,
+        "endRatio": 0.48198
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.48122,
-        "narrStartRatio": 0.50131,
-        "endRatio": 0.59895
+        "startRatio": 0.48584,
+        "narrStartRatio": 0.51011,
+        "endRatio": 0.60454
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.60308,
-        "narrStartRatio": 0.62167,
-        "endRatio": 0.71911
+        "startRatio": 0.60841,
+        "narrStartRatio": 0.62968,
+        "endRatio": 0.72393
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.72324,
-        "narrStartRatio": 0.7424,
-        "endRatio": 0.83778
+        "startRatio": 0.7278,
+        "narrStartRatio": 0.75013,
+        "endRatio": 0.84579
       }
     ]
   },
   "story-peter-cornelius": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-peter-cornelius.mp3",
-    "durationSec": 141.22,
+    "durationSec": 156.1,
+    "voice": "am_michael",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.11931,
-        "narrStartRatio": 0.13702,
-        "endRatio": 0.26182
+        "startRatio": 0.11899,
+        "narrStartRatio": 0.13741,
+        "endRatio": 0.26057
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.26571,
-        "narrStartRatio": 0.28465,
-        "endRatio": 0.37299
+        "startRatio": 0.26409,
+        "narrStartRatio": 0.28331,
+        "endRatio": 0.373
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.37688,
-        "narrStartRatio": 0.40113,
-        "endRatio": 0.48309
+        "startRatio": 0.37652,
+        "narrStartRatio": 0.40183,
+        "endRatio": 0.48414
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.48699,
-        "narrStartRatio": 0.50646,
-        "endRatio": 0.60967
+        "startRatio": 0.48767,
+        "narrStartRatio": 0.50769,
+        "endRatio": 0.60987
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.61356,
-        "narrStartRatio": 0.63321,
-        "endRatio": 0.74898
+        "startRatio": 0.61339,
+        "narrStartRatio": 0.63389,
+        "endRatio": 0.74904
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.75288,
-        "narrStartRatio": 0.77288,
-        "endRatio": 0.86759
+        "startRatio": 0.75256,
+        "narrStartRatio": 0.77338,
+        "endRatio": 0.86851
       }
     ]
   },
   "story-peter-prison-escape": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-peter-prison-escape.mp3",
-    "durationSec": 130.1,
+    "durationSec": 143.88,
+    "voice": "am_michael",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.13605,
-        "narrStartRatio": 0.15565,
-        "endRatio": 0.26576
+        "startRatio": 0.13623,
+        "narrStartRatio": 0.15586,
+        "endRatio": 0.26464
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.26998,
-        "narrStartRatio": 0.28939,
-        "endRatio": 0.36049
+        "startRatio": 0.26846,
+        "narrStartRatio": 0.28897,
+        "endRatio": 0.36073
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.36472,
-        "narrStartRatio": 0.3872,
-        "endRatio": 0.47963
+        "startRatio": 0.36455,
+        "narrStartRatio": 0.38732,
+        "endRatio": 0.47958
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.48386,
+        "startRatio": 0.48341,
         "narrStartRatio": 0.50634,
-        "endRatio": 0.6005
+        "endRatio": 0.60122
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.60473,
-        "narrStartRatio": 0.62836,
-        "endRatio": 0.73616
+        "startRatio": 0.60504,
+        "narrStartRatio": 0.62937,
+        "endRatio": 0.73727
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.74039,
-        "narrStartRatio": 0.75596,
-        "endRatio": 0.8555
+        "startRatio": 0.74109,
+        "narrStartRatio": 0.75708,
+        "endRatio": 0.85543
       }
     ]
   },
   "story-paul-shipwreck": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-paul-shipwreck.mp3",
-    "durationSec": 138.75,
+    "durationSec": 136.88,
+    "voice": "am_fenrir",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.13351,
-        "narrStartRatio": 0.15153,
-        "endRatio": 0.25135
+        "startRatio": 0.13352,
+        "narrStartRatio": 0.15105,
+        "endRatio": 0.25096
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.25532,
-        "narrStartRatio": 0.27045,
-        "endRatio": 0.37802
+        "startRatio": 0.25498,
+        "narrStartRatio": 0.27014,
+        "endRatio": 0.37973
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.38198,
-        "narrStartRatio": 0.40108,
-        "endRatio": 0.50523
+        "startRatio": 0.38374,
+        "narrStartRatio": 0.40146,
+        "endRatio": 0.50447
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.50919,
-        "narrStartRatio": 0.53315,
-        "endRatio": 0.63532
+        "startRatio": 0.50849,
+        "narrStartRatio": 0.53224,
+        "endRatio": 0.63489
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.63928,
-        "narrStartRatio": 0.65892,
-        "endRatio": 0.75207
+        "startRatio": 0.6389,
+        "narrStartRatio": 0.65699,
+        "endRatio": 0.75324
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.75604,
-        "narrStartRatio": 0.77838,
-        "endRatio": 0.86342
+        "startRatio": 0.75726,
+        "narrStartRatio": 0.77826,
+        "endRatio": 0.86648
       }
     ]
   },
@@ -2494,253 +2512,259 @@ export const STORY_AUDIO_MANIFEST: Record<string, StoryAudioEntry> = {
   },
   "story-jacob-ladder": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-jacob-ladder.mp3",
-    "durationSec": 133.4,
+    "durationSec": 131.12,
+    "voice": "am_fenrir",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.12687,
-        "narrStartRatio": 0.14468,
-        "endRatio": 0.25525
+        "startRatio": 0.12755,
+        "narrStartRatio": 0.1449,
+        "endRatio": 0.2551
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.25937,
-        "narrStartRatio": 0.27661,
-        "endRatio": 0.38418
+        "startRatio": 0.25929,
+        "narrStartRatio": 0.27588,
+        "endRatio": 0.38742
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.38831,
-        "narrStartRatio": 0.40948,
-        "endRatio": 0.49344
+        "startRatio": 0.39161,
+        "narrStartRatio": 0.41239,
+        "endRatio": 0.49952
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.49756,
-        "narrStartRatio": 0.51687,
-        "endRatio": 0.60701
+        "startRatio": 0.50372,
+        "narrStartRatio": 0.52145,
+        "endRatio": 0.61068
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.61113,
-        "narrStartRatio": 0.63062,
-        "endRatio": 0.71833
+        "startRatio": 0.61487,
+        "narrStartRatio": 0.63298,
+        "endRatio": 0.72221
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.72245,
-        "narrStartRatio": 0.7455,
-        "endRatio": 0.8452
+        "startRatio": 0.72641,
+        "narrStartRatio": 0.74776,
+        "endRatio": 0.84938
       }
     ]
   },
   "story-baby-moses": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-baby-moses.mp3",
-    "durationSec": 133.15,
+    "durationSec": 139.05,
+    "voice": "af_bella",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.14777,
-        "narrStartRatio": 0.16654,
-        "endRatio": 0.27544
+        "startRatio": 0.14707,
+        "narrStartRatio": 0.16631,
+        "endRatio": 0.27436
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.27957,
-        "narrStartRatio": 0.29929,
-        "endRatio": 0.37871
+        "startRatio": 0.27832,
+        "narrStartRatio": 0.29863,
+        "endRatio": 0.37666
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.38284,
-        "narrStartRatio": 0.40443,
-        "endRatio": 0.46752
+        "startRatio": 0.38062,
+        "narrStartRatio": 0.40273,
+        "endRatio": 0.4662
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.47165,
-        "narrStartRatio": 0.49324,
-        "endRatio": 0.5967
+        "startRatio": 0.47015,
+        "narrStartRatio": 0.49173,
+        "endRatio": 0.59619
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.60083,
-        "narrStartRatio": 0.61885,
-        "endRatio": 0.71986
+        "startRatio": 0.60014,
+        "narrStartRatio": 0.61866,
+        "endRatio": 0.72024
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.724,
-        "narrStartRatio": 0.74071,
-        "endRatio": 0.84548
+        "startRatio": 0.7242,
+        "narrStartRatio": 0.74146,
+        "endRatio": 0.84646
       }
     ]
   },
   "story-gideon-300": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-gideon-300.mp3",
-    "durationSec": 137.9,
+    "durationSec": 135.35,
+    "voice": "am_fenrir",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.13832,
-        "narrStartRatio": 0.1599,
-        "endRatio": 0.25018
+        "startRatio": 0.13761,
+        "narrStartRatio": 0.15903,
+        "endRatio": 0.25194
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.25417,
-        "narrStartRatio": 0.27937,
-        "endRatio": 0.40247
+        "startRatio": 0.256,
+        "narrStartRatio": 0.27909,
+        "endRatio": 0.40229
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.40645,
-        "narrStartRatio": 0.4293,
-        "endRatio": 0.52683
+        "startRatio": 0.40635,
+        "narrStartRatio": 0.4276,
+        "endRatio": 0.52752
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.53082,
-        "narrStartRatio": 0.55094,
-        "endRatio": 0.62636
+        "startRatio": 0.53158,
+        "narrStartRatio": 0.55042,
+        "endRatio": 0.62911
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.63035,
-        "narrStartRatio": 0.65754,
-        "endRatio": 0.75145
+        "startRatio": 0.63317,
+        "narrStartRatio": 0.65848,
+        "endRatio": 0.7536
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.75544,
-        "narrStartRatio": 0.77538,
-        "endRatio": 0.85914
+        "startRatio": 0.75767,
+        "narrStartRatio": 0.77669,
+        "endRatio": 0.86332
       }
     ]
   },
   "story-samuel-voice": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-samuel-voice.mp3",
-    "durationSec": 126.62,
+    "durationSec": 133.6,
+    "voice": "af_bella",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.14334,
-        "narrStartRatio": 0.16387,
-        "endRatio": 0.24936
+        "startRatio": 0.14222,
+        "narrStartRatio": 0.1628,
+        "endRatio": 0.24794
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.2537,
-        "narrStartRatio": 0.27483,
-        "endRatio": 0.38973
+        "startRatio": 0.25206,
+        "narrStartRatio": 0.27433,
+        "endRatio": 0.38885
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.39408,
-        "narrStartRatio": 0.41461,
-        "endRatio": 0.51194
+        "startRatio": 0.39296,
+        "narrStartRatio": 0.41355,
+        "endRatio": 0.51141
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.51629,
-        "narrStartRatio": 0.54314,
-        "endRatio": 0.61955
+        "startRatio": 0.51553,
+        "narrStartRatio": 0.54435,
+        "endRatio": 0.62182
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.62389,
-        "narrStartRatio": 0.64324,
-        "endRatio": 0.74571
+        "startRatio": 0.62594,
+        "narrStartRatio": 0.64615,
+        "endRatio": 0.74794
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.75005,
-        "narrStartRatio": 0.77374,
-        "endRatio": 0.85271
+        "startRatio": 0.75206,
+        "narrStartRatio": 0.77601,
+        "endRatio": 0.8546
       }
     ]
   },
   "story-naaman-jordan": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-naaman-jordan.mp3",
-    "durationSec": 140.72,
+    "durationSec": 132.9,
+    "voice": "bf_emma",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.1343,
-        "narrStartRatio": 0.15545,
-        "endRatio": 0.24765
+        "startRatio": 0.12886,
+        "narrStartRatio": 0.1535,
+        "endRatio": 0.24191
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.25155,
-        "narrStartRatio": 0.26879,
-        "endRatio": 0.34731
+        "startRatio": 0.24605,
+        "narrStartRatio": 0.26712,
+        "endRatio": 0.34782
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.35122,
-        "narrStartRatio": 0.372,
-        "endRatio": 0.48126
+        "startRatio": 0.35196,
+        "narrStartRatio": 0.37622,
+        "endRatio": 0.48495
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.48517,
-        "narrStartRatio": 0.50417,
-        "endRatio": 0.62675
+        "startRatio": 0.48909,
+        "narrStartRatio": 0.51129,
+        "endRatio": 0.62698
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.63066,
-        "narrStartRatio": 0.64683,
-        "endRatio": 0.74205
+        "startRatio": 0.63111,
+        "narrStartRatio": 0.65011,
+        "endRatio": 0.74153
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.74596,
-        "narrStartRatio": 0.77154,
-        "endRatio": 0.85415
+        "startRatio": 0.74567,
+        "narrStartRatio": 0.77558,
+        "endRatio": 0.85609
       }
     ]
   },
   "story-nehemiah-walls": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-nehemiah-walls.mp3",
-    "durationSec": 131.78,
+    "durationSec": 140.93,
+    "voice": "bm_george",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.14437,
-        "narrStartRatio": 0.16316,
-        "endRatio": 0.25764
+        "startRatio": 0.13944,
+        "narrStartRatio": 0.16072,
+        "endRatio": 0.25634
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.26181,
-        "narrStartRatio": 0.28287,
-        "endRatio": 0.3874
+        "startRatio": 0.26024,
+        "narrStartRatio": 0.28384,
+        "endRatio": 0.38602
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.39158,
-        "narrStartRatio": 0.4132,
-        "endRatio": 0.50844
+        "startRatio": 0.38992,
+        "narrStartRatio": 0.41529,
+        "endRatio": 0.50789
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.51262,
-        "narrStartRatio": 0.53121,
-        "endRatio": 0.60615
+        "startRatio": 0.5118,
+        "narrStartRatio": 0.53326,
+        "endRatio": 0.60848
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.61032,
-        "narrStartRatio": 0.63593,
-        "endRatio": 0.72908
+        "startRatio": 0.61238,
+        "narrStartRatio": 0.63952,
+        "endRatio": 0.73142
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.73326,
-        "narrStartRatio": 0.75356,
-        "endRatio": 0.85411
+        "startRatio": 0.73532,
+        "narrStartRatio": 0.75767,
+        "endRatio": 0.8595
       }
     ]
   },
@@ -2788,127 +2812,130 @@ export const STORY_AUDIO_MANIFEST: Record<string, StoryAudioEntry> = {
   },
   "story-parable-talents": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-parable-talents.mp3",
-    "durationSec": 130.43,
+    "durationSec": 138.28,
+    "voice": "bm_george",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.14357,
-        "narrStartRatio": 0.16657,
-        "endRatio": 0.2787
+        "startRatio": 0.13867,
+        "narrStartRatio": 0.1638,
+        "endRatio": 0.2759
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.28292,
-        "narrStartRatio": 0.3019,
-        "endRatio": 0.38375
+        "startRatio": 0.27988,
+        "narrStartRatio": 0.30284,
+        "endRatio": 0.38456
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.38796,
-        "narrStartRatio": 0.40886,
-        "endRatio": 0.48457
+        "startRatio": 0.38854,
+        "narrStartRatio": 0.4124,
+        "endRatio": 0.48762
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.48879,
-        "narrStartRatio": 0.51428,
-        "endRatio": 0.62661
+        "startRatio": 0.49159,
+        "narrStartRatio": 0.51944,
+        "endRatio": 0.62846
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.63082,
-        "narrStartRatio": 0.65076,
-        "endRatio": 0.74621
+        "startRatio": 0.63244,
+        "narrStartRatio": 0.6554,
+        "endRatio": 0.75104
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.75043,
-        "narrStartRatio": 0.76941,
-        "endRatio": 0.85528
+        "startRatio": 0.75502,
+        "narrStartRatio": 0.77635,
+        "endRatio": 0.8606
       }
     ]
   },
   "story-mustard-pearl": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-mustard-pearl.mp3",
-    "durationSec": 120.03,
+    "durationSec": 126.33,
+    "voice": "af_bella",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.15726,
-        "narrStartRatio": 0.1785,
-        "endRatio": 0.27848
+        "startRatio": 0.15575,
+        "narrStartRatio": 0.17772,
+        "endRatio": 0.27924
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.28307,
-        "narrStartRatio": 0.30639,
-        "endRatio": 0.41262
+        "startRatio": 0.28359,
+        "narrStartRatio": 0.30734,
+        "endRatio": 0.41421
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.4172,
-        "narrStartRatio": 0.43762,
-        "endRatio": 0.51427
+        "startRatio": 0.41856,
+        "narrStartRatio": 0.43875,
+        "endRatio": 0.51593
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.51885,
-        "narrStartRatio": 0.54343,
-        "endRatio": 0.63174
+        "startRatio": 0.52028,
+        "narrStartRatio": 0.54562,
+        "endRatio": 0.63408
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.63633,
-        "narrStartRatio": 0.65757,
-        "endRatio": 0.74276
+        "startRatio": 0.63843,
+        "narrStartRatio": 0.65981,
+        "endRatio": 0.74391
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.74734,
-        "narrStartRatio": 0.76838,
-        "endRatio": 0.83941
+        "startRatio": 0.74827,
+        "narrStartRatio": 0.77024,
+        "endRatio": 0.84009
       }
     ]
   },
   "story-unforgiving-servant": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-unforgiving-servant.mp3",
-    "durationSec": 123.22,
+    "durationSec": 132.55,
+    "voice": "bm_george",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.15216,
-        "narrStartRatio": 0.17387,
-        "endRatio": 0.28809
+        "startRatio": 0.14523,
+        "narrStartRatio": 0.17069,
+        "endRatio": 0.27876
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.29255,
-        "narrStartRatio": 0.31507,
-        "endRatio": 0.40028
+        "startRatio": 0.28291,
+        "narrStartRatio": 0.30819,
+        "endRatio": 0.39117
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.40475,
-        "narrStartRatio": 0.42848,
-        "endRatio": 0.52566
+        "startRatio": 0.39532,
+        "narrStartRatio": 0.4238,
+        "endRatio": 0.51867
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.53013,
-        "narrStartRatio": 0.55508,
-        "endRatio": 0.63907
+        "startRatio": 0.52282,
+        "narrStartRatio": 0.5513,
+        "endRatio": 0.63618
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.64354,
-        "narrStartRatio": 0.66342,
-        "endRatio": 0.76486
+        "startRatio": 0.64032,
+        "narrStartRatio": 0.66051,
+        "endRatio": 0.76254
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.76932,
-        "narrStartRatio": 0.78779,
-        "endRatio": 0.86164
+        "startRatio": 0.76669,
+        "narrStartRatio": 0.788,
+        "endRatio": 0.86175
       }
     ]
   },
@@ -2956,379 +2983,388 @@ export const STORY_AUDIO_MANIFEST: Record<string, StoryAudioEntry> = {
   },
   "story-ten-bridesmaids": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-ten-bridesmaids.mp3",
-    "durationSec": 118.15,
+    "durationSec": 113.5,
+    "voice": "bf_emma",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.14494,
-        "narrStartRatio": 0.17055,
-        "endRatio": 0.24968
+        "startRatio": 0.13877,
+        "narrStartRatio": 0.16762,
+        "endRatio": 0.24581
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.25434,
-        "narrStartRatio": 0.27656,
-        "endRatio": 0.37727
+        "startRatio": 0.25066,
+        "narrStartRatio": 0.27687,
+        "endRatio": 0.37621
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.38193,
-        "narrStartRatio": 0.40542,
+        "startRatio": 0.38106,
+        "narrStartRatio": 0.40793,
         "endRatio": 0.48392
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.48857,
-        "narrStartRatio": 0.5165,
-        "endRatio": 0.58781
+        "startRatio": 0.48877,
+        "narrStartRatio": 0.51828,
+        "endRatio": 0.58943
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.59247,
-        "narrStartRatio": 0.61638,
-        "endRatio": 0.7008
+        "startRatio": 0.59427,
+        "narrStartRatio": 0.62291,
+        "endRatio": 0.70661
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.70546,
-        "narrStartRatio": 0.72958,
-        "endRatio": 0.82797
+        "startRatio": 0.71145,
+        "narrStartRatio": 0.73943,
+        "endRatio": 0.83414
       }
     ]
   },
   "story-workers-vineyard": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-workers-vineyard.mp3",
-    "durationSec": 126.65,
+    "durationSec": 134.07,
+    "voice": "bm_george",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.14765,
-        "narrStartRatio": 0.16739,
-        "endRatio": 0.24694
+        "startRatio": 0.1419,
+        "narrStartRatio": 0.1639,
+        "endRatio": 0.24371
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.25128,
-        "narrStartRatio": 0.27714,
-        "endRatio": 0.37584
+        "startRatio": 0.24781,
+        "narrStartRatio": 0.27783,
+        "endRatio": 0.37684
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.38018,
-        "narrStartRatio": 0.40268,
-        "endRatio": 0.50138
+        "startRatio": 0.38094,
+        "narrStartRatio": 0.40574,
+        "endRatio": 0.50233
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.50572,
-        "narrStartRatio": 0.53139,
-        "endRatio": 0.60561
+        "startRatio": 0.50643,
+        "narrStartRatio": 0.53627,
+        "endRatio": 0.61272
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.60995,
-        "narrStartRatio": 0.63482,
-        "endRatio": 0.73648
+        "startRatio": 0.61682,
+        "narrStartRatio": 0.64386,
+        "endRatio": 0.74212
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.74082,
-        "narrStartRatio": 0.75898,
-        "endRatio": 0.85018
+        "startRatio": 0.74622,
+        "narrStartRatio": 0.76636,
+        "endRatio": 0.85381
       }
     ]
   },
   "story-rich-fool": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-rich-fool.mp3",
-    "durationSec": 111.22,
+    "durationSec": 123.75,
+    "voice": "am_michael",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.1425,
-        "narrStartRatio": 0.16633,
-        "endRatio": 0.28681
+        "startRatio": 0.14061,
+        "narrStartRatio": 0.16404,
+        "endRatio": 0.28263
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.29175,
-        "narrStartRatio": 0.3131,
-        "endRatio": 0.40773
+        "startRatio": 0.28707,
+        "narrStartRatio": 0.3101,
+        "endRatio": 0.40687
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.41268,
-        "narrStartRatio": 0.4356,
-        "endRatio": 0.52192
+        "startRatio": 0.41131,
+        "narrStartRatio": 0.43495,
+        "endRatio": 0.5204
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.52686,
-        "narrStartRatio": 0.54799,
-        "endRatio": 0.61699
+        "startRatio": 0.52485,
+        "narrStartRatio": 0.54646,
+        "endRatio": 0.61576
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.62194,
-        "narrStartRatio": 0.64082,
-        "endRatio": 0.71454
+        "startRatio": 0.6202,
+        "narrStartRatio": 0.64,
+        "endRatio": 0.71737
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.71949,
-        "narrStartRatio": 0.73927,
-        "endRatio": 0.833
+        "startRatio": 0.72182,
+        "narrStartRatio": 0.74162,
+        "endRatio": 0.83576
       }
     ]
   },
   "story-lost-coin": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-lost-coin.mp3",
-    "durationSec": 107.03,
+    "durationSec": 112.7,
+    "voice": "af_bella",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.15931,
-        "narrStartRatio": 0.18407,
-        "endRatio": 0.26723
+        "startRatio": 0.15683,
+        "narrStartRatio": 0.18146,
+        "endRatio": 0.26575
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.27237,
-        "narrStartRatio": 0.29573,
-        "endRatio": 0.37188
+        "startRatio": 0.27063,
+        "narrStartRatio": 0.29414,
+        "endRatio": 0.37267
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.37701,
-        "narrStartRatio": 0.40248,
-        "endRatio": 0.50105
+        "startRatio": 0.37755,
+        "narrStartRatio": 0.40306,
+        "endRatio": 0.50333
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.50619,
-        "narrStartRatio": 0.52628,
-        "endRatio": 0.60383
+        "startRatio": 0.50821,
+        "narrStartRatio": 0.52862,
+        "endRatio": 0.6067
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.60897,
-        "narrStartRatio": 0.62953,
-        "endRatio": 0.71572
+        "startRatio": 0.61158,
+        "narrStartRatio": 0.63199,
+        "endRatio": 0.71983
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.72086,
-        "narrStartRatio": 0.74655,
-        "endRatio": 0.83392
+        "startRatio": 0.72471,
+        "narrStartRatio": 0.75,
+        "endRatio": 0.83629
       }
     ]
   },
   "story-persistent-widow": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-persistent-widow.mp3",
-    "durationSec": 115.08,
+    "durationSec": 110.22,
+    "voice": "bf_emma",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.14273,
-        "narrStartRatio": 0.16468,
-        "endRatio": 0.2468
+        "startRatio": 0.14017,
+        "narrStartRatio": 0.16648,
+        "endRatio": 0.24631
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.25158,
-        "narrStartRatio": 0.27178,
-        "endRatio": 0.36954
+        "startRatio": 0.2513,
+        "narrStartRatio": 0.27489,
+        "endRatio": 0.36993
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.37432,
-        "narrStartRatio": 0.39561,
-        "endRatio": 0.48925
+        "startRatio": 0.37491,
+        "narrStartRatio": 0.401,
+        "endRatio": 0.49286
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.49403,
-        "narrStartRatio": 0.51184,
-        "endRatio": 0.61004
+        "startRatio": 0.49785,
+        "narrStartRatio": 0.51917,
+        "endRatio": 0.61511
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.61482,
-        "narrStartRatio": 0.63763,
-        "endRatio": 0.70671
+        "startRatio": 0.6201,
+        "narrStartRatio": 0.6455,
+        "endRatio": 0.7149
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.71149,
-        "narrStartRatio": 0.73496,
-        "endRatio": 0.8325
+        "startRatio": 0.71989,
+        "narrStartRatio": 0.74892,
+        "endRatio": 0.84441
       }
     ]
   },
   "story-wise-foolish-builders": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-wise-foolish-builders.mp3",
-    "durationSec": 119.17,
+    "durationSec": 131.5,
+    "voice": "am_michael",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.14475,
-        "narrStartRatio": 0.16719,
-        "endRatio": 0.25886
+        "startRatio": 0.14563,
+        "narrStartRatio": 0.16825,
+        "endRatio": 0.26141
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.26348,
-        "narrStartRatio": 0.28718,
-        "endRatio": 0.37466
+        "startRatio": 0.26559,
+        "narrStartRatio": 0.28897,
+        "endRatio": 0.37833
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.37927,
-        "narrStartRatio": 0.40109,
-        "endRatio": 0.49423
+        "startRatio": 0.38251,
+        "narrStartRatio": 0.4057,
+        "endRatio": 0.49829
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.49885,
-        "narrStartRatio": 0.52276,
-        "endRatio": 0.60961
+        "startRatio": 0.50247,
+        "narrStartRatio": 0.52681,
+        "endRatio": 0.6135
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.61422,
-        "narrStartRatio": 0.64338,
-        "endRatio": 0.73233
+        "startRatio": 0.61768,
+        "narrStartRatio": 0.64639,
+        "endRatio": 0.73783
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.73694,
-        "narrStartRatio": 0.76295,
-        "endRatio": 0.84162
+        "startRatio": 0.74202,
+        "narrStartRatio": 0.76749,
+        "endRatio": 0.84487
       }
     ]
   },
   "story-wheat-weeds": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-wheat-weeds.mp3",
-    "durationSec": 110.9,
+    "durationSec": 116.17,
+    "voice": "af_bella",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.14495,
-        "narrStartRatio": 0.16682,
-        "endRatio": 0.26037
+        "startRatio": 0.14138,
+        "narrStartRatio": 0.16419,
+        "endRatio": 0.25974
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.26533,
-        "narrStartRatio": 0.28562,
-        "endRatio": 0.35933
+        "startRatio": 0.26447,
+        "narrStartRatio": 0.28535,
+        "endRatio": 0.36045
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.36429,
-        "narrStartRatio": 0.38458,
-        "endRatio": 0.47949
+        "startRatio": 0.36518,
+        "narrStartRatio": 0.38627,
+        "endRatio": 0.48311
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.48445,
-        "narrStartRatio": 0.5124,
-        "endRatio": 0.594
+        "startRatio": 0.48784,
+        "narrStartRatio": 0.5156,
+        "endRatio": 0.59953
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.59896,
-        "narrStartRatio": 0.62556,
-        "endRatio": 0.70627
+        "startRatio": 0.60426,
+        "narrStartRatio": 0.63116,
+        "endRatio": 0.71121
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.71123,
-        "narrStartRatio": 0.73151,
-        "endRatio": 0.83589
+        "startRatio": 0.71595,
+        "narrStartRatio": 0.73617,
+        "endRatio": 0.83753
       }
     ]
   },
   "story-great-banquet": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-great-banquet.mp3",
-    "durationSec": 119.2,
+    "durationSec": 114.12,
+    "voice": "bf_emma",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.14513,
-        "narrStartRatio": 0.16653,
-        "endRatio": 0.25336
+        "startRatio": 0.14217,
+        "narrStartRatio": 0.16714,
+        "endRatio": 0.25476
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.25797,
-        "narrStartRatio": 0.28146,
-        "endRatio": 0.36619
+        "startRatio": 0.25958,
+        "narrStartRatio": 0.28609,
+        "endRatio": 0.37021
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.37081,
-        "narrStartRatio": 0.39052,
-        "endRatio": 0.49224
+        "startRatio": 0.37503,
+        "narrStartRatio": 0.3989,
+        "endRatio": 0.4988
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.49685,
-        "narrStartRatio": 0.52307,
-        "endRatio": 0.6185
+        "startRatio": 0.50361,
+        "narrStartRatio": 0.53363,
+        "endRatio": 0.62607
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.62311,
-        "narrStartRatio": 0.64052,
-        "endRatio": 0.7349
+        "startRatio": 0.63089,
+        "narrStartRatio": 0.65082,
+        "endRatio": 0.74107
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.73951,
-        "narrStartRatio": 0.75944,
-        "endRatio": 0.84123
+        "startRatio": 0.74589,
+        "narrStartRatio": 0.76933,
+        "endRatio": 0.8506
       }
     ]
   },
   "story-rich-man-lazarus": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-rich-man-lazarus.mp3",
-    "durationSec": 120.95,
+    "durationSec": 129.82,
+    "voice": "bm_george",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.15213,
-        "narrStartRatio": 0.1759,
-        "endRatio": 0.24142
+        "startRatio": 0.14635,
+        "narrStartRatio": 0.1735,
+        "endRatio": 0.24186
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.24597,
-        "narrStartRatio": 0.26519,
-        "endRatio": 0.36358
+        "startRatio": 0.2461,
+        "narrStartRatio": 0.26709,
+        "endRatio": 0.36357
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.36813,
-        "narrStartRatio": 0.38962,
-        "endRatio": 0.4754
+        "startRatio": 0.3678,
+        "narrStartRatio": 0.39226,
+        "endRatio": 0.47641
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.47995,
-        "narrStartRatio": 0.49917,
-        "endRatio": 0.5926
+        "startRatio": 0.48065,
+        "narrStartRatio": 0.50125,
+        "endRatio": 0.59657
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.59715,
-        "narrStartRatio": 0.62174,
-        "endRatio": 0.73625
+        "startRatio": 0.60081,
+        "narrStartRatio": 0.62777,
+        "endRatio": 0.74215
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.7408,
-        "narrStartRatio": 0.75961,
-        "endRatio": 0.84601
+        "startRatio": 0.74639,
+        "narrStartRatio": 0.76853,
+        "endRatio": 0.85192
       }
     ]
   },
@@ -3460,43 +3496,44 @@ export const STORY_AUDIO_MANIFEST: Record<string, StoryAudioEntry> = {
   },
   "story-andrew-introducer": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-andrew-introducer.mp3",
-    "durationSec": 127.2,
+    "durationSec": 140.57,
+    "voice": "am_michael",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.13817,
-        "narrStartRatio": 0.15704,
-        "endRatio": 0.26317
+        "startRatio": 0.13818,
+        "narrStartRatio": 0.15757,
+        "endRatio": 0.26481
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.26749,
-        "narrStartRatio": 0.29285,
-        "endRatio": 0.37264
+        "startRatio": 0.26872,
+        "narrStartRatio": 0.29379,
+        "endRatio": 0.37347
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.37697,
-        "narrStartRatio": 0.39682,
-        "endRatio": 0.49155
+        "startRatio": 0.37738,
+        "narrStartRatio": 0.39783,
+        "endRatio": 0.49226
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.49587,
-        "narrStartRatio": 0.51867,
-        "endRatio": 0.62638
+        "startRatio": 0.49618,
+        "narrStartRatio": 0.51947,
+        "endRatio": 0.626
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.6307,
-        "narrStartRatio": 0.65841,
-        "endRatio": 0.75216
+        "startRatio": 0.62991,
+        "narrStartRatio": 0.65748,
+        "endRatio": 0.75084
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.75649,
-        "narrStartRatio": 0.77516,
-        "endRatio": 0.86065
+        "startRatio": 0.75476,
+        "narrStartRatio": 0.77521,
+        "endRatio": 0.862
       }
     ]
   },
@@ -3544,85 +3581,87 @@ export const STORY_AUDIO_MANIFEST: Record<string, StoryAudioEntry> = {
   },
   "story-matthew-table": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-matthew-table.mp3",
-    "durationSec": 124.8,
+    "durationSec": 137.03,
+    "voice": "am_michael",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.14984,
-        "narrStartRatio": 0.17107,
-        "endRatio": 0.27204
+        "startRatio": 0.14778,
+        "narrStartRatio": 0.16986,
+        "endRatio": 0.27313
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.27644,
-        "narrStartRatio": 0.29908,
-        "endRatio": 0.3732
+        "startRatio": 0.27714,
+        "narrStartRatio": 0.30031,
+        "endRatio": 0.37493
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.3776,
-        "narrStartRatio": 0.39884,
-        "endRatio": 0.48438
+        "startRatio": 0.37895,
+        "narrStartRatio": 0.40157,
+        "endRatio": 0.48695
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.48878,
-        "narrStartRatio": 0.50881,
-        "endRatio": 0.58834
+        "startRatio": 0.49097,
+        "narrStartRatio": 0.5114,
+        "endRatio": 0.59022
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.59275,
-        "narrStartRatio": 0.61138,
-        "endRatio": 0.71234
+        "startRatio": 0.59423,
+        "narrStartRatio": 0.61376,
+        "endRatio": 0.71593
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.71675,
-        "narrStartRatio": 0.73758,
-        "endRatio": 0.83714
+        "startRatio": 0.71994,
+        "narrStartRatio": 0.74147,
+        "endRatio": 0.84018
       }
     ]
   },
   "story-philip-nathanael": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-philip-nathanael.mp3",
-    "durationSec": 113.2,
+    "durationSec": 119.15,
+    "voice": "af_bella",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.15989,
-        "narrStartRatio": 0.18794,
-        "endRatio": 0.27142
+        "startRatio": 0.15799,
+        "narrStartRatio": 0.18674,
+        "endRatio": 0.27004
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.27628,
-        "narrStartRatio": 0.30345,
-        "endRatio": 0.39686
+        "startRatio": 0.27465,
+        "narrStartRatio": 0.30193,
+        "endRatio": 0.3953
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.40172,
-        "narrStartRatio": 0.41873,
-        "endRatio": 0.48498
+        "startRatio": 0.39992,
+        "narrStartRatio": 0.41691,
+        "endRatio": 0.48447
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.48984,
-        "narrStartRatio": 0.51369,
-        "endRatio": 0.59673
+        "startRatio": 0.48909,
+        "narrStartRatio": 0.51217,
+        "endRatio": 0.59757
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.60159,
-        "narrStartRatio": 0.62456,
-        "endRatio": 0.73741
+        "startRatio": 0.60218,
+        "narrStartRatio": 0.62568,
+        "endRatio": 0.74003
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.74227,
-        "narrStartRatio": 0.76678,
-        "endRatio": 0.83657
+        "startRatio": 0.74465,
+        "narrStartRatio": 0.76983,
+        "endRatio": 0.83949
       }
     ]
   },
@@ -3670,547 +3709,560 @@ export const STORY_AUDIO_MANIFEST: Record<string, StoryAudioEntry> = {
   },
   "story-barnabas-encourager": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-barnabas-encourager.mp3",
-    "durationSec": 127.7,
+    "durationSec": 141.62,
+    "voice": "am_michael",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.14037,
-        "narrStartRatio": 0.16249,
-        "endRatio": 0.27545
+        "startRatio": 0.13751,
+        "narrStartRatio": 0.1594,
+        "endRatio": 0.27167
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.27976,
-        "narrStartRatio": 0.30384,
-        "endRatio": 0.40466
+        "startRatio": 0.27555,
+        "narrStartRatio": 0.30062,
+        "endRatio": 0.40229
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.40897,
-        "narrStartRatio": 0.43383,
-        "endRatio": 0.52565
+        "startRatio": 0.40618,
+        "narrStartRatio": 0.43177,
+        "endRatio": 0.5241
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.52995,
-        "narrStartRatio": 0.55129,
-        "endRatio": 0.63724
+        "startRatio": 0.52798,
+        "narrStartRatio": 0.5504,
+        "endRatio": 0.63778
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.64154,
-        "narrStartRatio": 0.66327,
-        "endRatio": 0.74687
+        "startRatio": 0.64166,
+        "narrStartRatio": 0.66425,
+        "endRatio": 0.74828
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.75117,
-        "narrStartRatio": 0.77486,
-        "endRatio": 0.86042
+        "startRatio": 0.75216,
+        "narrStartRatio": 0.77705,
+        "endRatio": 0.86443
       }
     ]
   },
   "story-tower-babel": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-tower-babel.mp3",
-    "durationSec": 126.6,
+    "durationSec": 124.45,
+    "voice": "am_fenrir",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.13784,
-        "narrStartRatio": 0.16133,
-        "endRatio": 0.24645
+        "startRatio": 0.14042,
+        "narrStartRatio": 0.16312,
+        "endRatio": 0.2505
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.25079,
-        "narrStartRatio": 0.2733,
-        "endRatio": 0.3671
+        "startRatio": 0.25492,
+        "narrStartRatio": 0.27642,
+        "endRatio": 0.36882
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.37145,
-        "narrStartRatio": 0.38981,
-        "endRatio": 0.45241
+        "startRatio": 0.37324,
+        "narrStartRatio": 0.39152,
+        "endRatio": 0.4556
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.45675,
-        "narrStartRatio": 0.4767,
-        "endRatio": 0.56378
+        "startRatio": 0.46002,
+        "narrStartRatio": 0.47931,
+        "endRatio": 0.5685
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.56813,
-        "narrStartRatio": 0.59182,
-        "endRatio": 0.70241
+        "startRatio": 0.57292,
+        "narrStartRatio": 0.59622,
+        "endRatio": 0.70731
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.70675,
-        "narrStartRatio": 0.72551,
-        "endRatio": 0.83827
+        "startRatio": 0.71173,
+        "narrStartRatio": 0.72981,
+        "endRatio": 0.84271
       }
     ]
   },
   "story-samson-strength": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-samson-strength.mp3",
-    "durationSec": 134.05,
+    "durationSec": 132.4,
+    "voice": "am_fenrir",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.15461,
-        "narrStartRatio": 0.17195,
-        "endRatio": 0.26259
+        "startRatio": 0.14898,
+        "narrStartRatio": 0.1656,
+        "endRatio": 0.25831
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.26669,
-        "narrStartRatio": 0.28777,
-        "endRatio": 0.3577
+        "startRatio": 0.26246,
+        "narrStartRatio": 0.28323,
+        "endRatio": 0.35253
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.36181,
-        "narrStartRatio": 0.38251,
-        "endRatio": 0.47072
+        "startRatio": 0.35668,
+        "narrStartRatio": 0.37727,
+        "endRatio": 0.46922
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.47482,
-        "narrStartRatio": 0.49832,
-        "endRatio": 0.59586
+        "startRatio": 0.47338,
+        "narrStartRatio": 0.49452,
+        "endRatio": 0.59309
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.59996,
-        "narrStartRatio": 0.61954,
-        "endRatio": 0.71969
+        "startRatio": 0.59724,
+        "narrStartRatio": 0.61594,
+        "endRatio": 0.72205
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.7238,
-        "narrStartRatio": 0.74282,
-        "endRatio": 0.84372
+        "startRatio": 0.72621,
+        "narrStartRatio": 0.74358,
+        "endRatio": 0.84705
       }
     ]
   },
   "story-david-jonathan": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-david-jonathan.mp3",
-    "durationSec": 132.35,
+    "durationSec": 145.03,
+    "voice": "am_michael",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.13714,
-        "narrStartRatio": 0.15905,
-        "endRatio": 0.25689
+        "startRatio": 0.13394,
+        "narrStartRatio": 0.15601,
+        "endRatio": 0.25013
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.26105,
-        "narrStartRatio": 0.28258,
-        "endRatio": 0.37854
+        "startRatio": 0.25392,
+        "narrStartRatio": 0.27633,
+        "endRatio": 0.37407
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.3827,
-        "narrStartRatio": 0.40423,
-        "endRatio": 0.49622
+        "startRatio": 0.37787,
+        "narrStartRatio": 0.39976,
+        "endRatio": 0.49267
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.50038,
-        "narrStartRatio": 0.52229,
-        "endRatio": 0.61787
+        "startRatio": 0.49647,
+        "narrStartRatio": 0.52043,
+        "endRatio": 0.61817
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.62202,
-        "narrStartRatio": 0.6428,
-        "endRatio": 0.73744
+        "startRatio": 0.62196,
+        "narrStartRatio": 0.64368,
+        "endRatio": 0.7397
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.74159,
-        "narrStartRatio": 0.76162,
-        "endRatio": 0.85417
+        "startRatio": 0.74349,
+        "narrStartRatio": 0.76435,
+        "endRatio": 0.85623
       }
     ]
   },
   "story-elisha-widow-oil": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-elisha-widow-oil.mp3",
-    "durationSec": 133.62,
+    "durationSec": 127.62,
+    "voice": "bf_emma",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.15285,
-        "narrStartRatio": 0.17381,
-        "endRatio": 0.28344
+        "startRatio": 0.1475,
+        "narrStartRatio": 0.17218,
+        "endRatio": 0.27816
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.28756,
-        "narrStartRatio": 0.31001,
-        "endRatio": 0.40355
+        "startRatio": 0.28247,
+        "narrStartRatio": 0.3093,
+        "endRatio": 0.4
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.40767,
-        "narrStartRatio": 0.42844,
-        "endRatio": 0.51768
+        "startRatio": 0.40431,
+        "narrStartRatio": 0.42821,
+        "endRatio": 0.51773
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.5218,
-        "narrStartRatio": 0.53957,
-        "endRatio": 0.63648
+        "startRatio": 0.52204,
+        "narrStartRatio": 0.5428,
+        "endRatio": 0.63781
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.6406,
-        "narrStartRatio": 0.66399,
-        "endRatio": 0.76801
+        "startRatio": 0.64212,
+        "narrStartRatio": 0.66856,
+        "endRatio": 0.76768
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.77212,
-        "narrStartRatio": 0.79214,
-        "endRatio": 0.87484
+        "startRatio": 0.77199,
+        "narrStartRatio": 0.79589,
+        "endRatio": 0.87855
       }
     ]
   },
   "story-king-josiah-scroll": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-king-josiah-scroll.mp3",
-    "durationSec": 125.38,
+    "durationSec": 135.43,
+    "voice": "bm_george",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.14656,
-        "narrStartRatio": 0.1673,
-        "endRatio": 0.26261
+        "startRatio": 0.14085,
+        "narrStartRatio": 0.16707,
+        "endRatio": 0.26048
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.267,
-        "narrStartRatio": 0.28953,
-        "endRatio": 0.38504
+        "startRatio": 0.26454,
+        "narrStartRatio": 0.29094,
+        "endRatio": 0.38638
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.38943,
-        "narrStartRatio": 0.40917,
-        "endRatio": 0.48614
+        "startRatio": 0.39044,
+        "narrStartRatio": 0.4137,
+        "endRatio": 0.49289
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.49053,
-        "narrStartRatio": 0.51466,
-        "endRatio": 0.61735
+        "startRatio": 0.49695,
+        "narrStartRatio": 0.52317,
+        "endRatio": 0.62341
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.62173,
-        "narrStartRatio": 0.64487,
-        "endRatio": 0.74457
+        "startRatio": 0.62747,
+        "narrStartRatio": 0.65461,
+        "endRatio": 0.7506
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.74895,
-        "narrStartRatio": 0.76969,
-        "endRatio": 0.84487
+        "startRatio": 0.75466,
+        "narrStartRatio": 0.77811,
+        "endRatio": 0.85416
       }
     ]
   },
   "story-shadrach-prayer-hezekiah": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-shadrach-prayer-hezekiah.mp3",
-    "durationSec": 130.2,
+    "durationSec": 144.55,
+    "voice": "am_michael",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.14996,
-        "narrStartRatio": 0.17012,
-        "endRatio": 0.26978
+        "startRatio": 0.14718,
+        "narrStartRatio": 0.16759,
+        "endRatio": 0.27032
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.274,
-        "narrStartRatio": 0.29493,
-        "endRatio": 0.38422
+        "startRatio": 0.27413,
+        "narrStartRatio": 0.29626,
+        "endRatio": 0.38706
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.38844,
-        "narrStartRatio": 0.40783,
-        "endRatio": 0.5071
+        "startRatio": 0.39087,
+        "narrStartRatio": 0.41076,
+        "endRatio": 0.5102
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.51133,
-        "narrStartRatio": 0.53168,
-        "endRatio": 0.61598
+        "startRatio": 0.51401,
+        "narrStartRatio": 0.53545,
+        "endRatio": 0.62107
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.6202,
-        "narrStartRatio": 0.64017,
-        "endRatio": 0.74021
+        "startRatio": 0.62487,
+        "narrStartRatio": 0.64528,
+        "endRatio": 0.74524
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.74443,
-        "narrStartRatio": 0.76171,
-        "endRatio": 0.8606
+        "startRatio": 0.74905,
+        "narrStartRatio": 0.766,
+        "endRatio": 0.86389
       }
     ]
   },
   "story-sarah-laughter": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-sarah-laughter.mp3",
-    "durationSec": 126.12,
+    "durationSec": 122.38,
+    "voice": "bf_emma",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.13816,
-        "narrStartRatio": 0.16353,
-        "endRatio": 0.26878
+        "startRatio": 0.13647,
+        "narrStartRatio": 0.16486,
+        "endRatio": 0.26823
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.27314,
-        "narrStartRatio": 0.29098,
-        "endRatio": 0.39167
+        "startRatio": 0.27273,
+        "narrStartRatio": 0.29356,
+        "endRatio": 0.39019
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.39604,
-        "narrStartRatio": 0.42042,
-        "endRatio": 0.53003
+        "startRatio": 0.39469,
+        "narrStartRatio": 0.42288,
+        "endRatio": 0.52993
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.53439,
-        "narrStartRatio": 0.55659,
-        "endRatio": 0.63766
+        "startRatio": 0.53442,
+        "narrStartRatio": 0.56037,
+        "endRatio": 0.63922
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.64202,
-        "narrStartRatio": 0.66383,
-        "endRatio": 0.74212
+        "startRatio": 0.64372,
+        "narrStartRatio": 0.66864,
+        "endRatio": 0.74729
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.74648,
-        "narrStartRatio": 0.76571,
-        "endRatio": 0.85748
+        "startRatio": 0.75179,
+        "narrStartRatio": 0.77487,
+        "endRatio": 0.86394
       }
     ]
   },
   "story-deborah-courage": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-deborah-courage.mp3",
-    "durationSec": 126.62,
+    "durationSec": 120.03,
+    "voice": "bf_emma",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.13899,
-        "narrStartRatio": 0.16071,
-        "endRatio": 0.26436
+        "startRatio": 0.13351,
+        "narrStartRatio": 0.15851,
+        "endRatio": 0.25932
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.26871,
-        "narrStartRatio": 0.28924,
-        "endRatio": 0.40829
+        "startRatio": 0.2639,
+        "narrStartRatio": 0.28765,
+        "endRatio": 0.40492
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.41264,
-        "narrStartRatio": 0.43475,
-        "endRatio": 0.52932
+        "startRatio": 0.4095,
+        "narrStartRatio": 0.43408,
+        "endRatio": 0.52677
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.53366,
-        "narrStartRatio": 0.55301,
-        "endRatio": 0.6233
+        "startRatio": 0.53135,
+        "narrStartRatio": 0.55384,
+        "endRatio": 0.62404
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.62764,
-        "narrStartRatio": 0.65054,
-        "endRatio": 0.77335
+        "startRatio": 0.62862,
+        "narrStartRatio": 0.65361,
+        "endRatio": 0.77192
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.77769,
-        "narrStartRatio": 0.80494,
-        "endRatio": 0.8845
+        "startRatio": 0.7765,
+        "narrStartRatio": 0.80629,
+        "endRatio": 0.88607
       }
     ]
   },
   "story-hannah-prayer": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-hannah-prayer.mp3",
-    "durationSec": 130.25,
+    "durationSec": 137.12,
+    "voice": "af_bella",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.1334,
-        "narrStartRatio": 0.15144,
-        "endRatio": 0.23225
+        "startRatio": 0.13127,
+        "narrStartRatio": 0.14986,
+        "endRatio": 0.23026
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.23647,
-        "narrStartRatio": 0.25988,
-        "endRatio": 0.36871
+        "startRatio": 0.23428,
+        "narrStartRatio": 0.25798,
+        "endRatio": 0.36591
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.37294,
-        "narrStartRatio": 0.38887,
-        "endRatio": 0.50403
+        "startRatio": 0.36992,
+        "narrStartRatio": 0.38578,
+        "endRatio": 0.50264
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.50825,
-        "narrStartRatio": 0.53225,
-        "endRatio": 0.60864
+        "startRatio": 0.50665,
+        "narrStartRatio": 0.53181,
+        "endRatio": 0.61076
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.61286,
-        "narrStartRatio": 0.63263,
-        "endRatio": 0.73724
+        "startRatio": 0.61477,
+        "narrStartRatio": 0.63482,
+        "endRatio": 0.74002
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.74146,
-        "narrStartRatio": 0.76756,
-        "endRatio": 0.85528
+        "startRatio": 0.74403,
+        "narrStartRatio": 0.77174,
+        "endRatio": 0.85889
       }
     ]
   },
   "story-abigail-peacemaker": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-abigail-peacemaker.mp3",
-    "durationSec": 132.8,
+    "durationSec": 127.17,
+    "voice": "bf_emma",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.14006,
-        "narrStartRatio": 0.16152,
-        "endRatio": 0.25659
+        "startRatio": 0.13682,
+        "narrStartRatio": 0.16198,
+        "endRatio": 0.25595
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.26073,
-        "narrStartRatio": 0.28106,
-        "endRatio": 0.36126
+        "startRatio": 0.26027,
+        "narrStartRatio": 0.28425,
+        "endRatio": 0.36426
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.3654,
-        "narrStartRatio": 0.3878,
-        "endRatio": 0.49699
+        "startRatio": 0.36859,
+        "narrStartRatio": 0.39493,
+        "endRatio": 0.50069
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.50113,
-        "narrStartRatio": 0.52447,
-        "endRatio": 0.62669
+        "startRatio": 0.50501,
+        "narrStartRatio": 0.53116,
+        "endRatio": 0.6324
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.63084,
-        "narrStartRatio": 0.6523,
-        "endRatio": 0.74379
+        "startRatio": 0.63672,
+        "narrStartRatio": 0.66228,
+        "endRatio": 0.75074
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.74793,
-        "narrStartRatio": 0.76431,
-        "endRatio": 0.84714
+        "startRatio": 0.75506,
+        "narrStartRatio": 0.77492,
+        "endRatio": 0.85414
       }
     ]
   },
   "story-mary-magdalene": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-mary-magdalene.mp3",
-    "durationSec": 123.42,
+    "durationSec": 119.08,
+    "voice": "bf_emma",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.13308,
-        "narrStartRatio": 0.15657,
-        "endRatio": 0.24975
+        "startRatio": 0.1287,
+        "narrStartRatio": 0.15557,
+        "endRatio": 0.24879
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.2542,
-        "narrStartRatio": 0.2775,
-        "endRatio": 0.37533
+        "startRatio": 0.25341,
+        "narrStartRatio": 0.28029,
+        "endRatio": 0.37539
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.37979,
-        "narrStartRatio": 0.39964,
-        "endRatio": 0.48552
+        "startRatio": 0.38001,
+        "narrStartRatio": 0.40374,
+        "endRatio": 0.48898
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.48997,
-        "narrStartRatio": 0.51225,
-        "endRatio": 0.61799
+        "startRatio": 0.4936,
+        "narrStartRatio": 0.51963,
+        "endRatio": 0.62398
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.62244,
-        "narrStartRatio": 0.64189,
-        "endRatio": 0.74276
+        "startRatio": 0.6286,
+        "narrStartRatio": 0.64938,
+        "endRatio": 0.74638
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.74721,
-        "narrStartRatio": 0.76484,
-        "endRatio": 0.85011
+        "startRatio": 0.751,
+        "narrStartRatio": 0.77178,
+        "endRatio": 0.85786
       }
     ]
   },
   "story-lydia-priscilla": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-lydia-priscilla.mp3",
-    "durationSec": 131.9,
+    "durationSec": 125.7,
+    "voice": "bf_emma",
     "timings": [
       {
         "beatIndex": 0,
-        "startRatio": 0.14007,
-        "narrStartRatio": 0.16111,
-        "endRatio": 0.24545
+        "startRatio": 0.13405,
+        "narrStartRatio": 0.15851,
+        "endRatio": 0.24244
       },
       {
         "beatIndex": 1,
-        "startRatio": 0.24962,
-        "narrStartRatio": 0.27066,
-        "endRatio": 0.37472
+        "startRatio": 0.24682,
+        "narrStartRatio": 0.27208,
+        "endRatio": 0.37609
       },
       {
         "beatIndex": 2,
-        "startRatio": 0.37889,
-        "narrStartRatio": 0.3967,
-        "endRatio": 0.47669
+        "startRatio": 0.38047,
+        "narrStartRatio": 0.40155,
+        "endRatio": 0.4821
       },
       {
         "beatIndex": 3,
-        "startRatio": 0.48086,
-        "narrStartRatio": 0.50758,
-        "endRatio": 0.59761
+        "startRatio": 0.48648,
+        "narrStartRatio": 0.51531,
+        "endRatio": 0.60322
       },
       {
         "beatIndex": 4,
-        "startRatio": 0.60178,
-        "narrStartRatio": 0.62756,
-        "endRatio": 0.73086
+        "startRatio": 0.6076,
+        "narrStartRatio": 0.63624,
+        "endRatio": 0.73687
       },
       {
         "beatIndex": 5,
-        "startRatio": 0.73503,
-        "narrStartRatio": 0.75663,
-        "endRatio": 0.84363
+        "startRatio": 0.74125,
+        "narrStartRatio": 0.76691,
+        "endRatio": 0.85481
       }
     ]
   }

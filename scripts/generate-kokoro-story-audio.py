@@ -24,6 +24,7 @@ PUBLIC_BASE = 'https://pub-b521244d963e491aa70558f42bce419f.r2.dev'
 SAMPLE_RATE = 24000
 
 KOKORO_VOICE_MAP: dict[str, str] = {
+    # Jesus's Life batch
     'story-baptism-temptation': 'am_michael',
     'story-calling-disciples': 'af_heart',
     'story-calms-storm': 'am_michael',
@@ -33,6 +34,67 @@ KOKORO_VOICE_MAP: dict[str, str] = {
     'story-gethsemane': 'am_michael',
     'story-the-cross': 'af_heart',
     'story-ascension': 'am_michael',
+
+    # Deep epic male narrator (am_fenrir)
+    'story-temptation-wilderness': 'am_fenrir',
+    'story-clears-temple': 'am_fenrir',
+    'story-saul-damascus': 'am_fenrir',
+    'story-paul-shipwreck': 'am_fenrir',
+    'story-gideon-300': 'am_fenrir',
+    'story-samson-strength': 'am_fenrir',
+    'story-tower-babel': 'am_fenrir',
+    'story-jacob-ladder': 'am_fenrir',
+
+    # Warm British narrator (bm_george)
+    'story-nicodemus': 'bm_george',
+    'story-centurion-faith': 'bm_george',
+    'story-doubting-thomas': 'bm_george',
+    'story-stephen-faith': 'bm_george',
+    'story-nehemiah-walls': 'bm_george',
+    'story-king-josiah-scroll': 'bm_george',
+    'story-parable-talents': 'bm_george',
+    'story-unforgiving-servant': 'bm_george',
+    'story-workers-vineyard': 'bm_george',
+    'story-rich-man-lazarus': 'bm_george',
+
+    # Warm American male narrator (am_michael)
+    'story-paralytic-roof': 'am_michael',
+    'story-blind-bartimaeus': 'am_michael',
+    'story-peter-restored': 'am_michael',
+    'story-peter-cornelius': 'am_michael',
+    'story-peter-prison-escape': 'am_michael',
+    'story-david-jonathan': 'am_michael',
+    'story-shadrach-prayer-hezekiah': 'am_michael',
+    'story-wise-foolish-builders': 'am_michael',
+    'story-rich-fool': 'am_michael',
+    'story-andrew-introducer': 'am_michael',
+    'story-matthew-table': 'am_michael',
+    'story-barnabas-encourager': 'am_michael',
+
+    # Melodic American female narrator (af_bella)
+    'story-woman-well': 'af_bella',
+    'story-jairus-daughter': 'af_bella',
+    'story-ten-lepers': 'af_bella',
+    'story-baby-moses': 'af_bella',
+    'story-samuel-voice': 'af_bella',
+    'story-mustard-pearl': 'af_bella',
+    'story-lost-coin': 'af_bella',
+    'story-wheat-weeds': 'af_bella',
+    'story-philip-nathanael': 'af_bella',
+    'story-hannah-prayer': 'af_bella',
+
+    # Soft British female narrator (bf_emma)
+    'story-mary-martha': 'bf_emma',
+    'story-naaman-jordan': 'bf_emma',
+    'story-elisha-widow-oil': 'bf_emma',
+    'story-ten-bridesmaids': 'bf_emma',
+    'story-persistent-widow': 'bf_emma',
+    'story-great-banquet': 'bf_emma',
+    'story-sarah-laughter': 'bf_emma',
+    'story-deborah-courage': 'bf_emma',
+    'story-abigail-peacemaker': 'bf_emma',
+    'story-mary-magdalene': 'bf_emma',
+    'story-lydia-priscilla': 'bf_emma',
 }
 DEFAULT_VOICE = 'af_heart'
 
@@ -85,6 +147,7 @@ def write_manifest(entries: dict[str, dict]) -> None:
         "export interface StoryAudioEntry {\n"
         "  url: string;\n"
         "  durationSec: number;\n"
+        "  voice?: string;\n"
         "  timings: StoryAudioTiming[];\n"
         "}\n\n"
         f"export const STORY_AUDIO_BASE_URL = '{PUBLIC_BASE}';\n\n"
@@ -205,23 +268,57 @@ def upload_to_r2(local_mp3: Path, object_key: str) -> None:
 
 
 def main() -> None:
+    revoice_mismatched = '--revoice-mapped' in sys.argv
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     stories = load_stories()
     manifest = load_existing_manifest()
-    missing = [s for s in stories if s['id'] not in manifest]
 
-    if not missing:
-        print('All stories already have audio in storyAudioManifest.ts!')
+    if revoice_mismatched:
+        # Synthesize missing stories PLUS any mapped story whose manifest voice != desired voice
+        targets = [
+            s
+            for s in stories
+            if (s['id'] not in manifest)
+            or (
+                s['id'] in KOKORO_VOICE_MAP
+                and manifest[s['id']].get('voice', DEFAULT_VOICE) != KOKORO_VOICE_MAP[s['id']]
+                and not (
+                    # Skip the first 9 jesusLifeStories that already used their mapped voice
+                    s['id']
+                    in {
+                        'story-baptism-temptation',
+                        'story-calling-disciples',
+                        'story-calms-storm',
+                        'story-transfiguration',
+                        'story-palm-sunday',
+                        'story-last-supper',
+                        'story-gethsemane',
+                        'story-the-cross',
+                        'story-ascension',
+                    }
+                )
+            )
+        ]
+    else:
+        targets = [s for s in stories if s['id'] not in manifest]
+
+    if not targets:
+        print('All target stories already match their voices in storyAudioManifest.ts!')
         return
 
-    print(f'Loading Kokoro pipeline for {len(missing)} missing stories...')
-    pipeline = KPipeline(lang_code='a', repo_id='hexgrad/Kokoro-82M')
+    needed_langs = {'b' if KOKORO_VOICE_MAP.get(s['id'], DEFAULT_VOICE).startswith('b') else 'a' for s in targets}
+    print(f'Loading Kokoro pipelines ({", ".join(sorted(needed_langs))}) for {len(targets)} stories...')
+    pipelines: dict[str, KPipeline] = {
+        lang: KPipeline(lang_code=lang, repo_id='hexgrad/Kokoro-82M')
+        for lang in sorted(needed_langs)
+    }
 
-    for idx, story in enumerate(missing, 1):
+    for idx, story in enumerate(targets, 1):
         sid = story['id']
         voice = KOKORO_VOICE_MAP.get(sid, DEFAULT_VOICE)
-        print(f'[{idx}/{len(missing)}] Synthesizing {sid} with Kokoro ({voice})...')
-        mp3_bytes, duration_sec, timings = generate_story_kokoro(pipeline, story)
+        lang = 'b' if voice.startswith('b') else 'a'
+        print(f'[{idx}/{len(targets)}] Synthesizing {sid} with Kokoro ({voice})...')
+        mp3_bytes, duration_sec, timings = generate_story_kokoro(pipelines[lang], story)
         mp3_path = OUT_DIR / f'{sid}.mp3'
         mp3_path.write_bytes(mp3_bytes)
         print(f'  -> {len(mp3_bytes) // 1024} KB MP3 ({duration_sec}s, {len(timings)} beats)')
@@ -231,11 +328,12 @@ def main() -> None:
         manifest[sid] = {
             'url': f'{PUBLIC_BASE}/{object_key}',
             'durationSec': duration_sec,
+            'voice': voice,
             'timings': timings,
         }
         write_manifest(manifest)
 
-    print(f'Done! Added Kokoro audio for {len(missing)} stories ({len(manifest)} total).')
+    print(f'Done! Updated Kokoro audio for {len(targets)} stories ({len(manifest)} total).')
 
 
 if __name__ == '__main__':
