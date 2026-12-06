@@ -5,8 +5,6 @@ import {
   BookOpen,
   Check,
   CheckCircle2,
-  ChevronDown,
-  ChevronUp,
   Clock,
   Compass,
   Download,
@@ -14,6 +12,7 @@ import {
   Images,
   ListMusic,
   PenLine,
+  Play,
   Printer,
   Search,
   Sparkles,
@@ -79,7 +78,6 @@ export const StoriesView: React.FC = () => {
   const [isStoryCached, setIsStoryCached] = useState(false);
   const [isCachingStory, setIsCachingStory] = useState(false);
   const [showDeepDiveModal, setShowDeepDiveModal] = useState(false);
-  const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
   const topRef = useRef<HTMLDivElement>(null);
   const audioCancelledRef = useRef(false);
   const lastScrolledBeatRef = useRef<number | null>(null);
@@ -99,10 +97,6 @@ export const StoriesView: React.FC = () => {
     setIsSpeechPlaying(false);
     setSpeechAudioBeatIndex(null);
     setSpeechAudioCharRange(null);
-  };
-
-  const toggleGroupCollapsed = (groupId: string) => {
-    setCollapsedGroups((prev) => ({ ...prev, [groupId]: !prev[groupId] }));
   };
 
   const [prevExploreItem, setPrevExploreItem] = useState(selectedExploreItem);
@@ -165,13 +159,49 @@ export const StoriesView: React.FC = () => {
     });
   }, [categoryFilter, trimmedQuery]);
 
-  const groupedSections = useMemo(() => {
-    if (categoryFilter !== 'all') return [];
-    return STORY_SECTIONS.map((sec) => ({
-      ...sec,
-      stories: SEED_BIBLE_STORIES.filter((s) => getStoryPrimarySection(s) === sec.id),
-    })).filter((g) => g.stories.length > 0);
-  }, [categoryFilter]);
+  const storyAlbums = useMemo(() => {
+    return STORY_SECTIONS.map((sec) => {
+      const stories = SEED_BIBLE_STORIES.filter((s) => getStorySections(s).includes(sec.id));
+      const primaryStories = stories.filter((s) => getStoryPrimarySection(s) === sec.id);
+      const secondaryStories = stories.filter((s) => getStoryPrimarySection(s) !== sec.id);
+      const coverStories = [...primaryStories, ...secondaryStories].slice(0, 4);
+      const masteredCount = stories.filter((s) => masteredStoryIds.has(s.id)).length;
+      const totalMinutes = stories.reduce((acc, s) => acc + s.readingTimeMinutes, 0);
+      return {
+        ...sec,
+        stories,
+        coverStories,
+        masteredCount,
+        totalMinutes,
+      };
+    }).filter((a) => a.stories.length > 0);
+  }, [masteredStoryIds]);
+
+  const activeAlbumMeta = useMemo(() => {
+    if (categoryFilter === 'all' || trimmedQuery) return null;
+    if (categoryFilter === 'OT' || categoryFilter === 'NT') {
+      const stories = filteredStories;
+      return {
+        title: categoryFilter === 'OT' ? 'Old Testament Classics' : 'New Testament Collection',
+        tagline:
+          categoryFilter === 'OT'
+            ? 'From Creation and the Patriarchs through the Kings and Prophets in canonical order'
+            : 'The life of Jesus, His parables, miracles, and the first followers in Acts',
+        stories,
+        coverStories: stories.slice(0, 4),
+        totalMinutes: stories.reduce((acc, s) => acc + s.readingTimeMinutes, 0),
+      };
+    }
+    const found = storyAlbums.find((a) => a.id === categoryFilter);
+    if (!found) return null;
+    return {
+      title: found.id,
+      tagline: found.tagline,
+      stories: found.stories,
+      coverStories: found.coverStories,
+      totalMinutes: found.totalMinutes,
+    };
+  }, [categoryFilter, trimmedQuery, filteredStories, storyAlbums]);
 
   const activeStoryIndex = activeStoryId
     ? SEED_BIBLE_STORIES.findIndex((s) => s.id === activeStoryId)
@@ -851,10 +881,41 @@ export const StoriesView: React.FC = () => {
     );
   }
 
+  const renderAlbumMosaic = (
+    coverStories: (typeof SEED_BIBLE_STORIES)[number][],
+    altPrefix: string,
+  ) => {
+    const tiles = [...coverStories];
+    while (tiles.length > 0 && tiles.length < 4) {
+      tiles.push(tiles[tiles.length % coverStories.length]);
+    }
+    return (
+      <div className="grid grid-cols-2 grid-rows-2 w-full h-full gap-0.5 bg-[#E6DDD0]">
+        {tiles.slice(0, 4).map((story, idx) => (
+          <img
+            key={`${story.id}-${idx}`}
+            src={assetUrl(story.coverImageUrl)}
+            alt={`${altPrefix}: ${story.title}`}
+            onError={(e) => {
+              const img = e.currentTarget;
+              if (!img.dataset.fallbackApplied) {
+                img.dataset.fallbackApplied = '1';
+                img.src = assetUrl('/images/stories/creation-eden-1.webp');
+              }
+            }}
+            className="w-full h-full object-cover block"
+            loading="lazy"
+          />
+        ))}
+      </div>
+    );
+  };
+
   // Catalog View (All Illustrated Stories & Parables)
   const renderStoryCard = (
     story: (typeof SEED_BIBLE_STORIES)[number],
     compact = false,
+    trackNumber?: number,
   ) => {
     const storySections = getStorySections(story);
     return (
@@ -878,6 +939,11 @@ export const StoriesView: React.FC = () => {
             loading="lazy"
           />
           <div className="absolute top-2.5 left-2.5 flex flex-wrap items-center gap-1.5">
+            {trackNumber !== undefined && (
+              <span className="px-2 py-0.5 rounded-full bg-[#FAF7F2]/95 text-[#2C2C2A] border border-[#E5DFD5] text-[0.625rem] font-bold tabular-nums">
+                #{trackNumber}
+              </span>
+            )}
             {!compact && (
               <span className="px-2.5 py-1 rounded-full bg-[#FAF7F2]/95 backdrop-blur-xs text-[0.6875rem] font-bold text-[#2C2C2A] border border-[#E5DFD5]">
                 {getStoryPrimarySection(story)}
@@ -1005,27 +1071,8 @@ export const StoriesView: React.FC = () => {
               : 'bg-[#F3EFE6] text-[#5C5852] hover:bg-[#EAE3D5]'
           }`}
         >
-          All Stories ({SEED_BIBLE_STORIES.length})
+          All Albums ({storyAlbums.length})
         </button>
-
-        {STORY_SECTIONS.map((sec) => {
-          const count = SEED_BIBLE_STORIES.filter((s) =>
-            getStorySections(s).includes(sec.id)
-          ).length;
-          return (
-            <button
-              key={sec.id}
-              onClick={() => setCategoryFilter(sec.id)}
-              className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
-                categoryFilter === sec.id
-                  ? 'bg-[#8B3A2B] text-white'
-                  : 'bg-[#F3EFE6] text-[#5C5852] hover:bg-[#EAE3D5]'
-              }`}
-            >
-              {sec.id} ({count})
-            </button>
-          );
-        })}
 
         <button
           onClick={() => setCategoryFilter('OT')}
@@ -1047,62 +1094,95 @@ export const StoriesView: React.FC = () => {
         >
           New Testament ({SEED_BIBLE_STORIES.filter((s) => s.testament === 'NT').length})
         </button>
+
+        {STORY_SECTIONS.map((sec) => {
+          const count = SEED_BIBLE_STORIES.filter((s) =>
+            getStorySections(s).includes(sec.id)
+          ).length;
+          return (
+            <button
+              key={sec.id}
+              onClick={() => setCategoryFilter(sec.id)}
+              className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                categoryFilter === sec.id
+                  ? 'bg-[#8B3A2B] text-white'
+                  : 'bg-[#F3EFE6] text-[#5C5852] hover:bg-[#EAE3D5]'
+              }`}
+            >
+              {sec.id} ({count})
+            </button>
+          );
+        })}
       </div>
 
-      {/* Grouped Section Shelves (when viewing All without search) OR Filtered Story Cards */}
+      {/* Illustrated Album Shelf Grid (default view) OR Open Album / Filtered Results */}
       {categoryFilter === 'all' && !trimmedQuery ? (
-        <div className="space-y-6 pt-1">
-          {groupedSections.map((group) => {
-            const isCollapsed = Boolean(collapsedGroups[group.id]);
-            const totalInTheme = SEED_BIBLE_STORIES.filter((s) =>
-              getStorySections(s).includes(group.id)
-            ).length;
-            return (
-              <section
-                key={group.id}
-                className="rounded-2xl border border-[#E5DFD5] bg-[#FAF7F2]/60 p-3.5 sm:p-4 space-y-3"
-              >
-                <div className="flex items-start justify-between gap-2">
+        <div className="space-y-3 pt-1">
+          <div className="flex items-center justify-between text-xs text-[#6F6B64]">
+            <span className="font-semibold uppercase tracking-[0.14em] text-[0.65rem] text-[#8B3A2B]">
+              Pick a Story Album
+            </span>
+            <span>{SEED_BIBLE_STORIES.length} chronological stories</span>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
+            {storyAlbums.map((album) => (
+              <div key={album.id} className="group flex flex-col">
+                {/* Stacked sleeve top lip */}
+                <div className="mx-3 h-1.5 rounded-t-xl bg-[#EAE0D0] border border-b-0 border-[#D8CCB6] transition-transform duration-200 group-hover:-translate-y-0.5" />
+
+                {/* Album Cover Container */}
+                <div className="relative aspect-square rounded-2xl overflow-hidden border border-[#D8CCB6] bg-[#F4EFE4] shadow-sm group-hover:shadow-md group-hover:border-[#BFA98B] transition-all">
                   <button
-                    onClick={() => toggleGroupCollapsed(group.id)}
-                    className="flex-1 text-left flex items-start gap-2 cursor-pointer group"
-                    aria-expanded={!isCollapsed}
+                    type="button"
+                    onClick={() => setCategoryFilter(album.id)}
+                    aria-label={`Open ${album.id} album (${album.stories.length} stories)`}
+                    className="w-full h-full block text-left cursor-pointer"
                   >
-                    <span className="mt-1 text-[#8B3A2B] shrink-0">
-                      {isCollapsed ? (
-                        <ChevronDown className="w-4 h-4" />
-                      ) : (
-                        <ChevronUp className="w-4 h-4" />
-                      )}
-                    </span>
-                    <div>
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <h3 className="text-base font-serif font-bold text-[#2C2C2A] group-hover:text-[#8B3A2B] transition-colors">
-                          {group.id}
-                        </h3>
-                        <span className="px-2 py-0.5 rounded-full bg-[#F3EFE6] border border-[#E5DFD5] text-[0.625rem] font-semibold text-[#5C5852]">
-                          {group.stories.length} {group.stories.length === 1 ? 'story' : 'stories'}
-                        </span>
-                      </div>
-                      <p className="text-xs text-[#76746E] mt-0.5">{group.tagline}</p>
+                    <div className="w-full h-full transition-transform duration-300 group-hover:scale-[1.03]">
+                      {renderAlbumMosaic(album.coverStories, album.id)}
                     </div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#1A1815]/75 via-[#1A1815]/10 to-transparent pointer-events-none" />
                   </button>
+
+                  {album.masteredCount > 0 && (
+                    <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-[#285842]/90 text-[#FAF7F2] text-[0.625rem] font-semibold inline-flex items-center gap-1 pointer-events-none">
+                      <CheckCircle2 className="w-2.5 h-2.5" />
+                      {album.masteredCount}/{album.stories.length}
+                    </span>
+                  )}
+
+                  <span className="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded-full bg-[#FAF7F2]/92 text-[#2C2C2A] text-[0.625rem] font-bold shadow-xs pointer-events-none">
+                    {album.stories.length} stories
+                  </span>
+
                   <button
-                    onClick={() => setCategoryFilter(group.id)}
-                    className="shrink-0 text-xs font-semibold text-[#8B3A2B] hover:underline cursor-pointer pt-0.5"
+                    type="button"
+                    onClick={() => handlePlayStoriesPlaylist(album.stories)}
+                    aria-label={`Play ${album.id} album`}
+                    title={`Play ${album.id} (${album.stories.length} stories)`}
+                    className="absolute bottom-2 right-2 w-8 h-8 rounded-full bg-[#FAF7F2]/95 hover:bg-[#8B3A2B] text-[#8B3A2B] hover:text-white shadow-md flex items-center justify-center transition-colors cursor-pointer"
                   >
-                    See all ({totalInTheme}) →
+                    <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
                   </button>
                 </div>
 
-                {!isCollapsed && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
-                    {group.stories.map((story) => renderStoryCard(story, true))}
-                  </div>
-                )}
-              </section>
-            );
-          })}
+                {/* Album Caption */}
+                <button
+                  type="button"
+                  onClick={() => setCategoryFilter(album.id)}
+                  className="pt-2 px-0.5 text-left cursor-pointer"
+                >
+                  <h3 className="text-sm sm:text-base font-serif font-bold text-[#2C2C2A] group-hover:text-[#8B3A2B] transition-colors line-clamp-1">
+                    {album.id}
+                  </h3>
+                  <p className="text-[11px] sm:text-xs text-[#76746E] line-clamp-2 leading-snug mt-0.5">
+                    {album.tagline}
+                  </p>
+                </button>
+              </div>
+            ))}
+          </div>
         </div>
       ) : filteredStories.length === 0 ? (
         <div className="rounded-2xl border border-[#E5DFD5] bg-[#FAF7F2] p-6 text-center space-y-2">
@@ -1124,7 +1204,51 @@ export const StoriesView: React.FC = () => {
           </button>
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="space-y-4">
+          {activeAlbumMeta && (
+            <div className="rounded-2xl border border-[#E2DACB] bg-[#FAF7F2] p-3.5 sm:p-5 space-y-3">
+              <button
+                type="button"
+                onClick={() => setCategoryFilter('all')}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8B3A2B] hover:underline cursor-pointer"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>All Story Albums</span>
+              </button>
+
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-4">
+                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden border border-[#D8CCB6] shrink-0 shadow-xs">
+                  {renderAlbumMosaic(activeAlbumMeta.coverStories, activeAlbumMeta.title)}
+                </div>
+
+                <div className="flex-1 min-w-0 space-y-1.5">
+                  <div className="text-[0.625rem] font-bold uppercase tracking-[0.18em] text-[#8B3A2B]">
+                    Chronological Story Album
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#2C2C2A] leading-tight">
+                    {activeAlbumMeta.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#5C5852] leading-relaxed">
+                    {activeAlbumMeta.tagline}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => handlePlayStoriesPlaylist(activeAlbumMeta.stories)}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#8B3A2B] hover:bg-[#722E21] text-white text-xs font-semibold transition-colors cursor-pointer"
+                    >
+                      <Play className="w-3.5 h-3.5 fill-current" />
+                      <span>Play Album ({activeAlbumMeta.stories.length})</span>
+                    </button>
+                    <span className="text-xs text-[#76746E]">
+                      ~{activeAlbumMeta.totalMinutes} min read total
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
           {trimmedQuery && (
             <div className="text-xs text-[#666158] font-medium">
               Showing {filteredStories.length}{' '}
@@ -1132,8 +1256,11 @@ export const StoriesView: React.FC = () => {
               {searchQuery.trim()}&rdquo;
             </div>
           )}
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {filteredStories.map((story) => renderStoryCard(story, false))}
+            {filteredStories.map((story, idx) =>
+              renderStoryCard(story, Boolean(activeAlbumMeta), activeAlbumMeta ? idx + 1 : undefined)
+            )}
           </div>
         </div>
       )}
