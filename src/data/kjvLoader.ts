@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { assetUrl } from '../utils/assetUrl';
 import { extractBookId, isBookSupported } from './bookLoader';
 
 type KjvBookChapters = Record<string, string[]>;
@@ -19,7 +18,7 @@ export async function loadKjvBook(bookId: string): Promise<KjvBookChapters> {
   const existing = kjvInFlight[bookId];
   if (existing) return existing;
 
-  const url = assetUrl(`/bibles/kjv/${bookId}.json`);
+  const url = `https://pub-b521244d963e491aa70558f42bce419f.r2.dev/bibles/kjv/${bookId}.json`;
   const promise = fetch(url)
     .then((res) => {
       if (!res.ok) throw new Error(`Failed to load KJV ${bookId}: ${res.status}`);

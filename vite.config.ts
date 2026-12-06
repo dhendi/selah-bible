@@ -1,6 +1,19 @@
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+
+function stripOnnxWasmAssets(): Plugin {
+  return {
+    name: 'strip-onnx-wasm-assets',
+    generateBundle(_options, bundle) {
+      for (const fileName of Object.keys(bundle)) {
+        if (/ort-wasm.*\.wasm$/i.test(fileName)) {
+          delete bundle[fileName]
+        }
+      }
+    },
+  }
+}
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -8,6 +21,7 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    stripOnnxWasmAssets(),
   ],
   build: {
     chunkSizeWarningLimit: 800,

@@ -87,6 +87,10 @@ function cacheKey(translation: ExternalTranslationId, bookId: string) {
   return `${translation}:${bookId}`;
 }
 
+const BIBLE_CDN_BASE =
+  'https://pub-b521244d963e491aa70558f42bce419f.r2.dev/bibles';
+const BIBLE_CACHE_NAME = 'selah-bibles-v1';
+
 export async function loadTranslationBook(
   translation: ExternalTranslationId,
   bookId: string
@@ -99,22 +103,43 @@ export async function loadTranslationBook(
   if (existing) return existing;
 
   const folder = translation.toLowerCase();
-  const url = assetUrl(`/bibles/${folder}/${bookId}.json`);
-  const promise = fetch(url)
-    .then((res) => {
-      if (!res.ok) throw new Error(`Failed to load ${translation} ${bookId}: ${res.status}`);
-      return res.json() as Promise<BookChapters>;
-    })
-    .then((data) => {
+  const cdnUrl = `${BIBLE_CDN_BASE}/${folder}/${bookId}.json`;
+  const localUrl = assetUrl(`/bibles/${folder}/${bookId}.json`);
+
+  const promise = (async (): Promise<BookChapters> => {
+    try {
+      const cacheApi = typeof caches !== 'undefined' ? await caches.open(BIBLE_CACHE_NAME).catch(() => null) : null;
+      if (cacheApi) {
+        const hit = await cacheApi.match(cdnUrl);
+        if (hit?.ok) {
+          const data = (await hit.json()) as BookChapters;
+          cache[key] = data;
+          delete inFlight[key];
+          notifyListeners();
+          return data;
+        }
+      }
+
+      let res = await fetch(cdnUrl).catch(() => null);
+      if (!res || !res.ok) {
+        res = await fetch(localUrl).catch(() => null);
+      }
+      if (!res || !res.ok) {
+        throw new Error(`Failed to load ${translation} ${bookId}`);
+      }
+      if (cacheApi) {
+        void cacheApi.put(cdnUrl, res.clone()).catch(() => {});
+      }
+      const data = (await res.json()) as BookChapters;
       cache[key] = data;
       delete inFlight[key];
       notifyListeners();
       return data;
-    })
-    .catch(() => {
+    } catch {
       delete inFlight[key];
       return {};
-    });
+    }
+  })();
 
   inFlight[key] = promise;
   return promise;
