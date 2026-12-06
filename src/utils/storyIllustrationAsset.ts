@@ -771,6 +771,13 @@ export function resolveStoryIllustrationAsset(
       'story-peter-prison-escape': { src: '/images/stories/peter-prison-1.webp', alt: "Peter's Escape from Prison" },
       'story-paul-shipwreck': { src: '/images/stories/paul-shipwreck-1.webp', alt: "Paul's Shipwreck on Malta" },
       'story-new-jerusalem': { src: '/images/stories/new-jerusalem-1.webp', alt: 'New Heaven & New Earth' },
+      'story-jacob-ladder': { src: '/images/stories/jacob-ladder-1.webp', alt: "Jacob's Ladder & New Name" },
+      'story-baby-moses': { src: '/images/stories/baby-moses-1.webp', alt: 'Baby Moses in the Basket' },
+      'story-gideon-300': { src: '/images/stories/gideon-300-1.webp', alt: "Gideon's 300 Men" },
+      'story-samuel-voice': { src: '/images/stories/samuel-voice-1.webp', alt: "Samuel Hears God's Voice" },
+      'story-naaman-jordan': { src: '/images/stories/naaman-jordan-1.webp', alt: 'Naaman Healed in the Jordan' },
+      'story-nehemiah-walls': { src: '/images/stories/nehemiah-walls-1.webp', alt: 'Nehemiah Rebuilds the Walls' },
+      'story-job-faith': { src: '/images/stories/job-faith-1.webp', alt: "Job's Faith Through the Storm" },
     };
     if (coverMap[key]) return coverMap[key];
   }

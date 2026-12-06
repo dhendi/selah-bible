@@ -2491,5 +2491,299 @@ export const STORY_AUDIO_MANIFEST: Record<string, StoryAudioEntry> = {
         "endRatio": 0.8417
       }
     ]
+  },
+  "story-jacob-ladder": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-jacob-ladder.mp3",
+    "durationSec": 133.4,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.12687,
+        "narrStartRatio": 0.14468,
+        "endRatio": 0.25525
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.25937,
+        "narrStartRatio": 0.27661,
+        "endRatio": 0.38418
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.38831,
+        "narrStartRatio": 0.40948,
+        "endRatio": 0.49344
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.49756,
+        "narrStartRatio": 0.51687,
+        "endRatio": 0.60701
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.61113,
+        "narrStartRatio": 0.63062,
+        "endRatio": 0.71833
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.72245,
+        "narrStartRatio": 0.7455,
+        "endRatio": 0.8452
+      }
+    ]
+  },
+  "story-baby-moses": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-baby-moses.mp3",
+    "durationSec": 133.15,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.14777,
+        "narrStartRatio": 0.16654,
+        "endRatio": 0.27544
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.27957,
+        "narrStartRatio": 0.29929,
+        "endRatio": 0.37871
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.38284,
+        "narrStartRatio": 0.40443,
+        "endRatio": 0.46752
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.47165,
+        "narrStartRatio": 0.49324,
+        "endRatio": 0.5967
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.60083,
+        "narrStartRatio": 0.61885,
+        "endRatio": 0.71986
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.724,
+        "narrStartRatio": 0.74071,
+        "endRatio": 0.84548
+      }
+    ]
+  },
+  "story-gideon-300": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-gideon-300.mp3",
+    "durationSec": 137.9,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.13832,
+        "narrStartRatio": 0.1599,
+        "endRatio": 0.25018
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.25417,
+        "narrStartRatio": 0.27937,
+        "endRatio": 0.40247
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.40645,
+        "narrStartRatio": 0.4293,
+        "endRatio": 0.52683
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.53082,
+        "narrStartRatio": 0.55094,
+        "endRatio": 0.62636
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.63035,
+        "narrStartRatio": 0.65754,
+        "endRatio": 0.75145
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.75544,
+        "narrStartRatio": 0.77538,
+        "endRatio": 0.85914
+      }
+    ]
+  },
+  "story-samuel-voice": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-samuel-voice.mp3",
+    "durationSec": 126.62,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.14334,
+        "narrStartRatio": 0.16387,
+        "endRatio": 0.24936
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.2537,
+        "narrStartRatio": 0.27483,
+        "endRatio": 0.38973
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.39408,
+        "narrStartRatio": 0.41461,
+        "endRatio": 0.51194
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.51629,
+        "narrStartRatio": 0.54314,
+        "endRatio": 0.61955
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.62389,
+        "narrStartRatio": 0.64324,
+        "endRatio": 0.74571
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.75005,
+        "narrStartRatio": 0.77374,
+        "endRatio": 0.85271
+      }
+    ]
+  },
+  "story-naaman-jordan": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-naaman-jordan.mp3",
+    "durationSec": 140.72,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.1343,
+        "narrStartRatio": 0.15545,
+        "endRatio": 0.24765
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.25155,
+        "narrStartRatio": 0.26879,
+        "endRatio": 0.34731
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.35122,
+        "narrStartRatio": 0.372,
+        "endRatio": 0.48126
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.48517,
+        "narrStartRatio": 0.50417,
+        "endRatio": 0.62675
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.63066,
+        "narrStartRatio": 0.64683,
+        "endRatio": 0.74205
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.74596,
+        "narrStartRatio": 0.77154,
+        "endRatio": 0.85415
+      }
+    ]
+  },
+  "story-nehemiah-walls": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-nehemiah-walls.mp3",
+    "durationSec": 131.78,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.14437,
+        "narrStartRatio": 0.16316,
+        "endRatio": 0.25764
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.26181,
+        "narrStartRatio": 0.28287,
+        "endRatio": 0.3874
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.39158,
+        "narrStartRatio": 0.4132,
+        "endRatio": 0.50844
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.51262,
+        "narrStartRatio": 0.53121,
+        "endRatio": 0.60615
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.61032,
+        "narrStartRatio": 0.63593,
+        "endRatio": 0.72908
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.73326,
+        "narrStartRatio": 0.75356,
+        "endRatio": 0.85411
+      }
+    ]
+  },
+  "story-job-faith": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-job-faith.mp3",
+    "durationSec": 145.18,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.1276,
+        "narrStartRatio": 0.1481,
+        "endRatio": 0.20975
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.21354,
+        "narrStartRatio": 0.23386,
+        "endRatio": 0.37317
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.37696,
+        "narrStartRatio": 0.3947,
+        "endRatio": 0.49492
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.49871,
+        "narrStartRatio": 0.518,
+        "endRatio": 0.60479
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.60858,
+        "narrStartRatio": 0.62717,
+        "endRatio": 0.74686
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.75065,
+        "narrStartRatio": 0.77165,
+        "endRatio": 0.86155
+      }
+    ]
   }
 };
