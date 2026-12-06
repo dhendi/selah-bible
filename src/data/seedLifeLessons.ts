@@ -1,4 +1,5 @@
 import { MORE_LIFE_LESSONS } from './moreLifeLessons';
+import { EXTRA_LIFE_LESSONS } from './extraLifeLessons';
 
 export type LessonCategory =
   | 'Love & Relationships'
@@ -1349,4 +1350,5 @@ export const SEED_LIFE_LESSONS: LifeLesson[] = [
       'Who do you know walking through a quiet season of grief who might appreciate a gentle note, meal, or prayer today?',
   },
   ...MORE_LIFE_LESSONS,
+  ...EXTRA_LIFE_LESSONS,
 ];

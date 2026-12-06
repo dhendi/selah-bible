@@ -851,7 +851,7 @@ export const MORE_LIFE_LESSONS: LifeLesson[] = [
       },
       {
         label: 'Joel 2:12',
-        chapterId: 'JOE-2',
+        chapterId: 'JOL-2',
         verseNumber: 12,
         quote: '“Yet even now,” says Yahweh, “turn to me with all your heart, and with fasting, and with weeping, and with mourning.”',
       },
