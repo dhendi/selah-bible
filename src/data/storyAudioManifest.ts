@@ -1315,5 +1315,383 @@ export const STORY_AUDIO_MANIFEST: Record<string, StoryAudioEntry> = {
         "endRatio": 0.7941
       }
     ]
+  },
+  "story-baptism-temptation": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-baptism-temptation.mp3",
+    "durationSec": 162.35,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.12442,
+        "narrStartRatio": 0.14259,
+        "endRatio": 0.26286
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.26625,
+        "narrStartRatio": 0.28488,
+        "endRatio": 0.40253
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.40591,
+        "narrStartRatio": 0.42455,
+        "endRatio": 0.51109
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.51447,
+        "narrStartRatio": 0.52957,
+        "endRatio": 0.65537
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.65876,
+        "narrStartRatio": 0.67585,
+        "endRatio": 0.78534
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.78873,
+        "narrStartRatio": 0.80674,
+        "endRatio": 0.88174
+      }
+    ]
+  },
+  "story-calling-disciples": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-calling-disciples.mp3",
+    "durationSec": 130.28,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.1257,
+        "narrStartRatio": 0.1445,
+        "endRatio": 0.2487
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.25293,
+        "narrStartRatio": 0.2702,
+        "endRatio": 0.36346
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.36768,
+        "narrStartRatio": 0.38591,
+        "endRatio": 0.4859
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.49012,
+        "narrStartRatio": 0.50835,
+        "endRatio": 0.60545
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.60967,
+        "narrStartRatio": 0.62598,
+        "endRatio": 0.74324
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.74746,
+        "narrStartRatio": 0.76742,
+        "endRatio": 0.8532
+      }
+    ]
+  },
+  "story-calms-storm": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-calms-storm.mp3",
+    "durationSec": 137.97,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.11868,
+        "narrStartRatio": 0.13571,
+        "endRatio": 0.24117
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.24515,
+        "narrStartRatio": 0.26327,
+        "endRatio": 0.37181
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.37579,
+        "narrStartRatio": 0.39518,
+        "endRatio": 0.50245
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.50643,
+        "narrStartRatio": 0.52528,
+        "endRatio": 0.61243
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.61642,
+        "narrStartRatio": 0.63309,
+        "endRatio": 0.73618
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.74017,
+        "narrStartRatio": 0.75648,
+        "endRatio": 0.86574
+      }
+    ]
+  },
+  "story-transfiguration": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-transfiguration.mp3",
+    "durationSec": 136.5,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.11941,
+        "narrStartRatio": 0.13718,
+        "endRatio": 0.21832
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.22234,
+        "narrStartRatio": 0.23956,
+        "endRatio": 0.33516
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.33919,
+        "narrStartRatio": 0.35934,
+        "endRatio": 0.46319
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.46722,
+        "narrStartRatio": 0.48626,
+        "endRatio": 0.58663
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.59066,
+        "narrStartRatio": 0.61758,
+        "endRatio": 0.71795
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.72198,
+        "narrStartRatio": 0.74249,
+        "endRatio": 0.84451
+      }
+    ]
+  },
+  "story-palm-sunday": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-palm-sunday.mp3",
+    "durationSec": 121.9,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.14028,
+        "narrStartRatio": 0.16079,
+        "endRatio": 0.27892
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.28343,
+        "narrStartRatio": 0.30189,
+        "endRatio": 0.38577
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.39028,
+        "narrStartRatio": 0.41571,
+        "endRatio": 0.51333
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.51784,
+        "narrStartRatio": 0.53938,
+        "endRatio": 0.62715
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.63167,
+        "narrStartRatio": 0.65135,
+        "endRatio": 0.72539
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.7299,
+        "narrStartRatio": 0.75328,
+        "endRatio": 0.83388
+      }
+    ]
+  },
+  "story-last-supper": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-last-supper.mp3",
+    "durationSec": 126.38,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.13551,
+        "narrStartRatio": 0.15589,
+        "endRatio": 0.24688
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.25124,
+        "narrStartRatio": 0.27062,
+        "endRatio": 0.3723
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.37666,
+        "narrStartRatio": 0.40356,
+        "endRatio": 0.49021
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.49456,
+        "narrStartRatio": 0.52127,
+        "endRatio": 0.60811
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.61246,
+        "narrStartRatio": 0.63363,
+        "endRatio": 0.73037
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.73472,
+        "narrStartRatio": 0.75628,
+        "endRatio": 0.83699
+      }
+    ]
+  },
+  "story-gethsemane": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-gethsemane.mp3",
+    "durationSec": 134.25,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.12831,
+        "narrStartRatio": 0.14935,
+        "endRatio": 0.24749
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.25158,
+        "narrStartRatio": 0.27151,
+        "endRatio": 0.36518
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.36927,
+        "narrStartRatio": 0.39479,
+        "endRatio": 0.49274
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.49683,
+        "narrStartRatio": 0.51732,
+        "endRatio": 0.59553
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.59963,
+        "narrStartRatio": 0.62067,
+        "endRatio": 0.71583
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.71993,
+        "narrStartRatio": 0.74339,
+        "endRatio": 0.83166
+      }
+    ]
+  },
+  "story-the-cross": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-the-cross.mp3",
+    "durationSec": 132.1,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.1268,
+        "narrStartRatio": 0.14402,
+        "endRatio": 0.23751
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.24167,
+        "narrStartRatio": 0.25852,
+        "endRatio": 0.35125
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.35541,
+        "narrStartRatio": 0.37188,
+        "endRatio": 0.47369
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.47786,
+        "narrStartRatio": 0.49338,
+        "endRatio": 0.58119
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.58535,
+        "narrStartRatio": 0.60901,
+        "endRatio": 0.74129
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.74546,
+        "narrStartRatio": 0.76722,
+        "endRatio": 0.86298
+      }
+    ]
+  },
+  "story-ascension": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-ascension.mp3",
+    "durationSec": 133.18,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.13178,
+        "narrStartRatio": 0.15694,
+        "endRatio": 0.26413
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.26826,
+        "narrStartRatio": 0.28872,
+        "endRatio": 0.3655
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.36963,
+        "narrStartRatio": 0.39065,
+        "endRatio": 0.49953
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.50366,
+        "narrStartRatio": 0.526,
+        "endRatio": 0.59921
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.60334,
+        "narrStartRatio": 0.62681,
+        "endRatio": 0.72499
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.72912,
+        "narrStartRatio": 0.75033,
+        "endRatio": 0.8395
+      }
+    ]
   }
 };
