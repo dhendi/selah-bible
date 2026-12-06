@@ -50,9 +50,9 @@ const FEATURE_HEADLINES: Record<
       'Download chapters and peaceful bedtime readings for planes, retreats, and quiet evenings without Wi-Fi.',
   },
   general: {
-    title: 'Study deeper & rest easier with Selah+',
+    title: 'Unlock the full Selah+ sanctuary',
     subtitle:
-      'Built for daily learners and quiet listeners—while keeping Scripture, Sanctuary Mode, and Sunday Readings free for everyone.',
+      'Personal AI Verse Q&A & Sermon Prep, Cloud Sync across Web/iOS/Android, Bedtime Audio Playlists + Ambient Calm, and Printable Family PDFs—while core Bible reading stays free.',
   },
 };
 
@@ -195,11 +195,11 @@ export const SelahPlusModal: React.FC = () => {
           </div>
           <ul className="space-y-1.5 text-xs sm:text-sm text-[#3F3B34]">
             {[
-              'Unlimited Explain This, Historical Context & Cross-References',
-              'Unlimited Word Lens Hebrew & Greek root word studies',
-              'Unlimited Chapter Audio, Bedtime Readings & Story Narration',
-              'Unlimited Study Cards & spaced-repetition memory decks',
-              'Offline Audio & Sleep Library ready for travel and retreats',
+              'Personal AI Verse Q&A & Sermon Prep (unlimited follow-up questions)',
+              'Cloud Sync across Web, iOS & Android (highlights, notes, journals & quizzes)',
+              'Bedtime Story Playlists, Sleep Timer (15–45m) & Ambient Soundscapes',
+              'Printable Family & Sunday School Story PDFs with quizzes & answer keys',
+              'Unlimited Explain This, Word Lens Hebrew/Greek roots, Study Cards & Offline Audio',
             ].map((item) => (
               <li key={item} className="flex items-start gap-2">
                 <Check className="w-4 h-4 text-[#285842] shrink-0 mt-0.5" />

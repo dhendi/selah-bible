@@ -20,6 +20,7 @@ import { PICKER_BOOK_MAP, type BibleBookId } from '../../data/bookGroups';
 import { FlashcardDeck } from './FlashcardDeck';
 import { NotesManager } from './NotesManager';
 import { JournalTimeline } from './JournalTimeline';
+import { CloudSyncCard } from './CloudSyncCard';
 
 function triggerDownload(filename: string, content: string, mimeType: string) {
   const blob = new Blob([content], { type: mimeType });
@@ -338,6 +339,9 @@ export const LibraryScreen: React.FC = () => {
           </div>
         )}
       </main>
+
+      {/* Cloud Sync & Cross-Device Restore */}
+      <CloudSyncCard restoreMode={restoreMode} />
 
       {/* Backup & Export Archive Card */}
       <section className="mb-6 bg-[#F3EFE6] rounded-3xl p-4 sm:p-5 border border-[#E5DFD5] space-y-3">

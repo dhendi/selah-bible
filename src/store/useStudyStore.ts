@@ -96,16 +96,18 @@ const DEFAULT_PROGRESS: UserStudyProgress = {
 };
 
 export interface SelahStudyBackup {
-  version: 1;
+  version: 1 | 2;
   app: 'Selah';
   exportedAt: string;
   currentChapterId: string;
   preferences: ReaderPreferences;
   progress: UserStudyProgress;
   notes: UserVerseNote[];
+  highlights?: VerseHighlight[];
   flashcards: Flashcard[];
   journalEntries: JournalEntry[];
   favoriteHymns: number[];
+  subscription?: SelahSubscriptionState;
 }
 
 const DEFAULT_NOTES: UserVerseNote[] = [];
@@ -910,16 +912,18 @@ class StudyStore {
 
   public exportStudyBackup(): SelahStudyBackup {
     return {
-      version: 1,
+      version: 2,
       app: 'Selah',
       exportedAt: new Date().toISOString(),
       currentChapterId: this.currentChapterId,
       preferences: this.preferences,
       progress: this.progress,
       notes: this.notes,
+      highlights: this.highlights,
       flashcards: this.flashcards,
       journalEntries: this.journalEntries,
       favoriteHymns: this.favoriteHymns,
+      subscription: this.subscription,
     };
   }
 
@@ -933,17 +937,20 @@ class StudyStore {
     const raw = payload as Partial<SelahStudyBackup>;
     const hasKnownField =
       Array.isArray(raw.notes) ||
+      Array.isArray(raw.highlights) ||
       Array.isArray(raw.journalEntries) ||
       Array.isArray(raw.flashcards) ||
       Array.isArray(raw.favoriteHymns) ||
       Boolean(raw.progress) ||
-      Boolean(raw.preferences);
+      Boolean(raw.preferences) ||
+      Boolean(raw.subscription);
 
     if (!hasKnownField) {
       return { ok: false, summary: 'This JSON file does not contain Selah study data.' };
     }
 
     const incomingNotes = Array.isArray(raw.notes) ? raw.notes : [];
+    const incomingHighlights = Array.isArray(raw.highlights) ? raw.highlights : [];
     const incomingJournal = Array.isArray(raw.journalEntries) ? raw.journalEntries : [];
     const incomingCards = Array.isArray(raw.flashcards) ? raw.flashcards : [];
     const incomingHymns = Array.isArray(raw.favoriteHymns)
@@ -952,6 +959,7 @@ class StudyStore {
 
     if (mode === 'replace') {
       this.notes = incomingNotes;
+      this.highlights = incomingHighlights;
       this.journalEntries = incomingJournal;
       this.flashcards = incomingCards;
       this.favoriteHymns = Array.from(new Set(incomingHymns)).sort((a, b) => a - b);
@@ -962,12 +970,21 @@ class StudyStore {
       if (raw.progress) {
         this.progress = { ...DEFAULT_PROGRESS, ...raw.progress };
       }
+      if (raw.subscription && raw.subscription.tier) {
+        this.subscription = raw.subscription;
+      }
       if (typeof raw.currentChapterId === 'string' && raw.currentChapterId.includes('-')) {
         this.currentChapterId = raw.currentChapterId;
       }
     } else {
       const seenNoteIds = new Set(this.notes.map((n) => n.id));
       this.notes = [...incomingNotes.filter((n) => n?.id && !seenNoteIds.has(n.id)), ...this.notes];
+
+      const seenHighlightRefs = new Set(this.highlights.map((h) => h.verseRef));
+      this.highlights = [
+        ...incomingHighlights.filter((h) => h?.verseRef && !seenHighlightRefs.has(h.verseRef)),
+        ...this.highlights,
+      ];
 
       const seenJournalIds = new Set(this.journalEntries.map((j) => j.id));
       this.journalEntries = [
@@ -985,6 +1002,10 @@ class StudyStore {
         (a, b) => a - b
       );
 
+      if (raw.subscription?.tier === 'selah_plus' && this.subscription.tier !== 'selah_plus') {
+        this.subscription = raw.subscription;
+      }
+
       if (raw.progress) {
         const mergedBookmarks = Array.from(
           new Set([
@@ -994,6 +1015,22 @@ class StudyStore {
               : []),
           ])
         );
+        const mergedCompletedQuizzes = Array.from(
+          new Set([
+            ...(this.progress.completedQuizzes ?? []),
+            ...(Array.isArray(raw.progress.completedQuizzes) ? raw.progress.completedQuizzes : []),
+          ])
+        );
+        const quizScoreMap = new Map(
+          (this.progress.quizScores ?? []).map((q) => [q.quizId, q] as const)
+        );
+        for (const incomingScore of raw.progress.quizScores ?? []) {
+          if (!incomingScore?.quizId) continue;
+          const prev = quizScoreMap.get(incomingScore.quizId);
+          if (!prev || incomingScore.score >= prev.score) {
+            quizScoreMap.set(incomingScore.quizId, incomingScore);
+          }
+        }
         const mergedPlanDays: Record<string, number[]> = {
           ...(this.progress.completedPlanDays ?? {}),
         };
@@ -1009,6 +1046,8 @@ class StudyStore {
         this.progress = {
           ...this.progress,
           savedPassageBookmarks: mergedBookmarks,
+          completedQuizzes: mergedCompletedQuizzes,
+          quizScores: Array.from(quizScoreMap.values()),
           completedPlanDays: mergedPlanDays,
           readVersesCount: Math.max(this.progress.readVersesCount, raw.progress.readVersesCount ?? 0),
           streakDays: Math.max(this.progress.streakDays, raw.progress.streakDays ?? 0),
@@ -1019,15 +1058,17 @@ class StudyStore {
     this.saveToStorage(STORAGE_KEYS.PREFS, this.preferences);
     this.saveToStorage(STORAGE_KEYS.PROGRESS, this.progress);
     this.saveToStorage(STORAGE_KEYS.NOTES, this.notes);
+    this.saveToStorage(STORAGE_KEYS.HIGHLIGHTS, this.highlights);
     this.saveToStorage(STORAGE_KEYS.CARDS, this.flashcards);
     this.saveToStorage(STORAGE_KEYS.JOURNAL, this.journalEntries);
     this.saveToStorage(STORAGE_KEYS.FAVORITE_HYMNS, this.favoriteHymns);
+    this.saveToStorage(STORAGE_KEYS.SUBSCRIPTION, this.subscription);
     this.saveToStorage(STORAGE_KEYS.CURRENT_CHAPTER, this.currentChapterId);
     this.notify();
 
     return {
       ok: true,
-      summary: `${mode === 'replace' ? 'Restored' : 'Merged'} ${this.notes.length} notes, ${this.journalEntries.length} journal entries, ${this.flashcards.length} flashcards, and ${this.favoriteHymns.length} saved hymns.`,
+      summary: `${mode === 'replace' ? 'Restored' : 'Merged'} ${this.highlights.length} highlights, ${this.notes.length} notes, ${this.journalEntries.length} journal entries, ${this.progress.quizScores?.length ?? 0} quiz scores, and ${this.flashcards.length} cards.`,
     };
   }
 

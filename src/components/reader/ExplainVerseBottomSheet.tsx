@@ -20,6 +20,7 @@ import { getExplanationForVerse } from '../../data/seedVerseExplanations';
 import { getDeepContextForVerse } from '../../data/crossReferences';
 import { getCachedChapter, useChapterData } from '../../data/bookLoader';
 import { OliveSprigDivider } from '../ui/HandcraftedOrnaments';
+import { VerseAiQaPanel } from './VerseAiQaPanel';
 
 export const ExplainVerseBottomSheet: React.FC = () => {
   const {
@@ -61,10 +62,11 @@ export const ExplainVerseBottomSheet: React.FC = () => {
     return pChapData?.verses.find((v) => v.verseNumber === pNum);
   })();
 
-  // Locate actual verse object to grab text & illustrationId
+  // Locate actual verse object to grab text & illustrationId + surrounding context for AI Q&A
   let verseText = '';
   let illustrationId = 'ill-creation';
   let bookId = 'GEN';
+  let surroundingContext = '';
 
   if (resolvedChapter) {
     const found = resolvedChapter.verses.find(
@@ -76,6 +78,10 @@ export const ExplainVerseBottomSheet: React.FC = () => {
       verseText = found.text;
       illustrationId = found.illustrationId;
       bookId = found.bookId;
+      const nearby = resolvedChapter.verses.filter(
+        (v) => Math.abs(v.verseNumber - found.verseNumber) <= 2
+      );
+      surroundingContext = nearby.map((v) => `${v.verseNumber}. ${v.text}`).join('\n');
     }
   }
 
@@ -392,6 +398,16 @@ export const ExplainVerseBottomSheet: React.FC = () => {
             </div>
           </div>
         )}
+
+        {/* Personal AI Verse Q&A & Sermon Prep */}
+        <VerseAiQaPanel
+          key={explanation.verseRef}
+          verseRef={explanation.verseRef}
+          verseText={verseText || explanation.whatThisMeans}
+          surroundingContext={surroundingContext}
+          bookId={bookId}
+          illustrationId={illustrationId}
+        />
 
         {/* Reflect in Journal Primary Action */}
         <button

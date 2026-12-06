@@ -12,7 +12,10 @@ import {
   Download,
   HeartHandshake,
   Images,
+  ListMusic,
   PenLine,
+  Printer,
+  Sparkles,
   Square,
   Volume2,
 } from 'lucide-react';
@@ -33,6 +36,7 @@ import { cacheAudioUrl, isAudioCached, uncacheAudioUrl } from '../../utils/offli
 import { createNaturalUtterance } from '../../utils/speechVoice';
 import { ChapterDeepDiveModal } from '../reader/ChapterDeepDiveModal';
 import { StoryQuizCard } from './StoryQuizCard';
+import { exportPrintableStoryPdf } from '../../utils/printableStoryPdf';
 
 type StoryFilter = 'all' | 'OT' | 'NT' | StorySection;
 
@@ -45,6 +49,8 @@ export const StoriesView: React.FC = () => {
     navigateToPassage,
     openJournalSheet,
     consumeAudioSession,
+    isSelahPlus,
+    openSelahPlusModal,
   } = useStudyStore();
 
   const masteredStoryIds = useMemo(
@@ -366,6 +372,10 @@ export const StoriesView: React.FC = () => {
 
   const handleToggleOfflineStory = async () => {
     if (!activeStory || isCachingStory) return;
+    if (!isSelahPlus) {
+      openSelahPlusModal('offlineAudio');
+      return;
+    }
     const entry = STORY_AUDIO_MANIFEST[activeStory.id];
     if (!entry?.url) return;
     setIsCachingStory(true);
@@ -380,6 +390,50 @@ export const StoriesView: React.FC = () => {
     } finally {
       setIsCachingStory(false);
     }
+  };
+
+  const handlePrintStoryPdf = () => {
+    if (!activeStory) return;
+    if (!isSelahPlus) {
+      openSelahPlusModal('general');
+      return;
+    }
+    exportPrintableStoryPdf(activeStory);
+  };
+
+  const handlePlayStoriesPlaylist = (storiesList = filteredStories, startStoryId?: string) => {
+    if (storiesList.length === 0) return;
+    const tracks = storiesList
+      .map((s) => {
+        const entry = STORY_AUDIO_MANIFEST[s.id];
+        if (!entry?.url) return null;
+        return {
+          kind: 'story' as const,
+          id: s.id,
+          title: s.title,
+          subtitle: s.scriptureRange,
+          url: entry.url,
+          durationSec: entry.durationSec,
+          timings: entry.timings,
+        };
+      })
+      .filter((t): t is NonNullable<typeof t> => Boolean(t));
+
+    if (tracks.length === 0) return;
+    if (!consumeAudioSession()) return;
+    cancelSpeechAudio();
+    audioCancelledRef.current = false;
+    const startIdx = startStoryId
+      ? Math.max(0, tracks.findIndex((t) => t.id === startStoryId))
+      : 0;
+    void globalAudioPlayer.playQueue(tracks, startIdx, {
+      playbackRate: preferences.audioSpeechRate || 1.0,
+      onTrackChanged: (newTrack) => {
+        if (activeStoryId) {
+          setActiveStoryId(newTrack.id);
+        }
+      },
+    });
   };
 
   if (activeStory) {
@@ -446,6 +500,18 @@ export const StoriesView: React.FC = () => {
                 <span>{isCachingStory ? 'Saving…' : isStoryCached ? 'Offline' : 'Save'}</span>
               </button>
             )}
+
+            <button
+              onClick={handlePrintStoryPdf}
+              title="Export Printable Family & Sunday School PDF"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FBF8F1] border border-[#D6CCBA] hover:border-[#8B3A2B] text-[#24221E] text-xs font-semibold transition-colors cursor-pointer"
+            >
+              <Printer className="w-3.5 h-3.5 text-[#285842]" />
+              <span>Print PDF</span>
+              {!isSelahPlus && (
+                <Sparkles className="w-3 h-3 text-[#8B3A2B]" />
+              )}
+            </button>
 
             <button
               onClick={() => setShowDeepDiveModal(true)}
@@ -864,6 +930,15 @@ export const StoriesView: React.FC = () => {
             {SEED_BIBLE_STORIES.length} illustrated retellings organized by theme, with verse links and lessons learned.
           </p>
         </div>
+
+        <button
+          type="button"
+          onClick={() => handlePlayStoriesPlaylist(filteredStories)}
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#24221E] hover:bg-[#3A3731] text-[#FAF7F2] text-xs font-semibold transition-colors cursor-pointer shrink-0"
+        >
+          <ListMusic className="w-3.5 h-3.5 text-[#E4C28D]" />
+          <span>Play Bedtime Playlist ({filteredStories.length})</span>
+        </button>
       </div>
 
       {/* Thematic Section & Testament Filter Pills */}
