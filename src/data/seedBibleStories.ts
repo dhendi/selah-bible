@@ -1,5 +1,6 @@
 import type { BibleStory, StorySection } from '../types/bible';
 import { UPCOMING_BIBLE_STORIES } from './upcomingBibleStories';
+import { STAGED_JESUS_LIFE_STORIES } from './jesusLifeStories';
 
 export interface StorySectionConfig {
   id: StorySection;
@@ -3424,4 +3425,5 @@ export const SEED_BIBLE_STORIES: BibleStory[] = [
       'What is one small teaching from Jesus’ hillside sermon you want to put into practice this week?',
   },
   ...UPCOMING_BIBLE_STORIES,
+  ...STAGED_JESUS_LIFE_STORIES,
 ];

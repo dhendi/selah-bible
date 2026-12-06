@@ -7,7 +7,12 @@ const root = process.cwd();
 const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
 
 test('All published stories have existing cover & beat WebP assets, coverMap entries, and curated quizzes', () => {
-  const storiesSrc = read('src/data/seedBibleStories.ts') + '\n' + read('src/data/upcomingBibleStories.ts');
+  const storiesSrc =
+    read('src/data/seedBibleStories.ts') +
+    '\n' +
+    read('src/data/upcomingBibleStories.ts') +
+    '\n' +
+    read('src/data/jesusLifeStories.ts');
   const quizzesSrc = read('src/data/storyQuizzes.ts');
   const illSrc = read('src/utils/storyIllustrationAsset.ts');
 
