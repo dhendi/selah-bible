@@ -321,13 +321,13 @@ export const TodayScreen: React.FC = () => {
             <ScrollEmblem className="w-5 h-5 text-[#8B3A2B]" />
             <span className="text-[0.5625rem] uppercase tracking-widest text-[#8C867B]">01</span>
           </div>
-          <div className="font-serif font-semibold text-sm text-[#24221E] group-hover:text-[#8B3A2B] truncate">
-            Stories &amp; Lessons
+          <div className="font-serif font-semibold text-sm text-[#24221E] group-hover:text-[#8B3A2B]">
+            Stories
           </div>
-          <div className="text-[0.6875rem] font-serif italic text-[#666158] truncate">
+          <div className="text-[0.6875rem] font-serif italic text-[#666158]">
             {masteredStoriesCount > 0
-              ? `${masteredStoriesCount}/${SEED_BIBLE_STORIES.length} · ${SEED_LIFE_LESSONS.length} lessons`
-              : `${SEED_BIBLE_STORIES.length} + ${SEED_LIFE_LESSONS.length} lessons`}
+              ? `${masteredStoriesCount}/${SEED_BIBLE_STORIES.length} mastered`
+              : `${SEED_BIBLE_STORIES.length} illustrated`}
           </div>
         </button>
 
@@ -426,6 +426,27 @@ export const TodayScreen: React.FC = () => {
           ) : (
             <Moon className="w-4 h-4 text-[#8B3A2B] shrink-0" />
           )}
+        </button>
+      </section>
+
+      {/* 1a-ter. Dedicated Life Lessons Entry Card */}
+      <section className="mb-4">
+        <button
+          onClick={() => setActiveTab('lessons')}
+          className="w-full text-left p-3.5 artisan-card hover:bg-[#EBF2ED]/70 border-[#C3D6C8] transition-colors cursor-pointer flex items-center justify-between gap-2 group"
+        >
+          <div className="min-w-0">
+            <span className="inline-block px-1.5 py-0.5 rounded-[3px] bg-[#EBF2ED] border border-[#C3D6C8] text-[0.5625rem] uppercase tracking-wider font-semibold text-[#285842] mb-1">
+              {SEED_LIFE_LESSONS.length} Practical Guides
+            </span>
+            <div className="font-serif font-semibold text-sm text-[#24221E] group-hover:text-[#285842]">
+              Life Lessons · Love, Family, Peace &amp; Wisdom
+            </div>
+            <div className="text-[0.6875rem] text-[#666158]">
+              Biblical wisdom for relationships, anxiety, parenting, work &amp; hard seasons
+            </div>
+          </div>
+          <ArrowRight className="w-4 h-4 text-[#285842] shrink-0" />
         </button>
       </section>
 

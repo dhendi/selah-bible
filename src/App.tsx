@@ -5,6 +5,7 @@ import {
   BookOpenText,
   Compass,
   Home,
+  Lightbulb,
 } from 'lucide-react';
 import { globalStore, useStudyStore } from './store/useStudyStore';
 import { TodayScreen } from './components/today/TodayScreen';
@@ -31,6 +32,9 @@ const HymnalsScreen = lazy(() =>
 );
 const StoriesView = lazy(() =>
   import('./components/explore/StoriesView').then((m) => ({ default: m.StoriesView }))
+);
+const LessonsView = lazy(() =>
+  import('./components/lessons/LessonsView').then((m) => ({ default: m.LessonsView }))
 );
 const ChapterPickerModal = lazy(() =>
   import('./components/reader/ChapterPickerModal').then((m) => ({
@@ -181,13 +185,14 @@ export const App: React.FC = () => {
                       Illustrated Collection
                     </div>
                     <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#24221E] mt-1">
-                      Bible Stories &amp; Lessons
+                      Bible Stories
                     </h1>
                     <HandUnderline className="mt-1" />
                   </header>
                   <StoriesView />
                 </div>
               )}
+              {activeTab === 'lessons' && <LessonsView />}
               {activeTab === 'explore' && <ExploreScreen />}
               {activeTab === 'hymnals' && <HymnalsScreen />}
               {activeTab === 'library' && <LibraryScreen />}
@@ -197,7 +202,7 @@ export const App: React.FC = () => {
           <MiniAudioPlayer />
 
           {/* Quiet Editorial Bottom Navigation */}
-          <footer ref={footerRef} className="sticky bottom-0 left-0 right-0 z-30 bg-[#FBF8F1]/95 backdrop-blur-xs border-t border-[#DDD3C1] px-1 sm:px-4 pt-0 pb-[max(0.75rem,env(safe-area-inset-bottom))] grid grid-cols-5 sm:flex sm:items-center sm:justify-around select-none">
+          <footer ref={footerRef} className="sticky bottom-0 left-0 right-0 z-30 bg-[#FBF8F1]/95 backdrop-blur-xs border-t border-[#DDD3C1] px-1 sm:px-4 pt-0 pb-[max(0.75rem,env(safe-area-inset-bottom))] grid grid-cols-6 sm:flex sm:items-center sm:justify-around select-none">
             <button
               onClick={() => setActiveTab('today')}
               className={`min-w-0 flex flex-col items-center justify-center gap-1 pt-2.5 pb-1 px-0.5 sm:px-3 border-t-2 transition-colors cursor-pointer ${
@@ -232,6 +237,18 @@ export const App: React.FC = () => {
             >
               <BookOpenText className="w-4 h-4 shrink-0" />
               <span className="text-[0.625rem] sm:text-[0.6875rem] font-serif tracking-tight sm:tracking-wide truncate max-w-full">Stories</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('lessons')}
+              className={`min-w-0 flex flex-col items-center justify-center gap-1 pt-2.5 pb-1 px-0.5 sm:px-3 border-t-2 transition-colors cursor-pointer ${
+                activeTab === 'lessons'
+                  ? 'border-[#285842] text-[#24221E] font-semibold'
+                  : 'border-transparent text-[#8C867B] hover:text-[#24221E]'
+              }`}
+            >
+              <Lightbulb className="w-4 h-4 shrink-0" />
+              <span className="text-[0.625rem] sm:text-[0.6875rem] font-serif tracking-tight sm:tracking-wide truncate max-w-full">Lessons</span>
             </button>
 
             <button

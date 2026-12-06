@@ -151,7 +151,7 @@ class StudyStore {
   private activeShareVerse: ShareVerseTarget | null = null;
   private highlightedVerseNumber: number | null = null;
   private isKidsMode: boolean = false;
-  private activeTab: 'today' | 'bible' | 'read' | 'stories' | 'explore' | 'hymnals' | 'library' = 'today';
+  private activeTab: 'today' | 'bible' | 'read' | 'stories' | 'lessons' | 'explore' | 'hymnals' | 'library' = 'today';
   private activeHymnNumber: number | null = null;
   private showTypographyDrawer = false;
   private showChapterPicker = false;
@@ -351,7 +351,7 @@ class StudyStore {
   public getSelectedExploreItem() { return this.selectedExploreItem; }
 
   // Actions
-  public setActiveTab(tab: 'today' | 'bible' | 'read' | 'stories' | 'explore' | 'hymnals' | 'library') {
+  public setActiveTab(tab: 'today' | 'bible' | 'read' | 'stories' | 'lessons' | 'explore' | 'hymnals' | 'library') {
     this.activeTab = tab;
     this.notify();
   }
@@ -1254,7 +1254,7 @@ export function useStudyStore() {
     usageMeter: globalStore.getUsageMeter(),
     selahPlusPromptFeature: globalStore.getSelahPlusPromptFeature(),
 
-    setActiveTab: (tab: 'today' | 'bible' | 'read' | 'stories' | 'explore' | 'hymnals' | 'library') => globalStore.setActiveTab(tab),
+    setActiveTab: (tab: 'today' | 'bible' | 'read' | 'stories' | 'lessons' | 'explore' | 'hymnals' | 'library') => globalStore.setActiveTab(tab),
     setActiveHymnNumber: (num: number | null) => globalStore.setActiveHymnNumber(num),
     setCurrentChapterId: (id: string) => globalStore.setCurrentChapterId(id),
     openEntitySheet: (id: string) => globalStore.openEntitySheet(id),
