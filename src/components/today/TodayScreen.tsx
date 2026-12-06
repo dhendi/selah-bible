@@ -18,6 +18,7 @@ import {
   Video,
 } from 'lucide-react';
 import { downloadSabbathIcs, getNextSaturdayService } from '../../utils/sabbathSchedule';
+import { usePartnerImages } from '../../utils/partnerImageStore';
 import { useStudyStore } from '../../store/useStudyStore';
 import { FREE_DAILY_QUOTAS } from '../../services/billingAdapter';
 import { MiniQuizModal } from '../quiz/MiniQuizModal';
@@ -153,6 +154,7 @@ export const TodayScreen: React.FC = () => {
   const [activeQuizPassage, setActiveQuizPassage] = useState<string | null>(null);
   const [showSundayReadings, setShowSundayReadings] = useState(false);
   const [showAllPlanDays, setShowAllPlanDays] = useState(false);
+  const customPartnerImages = usePartnerImages();
   const [sponsorshipFeed, setSponsorshipFeed] = useState<PublicSponsorshipFeed>(
     DEFAULT_SPONSORSHIP_FEED
   );
@@ -875,12 +877,26 @@ export const TodayScreen: React.FC = () => {
               </span>
             </div>
 
-            <h3 className="font-serif font-semibold text-base text-[#24221E]">
-              {sponsorshipFeed.spotlight.name}
-            </h3>
-            <p className="text-xs text-[#4A463F] mt-1 leading-relaxed">
-              {sponsorshipFeed.spotlight.shortDescription}
-            </p>
+            <div className="flex items-start gap-3">
+              {(customPartnerImages[sponsorshipFeed.spotlight.id] || sponsorshipFeed.spotlight.logoUrl) && (
+                <img
+                  src={
+                    customPartnerImages[sponsorshipFeed.spotlight.id] ||
+                    sponsorshipFeed.spotlight.logoUrl
+                  }
+                  alt={`${sponsorshipFeed.spotlight.name} logo`}
+                  className="w-12 h-12 rounded-lg object-cover border border-[#DDD3C1] bg-white shrink-0"
+                />
+              )}
+              <div className="min-w-0 flex-1">
+                <h3 className="font-serif font-semibold text-base text-[#24221E]">
+                  {sponsorshipFeed.spotlight.name}
+                </h3>
+                <p className="text-xs text-[#4A463F] mt-1 leading-relaxed">
+                  {sponsorshipFeed.spotlight.shortDescription}
+                </p>
+              </div>
+            </div>
 
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <button

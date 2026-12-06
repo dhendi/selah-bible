@@ -12,10 +12,17 @@ import {
   Phone,
   ShieldCheck,
   Sparkles,
+  Trash2,
+  Upload,
   Users,
   Video,
   X,
 } from 'lucide-react';
+import {
+  removePartnerCustomImage,
+  savePartnerCustomImage,
+  usePartnerCustomImage,
+} from '../../utils/partnerImageStore';
 import type {
   SponsoredEvent,
   SponsoredStudy,
@@ -66,11 +73,25 @@ export const SponsorProfileModal: React.FC<SponsorProfileModalProps> = ({
     trackSponsorMetric(partner.id, 'profile_view');
   }, [partner]);
 
+  const websiteHref = safeExternalHref(partner?.websiteUrl || '');
+  const livestreamHref = safeExternalHref(partner?.livestreamUrl);
+  const customImage = usePartnerCustomImage(partner?.id ?? '');
+  const logoSrc = customImage || resolveMediaUrl(partner?.logoUrl);
+  const [uploadingImage, setUploadingImage] = useState(false);
+
   if (!partner) return null;
 
-  const websiteHref = safeExternalHref(partner.websiteUrl);
-  const livestreamHref = safeExternalHref(partner.livestreamUrl);
-  const logoSrc = resolveMediaUrl(partner.logoUrl);
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    setUploadingImage(true);
+    try {
+      await savePartnerCustomImage(partner.id, file);
+    } finally {
+      setUploadingImage(false);
+    }
+  };
 
   const partnerEvents = events.filter(
     (e) => e.sponsorId === partner.id && new Date(e.expiresAt).getTime() >= nowMs
@@ -155,17 +176,45 @@ export const SponsorProfileModal: React.FC<SponsorProfileModalProps> = ({
         {/* Overlapping Stamped Bookplate Emblem + Identity Header */}
         <div className="relative z-10 -mt-10 sm:-mt-12 mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="flex items-end gap-4 min-w-0">
-            {logoSrc ? (
-              <img
-                src={logoSrc}
-                alt={`${partner.name} logo`}
-                className="w-20 h-20 sm:w-24 sm:h-24 rounded-[4px] object-cover border-4 border-[#FBF8F1] outline outline-1 outline-[#C8B99F] bg-white shadow-md shrink-0"
-              />
-            ) : (
-              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-[4px] bg-[#F4EFE4] border-4 border-[#FBF8F1] outline outline-1 outline-[#C8B99F] shadow-md flex items-center justify-center font-serif font-bold text-[#8B3A2B] text-2xl sm:text-3xl shrink-0">
-                {initials}
+            <div className="relative shrink-0">
+              {logoSrc ? (
+                <img
+                  src={logoSrc}
+                  alt={`${partner.name} logo`}
+                  className="w-20 h-20 sm:w-24 sm:h-24 rounded-[4px] object-cover border-4 border-[#FBF8F1] outline outline-1 outline-[#C8B99F] bg-white shadow-md"
+                />
+              ) : (
+                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-[4px] bg-[#F4EFE4] border-4 border-[#FBF8F1] outline outline-1 outline-[#C8B99F] shadow-md flex items-center justify-center font-serif font-bold text-[#8B3A2B] text-2xl sm:text-3xl">
+                  {initials}
+                </div>
+              )}
+              <div className="mt-2 flex items-center gap-1.5">
+                <label
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded-[3px] bg-[#FAF7F2] hover:bg-[#F3EFE6] border border-[#D6CBB8] text-[0.6875rem] font-semibold text-[#24221E] cursor-pointer transition-colors"
+                  aria-label="Upload church profile image"
+                >
+                  <Upload className="w-3 h-3 text-[#8B3A2B]" />
+                  <span>{uploadingImage ? 'Saving…' : logoSrc ? 'Change Image' : 'Upload Image'}</span>
+                  <input
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    className="hidden"
+                    onChange={handleImageUpload}
+                  />
+                </label>
+                {customImage && (
+                  <button
+                    type="button"
+                    onClick={() => removePartnerCustomImage(partner.id)}
+                    aria-label="Remove uploaded church image"
+                    title="Remove uploaded image"
+                    className="p-1 rounded-[3px] bg-[#FAF7F2] hover:bg-[#FAECE5] border border-[#D6CBB8] text-[#8B3A2B] cursor-pointer transition-colors"
+                  >
+                    <Trash2 className="w-3 h-3" />
+                  </button>
+                )}
               </div>
-            )}
+            </div>
 
             <div className="min-w-0 pt-12 sm:pt-14">
               <div className="flex flex-wrap items-center gap-2 mb-1">

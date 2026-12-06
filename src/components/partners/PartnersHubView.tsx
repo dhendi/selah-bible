@@ -16,6 +16,7 @@ import {
   Video,
 } from 'lucide-react';
 import { useStudyStore } from '../../store/useStudyStore';
+import { usePartnerImages } from '../../utils/partnerImageStore';
 import type {
   PublicSponsorshipFeed,
   SponsorCategory,
@@ -57,6 +58,7 @@ export const PartnersHubView: React.FC<PartnersHubViewProps> = ({
   initialPartnerSlug = null,
 }) => {
   const { navigateToPassage } = useStudyStore();
+  const customImages = usePartnerImages();
   const [feed, setFeed] = useState<PublicSponsorshipFeed | null>(null);
   const [studies, setStudies] = useState<SponsoredStudy[]>([]);
   const [subTab, setSubTab] = useState<'partners' | 'events' | 'studies'>(initialSubTab);
@@ -189,7 +191,7 @@ export const PartnersHubView: React.FC<PartnersHubViewProps> = ({
           ) : (
             <div className="space-y-3">
               {filteredPartners.map((partner) => {
-                const logoSrc = resolveMediaUrl(partner.logoUrl);
+                const logoSrc = customImages[partner.id] || resolveMediaUrl(partner.logoUrl);
                 const websiteHref = safeExternalHref(partner.websiteUrl);
                 const initials = partner.name
                   .split(/\s+/)
