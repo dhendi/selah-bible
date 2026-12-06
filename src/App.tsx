@@ -201,7 +201,7 @@ export const App: React.FC = () => {
                           : 'text-[#666158] hover:text-[#24221E]'
                       }`}
                     >
-                      Illustrated Stories (82)
+                      Illustrated Stories (100)
                     </button>
                     <button
                       onClick={() => setStoriesSubTab('lessons')}

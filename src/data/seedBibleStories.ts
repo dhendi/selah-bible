@@ -7,6 +7,9 @@ import { OLD_TESTAMENT_CLASSICS } from './oldTestamentClassics';
 import { PARABLE_STORIES } from './parableStories';
 import { MORE_PARABLE_STORIES } from './moreParableStories';
 import { STAGED_PARABLE_STORIES } from './stagedParableStories';
+import { DISCIPLE_STORIES } from './discipleStories';
+import { MORE_OT_HERO_STORIES } from './moreOtHeroStories';
+import { WOMEN_OF_FAITH_STORIES } from './womenOfFaithStories';
 
 export interface StorySectionConfig {
   id: StorySection;
@@ -3439,4 +3442,7 @@ export const SEED_BIBLE_STORIES: BibleStory[] = [
   ...PARABLE_STORIES,
   ...MORE_PARABLE_STORIES,
   ...STAGED_PARABLE_STORIES,
+  ...DISCIPLE_STORIES,
+  ...MORE_OT_HERO_STORIES,
+  ...WOMEN_OF_FAITH_STORIES,
 ];

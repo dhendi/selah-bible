@@ -3457,5 +3457,761 @@ export const STORY_AUDIO_MANIFEST: Record<string, StoryAudioEntry> = {
         "endRatio": 0.83414
       }
     ]
+  },
+  "story-andrew-introducer": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-andrew-introducer.mp3",
+    "durationSec": 127.2,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.13817,
+        "narrStartRatio": 0.15704,
+        "endRatio": 0.26317
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.26749,
+        "narrStartRatio": 0.29285,
+        "endRatio": 0.37264
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.37697,
+        "narrStartRatio": 0.39682,
+        "endRatio": 0.49155
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.49587,
+        "narrStartRatio": 0.51867,
+        "endRatio": 0.62638
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.6307,
+        "narrStartRatio": 0.65841,
+        "endRatio": 0.75216
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.75649,
+        "narrStartRatio": 0.77516,
+        "endRatio": 0.86065
+      }
+    ]
+  },
+  "story-james-john-thunder": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-james-john-thunder.mp3",
+    "durationSec": 129.28,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.1404,
+        "narrStartRatio": 0.15819,
+        "endRatio": 0.24019
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.24444,
+        "narrStartRatio": 0.26629,
+        "endRatio": 0.3655
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.36975,
+        "narrStartRatio": 0.38832,
+        "endRatio": 0.47341
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.47766,
+        "narrStartRatio": 0.49952,
+        "endRatio": 0.59698
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.60124,
+        "narrStartRatio": 0.61903,
+        "endRatio": 0.70799
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.71224,
+        "narrStartRatio": 0.73738,
+        "endRatio": 0.83833
+      }
+    ]
+  },
+  "story-matthew-table": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-matthew-table.mp3",
+    "durationSec": 124.8,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.14984,
+        "narrStartRatio": 0.17107,
+        "endRatio": 0.27204
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.27644,
+        "narrStartRatio": 0.29908,
+        "endRatio": 0.3732
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.3776,
+        "narrStartRatio": 0.39884,
+        "endRatio": 0.48438
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.48878,
+        "narrStartRatio": 0.50881,
+        "endRatio": 0.58834
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.59275,
+        "narrStartRatio": 0.61138,
+        "endRatio": 0.71234
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.71675,
+        "narrStartRatio": 0.73758,
+        "endRatio": 0.83714
+      }
+    ]
+  },
+  "story-philip-nathanael": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-philip-nathanael.mp3",
+    "durationSec": 113.2,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.15989,
+        "narrStartRatio": 0.18794,
+        "endRatio": 0.27142
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.27628,
+        "narrStartRatio": 0.30345,
+        "endRatio": 0.39686
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.40172,
+        "narrStartRatio": 0.41873,
+        "endRatio": 0.48498
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.48984,
+        "narrStartRatio": 0.51369,
+        "endRatio": 0.59673
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.60159,
+        "narrStartRatio": 0.62456,
+        "endRatio": 0.73741
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.74227,
+        "narrStartRatio": 0.76678,
+        "endRatio": 0.83657
+      }
+    ]
+  },
+  "story-simon-zealot-judas": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-simon-zealot-judas.mp3",
+    "durationSec": 129.7,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.15382,
+        "narrStartRatio": 0.17463,
+        "endRatio": 0.24614
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.25039,
+        "narrStartRatio": 0.2714,
+        "endRatio": 0.38994
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.39418,
+        "narrStartRatio": 0.42251,
+        "endRatio": 0.51715
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.5214,
+        "narrStartRatio": 0.54125,
+        "endRatio": 0.6251
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.62934,
+        "narrStartRatio": 0.65227,
+        "endRatio": 0.7473
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.75154,
+        "narrStartRatio": 0.77352,
+        "endRatio": 0.85062
+      }
+    ]
+  },
+  "story-barnabas-encourager": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-barnabas-encourager.mp3",
+    "durationSec": 127.7,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.14037,
+        "narrStartRatio": 0.16249,
+        "endRatio": 0.27545
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.27976,
+        "narrStartRatio": 0.30384,
+        "endRatio": 0.40466
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.40897,
+        "narrStartRatio": 0.43383,
+        "endRatio": 0.52565
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.52995,
+        "narrStartRatio": 0.55129,
+        "endRatio": 0.63724
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.64154,
+        "narrStartRatio": 0.66327,
+        "endRatio": 0.74687
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.75117,
+        "narrStartRatio": 0.77486,
+        "endRatio": 0.86042
+      }
+    ]
+  },
+  "story-tower-babel": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-tower-babel.mp3",
+    "durationSec": 126.6,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.13784,
+        "narrStartRatio": 0.16133,
+        "endRatio": 0.24645
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.25079,
+        "narrStartRatio": 0.2733,
+        "endRatio": 0.3671
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.37145,
+        "narrStartRatio": 0.38981,
+        "endRatio": 0.45241
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.45675,
+        "narrStartRatio": 0.4767,
+        "endRatio": 0.56378
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.56813,
+        "narrStartRatio": 0.59182,
+        "endRatio": 0.70241
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.70675,
+        "narrStartRatio": 0.72551,
+        "endRatio": 0.83827
+      }
+    ]
+  },
+  "story-samson-strength": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-samson-strength.mp3",
+    "durationSec": 134.05,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.15461,
+        "narrStartRatio": 0.17195,
+        "endRatio": 0.26259
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.26669,
+        "narrStartRatio": 0.28777,
+        "endRatio": 0.3577
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.36181,
+        "narrStartRatio": 0.38251,
+        "endRatio": 0.47072
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.47482,
+        "narrStartRatio": 0.49832,
+        "endRatio": 0.59586
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.59996,
+        "narrStartRatio": 0.61954,
+        "endRatio": 0.71969
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.7238,
+        "narrStartRatio": 0.74282,
+        "endRatio": 0.84372
+      }
+    ]
+  },
+  "story-david-jonathan": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-david-jonathan.mp3",
+    "durationSec": 132.35,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.13714,
+        "narrStartRatio": 0.15905,
+        "endRatio": 0.25689
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.26105,
+        "narrStartRatio": 0.28258,
+        "endRatio": 0.37854
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.3827,
+        "narrStartRatio": 0.40423,
+        "endRatio": 0.49622
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.50038,
+        "narrStartRatio": 0.52229,
+        "endRatio": 0.61787
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.62202,
+        "narrStartRatio": 0.6428,
+        "endRatio": 0.73744
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.74159,
+        "narrStartRatio": 0.76162,
+        "endRatio": 0.85417
+      }
+    ]
+  },
+  "story-elisha-widow-oil": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-elisha-widow-oil.mp3",
+    "durationSec": 133.62,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.15285,
+        "narrStartRatio": 0.17381,
+        "endRatio": 0.28344
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.28756,
+        "narrStartRatio": 0.31001,
+        "endRatio": 0.40355
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.40767,
+        "narrStartRatio": 0.42844,
+        "endRatio": 0.51768
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.5218,
+        "narrStartRatio": 0.53957,
+        "endRatio": 0.63648
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.6406,
+        "narrStartRatio": 0.66399,
+        "endRatio": 0.76801
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.77212,
+        "narrStartRatio": 0.79214,
+        "endRatio": 0.87484
+      }
+    ]
+  },
+  "story-king-josiah-scroll": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-king-josiah-scroll.mp3",
+    "durationSec": 125.38,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.14656,
+        "narrStartRatio": 0.1673,
+        "endRatio": 0.26261
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.267,
+        "narrStartRatio": 0.28953,
+        "endRatio": 0.38504
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.38943,
+        "narrStartRatio": 0.40917,
+        "endRatio": 0.48614
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.49053,
+        "narrStartRatio": 0.51466,
+        "endRatio": 0.61735
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.62173,
+        "narrStartRatio": 0.64487,
+        "endRatio": 0.74457
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.74895,
+        "narrStartRatio": 0.76969,
+        "endRatio": 0.84487
+      }
+    ]
+  },
+  "story-shadrach-prayer-hezekiah": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-shadrach-prayer-hezekiah.mp3",
+    "durationSec": 130.2,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.14996,
+        "narrStartRatio": 0.17012,
+        "endRatio": 0.26978
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.274,
+        "narrStartRatio": 0.29493,
+        "endRatio": 0.38422
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.38844,
+        "narrStartRatio": 0.40783,
+        "endRatio": 0.5071
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.51133,
+        "narrStartRatio": 0.53168,
+        "endRatio": 0.61598
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.6202,
+        "narrStartRatio": 0.64017,
+        "endRatio": 0.74021
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.74443,
+        "narrStartRatio": 0.76171,
+        "endRatio": 0.8606
+      }
+    ]
+  },
+  "story-sarah-laughter": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-sarah-laughter.mp3",
+    "durationSec": 126.12,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.13816,
+        "narrStartRatio": 0.16353,
+        "endRatio": 0.26878
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.27314,
+        "narrStartRatio": 0.29098,
+        "endRatio": 0.39167
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.39604,
+        "narrStartRatio": 0.42042,
+        "endRatio": 0.53003
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.53439,
+        "narrStartRatio": 0.55659,
+        "endRatio": 0.63766
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.64202,
+        "narrStartRatio": 0.66383,
+        "endRatio": 0.74212
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.74648,
+        "narrStartRatio": 0.76571,
+        "endRatio": 0.85748
+      }
+    ]
+  },
+  "story-deborah-courage": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-deborah-courage.mp3",
+    "durationSec": 126.62,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.13899,
+        "narrStartRatio": 0.16071,
+        "endRatio": 0.26436
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.26871,
+        "narrStartRatio": 0.28924,
+        "endRatio": 0.40829
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.41264,
+        "narrStartRatio": 0.43475,
+        "endRatio": 0.52932
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.53366,
+        "narrStartRatio": 0.55301,
+        "endRatio": 0.6233
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.62764,
+        "narrStartRatio": 0.65054,
+        "endRatio": 0.77335
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.77769,
+        "narrStartRatio": 0.80494,
+        "endRatio": 0.8845
+      }
+    ]
+  },
+  "story-hannah-prayer": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-hannah-prayer.mp3",
+    "durationSec": 130.25,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.1334,
+        "narrStartRatio": 0.15144,
+        "endRatio": 0.23225
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.23647,
+        "narrStartRatio": 0.25988,
+        "endRatio": 0.36871
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.37294,
+        "narrStartRatio": 0.38887,
+        "endRatio": 0.50403
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.50825,
+        "narrStartRatio": 0.53225,
+        "endRatio": 0.60864
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.61286,
+        "narrStartRatio": 0.63263,
+        "endRatio": 0.73724
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.74146,
+        "narrStartRatio": 0.76756,
+        "endRatio": 0.85528
+      }
+    ]
+  },
+  "story-abigail-peacemaker": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-abigail-peacemaker.mp3",
+    "durationSec": 132.8,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.14006,
+        "narrStartRatio": 0.16152,
+        "endRatio": 0.25659
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.26073,
+        "narrStartRatio": 0.28106,
+        "endRatio": 0.36126
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.3654,
+        "narrStartRatio": 0.3878,
+        "endRatio": 0.49699
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.50113,
+        "narrStartRatio": 0.52447,
+        "endRatio": 0.62669
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.63084,
+        "narrStartRatio": 0.6523,
+        "endRatio": 0.74379
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.74793,
+        "narrStartRatio": 0.76431,
+        "endRatio": 0.84714
+      }
+    ]
+  },
+  "story-mary-magdalene": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-mary-magdalene.mp3",
+    "durationSec": 123.42,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.13308,
+        "narrStartRatio": 0.15657,
+        "endRatio": 0.24975
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.2542,
+        "narrStartRatio": 0.2775,
+        "endRatio": 0.37533
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.37979,
+        "narrStartRatio": 0.39964,
+        "endRatio": 0.48552
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.48997,
+        "narrStartRatio": 0.51225,
+        "endRatio": 0.61799
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.62244,
+        "narrStartRatio": 0.64189,
+        "endRatio": 0.74276
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.74721,
+        "narrStartRatio": 0.76484,
+        "endRatio": 0.85011
+      }
+    ]
+  },
+  "story-lydia-priscilla": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-lydia-priscilla.mp3",
+    "durationSec": 131.9,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.14007,
+        "narrStartRatio": 0.16111,
+        "endRatio": 0.24545
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.24962,
+        "narrStartRatio": 0.27066,
+        "endRatio": 0.37472
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.37889,
+        "narrStartRatio": 0.3967,
+        "endRatio": 0.47669
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.48086,
+        "narrStartRatio": 0.50758,
+        "endRatio": 0.59761
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.60178,
+        "narrStartRatio": 0.62756,
+        "endRatio": 0.73086
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.73503,
+        "narrStartRatio": 0.75663,
+        "endRatio": 0.84363
+      }
+    ]
   }
 };

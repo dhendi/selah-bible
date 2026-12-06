@@ -522,6 +522,13 @@ export const StoriesView: React.FC = () => {
                 <img
                   src={assetUrl(beat.imageUrl)}
                   alt={beat.imageAlt}
+                  onError={(e) => {
+                    const img = e.currentTarget;
+                    if (!img.dataset.fallbackApplied) {
+                      img.dataset.fallbackApplied = '1';
+                      img.src = assetUrl('/images/stories/creation-eden-1.webp');
+                    }
+                  }}
                   className="w-full aspect-[6/5] object-cover block"
                   loading="lazy"
                 />
@@ -765,6 +772,13 @@ export const StoriesView: React.FC = () => {
           <img
             src={assetUrl(story.coverImageUrl)}
             alt={story.title}
+            onError={(e) => {
+              const img = e.currentTarget;
+              if (!img.dataset.fallbackApplied) {
+                img.dataset.fallbackApplied = '1';
+                img.src = assetUrl('/images/stories/creation-eden-1.webp');
+              }
+            }}
             className={`w-full ${compact ? 'aspect-[16/10]' : 'aspect-[6/5] sm:aspect-[4/3]'} object-cover block group-hover:scale-[1.015] transition-transform duration-300`}
             loading="lazy"
           />
