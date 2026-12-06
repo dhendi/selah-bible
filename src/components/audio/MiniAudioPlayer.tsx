@@ -19,17 +19,25 @@ import type { AmbientSoundMode } from '../../utils/ambientSoundscape';
 function formatTime(sec: number): string {
   if (!Number.isFinite(sec) || sec < 0) return '0:00';
   const total = Math.floor(sec);
-  const m = Math.floor(total / 60);
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
   const s = total % 60;
+  if (h > 0) {
+    return `${h}:${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+  }
   return `${m}:${s < 10 ? '0' : ''}${s}`;
 }
 
-const SLEEP_OPTIONS: Array<{ label: string; value: number | 'end_of_track' | null; plusOnly?: boolean }> = [
+const SLEEP_OPTIONS: Array<{ label: string; value: number | 'end_of_track' | null }> = [
   { label: 'Off', value: null },
+  { label: '10m', value: 10 },
   { label: '15m', value: 15 },
-  { label: '30m', value: 30, plusOnly: true },
-  { label: '45m', value: 45, plusOnly: true },
-  { label: 'End', value: 'end_of_track', plusOnly: true },
+  { label: '30m', value: 30 },
+  { label: '45m', value: 45 },
+  { label: '1h', value: 60 },
+  { label: '90m', value: 90 },
+  { label: '2h', value: 120 },
+  { label: 'End', value: 'end_of_track' },
 ];
 
 const AMBIENT_OPTIONS: Array<{ id: AmbientSoundMode; label: string; plusOnly?: boolean }> = [
@@ -52,12 +60,15 @@ export const MiniAudioPlayer: React.FC = () => {
     autoAdvance,
     sleepTimerMode,
     sleepRemainingSec,
+    sleepTargetMinutes,
+    bedtimePanelOpen,
     ambientMode,
     ambientVolume,
   } = useAudioPlayer();
 
   const { isSelahPlus, openSelahPlusModal } = useStudyStore();
-  const [showBedtimePanel, setShowBedtimePanel] = useState(false);
+  const [customHours, setCustomHours] = useState<string>('0');
+  const [customMinutes, setCustomMinutes] = useState<string>('20');
 
   if (!track) return null;
 
@@ -67,11 +78,22 @@ export const MiniAudioPlayer: React.FC = () => {
   const isSleepActive = sleepTimerMode !== 'off';
 
   const handleSelectSleep = (opt: (typeof SLEEP_OPTIONS)[number]) => {
-    if (opt.plusOnly && !isSelahPlus) {
-      openSelahPlusModal('audio');
-      return;
-    }
     globalAudioPlayer.setSleepTimer(opt.value);
+    if (typeof opt.value === 'number') {
+      setCustomHours(String(Math.floor(opt.value / 60)));
+      setCustomMinutes(String(opt.value % 60));
+    }
+  };
+
+  const handleApplyCustomSleep = (e: React.FormEvent) => {
+    e.preventDefault();
+    const h = Math.max(0, Math.min(24, Number.parseInt(customHours || '0', 10) || 0));
+    const m = Math.max(0, Number.parseInt(customMinutes || '0', 10) || 0);
+    const totalMins = Math.min(1440, h * 60 + m);
+    if (totalMins <= 0) return;
+    globalAudioPlayer.setSleepTimer(totalMins);
+    setCustomHours(String(Math.floor(totalMins / 60)));
+    setCustomMinutes(String(totalMins % 60));
   };
 
   const handleSelectAmbient = (opt: (typeof AMBIENT_OPTIONS)[number]) => {
@@ -90,36 +112,41 @@ export const MiniAudioPlayer: React.FC = () => {
       className="sticky z-30 mx-auto w-full max-w-4xl px-3 pb-1.5 pointer-events-none"
     >
       <div className="pointer-events-auto rounded-lg border border-[#D6CBB8] bg-[#FAF7F2]/95 backdrop-blur-md shadow-md px-3 py-2 flex flex-col gap-1.5">
-        {showBedtimePanel && (
+        {bedtimePanelOpen && (
           <div className="pb-2 mb-1 border-b border-[#E5DFD5] space-y-2.5 text-xs">
             <div className="flex items-center justify-between gap-2">
               <div className="inline-flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-wider text-[#2C4A3E]">
                 <Moon className="w-3.5 h-3.5 text-[#8B3A2B]" />
                 <span>Sleep Timer &amp; Bedtime Audio</span>
               </div>
-              {!isSelahPlus && (
-                <button
-                  type="button"
-                  onClick={() => openSelahPlusModal('audio')}
-                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#F3E9D2] border border-[#D6CCBA] text-[0.625rem] font-bold text-[#8B3A2B] cursor-pointer"
-                >
-                  <Sparkles className="w-2.5 h-2.5" />
-                  <span>Selah+</span>
-                </button>
-              )}
+              <div className="flex items-center gap-2">
+                {sleepTimerMode === 'minutes' && sleepRemainingSec !== null && (
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#F3E9D2] border border-[#D6CCBA] text-[0.6875rem] font-bold text-[#8B3A2B] tabular-nums">
+                    {formatTime(sleepRemainingSec)} left
+                  </span>
+                )}
+                {!isSelahPlus && (
+                  <button
+                    type="button"
+                    onClick={() => openSelahPlusModal('audio')}
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#F3E9D2] border border-[#D6CCBA] text-[0.625rem] font-bold text-[#8B3A2B] cursor-pointer"
+                  >
+                    <Sparkles className="w-2.5 h-2.5" />
+                    <span>Selah+</span>
+                  </button>
+                )}
+              </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[0.65rem] font-semibold text-[#6F6B64] mr-1">Fade out:</span>
+              <span className="text-[0.65rem] font-semibold text-[#6F6B64] mr-0.5">Presets:</span>
               {SLEEP_OPTIONS.map((opt) => {
                 const selected =
                   (opt.value === null && sleepTimerMode === 'off') ||
                   (opt.value === 'end_of_track' && sleepTimerMode === 'end_of_track') ||
                   (typeof opt.value === 'number' &&
                     sleepTimerMode === 'minutes' &&
-                    sleepRemainingSec !== null &&
-                    Math.ceil(sleepRemainingSec / 60) <= opt.value &&
-                    Math.ceil(sleepRemainingSec / 60) > (opt.value === 15 ? 0 : opt.value - 15));
+                    sleepTargetMinutes === opt.value);
                 return (
                   <button
                     key={opt.label}
@@ -132,16 +159,71 @@ export const MiniAudioPlayer: React.FC = () => {
                     }`}
                   >
                     {opt.label}
-                    {opt.plusOnly && !isSelahPlus ? ' · +' : ''}
                   </button>
                 );
               })}
-              {sleepTimerMode === 'minutes' && sleepRemainingSec !== null && (
-                <span className="text-[0.6875rem] font-semibold text-[#8B3A2B] tabular-nums ml-auto">
-                  {formatTime(sleepRemainingSec)} left
-                </span>
-              )}
             </div>
+
+            {/* Custom Duration + Live +/- Adjustments */}
+            <form
+              onSubmit={handleApplyCustomSleep}
+              className="flex flex-wrap items-center justify-between gap-2 pt-0.5"
+            >
+              <div className="flex items-center gap-1.5">
+                <span className="text-[0.65rem] font-semibold text-[#6F6B64]">Custom:</span>
+                <label className="inline-flex items-center gap-1">
+                  <input
+                    type="number"
+                    min={0}
+                    max={24}
+                    inputMode="numeric"
+                    value={customHours}
+                    onChange={(e) => setCustomHours(e.target.value)}
+                    aria-label="Custom sleep hours"
+                    className="w-11 px-1.5 py-1 rounded-md border border-[#D6CBB8] bg-white text-center text-[0.6875rem] font-semibold tabular-nums text-[#24221E] focus:outline-none focus:border-[#8B3A2B]"
+                  />
+                  <span className="text-[0.65rem] text-[#6F6B64]">hr</span>
+                </label>
+                <label className="inline-flex items-center gap-1">
+                  <input
+                    type="number"
+                    min={0}
+                    max={1440}
+                    inputMode="numeric"
+                    value={customMinutes}
+                    onChange={(e) => setCustomMinutes(e.target.value)}
+                    aria-label="Custom sleep minutes"
+                    className="w-12 px-1.5 py-1 rounded-md border border-[#D6CBB8] bg-white text-center text-[0.6875rem] font-semibold tabular-nums text-[#24221E] focus:outline-none focus:border-[#8B3A2B]"
+                  />
+                  <span className="text-[0.65rem] text-[#6F6B64]">min</span>
+                </label>
+                <button
+                  type="submit"
+                  className="px-2.5 py-1 rounded-md bg-[#24221E] hover:bg-[#3A3731] text-[#FAF7F2] text-[0.6875rem] font-semibold cursor-pointer transition-colors"
+                >
+                  Set
+                </button>
+              </div>
+
+              {sleepTimerMode === 'minutes' && (
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => globalAudioPlayer.adjustSleepTimer(-5)}
+                    className="px-2 py-1 rounded-md border border-[#D6CBB8] bg-white hover:border-[#8B3A2B] text-[0.6875rem] font-semibold text-[#24221E] cursor-pointer"
+                  >
+                    -5m
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => globalAudioPlayer.adjustSleepTimer(5)}
+                    className="px-2 py-1 rounded-md border border-[#D6CBB8] bg-white hover:border-[#8B3A2B] text-[0.6875rem] font-semibold text-[#24221E] cursor-pointer"
+                  >
+                    +5m
+                  </button>
+                </div>
+              )}
+            </form>
 
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="text-[0.65rem] font-semibold text-[#6F6B64] mr-1">Ambient:</span>
@@ -284,11 +366,11 @@ export const MiniAudioPlayer: React.FC = () => {
             <div className="flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
-                onClick={() => setShowBedtimePanel((v) => !v)}
+                onClick={() => globalAudioPlayer.toggleBedtimePanel()}
                 aria-label="Bedtime timer, ambient sound, and playlist"
                 title="Sleep Timer, Ambient Audio & Playlist"
                 className={`px-2.5 py-1 rounded-full border text-[0.6875rem] font-semibold inline-flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
-                  showBedtimePanel || isSleepActive || ambientMode !== 'none'
+                  bedtimePanelOpen || isSleepActive || ambientMode !== 'none'
                     ? 'border-[#8B3A2B] bg-[#F3E9D2] text-[#8B3A2B]'
                     : 'border-[#D6CBB8] bg-white text-[#484642] hover:border-[#8B3A2B]'
                 }`}

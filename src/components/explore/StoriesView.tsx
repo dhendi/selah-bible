@@ -459,6 +459,7 @@ export const StoriesView: React.FC = () => {
         }
       },
     });
+    globalAudioPlayer.setBedtimePanelOpen(true);
   };
 
   if (activeStory) {

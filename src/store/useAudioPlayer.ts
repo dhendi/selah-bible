@@ -27,6 +27,8 @@ export interface AudioPlayerState {
   autoAdvance: boolean;
   sleepTimerMode: SleepTimerMode;
   sleepRemainingSec: number | null;
+  sleepTargetMinutes: number | null;
+  bedtimePanelOpen: boolean;
   ambientMode: AmbientSoundMode;
   ambientVolume: number;
 }
@@ -61,6 +63,8 @@ class GlobalAudioPlayer {
     autoAdvance: true,
     sleepTimerMode: 'off',
     sleepRemainingSec: null,
+    sleepTargetMinutes: null,
+    bedtimePanelOpen: false,
     ambientMode: 'none',
     ambientVolume: 0.25,
   };
@@ -146,6 +150,7 @@ class GlobalAudioPlayer {
     this.clearSleepTimers();
     this.state.sleepTimerMode = 'off';
     this.state.sleepRemainingSec = null;
+    this.state.sleepTargetMinutes = null;
     ambientSoundscape.fadeOutAndStop(2800);
 
     const targetAudio = this.audio;
@@ -319,6 +324,7 @@ class GlobalAudioPlayer {
         this.clearSleepTimers();
         this.state.sleepTimerMode = 'off';
         this.state.sleepRemainingSec = null;
+        this.state.sleepTargetMinutes = null;
         this.state.isPlaying = false;
         this.state.currentTime = 0;
         ambientSoundscape.fadeOutAndStop(2200);
@@ -402,26 +408,61 @@ class GlobalAudioPlayer {
     this.emit();
   }
 
+  public setBedtimePanelOpen(open: boolean) {
+    this.state.bedtimePanelOpen = open;
+    this.emit();
+  }
+
+  public toggleBedtimePanel() {
+    this.state.bedtimePanelOpen = !this.state.bedtimePanelOpen;
+    this.emit();
+  }
+
   public setSleepTimer(option: number | 'end_of_track' | null) {
     this.clearSleepTimers();
     if (option === null) {
       this.state.sleepTimerMode = 'off';
       this.state.sleepRemainingSec = null;
+      this.state.sleepTargetMinutes = null;
       this.emit();
       return;
     }
     if (option === 'end_of_track') {
       this.state.sleepTimerMode = 'end_of_track';
       this.state.sleepRemainingSec = null;
+      this.state.sleepTargetMinutes = null;
       this.emit();
       return;
     }
-    const mins = Math.max(1, option);
+    const mins = Math.max(1, Math.min(1440, Math.round(option)));
     this.sleepEndsAt = Date.now() + mins * 60_000;
     this.state.sleepTimerMode = 'minutes';
     this.state.sleepRemainingSec = mins * 60;
+    this.state.sleepTargetMinutes = mins;
     this.emit();
 
+    this.startSleepCountdown();
+  }
+
+  public adjustSleepTimer(deltaMinutes: number) {
+    if (this.state.sleepTimerMode !== 'minutes' || this.state.sleepRemainingSec === null) {
+      if (deltaMinutes > 0) {
+        this.setSleepTimer(deltaMinutes);
+      }
+      return;
+    }
+    const currentSec = this.state.sleepRemainingSec;
+    const nextSec = Math.max(60, Math.min(1440 * 60, currentSec + Math.round(deltaMinutes) * 60));
+    this.clearSleepTimers();
+    this.sleepEndsAt = Date.now() + nextSec * 1000;
+    this.state.sleepTimerMode = 'minutes';
+    this.state.sleepRemainingSec = nextSec;
+    this.state.sleepTargetMinutes = Math.round(nextSec / 60);
+    this.emit();
+    this.startSleepCountdown();
+  }
+
+  private startSleepCountdown() {
     if (typeof window !== 'undefined') {
       this.sleepIntervalId = window.setInterval(() => {
         if (!this.sleepEndsAt) return;
@@ -472,6 +513,8 @@ class GlobalAudioPlayer {
       duration: 0,
       sleepTimerMode: 'off',
       sleepRemainingSec: null,
+      sleepTargetMinutes: null,
+      bedtimePanelOpen: false,
       ambientMode: 'none',
     };
     this.emit();
