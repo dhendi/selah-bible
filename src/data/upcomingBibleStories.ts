@@ -1,11 +1,8 @@
 import type { BibleStory } from '../types/bible';
 
 /**
- * Fully authored 6-beat stories staged and type-checked while waiting on
- * remaining image-generation quota:
- * - empty-tomb-1.webp is already saved in public/images/stories/
- * - empty-tomb-2..6.webp and pentecost-1..6.webp will be generated next.
- * Once all 12 WebPs exist, spread UPCOMING_BIBLE_STORIES into SEED_BIBLE_STORIES.
+ * Fully authored 6-beat stories (The Empty Tomb & Pentecost),
+ * spread into SEED_BIBLE_STORIES with all WebP illustrations saved in public/images/stories/.
  */
 export const UPCOMING_BIBLE_STORIES: BibleStory[] = [
   {
