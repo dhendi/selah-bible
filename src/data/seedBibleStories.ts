@@ -156,7 +156,7 @@ export function getStorySections(story: BibleStory): StorySection[] {
   return story.sections ?? STORY_SECTION_MAP[story.id]?.all ?? [getStoryPrimarySection(story)];
 }
 
-export const SEED_BIBLE_STORIES: BibleStory[] = [
+const RAW_SEED_BIBLE_STORIES: BibleStory[] = [
   {
     id: 'story-noah-flood',
     slug: 'noah-flood',
@@ -3446,3 +3446,124 @@ export const SEED_BIBLE_STORIES: BibleStory[] = [
   ...MORE_OT_HERO_STORIES,
   ...WOMEN_OF_FAITH_STORIES,
 ];
+
+/**
+ * Canonical Biblical order (Old Testament Genesis -> Jonah) followed by
+ * chronological Gospel harmony (Birth -> Ministry & Parables -> Passion Week -> Resurrection -> Ascension)
+ * and canonical Early Church / Revelation order (Acts -> Revelation).
+ */
+const STORY_CHRONOLOGY_ORDER: string[] = [
+  // Old Testament (Canonical Book & Chapter Order)
+  'story-creation-eden',
+  'story-noah-flood',
+  'story-tower-babel',
+  'story-abraham-stars',
+  'story-sarah-laughter',
+  'story-jacob-ladder',
+  'story-joseph-coat',
+  'story-baby-moses',
+  'story-burning-bush',
+  'story-red-sea',
+  'story-mount-sinai',
+  'story-jericho-walls',
+  'story-deborah-courage',
+  'story-gideon-300',
+  'story-samson-strength',
+  'story-ruth-naomi',
+  'story-hannah-prayer',
+  'story-samuel-voice',
+  'story-david-goliath',
+  'story-david-jonathan',
+  'story-abigail-peacemaker',
+  'story-solomon-wisdom',
+  'story-elijah-carmel',
+  'story-elisha-widow-oil',
+  'story-naaman-jordan',
+  'story-shadrach-prayer-hezekiah',
+  'story-king-josiah-scroll',
+  'story-nehemiah-walls',
+  'story-queen-esther',
+  'story-job-faith',
+  'story-fiery-furnace',
+  'story-daniel-lions',
+  'story-jonah-fish',
+
+  // New Testament: Jesus's Life, Miracles & Parables (Chronological Gospel Order)
+  'story-first-christmas',
+  'story-baptism-temptation',
+  'story-temptation-wilderness',
+  'story-andrew-introducer',
+  'story-philip-nathanael',
+  'story-wedding-cana',
+  'story-nicodemus',
+  'story-woman-well',
+  'story-calling-disciples',
+  'story-paralytic-roof',
+  'story-matthew-table',
+  'story-simon-zealot-judas',
+  'story-sermon-mount',
+  'story-wise-foolish-builders',
+  'story-centurion-faith',
+  'story-calms-storm',
+  'story-jairus-daughter',
+  'story-parable-sower',
+  'story-wheat-weeds',
+  'story-mustard-pearl',
+  'story-feeding-5000',
+  'story-walks-water',
+  'story-transfiguration',
+  'story-unforgiving-servant',
+  'story-james-john-thunder',
+  'story-good-samaritan',
+  'story-mary-martha',
+  'story-rich-fool',
+  'story-barren-fig-tree',
+  'story-shrewd-wedding-seats',
+  'story-great-banquet',
+  'story-lost-sheep',
+  'story-lost-coin',
+  'story-prodigal-son',
+  'story-rich-man-lazarus',
+  'story-ten-lepers',
+  'story-persistent-widow',
+  'story-pharisee-tax-collector',
+  'story-workers-vineyard',
+  'story-blind-bartimaeus',
+  'story-zacchaeus',
+  'story-lazarus-raised',
+  'story-palm-sunday',
+  'story-clears-temple',
+  'story-two-sons',
+  'story-ten-bridesmaids',
+  'story-parable-talents',
+  'story-last-supper',
+  'story-gethsemane',
+  'story-the-cross',
+  'story-empty-tomb',
+  'story-mary-magdalene',
+  'story-road-emmaus',
+  'story-doubting-thomas',
+  'story-peter-restored',
+  'story-ascension',
+
+  // Early Church & Eternal Hope (Acts -> Revelation Canonical Order)
+  'story-pentecost',
+  'story-barnabas-encourager',
+  'story-stephen-faith',
+  'story-philip-ethiopian',
+  'story-saul-damascus',
+  'story-peter-cornelius',
+  'story-peter-prison-escape',
+  'story-lydia-priscilla',
+  'story-paul-silas',
+  'story-paul-shipwreck',
+  'story-new-jerusalem',
+];
+
+const STORY_ORDER_INDEX = new Map(STORY_CHRONOLOGY_ORDER.map((id, idx) => [id, idx] as const));
+
+export const SEED_BIBLE_STORIES: BibleStory[] = [...RAW_SEED_BIBLE_STORIES].sort((a, b) => {
+  const ia = STORY_ORDER_INDEX.get(a.id) ?? 9999;
+  const ib = STORY_ORDER_INDEX.get(b.id) ?? 9999;
+  return ia - ib;
+});
