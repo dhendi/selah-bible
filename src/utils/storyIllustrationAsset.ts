@@ -764,6 +764,13 @@ export function resolveStoryIllustrationAsset(
       'story-blind-bartimaeus': { src: '/images/stories/bartimaeus-1.webp', alt: 'Blind Bartimaeus Receives Sight' },
       'story-peter-restored': { src: '/images/stories/peter-restored-1.webp', alt: 'Breakfast by the Sea & Peter Restored' },
       'story-doubting-thomas': { src: '/images/stories/doubting-thomas-1.webp', alt: 'Thomas Sees and Believes' },
+      'story-saul-damascus': { src: '/images/stories/saul-damascus-1.webp', alt: 'Saul on the Road to Damascus' },
+      'story-philip-ethiopian': { src: '/images/stories/philip-ethiopian-1.webp', alt: 'Philip and the Ethiopian Official' },
+      'story-stephen-faith': { src: '/images/stories/stephen-faith-1.webp', alt: 'Stephen: Full of Grace and Courage' },
+      'story-peter-cornelius': { src: '/images/stories/peter-cornelius-1.webp', alt: "Peter's Vision & Cornelius" },
+      'story-peter-prison-escape': { src: '/images/stories/peter-prison-1.webp', alt: "Peter's Escape from Prison" },
+      'story-paul-shipwreck': { src: '/images/stories/paul-shipwreck-1.webp', alt: "Paul's Shipwreck on Malta" },
+      'story-new-jerusalem': { src: '/images/stories/new-jerusalem-1.webp', alt: 'New Heaven & New Earth' },
     };
     if (coverMap[key]) return coverMap[key];
   }

@@ -2,6 +2,7 @@ import type { BibleStory, StorySection } from '../types/bible';
 import { UPCOMING_BIBLE_STORIES } from './upcomingBibleStories';
 import { STAGED_JESUS_LIFE_STORIES } from './jesusLifeStories';
 import { MORE_JESUS_STORIES } from './moreJesusStories';
+import { EARLY_CHURCH_STORIES } from './earlyChurchStories';
 
 export interface StorySectionConfig {
   id: StorySection;
@@ -3428,4 +3429,5 @@ export const SEED_BIBLE_STORIES: BibleStory[] = [
   ...UPCOMING_BIBLE_STORIES,
   ...STAGED_JESUS_LIFE_STORIES,
   ...MORE_JESUS_STORIES,
+  ...EARLY_CHURCH_STORIES,
 ];

@@ -2197,5 +2197,299 @@ export const STORY_AUDIO_MANIFEST: Record<string, StoryAudioEntry> = {
         "endRatio": 0.84829
       }
     ]
+  },
+  "story-saul-damascus": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-saul-damascus.mp3",
+    "durationSec": 132.22,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.12781,
+        "narrStartRatio": 0.14729,
+        "endRatio": 0.25733
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.26149,
+        "narrStartRatio": 0.28039,
+        "endRatio": 0.37077
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.37493,
+        "narrStartRatio": 0.3997,
+        "endRatio": 0.48138
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.48554,
+        "narrStartRatio": 0.50614,
+        "endRatio": 0.60635
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.61051,
+        "narrStartRatio": 0.63339,
+        "endRatio": 0.75269
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.75685,
+        "narrStartRatio": 0.77708,
+        "endRatio": 0.86841
+      }
+    ]
+  },
+  "story-philip-ethiopian": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-philip-ethiopian.mp3",
+    "durationSec": 131.72,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.13456,
+        "narrStartRatio": 0.15525,
+        "endRatio": 0.26419
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.26836,
+        "narrStartRatio": 0.28924,
+        "endRatio": 0.37521
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.37939,
+        "narrStartRatio": 0.40065,
+        "endRatio": 0.50826
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.51243,
+        "narrStartRatio": 0.53293,
+        "endRatio": 0.63447
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.63864,
+        "narrStartRatio": 0.65553,
+        "endRatio": 0.74132
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.74549,
+        "narrStartRatio": 0.7658,
+        "endRatio": 0.85975
+      }
+    ]
+  },
+  "story-stephen-faith": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-stephen-faith.mp3",
+    "durationSec": 133.15,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.13162,
+        "narrStartRatio": 0.1519,
+        "endRatio": 0.24653
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.25066,
+        "narrStartRatio": 0.26831,
+        "endRatio": 0.34848
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.35261,
+        "narrStartRatio": 0.3757,
+        "endRatio": 0.47709
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.48122,
+        "narrStartRatio": 0.50131,
+        "endRatio": 0.59895
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.60308,
+        "narrStartRatio": 0.62167,
+        "endRatio": 0.71911
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.72324,
+        "narrStartRatio": 0.7424,
+        "endRatio": 0.83778
+      }
+    ]
+  },
+  "story-peter-cornelius": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-peter-cornelius.mp3",
+    "durationSec": 141.22,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.11931,
+        "narrStartRatio": 0.13702,
+        "endRatio": 0.26182
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.26571,
+        "narrStartRatio": 0.28465,
+        "endRatio": 0.37299
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.37688,
+        "narrStartRatio": 0.40113,
+        "endRatio": 0.48309
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.48699,
+        "narrStartRatio": 0.50646,
+        "endRatio": 0.60967
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.61356,
+        "narrStartRatio": 0.63321,
+        "endRatio": 0.74898
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.75288,
+        "narrStartRatio": 0.77288,
+        "endRatio": 0.86759
+      }
+    ]
+  },
+  "story-peter-prison-escape": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-peter-prison-escape.mp3",
+    "durationSec": 130.1,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.13605,
+        "narrStartRatio": 0.15565,
+        "endRatio": 0.26576
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.26998,
+        "narrStartRatio": 0.28939,
+        "endRatio": 0.36049
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.36472,
+        "narrStartRatio": 0.3872,
+        "endRatio": 0.47963
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.48386,
+        "narrStartRatio": 0.50634,
+        "endRatio": 0.6005
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.60473,
+        "narrStartRatio": 0.62836,
+        "endRatio": 0.73616
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.74039,
+        "narrStartRatio": 0.75596,
+        "endRatio": 0.8555
+      }
+    ]
+  },
+  "story-paul-shipwreck": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-paul-shipwreck.mp3",
+    "durationSec": 138.75,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.13351,
+        "narrStartRatio": 0.15153,
+        "endRatio": 0.25135
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.25532,
+        "narrStartRatio": 0.27045,
+        "endRatio": 0.37802
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.38198,
+        "narrStartRatio": 0.40108,
+        "endRatio": 0.50523
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.50919,
+        "narrStartRatio": 0.53315,
+        "endRatio": 0.63532
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.63928,
+        "narrStartRatio": 0.65892,
+        "endRatio": 0.75207
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.75604,
+        "narrStartRatio": 0.77838,
+        "endRatio": 0.86342
+      }
+    ]
+  },
+  "story-new-jerusalem": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-new-jerusalem.mp3",
+    "durationSec": 129.97,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.13329,
+        "narrStartRatio": 0.15561,
+        "endRatio": 0.23832
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.24255,
+        "narrStartRatio": 0.26255,
+        "endRatio": 0.35391
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.35815,
+        "narrStartRatio": 0.37815,
+        "endRatio": 0.48509
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.48932,
+        "narrStartRatio": 0.50721,
+        "endRatio": 0.61031
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.61454,
+        "narrStartRatio": 0.63339,
+        "endRatio": 0.71975
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.72399,
+        "narrStartRatio": 0.74303,
+        "endRatio": 0.8417
+      }
+    ]
   }
 };

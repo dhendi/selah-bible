@@ -14,7 +14,9 @@ test('All published stories have existing cover & beat WebP assets, coverMap ent
     '\n' +
     read('src/data/jesusLifeStories.ts') +
     '\n' +
-    read('src/data/moreJesusStories.ts');
+    read('src/data/moreJesusStories.ts') +
+    '\n' +
+    read('src/data/earlyChurchStories.ts');
   const quizzesSrc = read('src/data/storyQuizzes.ts');
   const illSrc = read('src/utils/storyIllustrationAsset.ts');
 
