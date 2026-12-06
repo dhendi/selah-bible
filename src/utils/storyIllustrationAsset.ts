@@ -778,6 +778,12 @@ export function resolveStoryIllustrationAsset(
       'story-naaman-jordan': { src: '/images/stories/naaman-jordan-1.webp', alt: 'Naaman Healed in the Jordan' },
       'story-nehemiah-walls': { src: '/images/stories/nehemiah-walls-1.webp', alt: 'Nehemiah Rebuilds the Walls' },
       'story-job-faith': { src: '/images/stories/job-faith-1.webp', alt: "Job's Faith Through the Storm" },
+      'story-parable-talents': { src: '/images/stories/talents-1.webp', alt: 'The Parable of the Talents' },
+      'story-mustard-pearl': { src: '/images/stories/mustard-pearl-1.webp', alt: 'The Mustard Seed & Great Pearl' },
+      'story-unforgiving-servant': { src: '/images/stories/unforgiving-servant-1.webp', alt: 'The Unforgiving Servant' },
+      'story-pharisee-tax-collector': { src: '/images/stories/pharisee-tax-1.webp', alt: 'The Pharisee & Tax Collector' },
+      'story-ten-bridesmaids': { src: '/images/stories/ten-bridesmaids-1.webp', alt: 'The Ten Bridesmaids' },
+      'story-workers-vineyard': { src: '/images/stories/workers-vineyard-1.webp', alt: 'The Workers in the Vineyard' },
     };
     if (coverMap[key]) return coverMap[key];
   }

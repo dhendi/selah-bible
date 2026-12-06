@@ -2785,5 +2785,257 @@ export const STORY_AUDIO_MANIFEST: Record<string, StoryAudioEntry> = {
         "endRatio": 0.86155
       }
     ]
+  },
+  "story-parable-talents": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-parable-talents.mp3",
+    "durationSec": 130.43,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.14357,
+        "narrStartRatio": 0.16657,
+        "endRatio": 0.2787
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.28292,
+        "narrStartRatio": 0.3019,
+        "endRatio": 0.38375
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.38796,
+        "narrStartRatio": 0.40886,
+        "endRatio": 0.48457
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.48879,
+        "narrStartRatio": 0.51428,
+        "endRatio": 0.62661
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.63082,
+        "narrStartRatio": 0.65076,
+        "endRatio": 0.74621
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.75043,
+        "narrStartRatio": 0.76941,
+        "endRatio": 0.85528
+      }
+    ]
+  },
+  "story-mustard-pearl": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-mustard-pearl.mp3",
+    "durationSec": 120.03,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.15726,
+        "narrStartRatio": 0.1785,
+        "endRatio": 0.27848
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.28307,
+        "narrStartRatio": 0.30639,
+        "endRatio": 0.41262
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.4172,
+        "narrStartRatio": 0.43762,
+        "endRatio": 0.51427
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.51885,
+        "narrStartRatio": 0.54343,
+        "endRatio": 0.63174
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.63633,
+        "narrStartRatio": 0.65757,
+        "endRatio": 0.74276
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.74734,
+        "narrStartRatio": 0.76838,
+        "endRatio": 0.83941
+      }
+    ]
+  },
+  "story-unforgiving-servant": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-unforgiving-servant.mp3",
+    "durationSec": 123.22,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.15216,
+        "narrStartRatio": 0.17387,
+        "endRatio": 0.28809
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.29255,
+        "narrStartRatio": 0.31507,
+        "endRatio": 0.40028
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.40475,
+        "narrStartRatio": 0.42848,
+        "endRatio": 0.52566
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.53013,
+        "narrStartRatio": 0.55508,
+        "endRatio": 0.63907
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.64354,
+        "narrStartRatio": 0.66342,
+        "endRatio": 0.76486
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.76932,
+        "narrStartRatio": 0.78779,
+        "endRatio": 0.86164
+      }
+    ]
+  },
+  "story-pharisee-tax-collector": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-pharisee-tax-collector.mp3",
+    "durationSec": 120.6,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.1449,
+        "narrStartRatio": 0.16376,
+        "endRatio": 0.2614
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.26596,
+        "narrStartRatio": 0.28648,
+        "endRatio": 0.38578
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.39034,
+        "narrStartRatio": 0.41231,
+        "endRatio": 0.49544
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.5,
+        "narrStartRatio": 0.52239,
+        "endRatio": 0.58831
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.59287,
+        "narrStartRatio": 0.61816,
+        "endRatio": 0.71124
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.7158,
+        "narrStartRatio": 0.73715,
+        "endRatio": 0.84992
+      }
+    ]
+  },
+  "story-ten-bridesmaids": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-ten-bridesmaids.mp3",
+    "durationSec": 118.15,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.14494,
+        "narrStartRatio": 0.17055,
+        "endRatio": 0.24968
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.25434,
+        "narrStartRatio": 0.27656,
+        "endRatio": 0.37727
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.38193,
+        "narrStartRatio": 0.40542,
+        "endRatio": 0.48392
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.48857,
+        "narrStartRatio": 0.5165,
+        "endRatio": 0.58781
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.59247,
+        "narrStartRatio": 0.61638,
+        "endRatio": 0.7008
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.70546,
+        "narrStartRatio": 0.72958,
+        "endRatio": 0.82797
+      }
+    ]
+  },
+  "story-workers-vineyard": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-workers-vineyard.mp3",
+    "durationSec": 126.65,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.14765,
+        "narrStartRatio": 0.16739,
+        "endRatio": 0.24694
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.25128,
+        "narrStartRatio": 0.27714,
+        "endRatio": 0.37584
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.38018,
+        "narrStartRatio": 0.40268,
+        "endRatio": 0.50138
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.50572,
+        "narrStartRatio": 0.53139,
+        "endRatio": 0.60561
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.60995,
+        "narrStartRatio": 0.63482,
+        "endRatio": 0.73648
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.74082,
+        "narrStartRatio": 0.75898,
+        "endRatio": 0.85018
+      }
+    ]
   }
 };

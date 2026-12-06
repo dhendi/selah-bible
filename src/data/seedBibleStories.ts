@@ -4,6 +4,7 @@ import { STAGED_JESUS_LIFE_STORIES } from './jesusLifeStories';
 import { MORE_JESUS_STORIES } from './moreJesusStories';
 import { EARLY_CHURCH_STORIES } from './earlyChurchStories';
 import { OLD_TESTAMENT_CLASSICS } from './oldTestamentClassics';
+import { PARABLE_STORIES } from './parableStories';
 
 export interface StorySectionConfig {
   id: StorySection;
@@ -12,6 +13,7 @@ export interface StorySectionConfig {
 
 export const STORY_SECTIONS: StorySectionConfig[] = [
   { id: "Jesus's Life", tagline: 'From Bethlehem to the cross, the empty tomb, and the Mount of Olives' },
+  { id: 'Parables', tagline: 'Memorable stories Jesus told to reveal the heart of God’s kingdom' },
   { id: 'Stories for Kids', tagline: 'Wonder-filled classics ideal for family and younger readers' },
   { id: 'Love & Kindness', tagline: 'Compassion, loyal friendship, grace, and generous hearts' },
   { id: 'Perseverance & Trials', tagline: 'Steady hope and praise when facing long storms or locked doors' },
@@ -32,8 +34,8 @@ const STORY_SECTION_MAP: Record<
     all: ['Stories for Kids', 'Perseverance & Trials'],
   },
   'story-lost-sheep': {
-    primary: 'Stories for Kids',
-    all: ['Stories for Kids', 'Love & Kindness', 'Jesus & Miracles'],
+    primary: 'Parables',
+    all: ['Parables', 'Stories for Kids', 'Love & Kindness', 'Jesus & Miracles'],
   },
   'story-zacchaeus': {
     primary: 'Stories for Kids',
@@ -44,12 +46,12 @@ const STORY_SECTION_MAP: Record<
     all: ['Love & Kindness', 'Perseverance & Trials'],
   },
   'story-good-samaritan': {
-    primary: 'Love & Kindness',
-    all: ['Love & Kindness', 'Stories for Kids'],
+    primary: 'Parables',
+    all: ['Parables', 'Love & Kindness', 'Stories for Kids'],
   },
   'story-prodigal-son': {
-    primary: 'Love & Kindness',
-    all: ['Love & Kindness', 'Perseverance & Trials'],
+    primary: 'Parables',
+    all: ['Parables', 'Love & Kindness', 'Perseverance & Trials'],
   },
   'story-wedding-cana': {
     primary: 'Love & Kindness',
@@ -68,8 +70,8 @@ const STORY_SECTION_MAP: Record<
     all: ['Perseverance & Trials', 'Courage & Faith'],
   },
   'story-parable-sower': {
-    primary: 'Perseverance & Trials',
-    all: ['Perseverance & Trials', 'Jesus & Miracles'],
+    primary: 'Parables',
+    all: ['Parables', 'Perseverance & Trials', 'Jesus & Miracles'],
   },
   'story-jericho-walls': {
     primary: 'Perseverance & Trials',
@@ -3432,4 +3434,5 @@ export const SEED_BIBLE_STORIES: BibleStory[] = [
   ...MORE_JESUS_STORIES,
   ...EARLY_CHURCH_STORIES,
   ...OLD_TESTAMENT_CLASSICS,
+  ...PARABLE_STORIES,
 ];

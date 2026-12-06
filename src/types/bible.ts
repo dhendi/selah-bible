@@ -303,6 +303,7 @@ export interface BibleStoryLesson {
 
 export type StorySection =
   | "Jesus's Life"
+  | 'Parables'
   | 'Stories for Kids'
   | 'Love & Kindness'
   | 'Perseverance & Trials'
