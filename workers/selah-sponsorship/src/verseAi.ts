@@ -10,6 +10,27 @@ interface HistoryTurn {
 const DAILY_AI_IP_LIMIT = 40;
 const AI_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 
+const DEEP_DIVE_SYSTEM_PROMPT = `You are a warm, thorough, scholarly Christian Bible teacher and historian writing an in-depth commentary for readers who want to truly understand a passage or biblical story.
+Write a comprehensive, engaging, well-organized study (~900 to 1,250 words) using these exact 6 Markdown headings in order:
+
+## 1. Historical Context & Setting
+Explain when and where these events took place, who wrote or witnessed them, the political, geographic, and religious world of the original audience, and why this moment mattered then.
+
+## 2. Historical Accuracy & Archaeological Evidence
+Detail concrete historical corroborations, known rulers/chronology, ancient Near Eastern or Greco-Roman customs accurately reflected in the text, key manuscript attestation (such as the Dead Sea Scrolls, Septuagint, or early New Testament papyri where relevant), and archaeological sites or inscriptions that illuminate the setting. Be intellectually honest and specific—do not invent fake artifacts or fake citations.
+
+## 3. Thorough Walk-Through & Explanation
+Walk carefully through the passage or narrative scene by scene, unpacking key details, literary structure, cultural idioms, and why specific actions or words were chosen.
+
+## 4. What It Means & Connection to Christ
+Synthesize the core theological meaning about God's character, grace, and purpose, and trace faithfully how it connects across Scripture to Jesus Christ and salvation.
+
+## 5. Common Misunderstandings & Hard Questions
+Address 2 to 3 honest questions, tensions, or frequent misreadings readers often stumble over in this passage, answering thoughtfully and clearly.
+
+## 6. Living It Out Today
+Offer grounded, practical reflection showing how understanding this passage shapes faith, character, and daily life today.`;
+
 const MODE_INSTRUCTIONS: Record<QaMode, string> = {
   study:
     'Provide warm, scholarly, Christ-centered biblical insight: historical/cultural background, key Hebrew or Greek nuance when helpful, 2-3 illuminating Scripture cross-references, and a concise practical takeaway.',
@@ -131,5 +152,115 @@ export function registerVerseAiRoutes<T extends { Bindings: Env }>(app: Hono<T>)
     }
 
     return c.json({ ok: true, mode, answer });
+  });
+
+  app.post('/api/v1/ai/deep-dive', async (c) => {
+    const body = await c.req
+      .json<{
+        cacheKey?: unknown;
+        kind?: unknown;
+        title?: unknown;
+        scriptureRange?: unknown;
+        summary?: unknown;
+        passageText?: unknown;
+        forceRefresh?: unknown;
+      }>()
+      .catch(() => null);
+
+    if (!body) return c.json({ error: 'Invalid JSON request body.' }, 400);
+
+    const cacheKey =
+      typeof body.cacheKey === 'string'
+        ? body.cacheKey.trim().toLowerCase().slice(0, 120)
+        : '';
+    const rawKind = typeof body.kind === 'string' ? body.kind.trim() : 'chapter';
+    const kind = rawKind === 'story' || rawKind === 'verse' ? rawKind : 'chapter';
+    const title = typeof body.title === 'string' ? body.title.trim().slice(0, 140) : '';
+    const scriptureRange =
+      typeof body.scriptureRange === 'string' ? body.scriptureRange.trim().slice(0, 100) : '';
+    const summary = typeof body.summary === 'string' ? body.summary.trim().slice(0, 1500) : '';
+    const passageText =
+      typeof body.passageText === 'string' ? body.passageText.trim().slice(0, 5000) : '';
+    const forceRefresh = Boolean(body.forceRefresh);
+
+    if (!cacheKey || !title || !scriptureRange) {
+      return c.json({ error: 'cacheKey, title, and scriptureRange are required.' }, 400);
+    }
+
+    if (!forceRefresh) {
+      const existing = await c.env.DB.prepare(
+        `SELECT markdown, created_at FROM deep_dives_cache WHERE cache_key = ?`
+      )
+        .bind(cacheKey)
+        .first<{ markdown: string; created_at: string }>();
+
+      if (existing?.markdown) {
+        return c.json({
+          ok: true,
+          cached: true,
+          cacheKey,
+          createdAt: existing.created_at,
+          markdown: existing.markdown,
+        });
+      }
+    }
+
+    if (!c.env.AI) {
+      return c.json({ error: 'Workers AI binding is not configured on this worker.' }, 503);
+    }
+
+    const clientIp =
+      c.req.header('CF-Connecting-IP') ||
+      c.req.header('X-Forwarded-For')?.split(',')[0]?.trim() ||
+      'unknown';
+
+    const allowed = await checkAndIncrementRateLimit(c.env.DB, clientIp);
+    if (!allowed) {
+      return c.json(
+        { error: 'Daily study assistant limit reached for today. Please try again tomorrow.' },
+        429
+      );
+    }
+
+    const userPrompt = [
+      `Write a comprehensive Deep Dive study for this ${kind}:`,
+      `Title: ${title}`,
+      `Scripture Reference: ${scriptureRange}`,
+      summary ? `Overview / Context:\n${summary}` : '',
+      passageText ? `Scripture Text / Scenes:\n${passageText}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n\n');
+
+    const result = (await c.env.AI.run(AI_MODEL, {
+      messages: [
+        { role: 'system', content: DEEP_DIVE_SYSTEM_PROMPT },
+        { role: 'user', content: userPrompt },
+      ],
+      max_tokens: 1800,
+      temperature: 0.4,
+    })) as { response?: string };
+
+    const markdown = typeof result?.response === 'string' ? result.response.trim() : '';
+    if (!markdown) {
+      return c.json({ error: 'Could not generate Deep Dive commentary.' }, 502);
+    }
+
+    const now = new Date().toISOString();
+    await c.env.DB.prepare(
+      `INSERT INTO deep_dives_cache (cache_key, kind, title, markdown, created_at)
+       VALUES (?, ?, ?, ?, ?)
+       ON CONFLICT(cache_key) DO UPDATE SET markdown = excluded.markdown, created_at = excluded.created_at`
+    )
+      .bind(cacheKey, kind, title, markdown, now)
+      .run();
+
+    return c.json({
+      ok: true,
+      cached: false,
+      cacheKey,
+      createdAt: now,
+      markdown,
+    });
   });
 }

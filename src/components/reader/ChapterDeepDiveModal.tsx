@@ -1,38 +1,87 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
   BookOpen,
   Check,
   Compass,
+  Landmark,
   Languages,
   Layers,
   Link2,
+  ListTree,
   MessageCircle,
   PenLine,
+  RefreshCw,
+  ShieldCheck,
   Sparkles,
   X,
 } from 'lucide-react';
-import type { ChapterData } from '../../types/bible';
+import type { BibleStory, ChapterData } from '../../types/bible';
 import { useStudyStore } from '../../store/useStudyStore';
-import { getChapterDeepDive, getChapterWordStudies } from '../../data/chapterDeepDives';
+import {
+  getChapterDeepDive,
+  getChapterWordStudies,
+  getStoryDeepDive,
+} from '../../data/chapterDeepDives';
 import { getDeepContextForVerse } from '../../data/crossReferences';
 import { resolvePassageFromReference } from '../../data/bookGroups';
+import {
+  fetchOrGenerateDeepDive,
+  getCachedDeepDive,
+  type DeepDiveKind,
+  type DeepDiveResult,
+} from '../../services/deepDiveApi';
 import { HandUnderline } from '../ui/HandcraftedOrnaments';
+import { DeepDiveMarkdown } from './DeepDiveMarkdown';
+import { VerseAiQaPanel } from './VerseAiQaPanel';
 
 interface ChapterDeepDiveModalProps {
   open: boolean;
   onClose: () => void;
-  chapter: ChapterData;
-  initialTab?: 'guide' | 'words';
+  chapter?: ChapterData;
+  story?: BibleStory;
+  initialTab?: 'study' | 'guide' | 'outline' | 'words';
   illustrationId: string;
 }
 
-export const ChapterDeepDiveModal: React.FC<ChapterDeepDiveModalProps> = ({
-  open,
+type ModalTab = 'study' | 'outline' | 'words';
+
+function normalizeInitialTab(tab?: ChapterDeepDiveModalProps['initialTab']): ModalTab {
+  if (tab === 'words') return 'words';
+  if (tab === 'outline') return 'outline';
+  return 'study';
+}
+
+interface DeepDiveBodyProps {
+  onClose: () => void;
+  chapter?: ChapterData;
+  story?: BibleStory;
+  initialTab?: ChapterDeepDiveModalProps['initialTab'];
+  illustrationId: string;
+  cacheKey: string;
+  kind: DeepDiveKind;
+  title: string;
+  subtitle: string;
+  scriptureRange: string;
+  summaryText: string;
+  passageText: string;
+  bookId: string;
+}
+
+const DeepDiveBody: React.FC<DeepDiveBodyProps> = ({
   onClose,
   chapter,
-  initialTab = 'guide',
+  story,
+  initialTab,
   illustrationId,
+  cacheKey,
+  kind,
+  title,
+  subtitle,
+  scriptureRange,
+  summaryText,
+  passageText,
+  bookId,
 }) => {
   const {
     navigateToPassage,
@@ -43,30 +92,97 @@ export const ChapterDeepDiveModal: React.FC<ChapterDeepDiveModalProps> = ({
     openSelahPlusModal,
   } = useStudyStore();
 
-  const [activeTab, setActiveTab] = useState<'guide' | 'words'>(initialTab);
+  const [activeTab, setActiveTab] = useState<ModalTab>(() => normalizeInitialTab(initialTab));
   const [savedWordIds, setSavedWordIds] = useState<Record<string, boolean>>({});
+  const [aiStudy, setAiStudy] = useState<DeepDiveResult | null>(() =>
+    getCachedDeepDive(cacheKey)
+  );
+  const [loadingAi, setLoadingAi] = useState<boolean>(() => !getCachedDeepDive(cacheKey));
+  const [aiError, setAiError] = useState<string | null>(null);
 
-  const deepDive = useMemo(() => getChapterDeepDive(chapter), [chapter]);
-  const wordStudies = useMemo(() => getChapterWordStudies(chapter), [chapter]);
+  const deepDive = useMemo(() => {
+    if (story) return getStoryDeepDive(story);
+    if (chapter) return getChapterDeepDive(chapter);
+    return null;
+  }, [story, chapter]);
+
+  const wordStudies = useMemo(
+    () => (chapter ? getChapterWordStudies(chapter) : []),
+    [chapter]
+  );
+
   const chapterCrossRefs = useMemo(() => {
+    if (!chapter) return [];
     const seen = new Set<string>();
     const refs: Array<{ verseId: string; verseRef: string; connectionNote: string }> = [];
     const prefix = `${chapter.bookId}-${chapter.chapterNumber}`;
-    for (const v of chapter.verses.slice(0, 10)) {
+    for (const v of chapter.verses.slice(0, 12)) {
       const ctx = getDeepContextForVerse(`${prefix}:${v.verseNumber}`);
       for (const r of ctx.crossReferences) {
         if (seen.has(r.verseId)) continue;
         seen.add(r.verseId);
         refs.push(r);
-        if (refs.length >= 4) return refs;
+        if (refs.length >= 6) return refs;
       }
     }
     return refs;
   }, [chapter]);
 
-  if (!open) return null;
+  useEffect(() => {
+    if (aiStudy) return;
+    let cancelled = false;
+    fetchOrGenerateDeepDive({
+      cacheKey,
+      kind,
+      title,
+      scriptureRange,
+      summary: summaryText,
+      passageText,
+    })
+      .then((res) => {
+        if (cancelled) return;
+        setAiStudy(res);
+        setAiError(null);
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        setAiError(
+          err instanceof Error ? err.message : 'Unable to load the full commentary right now.'
+        );
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setLoadingAi(false);
+        }
+      });
 
-  const passageTitle = `${chapter.bookName} ${chapter.chapterNumber}`;
+    return () => {
+      cancelled = true;
+    };
+  }, [aiStudy, cacheKey, kind, title, scriptureRange, summaryText, passageText]);
+
+  const handleRefreshStudy = async () => {
+    setLoadingAi(true);
+    setAiError(null);
+    try {
+      const res = await fetchOrGenerateDeepDive({
+        cacheKey,
+        kind,
+        title,
+        scriptureRange,
+        summary: summaryText,
+        passageText,
+        forceRefresh: true,
+      });
+      setAiStudy(res);
+    } catch (err) {
+      setAiError(
+        err instanceof Error ? err.message : 'Unable to refresh the Deep Dive right now.'
+      );
+    } finally {
+      setLoadingAi(false);
+    }
+  };
 
   const handleJumpRef = (ref: string) => {
     const resolved = resolvePassageFromReference(ref);
@@ -76,22 +192,22 @@ export const ChapterDeepDiveModal: React.FC<ChapterDeepDiveModalProps> = ({
     }
   };
 
-  const content = (
+  return (
     <div
       className="fixed inset-0 z-[70] bg-[#FBF8F1] text-[#24221E] overflow-y-auto"
       role="dialog"
       aria-modal="true"
-      aria-label={`${passageTitle} Deep Dive`}
+      aria-label={`${title} Deep Dive`}
     >
       {/* Top Bar */}
       <div className="sticky top-0 z-20 bg-[#FBF8F1]/95 backdrop-blur-sm border-b border-[#E2DACB]">
-        <div className="max-w-2xl mx-auto px-4 sm:px-6 h-13 flex items-center justify-between gap-3">
-          <div className="inline-flex items-center gap-1.5 text-xs font-serif font-semibold text-[#8B3A2B] uppercase tracking-[0.16em]">
-            <Compass className="w-3.5 h-3.5" />
-            <span>Deep Dive · {passageTitle}</span>
+        <div className="max-w-2xl mx-auto px-4 sm:px-6 h-13 flex items-center justify-between gap-2">
+          <div className="inline-flex items-center gap-1.5 text-xs font-serif font-semibold text-[#8B3A2B] uppercase tracking-[0.14em] min-w-0">
+            <Compass className="w-3.5 h-3.5 shrink-0" />
+            <span className="truncate">Deep Dive · {scriptureRange}</span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             {!isSelahPlus && (
               <button
                 onClick={() => openSelahPlusModal('general')}
@@ -112,52 +228,171 @@ export const ChapterDeepDiveModal: React.FC<ChapterDeepDiveModalProps> = ({
         </div>
       </div>
 
-      <div className="max-w-2xl mx-auto px-5 sm:px-8 pt-6 pb-24 space-y-6">
+      <div className="max-w-2xl mx-auto px-4 sm:px-8 pt-6 pb-24 space-y-5">
         <header>
-          <div className="text-[0.625rem] uppercase tracking-[0.22em] text-[#8B3A2B] font-semibold">
-            Chapter Study &amp; Original Words
+          <div className="flex flex-wrap items-center gap-2 text-[0.625rem] uppercase tracking-[0.2em] text-[#8B3A2B] font-semibold">
+            <span>{story ? 'Story Historical & Theological Study' : 'Chapter Study & Commentary'}</span>
+            <span>·</span>
+            <span>{scriptureRange}</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#24221E] mt-1">
-            {passageTitle}
+          <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#24221E] mt-1 leading-tight">
+            {title}
           </h1>
           <HandUnderline className="mt-1 mb-2" />
-          <p className="text-xs sm:text-sm font-serif italic text-[#5C5852]">
-            {chapter.subtitle}
+          <p className="text-xs sm:text-sm font-serif italic text-[#5C5852] leading-relaxed">
+            {subtitle}
           </p>
         </header>
 
-        {/* 2-Tab Switcher */}
-        <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#F4EFE4] border border-[#DDD3C1]">
+        {/* 3-Tab Switcher (Compact labels cleanly fitting 360px phones) */}
+        <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#F4EFE4] border border-[#DDD3C1]">
           <button
-            onClick={() => setActiveTab('guide')}
-            className={`py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
-              activeTab === 'guide'
+            onClick={() => setActiveTab('study')}
+            className={`py-2 px-2 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+              activeTab === 'study'
                 ? 'bg-[#24221E] text-[#FBF8F1]'
                 : 'text-[#5C5852] hover:text-[#24221E]'
             }`}
           >
-            <BookOpen className="w-3.5 h-3.5" />
-            <span>Chapter Study Guide</span>
+            <BookOpen className="w-3.5 h-3.5 shrink-0" />
+            <span className="truncate">Full Study</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab('outline')}
+            className={`py-2 px-2 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+              activeTab === 'outline'
+                ? 'bg-[#24221E] text-[#FBF8F1]'
+                : 'text-[#5C5852] hover:text-[#24221E]'
+            }`}
+          >
+            <ListTree className="w-3.5 h-3.5 shrink-0" />
+            <span className="truncate">Outline &amp; Refs</span>
           </button>
 
           <button
             onClick={() => setActiveTab('words')}
-            className={`py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+            className={`py-2 px-2 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
               activeTab === 'words'
                 ? 'bg-[#24221E] text-[#FBF8F1]'
                 : 'text-[#5C5852] hover:text-[#24221E]'
             }`}
           >
-            <Languages className="w-3.5 h-3.5" />
-            <span>Original Words ({wordStudies.length})</span>
+            <Languages className="w-3.5 h-3.5 shrink-0" />
+            <span className="truncate">Words ({wordStudies.length})</span>
           </button>
         </div>
 
-        {activeTab === 'guide' ? (
+        {activeTab === 'study' && (
+          <div className="space-y-5">
+            {/* Status + Refresh Strip */}
+            <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#F4EFE4] border border-[#E2DACB]">
+              <div className="flex items-center gap-2 text-[11px] text-[#5C5852]">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#285842] shrink-0" />
+                <span>
+                  {loadingAi
+                    ? 'Preparing historical, archaeological & theological study...'
+                    : aiStudy
+                      ? 'Historical context, accuracy & full commentary ready'
+                      : 'Curated study overview'}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={handleRefreshStudy}
+                disabled={loadingAi}
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#8B3A2B] hover:text-[#24221E] disabled:opacity-50 cursor-pointer shrink-0"
+                title="Regenerate Deep Dive commentary"
+              >
+                <RefreshCw className={`w-3 h-3 ${loadingAi ? 'animate-spin' : ''}`} />
+                <span>Refresh</span>
+              </button>
+            </div>
+
+            {loadingAi && !aiStudy && (
+              <div className="artisan-card p-5 space-y-3 animate-pulse">
+                <div className="h-3 w-48 rounded bg-[#E8DFCE]" />
+                <div className="h-3 w-full rounded bg-[#EFE8DA]" />
+                <div className="h-3 w-11/12 rounded bg-[#EFE8DA]" />
+                <div className="h-3 w-4/5 rounded bg-[#EFE8DA]" />
+                <div className="pt-2 h-3 w-52 rounded bg-[#E8DFCE]" />
+                <div className="h-3 w-full rounded bg-[#EFE8DA]" />
+                <div className="h-3 w-5/6 rounded bg-[#EFE8DA]" />
+              </div>
+            )}
+
+            {aiError && !aiStudy && (
+              <div className="artisan-card p-4 border-l-4 border-l-[#8B3A2B] space-y-2">
+                <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#8B3A2B]">
+                  Offline / Curated Mode
+                </div>
+                <p className="text-xs text-[#5C5852] leading-relaxed">
+                  {aiError} Showing Selah’s built-in historical &amp; study notes below.
+                </p>
+                <button
+                  type="button"
+                  onClick={handleRefreshStudy}
+                  className="px-3 py-1.5 rounded-lg bg-[#24221E] text-[#FBF8F1] text-xs font-semibold cursor-pointer"
+                >
+                  Retry Full Study
+                </button>
+              </div>
+            )}
+
+            {aiStudy ? (
+              <DeepDiveMarkdown markdown={aiStudy.markdown} />
+            ) : deepDive ? (
+              <div className="space-y-4">
+                <section className="artisan-card p-4 sm:p-5 space-y-2 border-l-4 border-l-[#B8863B]">
+                  <div className="inline-flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[#8B6224]">
+                    <Landmark className="w-3.5 h-3.5" />
+                    <span>Historical Context &amp; Setting</span>
+                  </div>
+                  <p className="text-sm text-[#3B3935] leading-relaxed">
+                    {deepDive.authorAndSetting}
+                  </p>
+                </section>
+                {deepDive.historicalReliability && (
+                  <section className="artisan-card p-4 sm:p-5 space-y-2 border-l-4 border-l-[#285842]">
+                    <div className="inline-flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[#285842]">
+                      <ShieldCheck className="w-3.5 h-3.5" />
+                      <span>Historical Accuracy &amp; Background</span>
+                    </div>
+                    <p className="text-sm text-[#3B3935] leading-relaxed">
+                      {deepDive.historicalReliability}
+                    </p>
+                  </section>
+                )}
+                {deepDive.gospelConnection && (
+                  <section className="artisan-card p-4 sm:p-5 space-y-2 border-l-4 border-l-[#8B3A2B]">
+                    <div className="inline-flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[#8B3A2B]">
+                      <Sparkles className="w-3.5 h-3.5" />
+                      <span>What It Means &amp; Connection to Christ</span>
+                    </div>
+                    <p className="text-sm text-[#3B3935] leading-relaxed">
+                      {deepDive.gospelConnection}
+                    </p>
+                  </section>
+                )}
+              </div>
+            ) : null}
+
+            {/* Follow-up Interactive Question Panel */}
+            <VerseAiQaPanel
+              verseRef={`${title} (${scriptureRange})`}
+              verseText={summaryText}
+              surroundingContext={passageText.slice(0, 1200)}
+              bookId={bookId}
+              illustrationId={illustrationId}
+            />
+          </div>
+        )}
+
+        {activeTab === 'outline' && deepDive && (
           <div className="space-y-5">
             {/* 1. Background & Author */}
-            <section className="artisan-card p-4 sm:p-5 space-y-2">
-              <div className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[#8B3A2B]">
+            <section className="artisan-card p-4 sm:p-5 space-y-2 border-l-4 border-l-[#B8863B]">
+              <div className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[#8B6224]">
                 1. Author, Audience &amp; Setting
               </div>
               <p className="text-sm text-[#3B3935] leading-relaxed">
@@ -165,15 +400,27 @@ export const ChapterDeepDiveModal: React.FC<ChapterDeepDiveModalProps> = ({
               </p>
             </section>
 
-            {/* 2. Chapter Flow / Outline */}
+            {/* 2. Historical Accuracy */}
+            {deepDive.historicalReliability && (
+              <section className="artisan-card p-4 sm:p-5 space-y-2 border-l-4 border-l-[#285842]">
+                <div className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[#285842]">
+                  2. Historical Reliability &amp; Evidence
+                </div>
+                <p className="text-sm text-[#3B3935] leading-relaxed">
+                  {deepDive.historicalReliability}
+                </p>
+              </section>
+            )}
+
+            {/* 3. Scene / Chapter Outline */}
             <section className="artisan-card p-4 sm:p-5 space-y-3">
               <div className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[#285842]">
-                2. Chapter Outline
+                3. {story ? 'Scene-by-Scene Breakdown' : 'Chapter Outline'}
               </div>
               <div className="space-y-2.5">
-                {deepDive.outline.map((step) => (
+                {deepDive.outline.map((step, i) => (
                   <div
-                    key={step.range}
+                    key={`${step.range}-${i}`}
                     className="p-3 rounded-lg bg-[#F4EFE4] border border-[#E2DACB]"
                   >
                     <div className="flex items-center gap-2 flex-wrap">
@@ -192,10 +439,10 @@ export const ChapterDeepDiveModal: React.FC<ChapterDeepDiveModalProps> = ({
               </div>
             </section>
 
-            {/* 3. Key Themes */}
+            {/* 4. Key Themes */}
             <section className="space-y-2">
               <div className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[#7A746A]">
-                3. Key Themes
+                4. Key Themes
               </div>
               <div className="flex flex-wrap gap-2">
                 {deepDive.keyThemes.map((theme) => (
@@ -209,20 +456,20 @@ export const ChapterDeepDiveModal: React.FC<ChapterDeepDiveModalProps> = ({
               </div>
             </section>
 
-            {/* 4. Discussion & Reflection Questions */}
+            {/* 5. Discussion & Reflection Questions */}
             <section className="artisan-card p-4 sm:p-5 space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="inline-flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[#8B3A2B]">
                   <MessageCircle className="w-3.5 h-3.5" />
-                  <span>4. Reflect &amp; Discuss</span>
+                  <span>5. Reflect &amp; Discuss</span>
                 </div>
                 <button
                   onClick={() => {
                     onClose();
                     openJournalSheet({
-                      verseRef: passageTitle,
-                      bookId: chapter.bookId,
-                      snapshotText: deepDive.discussionQuestions[0] || chapter.subtitle,
+                      verseRef: `${title} (${scriptureRange})`,
+                      bookId,
+                      snapshotText: deepDive.discussionQuestions[0] || subtitle,
                       illustrationId,
                     });
                   }}
@@ -244,12 +491,12 @@ export const ChapterDeepDiveModal: React.FC<ChapterDeepDiveModalProps> = ({
               </ul>
             </section>
 
-            {/* 5. Connected Passages (Cross-References) */}
+            {/* 6. Connected Passages */}
             {chapterCrossRefs.length > 0 && (
               <section className="artisan-card p-4 sm:p-5 space-y-3">
                 <div className="inline-flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[#285842]">
                   <Link2 className="w-3.5 h-3.5" />
-                  <span>5. Connected Passages</span>
+                  <span>6. Connected Passages</span>
                 </div>
                 <div className="space-y-2">
                   {chapterCrossRefs.map((ref) => (
@@ -270,12 +517,14 @@ export const ChapterDeepDiveModal: React.FC<ChapterDeepDiveModalProps> = ({
               </section>
             )}
           </div>
-        ) : (
+        )}
+
+        {activeTab === 'words' && (
           <div className="space-y-4">
             {wordStudies.length === 0 ? (
               <div className="artisan-card p-5 text-center text-sm text-[#5C5852]">
-                No linked original-language terms found for this chapter yet—try tapping any verse
-                for plain-English notes.
+                Open any linked passage chapter from the Reader or ask the Q&amp;A assistant on the
+                Full Study tab for Hebrew and Greek word breakdowns.
               </div>
             ) : (
               wordStudies.map((entity) => {
@@ -349,7 +598,7 @@ export const ChapterDeepDiveModal: React.FC<ChapterDeepDiveModalProps> = ({
                       <button
                         onClick={() => {
                           const ok = addFlashcard(
-                            entity.relatedVerseRefs?.[0] || passageTitle,
+                            entity.relatedVerseRefs?.[0] || scriptureRange,
                             entity.shortDefinition,
                             entity.title,
                             entity.theologicalInsight || entity.shortDefinition,
@@ -383,9 +632,68 @@ export const ChapterDeepDiveModal: React.FC<ChapterDeepDiveModalProps> = ({
       </div>
     </div>
   );
+};
+
+export const ChapterDeepDiveModal: React.FC<ChapterDeepDiveModalProps> = ({
+  open,
+  onClose,
+  chapter,
+  story,
+  initialTab = 'study',
+  illustrationId,
+}) => {
+  if (!open || (!chapter && !story)) return null;
+
+  const kind: DeepDiveKind = story ? 'story' : 'chapter';
+  const cacheKey = story
+    ? `story:${story.id}`
+    : `chapter:${chapter!.bookId}-${chapter!.chapterNumber}`;
+  const title = story ? story.title : `${chapter!.bookName} ${chapter!.chapterNumber}`;
+  const subtitle = story ? story.subtitle : chapter!.subtitle || chapter!.summaryHook;
+  const scriptureRange = story
+    ? story.scriptureRange
+    : `${chapter!.bookName} ${chapter!.chapterNumber}`;
+  const summaryText = story
+    ? story.summary
+    : chapter!.bigPictureText || chapter!.summaryHook || chapter!.subtitle;
+  const bookId = story
+    ? story.primaryChapterId.split('-')[0] || 'GEN'
+    : chapter!.bookId;
+
+  const passageText = story
+    ? [
+        `Story Summary: ${story.summary}`,
+        ...story.beats.map(
+          (b) => `Scene ${b.beatNumber} (${b.title}): ${b.narrative}`
+        ),
+        ...story.lessonsLearned.map((l) => `Lesson - ${l.title}: ${l.description}`),
+      ].join('\n\n')
+    : chapter!.verses
+        .slice(0, 28)
+        .map((v) => `${v.verseNumber}. ${v.text}`)
+        .join('\n');
+
+  const node = (
+    <DeepDiveBody
+      key={cacheKey}
+      onClose={onClose}
+      chapter={chapter}
+      story={story}
+      initialTab={initialTab}
+      illustrationId={illustrationId}
+      cacheKey={cacheKey}
+      kind={kind}
+      title={title}
+      subtitle={subtitle}
+      scriptureRange={scriptureRange}
+      summaryText={summaryText}
+      passageText={passageText}
+      bookId={bookId}
+    />
+  );
 
   if (typeof document !== 'undefined') {
-    return createPortal(content, document.body);
+    return createPortal(node, document.body);
   }
-  return content;
+  return node;
 };

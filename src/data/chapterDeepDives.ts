@@ -1,4 +1,4 @@
-import type { ChapterData, EntityCard } from '../types/bible';
+import type { BibleStory, ChapterData, EntityCard } from '../types/bible';
 import { SEED_BOOKS } from './seedBooks';
 import { SEED_ENTITIES } from './seedEntities';
 import { enrichVerseLinks } from './wordLens';
@@ -13,9 +13,12 @@ export interface ChapterOutlineStep {
 export interface ChapterDeepDive {
   chapterId: string;
   authorAndSetting: string;
+  historicalReliability?: string;
+  gospelConnection?: string;
   outline: ChapterOutlineStep[];
   keyThemes: string[];
   discussionQuestions: string[];
+  hardQuestions?: string[];
 }
 
 const CURATED_CHAPTER_DEEP_DIVES: Record<string, ChapterDeepDive> = {
@@ -717,20 +720,57 @@ function getChapterKey(chapter: ChapterData): string {
   return `${chapter.bookId}-${chapter.chapterNumber}`;
 }
 
+function buildFallbackBookNotes(bookId: string, label: string) {
+  const bookMeta = SEED_BOOKS.find((b) => b.id === bookId);
+  const eraText = bookMeta?.era ? `Era: ${bookMeta.era}.` : '';
+  const genreText = bookMeta?.genreLabel ? `Genre: ${bookMeta.genreLabel}.` : '';
+  const isNt = bookMeta?.testament === 'NT';
+
+  const historicalReliability = isNt
+    ? `${label} stands within the 1st-century Greco-Roman and Jewish world, backed by early New Testament manuscripts, geographic markers, and corroborating Roman/Jewish historical details.`
+    : `${label} reflects real ancient Near Eastern customs, covenant treaties, geography, and Israelite history preserved carefully across the Dead Sea Scrolls and Masoretic textual tradition.`;
+
+  const gospelConnection = isNt
+    ? `Points directly to the person, finished work, or church-building Spirit of Jesus Christ.`
+    : `Foreshadows God’s redeeming promise fulfilled in Jesus—the faithful King, Lamb, and Savior of the covenant.`;
+
+  return {
+    bookMeta,
+    eraText,
+    genreText,
+    historicalReliability,
+    gospelConnection,
+  };
+}
+
 export function getChapterDeepDive(chapter: ChapterData): ChapterDeepDive {
   const chapterKey = getChapterKey(chapter);
   const curated = CURATED_CHAPTER_DEEP_DIVES[chapterKey];
-  if (curated) return curated;
+  const fallbackNotes = buildFallbackBookNotes(chapter.bookId, `${chapter.bookName} ${chapter.chapterNumber}`);
+  if (curated) {
+    return {
+      ...curated,
+      historicalReliability: curated.historicalReliability || fallbackNotes.historicalReliability,
+      gospelConnection: curated.gospelConnection || fallbackNotes.gospelConnection,
+    };
+  }
 
-  const bookMeta = SEED_BOOKS.find((b) => b.id === chapter.bookId);
+  const { bookMeta, eraText, genreText, historicalReliability, gospelConnection } = fallbackNotes;
   const totalVerses = chapter.verses.length;
   const mid = Math.max(1, Math.floor(totalVerses / 2));
 
   return {
     chapterId: chapterKey,
-    authorAndSetting:
+    authorAndSetting: [
       bookMeta?.bigPictureText ||
-      `${chapter.bookName} ${chapter.chapterNumber} unfolds part of Scripture’s unified story of God’s faithfulness and human response.`,
+        `${chapter.bookName} ${chapter.chapterNumber} unfolds part of Scripture’s unified story of God’s faithfulness and human response.`,
+      eraText,
+      genreText,
+    ]
+      .filter(Boolean)
+      .join(' '),
+    historicalReliability,
+    gospelConnection,
     outline: [
       {
         range: `vv. 1–${mid}`,
@@ -745,11 +785,49 @@ export function getChapterDeepDive(chapter: ChapterData): ChapterDeepDive {
           `Brings forward the central promise and practical lesson of ${chapter.bookName} ${chapter.chapterNumber}.`,
       },
     ],
-    keyThemes: [chapter.bookName, 'God’s Faithfulness', 'Practical Wisdom'],
+    keyThemes: bookMeta?.keyThemes?.length
+      ? bookMeta.keyThemes.slice(0, 4)
+      : [chapter.bookName, 'God’s Faithfulness', 'Practical Wisdom'],
     discussionQuestions: [
       `What stands out most to you about God’s character or human trust in ${chapter.bookName} ${chapter.chapterNumber}?`,
       `What is one practical way you can carry a truth from this chapter into your conversations or prayers this week?`,
     ],
+  };
+}
+
+export function getStoryDeepDive(story: BibleStory): ChapterDeepDive {
+  const bookId = story.primaryChapterId.split('-')[0] || 'GEN';
+  const notes = buildFallbackBookNotes(bookId, story.scriptureRange);
+  const curated = CURATED_CHAPTER_DEEP_DIVES[story.primaryChapterId];
+
+  const outline: ChapterOutlineStep[] = story.beats.map((beat) => ({
+    range: beat.scriptureRefs[0]?.label || `Scene ${beat.beatNumber}`,
+    heading: beat.title,
+    summary: beat.narrative,
+  }));
+
+  const lessonsAsQuestions = story.lessonsLearned.map(
+    (lesson) => `${lesson.title}: ${lesson.description}`
+  );
+
+  return {
+    chapterId: story.primaryChapterId,
+    authorAndSetting: [
+      story.summary,
+      curated?.authorAndSetting || notes.bookMeta?.bigPictureText,
+      notes.eraText,
+    ]
+      .filter(Boolean)
+      .join(' '),
+    historicalReliability: curated?.historicalReliability || notes.historicalReliability,
+    gospelConnection: curated?.gospelConnection || notes.gospelConnection,
+    outline: outline.length > 0 ? outline : curated?.outline || [],
+    keyThemes: [
+      story.category,
+      ...(story.sections?.slice(0, 2) || []),
+      ...(notes.bookMeta?.keyThemes?.slice(0, 2) || []),
+    ].filter((v, idx, arr) => Boolean(v) && arr.indexOf(v) === idx),
+    discussionQuestions: [story.reflectionPrompt, ...lessonsAsQuestions].slice(0, 4),
   };
 }
 

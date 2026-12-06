@@ -13,14 +13,113 @@ import {
   ArrowRight,
   ChevronDown,
   ChevronUp,
+  Compass,
+  Loader2,
 } from 'lucide-react';
 import { useStudyStore } from '../../store/useStudyStore';
 import { FREE_DAILY_QUOTAS } from '../../services/billingAdapter';
 import { getExplanationForVerse } from '../../data/seedVerseExplanations';
 import { getDeepContextForVerse } from '../../data/crossReferences';
 import { getCachedChapter, useChapterData } from '../../data/bookLoader';
+import { fetchOrGenerateDeepDive, getCachedDeepDive, type DeepDiveResult } from '../../services/deepDiveApi';
 import { OliveSprigDivider } from '../ui/HandcraftedOrnaments';
+import { DeepDiveMarkdown } from './DeepDiveMarkdown';
 import { VerseAiQaPanel } from './VerseAiQaPanel';
+
+interface VerseDeepDiveExpanderProps {
+  verseId: string;
+  verseRef: string;
+  verseText: string;
+  summary: string;
+  surroundingContext: string;
+}
+
+const VerseDeepDiveExpander: React.FC<VerseDeepDiveExpanderProps> = ({
+  verseId,
+  verseRef,
+  verseText,
+  summary,
+  surroundingContext,
+}) => {
+  const cacheKey = `verse:${verseId}`;
+  const [result, setResult] = useState<DeepDiveResult | null>(() => getCachedDeepDive(cacheKey));
+  const [expanded, setExpanded] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleToggle = async () => {
+    if (result) {
+      setExpanded((prev) => !prev);
+      return;
+    }
+    setExpanded(true);
+    setLoading(true);
+    setError(null);
+    try {
+      const data = await fetchOrGenerateDeepDive({
+        cacheKey,
+        kind: 'verse',
+        title: verseRef,
+        scriptureRange: verseRef,
+        summary,
+        passageText: `${verseRef}: "${verseText}"\n\nContext:\n${surroundingContext}`,
+      });
+      setResult(data);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to load full Deep Dive.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="mb-4 rounded-xl border border-[#D6CCBA] bg-[#F4EFE4] p-3.5 space-y-3">
+      <div className="flex items-center justify-between gap-2">
+        <div className="min-w-0">
+          <div className="inline-flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[#8B3A2B]">
+            <Compass className="w-3.5 h-3.5 shrink-0" />
+            <span>Full Historical &amp; Theological Deep Dive</span>
+          </div>
+          <p className="text-[11px] text-[#5C5852] mt-0.5 leading-snug">
+            Historical accuracy, archaeological evidence, cross-Biblical meaning &amp; hard questions.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={handleToggle}
+          disabled={loading}
+          className="px-3 py-1.5 rounded-lg bg-[#24221E] text-[#FBF8F1] text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 cursor-pointer disabled:opacity-60"
+        >
+          {loading ? (
+            <>
+              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              <span>Loading…</span>
+            </>
+          ) : expanded && result ? (
+            <>
+              <span>Hide Study</span>
+              <ChevronUp className="w-3.5 h-3.5" />
+            </>
+          ) : (
+            <>
+              <span>{result ? 'Read Full Study' : 'Generate Study'}</span>
+              <ChevronDown className="w-3.5 h-3.5" />
+            </>
+          )}
+        </button>
+      </div>
+
+      {expanded && error && (
+        <div className="text-xs text-[#8B3A2B] bg-white/80 border border-[#E2DACB] rounded-lg p-3">
+          {error}
+        </div>
+      )}
+
+      {expanded && result && <DeepDiveMarkdown markdown={result.markdown} compact />}
+    </div>
+  );
+};
 
 export const ExplainVerseBottomSheet: React.FC = () => {
   const {
@@ -397,6 +496,18 @@ export const ExplainVerseBottomSheet: React.FC = () => {
               </div>
             </div>
           </div>
+        )}
+
+        {/* Full Historical, Archaeological & Theological Verse Deep Dive */}
+        {!isKidsMode && (
+          <VerseDeepDiveExpander
+            key={activeExplainVerseId}
+            verseId={activeExplainVerseId}
+            verseRef={explanation.verseRef}
+            verseText={verseText || explanation.whatThisMeans}
+            summary={explanation.whatThisMeans}
+            surroundingContext={surroundingContext}
+          />
         )}
 
         {/* Personal AI Verse Q&A & Sermon Prep */}

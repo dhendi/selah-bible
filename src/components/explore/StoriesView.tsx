@@ -839,14 +839,13 @@ export const StoriesView: React.FC = () => {
           )}
         </div>
 
-        {activeChapterData && (
-          <ChapterDeepDiveModal
-            open={showDeepDiveModal}
-            onClose={() => setShowDeepDiveModal(false)}
-            chapter={activeChapterData}
-            illustrationId={activeChapterData.illustrationId || 'ill-creation'}
-          />
-        )}
+        <ChapterDeepDiveModal
+          open={showDeepDiveModal}
+          onClose={() => setShowDeepDiveModal(false)}
+          story={activeStory}
+          chapter={activeChapterData ?? undefined}
+          illustrationId={activeChapterData?.illustrationId || 'ill-creation'}
+        />
       </div>
     );
   }
