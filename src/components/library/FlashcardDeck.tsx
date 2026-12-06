@@ -1,30 +1,88 @@
 import React, { useState } from 'react';
-import { RotateCw, Layers, ChevronRight, ChevronLeft } from 'lucide-react';
+import { Award, RotateCw, Layers, ChevronRight, ChevronLeft, Puzzle } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { useStudyStore } from '../../store/useStudyStore';
 import { resolvePassageFromReference } from '../../data/bookGroups';
+import { DailyBibleTriviaView, VerseMemoryPuzzleView } from './TriviaMemoryChallenge';
 
 export const FlashcardDeck: React.FC = () => {
   const { flashcards, answerFlashcard, loadStarterFlashcards, navigateToPassage } = useStudyStore();
+  const [mode, setMode] = useState<'deck' | 'memory' | 'trivia'>('deck');
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
 
+  const modeBar = (
+    <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#EFE8DA] border border-[#DDD3C1] mb-4">
+      <button
+        type="button"
+        onClick={() => setMode('deck')}
+        className={`py-1.5 px-2 rounded-lg text-[11px] sm:text-xs font-semibold inline-flex items-center justify-center gap-1 cursor-pointer ${
+          mode === 'deck' ? 'bg-[#FAF7F2] text-[#24221E] shadow-xs' : 'text-[#5C5852]'
+        }`}
+      >
+        <Layers className="w-3.5 h-3.5 text-[#7A9A82]" />
+        <span className="truncate">Flip Cards</span>
+      </button>
+      <button
+        type="button"
+        onClick={() => setMode('memory')}
+        className={`py-1.5 px-2 rounded-lg text-[11px] sm:text-xs font-semibold inline-flex items-center justify-center gap-1 cursor-pointer ${
+          mode === 'memory' ? 'bg-[#FAF7F2] text-[#24221E] shadow-xs' : 'text-[#5C5852]'
+        }`}
+      >
+        <Puzzle className="w-3.5 h-3.5 text-[#285842]" />
+        <span className="truncate">Memory Game</span>
+      </button>
+      <button
+        type="button"
+        onClick={() => setMode('trivia')}
+        className={`py-1.5 px-2 rounded-lg text-[11px] sm:text-xs font-semibold inline-flex items-center justify-center gap-1 cursor-pointer ${
+          mode === 'trivia' ? 'bg-[#FAF7F2] text-[#24221E] shadow-xs' : 'text-[#5C5852]'
+        }`}
+      >
+        <Award className="w-3.5 h-3.5 text-[#8B3A2B]" />
+        <span className="truncate">Daily Trivia</span>
+      </button>
+    </div>
+  );
+
+  if (mode === 'trivia') {
+    return (
+      <div>
+        {modeBar}
+        <DailyBibleTriviaView />
+      </div>
+    );
+  }
+
+  if (mode === 'memory') {
+    return (
+      <div>
+        {modeBar}
+        <VerseMemoryPuzzleView />
+      </div>
+    );
+  }
+
   if (flashcards.length === 0) {
     return (
-      <div className="bg-[#F3EFE6] rounded-3xl p-6 text-center border border-[#E5DFD5] space-y-3">
-        <Layers className="w-7 h-7 text-[#7A9A82] mx-auto" />
-        <div>
-          <h4 className="text-sm font-semibold text-[#2C2C2A]">No flashcards yet</h4>
-          <p className="text-xs text-[#76746E] mt-1 max-w-xs mx-auto">
-            Your memory deck starts completely clean. You can also load starter Scripture cards anytime below.
-          </p>
+      <div>
+        {modeBar}
+        <div className="bg-[#F3EFE6] rounded-3xl p-6 text-center border border-[#E5DFD5] space-y-3">
+          <Layers className="w-7 h-7 text-[#7A9A82] mx-auto" />
+          <div>
+            <h4 className="text-sm font-semibold text-[#2C2C2A]">No flashcards yet</h4>
+            <p className="text-xs text-[#76746E] mt-1 max-w-xs mx-auto">
+              Your memory deck starts clean—or switch to <strong>Memory Game</strong> or <strong>Daily Trivia</strong> above anytime!
+            </p>
+          </div>
+          <button
+            onClick={loadStarterFlashcards}
+            className="px-4 py-2 rounded-xl bg-[#FAF7F2] hover:bg-[#EBE5DA] border border-[#D8D1C4] text-xs font-semibold text-[#2C2C2A] transition-colors cursor-pointer"
+          >
+            Load Starter Memory Verses
+          </button>
         </div>
-        <button
-          onClick={loadStarterFlashcards}
-          className="px-4 py-2 rounded-xl bg-[#FAF7F2] hover:bg-[#EBE5DA] border border-[#D8D1C4] text-xs font-semibold text-[#2C2C2A] transition-colors cursor-pointer"
-        >
-          Load Starter Memory Verses
-        </button>
       </div>
     );
   }
@@ -60,6 +118,7 @@ export const FlashcardDeck: React.FC = () => {
 
   return (
     <div className="space-y-4">
+      {modeBar}
       {/* Deck Header */}
       <div className="flex items-center justify-between text-xs text-[#76746E] px-1">
         <span className="flex items-center gap-1 font-semibold text-[#7A9A82]">

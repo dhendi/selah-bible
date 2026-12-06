@@ -33,6 +33,7 @@ import { OliveSprigDivider } from '../ui/HandcraftedOrnaments';
 import { DeepDiveFurtherReading } from './DeepDiveFurtherReading';
 import { DeepDiveMarkdown } from './DeepDiveMarkdown';
 import { VerseAiQaPanel } from './VerseAiQaPanel';
+import { VerseScramblePuzzle } from '../explore/KidFamilyActivityCard';
 
 interface VerseDeepDiveExpanderProps {
   verseId: string;
@@ -422,6 +423,13 @@ export const ExplainVerseBottomSheet: React.FC = () => {
                 {explanation.tryThisAction}
               </p>
             </div>
+
+            <VerseScramblePuzzle
+              key={`kid-verse-puzzle-${activeExplainVerseId}`}
+              label="Kid Mode Verse Scramble"
+              sentence={verseText || explanation.kidFriendlySummary}
+              reference={explanation.verseRef}
+            />
           </div>
         ) : (
           <div className="space-y-4 mb-5 animate-fade-in">

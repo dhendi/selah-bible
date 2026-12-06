@@ -30,12 +30,21 @@ interface LessonsViewProps {
 }
 
 export const LessonsView: React.FC<LessonsViewProps> = ({ embedded = false }) => {
-  const { preferences, navigateToPassage, openJournalSheet, consumeAudioSession } =
+  const { preferences, selectedExploreItem, navigateToPassage, openJournalSheet, consumeAudioSession } =
     useStudyStore();
 
   const [selectedCategory, setSelectedCategory] = useState<'all' | LessonCategory>('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [activeLessonId, setActiveLessonId] = useState<string | null>(null);
+  const [activeLessonId, setActiveLessonId] = useState<string | null>(() =>
+    selectedExploreItem?.startsWith('lesson-') ? selectedExploreItem : null
+  );
+  const [prevExploreItem, setPrevExploreItem] = useState(selectedExploreItem);
+  if (selectedExploreItem !== prevExploreItem) {
+    setPrevExploreItem(selectedExploreItem);
+    if (selectedExploreItem && selectedExploreItem.startsWith('lesson-')) {
+      setActiveLessonId(selectedExploreItem);
+    }
+  }
   const [isSpeechPlaying, setIsSpeechPlaying] = useState(false);
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
   const topRef = useRef<HTMLDivElement>(null);

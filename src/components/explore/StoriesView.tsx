@@ -38,6 +38,7 @@ import { createNaturalUtterance } from '../../utils/speechVoice';
 import { ChapterDeepDiveModal } from '../reader/ChapterDeepDiveModal';
 import { preloadDeepDiveBundle } from '../../services/deepDiveApi';
 import { StoryQuizCard } from './StoryQuizCard';
+import { KidFamilyActivityCard } from './KidFamilyActivityCard';
 import { exportPrintableStoryPdf } from '../../utils/printableStoryPdf';
 
 type StoryFilter = 'all' | 'OT' | 'NT' | StorySection;
@@ -831,6 +832,9 @@ export const StoriesView: React.FC = () => {
             </button>
           </div>
         </section>
+
+        {/* Kid Mode & Family Discussion Activity */}
+        <KidFamilyActivityCard key={`kid-family-${activeStory.id}`} story={activeStory} />
 
         {/* Family Trivia & Quick Check */}
         <StoryQuizCard key={activeStory.id} story={activeStory} />

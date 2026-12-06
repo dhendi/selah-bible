@@ -5,6 +5,7 @@ import {
   Award,
   BookOpen,
   CheckCircle,
+  HeartHandshake,
   PenLine,
   Download,
   Upload,
@@ -20,6 +21,8 @@ import { PICKER_BOOK_MAP, type BibleBookId } from '../../data/bookGroups';
 import { FlashcardDeck } from './FlashcardDeck';
 import { NotesManager } from './NotesManager';
 import { JournalTimeline } from './JournalTimeline';
+import { PrayerRoomView } from './PrayerRoomView';
+import { OfflinePackManager } from './OfflinePackManager';
 import { CloudSyncCard } from './CloudSyncCard';
 
 function triggerDownload(filename: string, content: string, mimeType: string) {
@@ -52,7 +55,8 @@ export const LibraryScreen: React.FC = () => {
     openSelahPlusModal,
   } = useStudyStore();
 
-  const [activeSubTab, setActiveSubTab] = useState<'journal' | 'flashcards' | 'notes' | 'bookmarks'>('journal');
+  const [activeSubTab, setActiveSubTab] = useState<'journal' | 'prayers' | 'flashcards' | 'notes' | 'bookmarks'>('journal');
+  const prayerCount = journalEntries.filter((e) => e.linkedToPrayerList).length;
   const [confirmClear, setConfirmClear] = useState(false);
   const [restoreMode, setRestoreMode] = useState<'merge' | 'replace'>('merge');
   const [backupStatus, setBackupStatus] = useState<{ ok: boolean; message: string } | null>(null);
@@ -187,8 +191,8 @@ export const LibraryScreen: React.FC = () => {
         </div>
       </section>
 
-      {/* Segmented Sub-Tab Switcher (stacks neatly like Explore on narrow/XL viewports) */}
-      <div className="bg-[#F3EFE6] p-1 rounded-2xl border border-[#E5DFD5] grid grid-cols-4 gap-0.5 mb-5">
+      {/* Segmented Sub-Tab Switcher (5 clean notebook destinations) */}
+      <div className="bg-[#F3EFE6] p-1 rounded-2xl border border-[#E5DFD5] grid grid-cols-5 gap-0.5 mb-5">
         <button
           onClick={() => setActiveSubTab('journal')}
           className={`min-w-0 py-2 px-1 rounded-xl text-[0.625rem] sm:text-[0.6875rem] font-semibold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 transition-all cursor-pointer ${
@@ -199,6 +203,18 @@ export const LibraryScreen: React.FC = () => {
         >
           <PenLine className="w-3.5 h-3.5 text-[#7A9A82] flex-shrink-0" />
           <span className="truncate max-w-full">Journal ({journalEntries.length})</span>
+        </button>
+
+        <button
+          onClick={() => setActiveSubTab('prayers')}
+          className={`min-w-0 py-2 px-1 rounded-xl text-[0.625rem] sm:text-[0.6875rem] font-semibold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 transition-all cursor-pointer ${
+            activeSubTab === 'prayers'
+              ? 'bg-[#FAF7F2] text-[#2C2C2A] shadow-xs'
+              : 'text-[#76746E] hover:text-[#2C2C2A]'
+          }`}
+        >
+          <HeartHandshake className="w-3.5 h-3.5 text-[#8B3A2B] flex-shrink-0" />
+          <span className="truncate max-w-full">Prayers ({prayerCount})</span>
         </button>
 
         <button
@@ -243,6 +259,7 @@ export const LibraryScreen: React.FC = () => {
       {/* Main SubTab Content */}
       <main className="animate-fade-in mb-8">
         {activeSubTab === 'journal' && <JournalTimeline />}
+        {activeSubTab === 'prayers' && <PrayerRoomView />}
         {activeSubTab === 'flashcards' && <FlashcardDeck />}
         {activeSubTab === 'notes' && <NotesManager />}
         {activeSubTab === 'bookmarks' && (
@@ -339,6 +356,9 @@ export const LibraryScreen: React.FC = () => {
           </div>
         )}
       </main>
+
+      {/* Offline Pack Manager (Translations & Story Audio) */}
+      <OfflinePackManager />
 
       {/* Cloud Sync & Cross-Device Restore */}
       <CloudSyncCard restoreMode={restoreMode} />

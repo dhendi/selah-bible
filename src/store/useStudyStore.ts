@@ -159,7 +159,7 @@ class StudyStore {
   private showTypographyDrawer = false;
   private showChapterPicker = false;
   private showVisualHookHeader = true;
-  private exploreView: 'stories' | 'search' | 'people' | 'grid' | 'timeline' | 'map' | 'partners' = 'search';
+  private exploreView: 'stories' | 'search' | 'people' | 'grid' | 'timeline' | 'map' | 'partners' | 'harmony' = 'search';
   private partnersSubTab: 'partners' | 'events' | 'studies' = 'partners';
   private selectedExploreItem: string | null = null;
   private subscription: SelahSubscriptionState;
@@ -570,7 +570,7 @@ class StudyStore {
     this.notify();
   }
 
-  public setExploreView(view: 'stories' | 'search' | 'people' | 'grid' | 'timeline' | 'map' | 'partners', itemId: string | null = null) {
+  public setExploreView(view: 'stories' | 'search' | 'people' | 'grid' | 'timeline' | 'map' | 'partners' | 'harmony', itemId: string | null = null) {
     this.exploreView = view;
     this.selectedExploreItem = itemId;
     this.notify();
@@ -1200,9 +1200,11 @@ class StudyStore {
     this.notify();
   }
 
-  public navigateToLessons() {
+  public navigateToLessons(lessonId: string | null = null) {
     this.storiesSubTab = 'lessons';
     this.activeTab = 'stories';
+    this.exploreView = 'stories';
+    this.selectedExploreItem = lessonId;
     this.notify();
     if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1315,7 +1317,7 @@ export function useStudyStore() {
 
     setActiveTab: (tab: 'today' | 'bible' | 'read' | 'stories' | 'explore' | 'hymnals' | 'library') => globalStore.setActiveTab(tab),
     setStoriesSubTab: (sub: 'stories' | 'lessons') => globalStore.setStoriesSubTab(sub),
-    navigateToLessons: () => globalStore.navigateToLessons(),
+    navigateToLessons: (lessonId?: string | null) => globalStore.navigateToLessons(lessonId),
     setActiveHymnNumber: (num: number | null) => globalStore.setActiveHymnNumber(num),
     setCurrentChapterId: (id: string) => globalStore.setCurrentChapterId(id),
     openEntitySheet: (id: string) => globalStore.openEntitySheet(id),
@@ -1334,7 +1336,7 @@ export function useStudyStore() {
     setShowTypographyDrawer: (show: boolean) => globalStore.setShowTypographyDrawer(show),
     setShowChapterPicker: (show: boolean) => globalStore.setShowChapterPicker(show),
     setShowVisualHookHeader: (show: boolean) => globalStore.setShowVisualHookHeader(show),
-    setExploreView: (view: 'stories' | 'search' | 'people' | 'grid' | 'timeline' | 'map' | 'partners', itemId?: string | null) => globalStore.setExploreView(view, itemId),
+    setExploreView: (view: 'stories' | 'search' | 'people' | 'grid' | 'timeline' | 'map' | 'partners' | 'harmony', itemId?: string | null) => globalStore.setExploreView(view, itemId),
     navigateToPartners: (subTab?: 'partners' | 'events' | 'studies', partnerSlug?: string | null) => globalStore.navigateToPartners(subTab, partnerSlug),
     updatePreferences: (prefs: Partial<ReaderPreferences>) => globalStore.updatePreferences(prefs),
     setExperienceLevel: (lvl: 'beginner' | 'moderate' | 'deep') => globalStore.setExperienceLevel(lvl),

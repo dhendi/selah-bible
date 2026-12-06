@@ -9,6 +9,7 @@ import {
   Compass,
   ExternalLink,
   HeartHandshake,
+  Images,
   MapPin,
   Moon,
   Share2,
@@ -16,6 +17,7 @@ import {
   Sparkles,
   Sun,
   Video,
+  Volume2,
 } from 'lucide-react';
 import { downloadSabbathIcs, getNextSaturdayService } from '../../utils/sabbathSchedule';
 import { usePartnerImages } from '../../utils/partnerImageStore';
@@ -31,15 +33,11 @@ import { preloadBookForChapter, useChapterData } from '../../data/bookLoader';
 import { READING_PLANS } from '../../data/readingPlans';
 import { SEED_BIBLE_STORIES } from '../../data/seedBibleStories';
 import { SEED_LIFE_LESSONS } from '../../data/seedLifeLessons';
+import { STORY_AUDIO_MANIFEST } from '../../data/storyAudioManifest';
+import { globalAudioPlayer } from '../../store/useAudioPlayer';
 import { assetUrl } from '../../utils/assetUrl';
-import {
-  BookplateCorners,
-  CompassRoseEmblem,
-  HandUnderline,
-  OliveSprigDivider,
-  QuillEmblem,
-  ScrollEmblem,
-} from '../ui/HandcraftedOrnaments';
+import { HandUnderline, BookplateCorners, CompassRoseEmblem, OliveSprigDivider, QuillEmblem, ScrollEmblem } from '../ui/HandcraftedOrnaments';
+import { HeartMoodMatcher } from './HeartMoodMatcher';
 import type { PublicSponsorshipFeed } from '../../types/sponsorship';
 import {
   DEFAULT_SPONSORSHIP_FEED,
@@ -152,6 +150,7 @@ export const TodayScreen: React.FC = () => {
     isSelahPlus,
     usageMeter,
     openSelahPlusModal,
+    consumeAudioSession,
   } = useStudyStore();
 
   const [activeQuizPassage, setActiveQuizPassage] = useState<string | null>(null);
@@ -248,6 +247,9 @@ export const TodayScreen: React.FC = () => {
         </div>
         <HandUnderline className="mt-1.5" />
       </header>
+
+      {/* Daily Mood Matcher */}
+      <HeartMoodMatcher />
 
       {/* 1. Full-Bleed Illustrated Hero Bookplate */}
       <section className="mb-6">
@@ -752,14 +754,64 @@ export const TodayScreen: React.FC = () => {
                 {nextDay.title}
               </div>
               <p className="text-xs text-[#5B564D] leading-relaxed">{nextDay.reflection}</p>
-              <div className="pt-1 flex items-center justify-between gap-2">
-                <button
-                  onClick={() => navigateToPassage(nextDay.chapterId)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#24221E] hover:bg-[#3A3731] text-[#FBF8F1] text-xs font-medium rounded-sm transition-colors cursor-pointer"
-                >
-                  <BookOpen className="w-3.5 h-3.5" />
-                  <span>Read {nextDay.passageLabel}</span>
-                </button>
+              <div className="pt-1 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <button
+                    onClick={() => navigateToPassage(nextDay.chapterId)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#24221E] hover:bg-[#3A3731] text-[#FBF8F1] text-xs font-medium rounded-sm transition-colors cursor-pointer"
+                  >
+                    <BookOpen className="w-3.5 h-3.5" />
+                    <span>Read {nextDay.passageLabel}</span>
+                  </button>
+                  {nextDay.storyId && (() => {
+                    const pairedStory = SEED_BIBLE_STORIES.find((s) => s.id === nextDay.storyId);
+                    if (!pairedStory) return null;
+                    const audioEntry = STORY_AUDIO_MANIFEST[pairedStory.id];
+                    return (
+                      <>
+                        <button
+                          onClick={() => navigateToStory(pairedStory.id)}
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-[#F3E9D2] hover:bg-[#EADBBF] border border-[#D6CCBA] text-[#8B3A2B] text-xs font-semibold rounded-sm transition-colors cursor-pointer"
+                        >
+                          <Images className="w-3.5 h-3.5" />
+                          <span>Story</span>
+                        </button>
+                        {audioEntry?.url && (
+                          <button
+                            onClick={() => {
+                              if (!consumeAudioSession()) return;
+                              void globalAudioPlayer.playTrack(
+                                {
+                                  kind: 'story',
+                                  id: pairedStory.id,
+                                  title: pairedStory.title,
+                                  subtitle: `${activePlan.title} · Day ${nextDay.day}`,
+                                  url: audioEntry.url,
+                                  durationSec: audioEntry.durationSec,
+                                  timings: audioEntry.timings,
+                                },
+                                { playbackRate: preferences.audioSpeechRate || 1.0 }
+                              );
+                            }}
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-[#EBF2ED] hover:bg-[#DFECE3] border border-[#C3D6C8] text-[#285842] text-xs font-semibold rounded-sm transition-colors cursor-pointer"
+                          >
+                            <Volume2 className="w-3.5 h-3.5" />
+                            <span>Listen</span>
+                          </button>
+                        )}
+                      </>
+                    );
+                  })()}
+                  {nextDay.lessonId && (
+                    <button
+                      onClick={() => navigateToLessons(nextDay.lessonId!)}
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-white hover:bg-[#F3EFE6] border border-[#DED7CB] text-[#484642] text-xs font-semibold rounded-sm transition-colors cursor-pointer"
+                    >
+                      <HeartHandshake className="w-3.5 h-3.5 text-[#8B3A2B]" />
+                      <span>Lesson</span>
+                    </button>
+                  )}
+                </div>
                 <button
                   onClick={() => setShowAllPlanDays((v) => !v)}
                   className="inline-flex items-center gap-1 text-xs font-serif italic text-[#8B3A2B] hover:underline cursor-pointer"

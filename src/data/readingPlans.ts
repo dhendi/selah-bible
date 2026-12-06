@@ -4,6 +4,8 @@ export interface ReadingPlanDay {
   chapterId: string;
   passageLabel: string;
   reflection: string;
+  storyId?: string;
+  lessonId?: string;
 }
 
 export interface ReadingPlan {
@@ -11,6 +13,7 @@ export interface ReadingPlan {
   title: string;
   subtitle: string;
   badge: string;
+  categoryTag?: string;
   days: ReadingPlanDay[];
 }
 
@@ -123,7 +126,90 @@ export const READING_PLANS: ReadingPlan[] = [
       { day: 18, title: 'Saved by Grace', chapterId: 'EPH-2', passageLabel: 'Ephesians 2', reflection: 'Created in Christ Jesus for good works.' },
       { day: 19, title: 'Hope Beyond Sorrow', chapterId: '1TH-4', passageLabel: '1 Thessalonians 4', reflection: 'Encourage one another with the blessed hope.' },
       { day: 20, title: 'Worthy Is the Lamb', chapterId: 'REV-5', passageLabel: 'Revelation 5', reflection: 'Every creature in heaven and earth joins the song.' },
-      { day: 21, title: 'The Tree of Life Restored', chapterId: 'REV-22', passageLabel: 'Revelation 22', reflection: 'They shall see His face, and His name shall be on their foreheads.' },
+      { day: 21, title: 'The Tree of Life Restored', chapterId: 'REV-22', passageLabel: 'Revelation 22', reflection: 'They shall see His face, and His name shall be on their foreheads.', storyId: 'story-new-jerusalem', lessonId: 'lesson-heaven-hope' },
     ],
+  },
+  {
+    id: 'family-bedtime-14',
+    title: 'Family Bedtime Stories',
+    subtitle: '14 calming evening Bible stories paired with Scripture & bedtime lessons',
+    badge: '14 Nights',
+    categoryTag: 'Stories + Audio',
+    days: [
+      { day: 1, title: 'Creation & Rest in Eden', chapterId: 'GEN-1', passageLabel: 'Genesis 1', reflection: 'God spoke light and peace over everything He made.', storyId: 'story-creation-eden', lessonId: 'lesson-sabbath' },
+      { day: 2, title: 'Noah & the Rainbow Promise', chapterId: 'GEN-8', passageLabel: 'Genesis 8', reflection: 'God’s covenant faithfulness stretches across every storm.', storyId: 'story-noah-flood', lessonId: 'lesson-family' },
+      { day: 3, title: 'Under Starlit Promises', chapterId: 'GEN-15', passageLabel: 'Genesis 15', reflection: 'Counting stars when you feel small or uncertain.', storyId: 'story-abraham-stars', lessonId: 'lesson-timing' },
+      { day: 4, title: 'Jacob’s Ladder in the Night', chapterId: 'GEN-28', passageLabel: 'Genesis 28', reflection: 'God stays near even when we sleep far from home.', storyId: 'story-jacob-ladder', lessonId: 'lesson-home-peace' },
+      { day: 5, title: 'Basket on the Nile', chapterId: 'EXO-2', passageLabel: 'Exodus 2', reflection: 'God watches carefully over little ones in uncertain times.', storyId: 'story-baby-moses', lessonId: 'lesson-new-parents' },
+      { day: 6, title: 'Speak, Lord, Your Servant Hears', chapterId: '1SA-3', passageLabel: '1 Samuel 3', reflection: 'Listening quietly to God’s gentle voice at night.', storyId: 'story-samuel-voice', lessonId: 'lesson-hearing-god' },
+      { day: 7, title: 'Courage With Five Smooth Stones', chapterId: '1SA-17', passageLabel: '1 Samuel 17', reflection: 'Trusting God when challenges look towering.', storyId: 'story-david-goliath', lessonId: 'lesson-fear' },
+      { day: 8, title: 'Stillness After the Fire', chapterId: '1KI-18', passageLabel: '1 Kings 18–19', reflection: 'God meets exhausted hearts with rest and gentle stillness.', storyId: 'story-elijah-carmel', lessonId: 'lesson-burnout-exhaustion' },
+      { day: 9, title: 'Daniel’s Peaceful Sleep', chapterId: 'DAN-6', passageLabel: 'Daniel 6', reflection: 'Steady trust even when doors close tight.', storyId: 'story-daniel-lions', lessonId: 'lesson-integrity' },
+      { day: 10, title: 'Shepherds & the Bethlehem Night', chapterId: 'LUK-2', passageLabel: 'Luke 2', reflection: 'Jesus came gently into an ordinary world.', storyId: 'story-first-christmas', lessonId: 'lesson-humility' },
+      { day: 11, title: 'Peace, Be Still on Galilee', chapterId: 'MRK-4', passageLabel: 'Mark 4', reflection: 'Even wind and waves quiet down at Jesus’ word.', storyId: 'story-calms-storm', lessonId: 'lesson-peace' },
+      { day: 12, title: 'Held in the Shepherd’s Arms', chapterId: 'LUK-15', passageLabel: 'Luke 15', reflection: 'The Good Shepherd searches until every lamb is home safe.', storyId: 'story-lost-sheep', lessonId: 'lesson-love' },
+      { day: 13, title: 'Five Loaves Shared Kindly', chapterId: 'JHN-6', passageLabel: 'John 6', reflection: 'Jesus multiplies small, willing gifts generously.', storyId: 'story-feeding-5000', lessonId: 'lesson-generosity' },
+      { day: 14, title: 'The City With Open Gates', chapterId: 'REV-21', passageLabel: 'Revelation 21', reflection: 'Safe forever in God’s bright new home.', storyId: 'story-new-jerusalem', lessonId: 'lesson-heaven-hope' },
+    ],
+  },
+  {
+    id: 'peace-anxiety-21',
+    title: '21 Days of Peace Over Anxiety',
+    subtitle: 'Scripture + practical lessons for calm sleep, clarity, and unhurried trust',
+    badge: '21 Days',
+    categoryTag: 'Peace + Lessons',
+    days: [
+      { day: 1, title: 'God’s Peace Guards the Heart', chapterId: 'PHP-4', passageLabel: 'Philippians 4', reflection: 'Trade silent dread for thankful, specific prayer.', lessonId: 'lesson-peace' },
+      { day: 2, title: 'Gentle Rest for the Weary', chapterId: 'MAT-11', passageLabel: 'Matthew 11', reflection: 'Jesus offers a yoke that breathes rather than crushes.', storyId: 'story-calms-storm', lessonId: 'lesson-burnout-exhaustion' },
+      { day: 3, title: 'Beside Still Waters', chapterId: 'PSA-23', passageLabel: 'Psalm 23', reflection: 'Goodness and mercy chase us down every day.', lessonId: 'lesson-intrusive-thoughts' },
+      { day: 4, title: 'Under the Shadow of His Wings', chapterId: 'PSA-91', passageLabel: 'Psalm 91', reflection: 'Dwelling closely with the Most High steadies nervous nights.', lessonId: 'lesson-fear' },
+      { day: 5, title: 'Look at the Birds of the Air', chapterId: 'MAT-6', passageLabel: 'Matthew 6', reflection: 'Tomorrow carries its own grace; live inside today.', lessonId: 'lesson-overthinking' },
+      { day: 6, title: 'Be Still and Know', chapterId: 'PSA-46', passageLabel: 'Psalm 46', reflection: 'Even if mountains shake, God remains unmoved inside the city.', lessonId: 'lesson-solitude-silence' },
+      { day: 7, title: 'Wait With Fresh Strength', chapterId: 'ISA-40', passageLabel: 'Isaiah 40', reflection: 'Those who hope in the Lord renew worn-out wings.', lessonId: 'lesson-timing' },
+      { day: 8, title: 'Honest Sighs Heard Immediately', chapterId: 'PSA-13', passageLabel: 'Psalm 13', reflection: 'Lament turns pain directly into trust.', lessonId: 'lesson-grief-lament' },
+      { day: 9, title: 'Near the Brokenhearted', chapterId: 'PSA-34', passageLabel: 'Psalm 34', reflection: 'Fear shrinks when you taste God’s real faithfulness.', lessonId: 'lesson-depression-night' },
+      { day: 10, title: 'Sleeping Safe in Peace', chapterId: 'PSA-4', passageLabel: 'Psalm 4', reflection: 'Lie down cleanly knowing God stays awake over your house.', lessonId: 'lesson-sabbath' },
+      { day: 11, title: 'Nothing Separates You', chapterId: 'ROM-8', passageLabel: 'Romans 8', reflection: 'No mistake or headline can pry you out of Christ’s grip.', lessonId: 'lesson-new-life' },
+      { day: 12, title: 'Enough Bread for Today', chapterId: 'EXO-16', passageLabel: 'Exodus 16', reflection: 'Tomorrow’s manna drops right on tomorrow’s schedule.', lessonId: 'lesson-unemployment-transition' },
+      { day: 13, title: 'No Need to Compare Lanes', chapterId: 'JHN-21', passageLabel: 'John 21', reflection: 'Follow Jesus cleanly without side-eyeing anyone else.', storyId: 'story-peter-restored', lessonId: 'lesson-comparison-scroll' },
+      { day: 14, title: 'Casting Every Care', chapterId: '1PE-5', passageLabel: '1 Peter 5', reflection: 'He genuinely cares about the specific weight pressing you.', lessonId: 'lesson-waiting-seasons' },
+      { day: 15, title: 'A Soft Answer Calms Storms', chapterId: 'PRO-15', passageLabel: 'Proverbs 15', reflection: 'Gentleness keeps tense rooms from catching fire.', lessonId: 'lesson-anger' },
+      { day: 16, title: 'Drop the Burden of Guilt', chapterId: 'PSA-32', passageLabel: 'Psalm 32', reflection: 'Confession unlocks freedom and singing joy.', lessonId: 'lesson-confession-relief' },
+      { day: 17, title: 'Contentment With Simple Enough', chapterId: '1TI-6', passageLabel: '1 Timothy 6', reflection: 'Joy deepens once enough truly feels like enough.', lessonId: 'lesson-contentment' },
+      { day: 18, title: 'Anchored in the Gale', chapterId: 'ACT-27', passageLabel: 'Acts 27', reflection: 'Eating bread and giving thanks while waves still pound the hull.', storyId: 'story-paul-shipwreck', lessonId: 'lesson-uncertainty-storms' },
+      { day: 19, title: 'One Thing Is Needed', chapterId: 'LUK-10', passageLabel: 'Luke 10', reflection: 'Sitting near Jesus beats frantic hosting chores.', storyId: 'story-mary-martha', lessonId: 'lesson-home-peace' },
+      { day: 20, title: 'Turn Back With Thanks', chapterId: 'LUK-17', passageLabel: 'Luke 17', reflection: 'Gratitude protects peace from evaporating overnight.', storyId: 'story-ten-lepers', lessonId: 'lesson-gratitude-habit' },
+      { day: 21, title: 'Peace I Leave With You', chapterId: 'JHN-14', passageLabel: 'John 14', reflection: 'Jesus gives steadier peace than circumstances can mimic.', lessonId: 'lesson-holy-week-rhythm' },
+    ],
+  },
+  {
+    id: 'proverbs-wisdom-31',
+    title: '31 Days of Proverbs Wisdom',
+    subtitle: 'One chapter of Proverbs each day with everyday Life Lessons',
+    badge: '31 Days',
+    categoryTag: 'Wisdom Challenge',
+    days: Array.from({ length: 31 }, (_, idx) => {
+      const d = idx + 1;
+      const lessonRotation = [
+        'lesson-wisdom',
+        'lesson-decisions',
+        'lesson-integrity',
+        'lesson-patience',
+        'lesson-gossip',
+        'lesson-keeping-promises',
+        'lesson-teachable-correction',
+        'lesson-humility',
+        'lesson-debt-margin',
+        'lesson-ethical-shortcuts',
+      ];
+      return {
+        day: d,
+        title: `Wisdom for Day ${d}`,
+        chapterId: `PRO-${d}`,
+        passageLabel: `Proverbs ${d}`,
+        reflection: `Read Proverbs ${d} slowly today and pick one practical proverb to put into practice in speech, work, or family life.`,
+        lessonId: lessonRotation[idx % lessonRotation.length],
+      };
+    }),
   },
 ];
