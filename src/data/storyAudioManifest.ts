@@ -1693,5 +1693,47 @@ export const STORY_AUDIO_MANIFEST: Record<string, StoryAudioEntry> = {
         "endRatio": 0.8395
       }
     ]
+  },
+  "story-temptation-wilderness": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-temptation-wilderness.mp3",
+    "durationSec": 154.95,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.1223,
+        "narrStartRatio": 0.14279,
+        "endRatio": 0.25379
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.25734,
+        "narrStartRatio": 0.27412,
+        "endRatio": 0.40174
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.40529,
+        "narrStartRatio": 0.42159,
+        "endRatio": 0.53695
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.5405,
+        "narrStartRatio": 0.55663,
+        "endRatio": 0.6344
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.63795,
+        "narrStartRatio": 0.65247,
+        "endRatio": 0.75153
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.75508,
+        "narrStartRatio": 0.77283,
+        "endRatio": 0.85334
+      }
+    ]
   }
 };

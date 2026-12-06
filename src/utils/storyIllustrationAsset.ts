@@ -752,6 +752,7 @@ export function resolveStoryIllustrationAsset(
       'story-gethsemane': { src: '/images/stories/gethsemane-1.webp', alt: 'Gethsemane: Prayer and Betrayal' },
       'story-the-cross': { src: '/images/stories/the-cross-1.webp', alt: 'The Cross and It Is Finished' },
       'story-ascension': { src: '/images/stories/ascension-1.webp', alt: 'The Ascension' },
+      'story-temptation-wilderness': { src: '/images/stories/temptation-wilderness-1.webp', alt: 'Temptation in the Wilderness: 40 Days' },
     };
     if (coverMap[key]) return coverMap[key];
   }

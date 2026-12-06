@@ -1230,6 +1230,39 @@ const CURATED_STORY_QUIZZES: Record<string, StoryQuizQuestion[]> = {
       explanation: 'Acts 1:11 gives the joyful promise of Jesus’ personal return.',
     },
   ],
+  'story-temptation-wilderness': [
+    {
+      id: 'tempt-q1',
+      question: 'How long did Jesus fast in the wilderness before Satan’s three temptations?',
+      options: ['Seven days', 'Forty days and forty nights', 'Three days', 'Twelve days'],
+      correctIndex: 1,
+      explanation: 'Matthew 4:2 records that Jesus fasted forty days and forty nights in the wilderness.',
+    },
+    {
+      id: 'tempt-q2',
+      question: 'Where did Satan take Jesus for the second temptation, twisting Psalm 91?',
+      options: [
+        'A fishing boat on Galilee',
+        'The highest point (pinnacle) of the Jerusalem temple',
+        'The Jordan River bank',
+        'Herod’s throne room',
+      ],
+      correctIndex: 1,
+      explanation: 'Matthew 4:5–7 describes Satan challenging Jesus atop the temple pinnacle—and Jesus answering, “Do not put the Lord your God to the test.”',
+    },
+    {
+      id: 'tempt-q3',
+      question: 'What did Jesus refuse in the third temptation when offered all the kingdoms of the world?',
+      options: [
+        'To bow down and worship Satan instead of God alone',
+        'To cross the Red Sea',
+        'To return to Nazareth',
+        'To eat loaves and fish',
+      ],
+      correctIndex: 0,
+      explanation: 'In Matthew 4:8–10, Jesus rejected shortcuts to glory and declared, “Worship the Lord your God, and serve Him only.”',
+    },
+  ],
   'story-mount-sinai': [
     {
       id: 'sinai-q1',

@@ -861,4 +861,104 @@ export const STAGED_JESUS_LIFE_STORIES: BibleStory[] = [
     reflectionPrompt:
       'How does knowing Jesus is both praying for you now and returning one day give you hope today?',
   },
+  {
+    id: 'story-temptation-wilderness',
+    slug: 'temptation-in-the-wilderness',
+    title: 'Temptation in the Wilderness: 40 Days',
+    subtitle: 'Tested by Satan, Anchored in God’s Word',
+    testament: 'NT',
+    category: 'Miracles of Jesus',
+    primarySection: "Jesus's Life",
+    sections: ["Jesus's Life", 'Courage & Faith', 'Perseverance & Trials'],
+    scriptureRange: 'Matthew 4:1–11; Luke 4:1–13',
+    readingTimeMinutes: 6,
+    coverImageUrl: '/images/stories/temptation-wilderness-1.webp',
+    primaryChapterId: 'MAT-4',
+    summary:
+      'For forty hungry days in the barren Judean desert, Jesus faces Satan’s three sharp temptations—appetite, spectacle, and shortcuts to power—and overcomes every lie with “It is written.”',
+    beats: [
+      {
+        id: 'tempt-1',
+        beatNumber: 1,
+        title: 'Forty Days of Fasting in the Desert',
+        narrative:
+          'Led by the Spirit straight from the Jordan into the sun-bleached Judean wilderness, Jesus spent forty days and forty nights fasting and praying among limestone caves and dry thornbushes.\n\nAt the end of those forty days, exhausted and deeply hungry, the tempter approached Him.',
+        imageUrl: '/images/stories/temptation-wilderness-1.webp',
+        imageAlt: 'Jesus praying on weathered desert stone beneath stark Judean cliffs after forty days of fasting',
+        scriptureRefs: [{ label: 'Matthew 4:1–2', chapterId: 'MAT-4', verseNumber: 2 }],
+      },
+      {
+        id: 'tempt-2',
+        beatNumber: 2,
+        title: '“Turn These Stones Into Bread”',
+        narrative:
+          'Pointing to smooth round desert stones resembling loaves, Satan whispered: “If You are the Son of God, tell these stones to become bread.”\n\nJesus refused to trade obedience for instant relief, answering from Deuteronomy: “Man shall not live on bread alone, but on every word that comes from the mouth of God.”',
+        imageUrl: '/images/stories/temptation-wilderness-2.webp',
+        imageAlt: 'A dark cloaked shadow pointing toward smooth bread-shaped desert stones as Jesus stands steadfast',
+        scriptureRefs: [{ label: 'Matthew 4:3–4', chapterId: 'MAT-4', verseNumber: 4 }],
+      },
+      {
+        id: 'tempt-3',
+        beatNumber: 3,
+        title: 'On the Pinnacle of the Temple',
+        narrative:
+          'Next, Satan brought Jesus to the highest parapet of the Jerusalem temple overlooking the deep Kidron drop and twisted Psalm 91: “Throw Yourself down! Surely angels will catch You!”\n\nJesus saw straight through the trap: “It is also written: Do not put the Lord your God to the test.”',
+        imageUrl: '/images/stories/temptation-wilderness-3.webp',
+        imageAlt: 'Jesus standing calmly atop the white stone pinnacle of the Jerusalem temple overlooking the valley below',
+        scriptureRefs: [{ label: 'Matthew 4:5–7', chapterId: 'MAT-4', verseNumber: 7 }],
+      },
+      {
+        id: 'tempt-4',
+        beatNumber: 4,
+        title: '“All the Kingdoms of the World”',
+        narrative:
+          'Taking Him to a towering mountain peak, Satan showed Him all the kingdoms of the earth in their glittering splendor: “All this I will give You—without a cross—if You will just bow down and worship me.”',
+        imageUrl: '/images/stories/temptation-wilderness-4.webp',
+        imageAlt: 'Jesus standing on a high rocky summit gazing over distant sunlit kingdoms and cities below',
+        scriptureRefs: [{ label: 'Matthew 4:8–9', chapterId: 'MAT-4', verseNumber: 8 }],
+      },
+      {
+        id: 'tempt-5',
+        beatNumber: 5,
+        title: '“Away From Me, Satan!”',
+        narrative:
+          'With unwavering authority, Jesus spoke: “Away from Me, Satan! For it is written: Worship the Lord your God, and serve Him only.”\n\nDefeated by truth and faithful love, the adversary retreated into the shadows until an opportune time.',
+        imageUrl: '/images/stories/temptation-wilderness-5.webp',
+        imageAlt: 'Jesus speaking firmly on the mountaintop as dark shadow retreats and golden sky clears',
+        scriptureRefs: [
+          { label: 'Matthew 4:10–11', chapterId: 'MAT-4', verseNumber: 10 },
+          { label: 'Luke 4:13', chapterId: 'LUK-4', verseNumber: 13 },
+        ],
+      },
+      {
+        id: 'tempt-6',
+        beatNumber: 6,
+        title: 'Angels Came and Strengthened Him',
+        narrative:
+          'In the quiet morning light after the battle, angels descended to care for Jesus, bringing nourishment and strength—and in the power of the Spirit, He walked back to Galilee to proclaim the good news.',
+        imageUrl: '/images/stories/temptation-wilderness-6.webp',
+        imageAlt: 'Gentle golden dawn light as angels tend to Jesus resting peacefully in the desert valley',
+        scriptureRefs: [
+          { label: 'Matthew 4:11', chapterId: 'MAT-4', verseNumber: 11 },
+          { label: 'Luke 4:14', chapterId: 'LUK-4', verseNumber: 14 },
+        ],
+      },
+    ],
+    lessonsLearned: [
+      {
+        title: 'Satan attacks most when we are tired or hungry',
+        description:
+          'Wait until after forty days of fasting—just like Jesus, we need God’s Word stored in our hearts before exhaustion hits.',
+        anchorRef: { label: 'Matthew 4:2–4', chapterId: 'MAT-4', verseNumber: 4 },
+      },
+      {
+        title: 'There is no crown without faithful obedience',
+        description:
+          'Jesus rejected easy shortcuts to glory because only the cross could truly rescue us.',
+        anchorRef: { label: 'Matthew 4:8–10', chapterId: 'MAT-4', verseNumber: 10 },
+      },
+    ],
+    reflectionPrompt:
+      'Which of the three wilderness tests—instant comfort, proving yourself, or taking shortcuts—most often tempts you today?',
+  },
 ];
