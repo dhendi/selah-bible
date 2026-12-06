@@ -15,9 +15,11 @@ import {
   ListMusic,
   PenLine,
   Printer,
+  Search,
   Sparkles,
   Square,
   Volume2,
+  X,
 } from 'lucide-react';
 import {
   SEED_BIBLE_STORIES,
@@ -64,6 +66,7 @@ export const StoriesView: React.FC = () => {
   );
 
   const [categoryFilter, setCategoryFilter] = useState<StoryFilter>('all');
+  const [searchQuery, setSearchQuery] = useState('');
   const [activeStoryId, setActiveStoryId] = useState<string | null>(() =>
     selectedExploreItem?.startsWith('story-') ? selectedExploreItem : null,
   );
@@ -132,13 +135,35 @@ export const StoriesView: React.FC = () => {
     };
   }, [activeStoryId]);
 
+  const trimmedQuery = searchQuery.trim().toLowerCase();
+
   const filteredStories = useMemo(() => {
-    if (categoryFilter === 'all') return SEED_BIBLE_STORIES;
-    if (categoryFilter === 'OT' || categoryFilter === 'NT') {
-      return SEED_BIBLE_STORIES.filter((s) => s.testament === categoryFilter);
-    }
-    return SEED_BIBLE_STORIES.filter((s) => getStorySections(s).includes(categoryFilter));
-  }, [categoryFilter]);
+    return SEED_BIBLE_STORIES.filter((s) => {
+      if (categoryFilter === 'OT' || categoryFilter === 'NT') {
+        if (s.testament !== categoryFilter) return false;
+      } else if (categoryFilter !== 'all') {
+        if (!getStorySections(s).includes(categoryFilter)) return false;
+      }
+      if (!trimmedQuery) return true;
+      return (
+        s.title.toLowerCase().includes(trimmedQuery) ||
+        s.subtitle.toLowerCase().includes(trimmedQuery) ||
+        s.summary.toLowerCase().includes(trimmedQuery) ||
+        s.scriptureRange.toLowerCase().includes(trimmedQuery) ||
+        s.category.toLowerCase().includes(trimmedQuery) ||
+        s.beats.some(
+          (b) =>
+            b.title.toLowerCase().includes(trimmedQuery) ||
+            b.narrative.toLowerCase().includes(trimmedQuery),
+        ) ||
+        s.lessonsLearned.some(
+          (l) =>
+            l.title.toLowerCase().includes(trimmedQuery) ||
+            l.description.toLowerCase().includes(trimmedQuery),
+        )
+      );
+    });
+  }, [categoryFilter, trimmedQuery]);
 
   const groupedSections = useMemo(() => {
     if (categoryFilter !== 'all') return [];
@@ -447,20 +472,30 @@ export const StoriesView: React.FC = () => {
 
     return (
       <div ref={topRef} className="space-y-6 pb-4">
-        {/* Top Action Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E5DFD5]">
-          <button
-            onClick={handleBackToStories}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F3EFE6] hover:bg-[#EAE3D5] text-xs font-semibold text-[#2C2C2A] transition-colors cursor-pointer"
-          >
-            <ArrowLeft className="w-3.5 h-3.5 text-[#8B3A2B]" />
-            <span>All Stories</span>
-          </button>
+        {/* Top Action Bar (Mobile-friendly: clean nav row + balanced action toolbar) */}
+        <div className="space-y-2.5 pb-3 border-b border-[#E5DFD5]">
+          <div className="flex items-center justify-between gap-2">
+            <button
+              onClick={handleBackToStories}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F3EFE6] hover:bg-[#EAE3D5] text-xs font-semibold text-[#2C2C2A] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            >
+              <ArrowLeft className="w-3.5 h-3.5 text-[#8B3A2B] shrink-0" />
+              <span>All Stories</span>
+            </button>
 
-          <div className="flex items-center gap-2">
+            <button
+              onClick={() => navigateToPassage(activeStory.primaryChapterId)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#24221E] hover:bg-[#3A3731] text-[#FAF7F2] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 max-w-[62%]"
+            >
+              <BookOpen className="w-3.5 h-3.5 shrink-0" />
+              <span className="truncate">Read {activeStory.scriptureRange}</span>
+            </button>
+          </div>
+
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
             <button
               onClick={toggleReadStoryAloud}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold transition-colors cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl sm:rounded-full border text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                 isReadingAloud
                   ? 'bg-[#8B3A2B] border-[#8B3A2B] text-white'
                   : 'bg-[#FAF7F2] border-[#DED7CB] text-[#484642] hover:bg-[#F3EFE6]'
@@ -469,12 +504,12 @@ export const StoriesView: React.FC = () => {
             >
               {isReadingAloud ? (
                 <>
-                  <Square className="w-3 h-3 fill-current" />
+                  <Square className="w-3 h-3 fill-current shrink-0" />
                   <span>Stop Audio</span>
                 </>
               ) : (
                 <>
-                  <Volume2 className="w-3.5 h-3.5 text-[#8B3A2B]" />
+                  <Volume2 className="w-3.5 h-3.5 text-[#8B3A2B] shrink-0" />
                   <span>Listen to Story</span>
                 </>
               )}
@@ -485,48 +520,42 @@ export const StoriesView: React.FC = () => {
                 onClick={handleToggleOfflineStory}
                 disabled={isCachingStory}
                 aria-label={isStoryCached ? 'Story saved offline' : 'Save story audio offline'}
-                title={isStoryCached ? 'Saved for offline listening (click to remove)' : 'Download story audio for offline'}
-                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border text-xs font-semibold transition-colors cursor-pointer ${
+                title={
+                  isStoryCached
+                    ? 'Saved for offline listening (click to remove)'
+                    : 'Download story audio for offline'
+                }
+                className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl sm:rounded-full border text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                   isStoryCached
                     ? 'bg-[#EBF2ED] border-[#7A9A82] text-[#285842]'
                     : 'bg-[#FAF7F2] border-[#DED7CB] text-[#484642] hover:bg-[#F3EFE6]'
                 }`}
               >
                 {isStoryCached ? (
-                  <Check className="w-3.5 h-3.5" />
+                  <Check className="w-3.5 h-3.5 shrink-0" />
                 ) : (
-                  <Download className="w-3.5 h-3.5 text-[#7A9A82]" />
+                  <Download className="w-3.5 h-3.5 text-[#7A9A82] shrink-0" />
                 )}
-                <span>{isCachingStory ? 'Saving…' : isStoryCached ? 'Offline' : 'Save'}</span>
+                <span>{isCachingStory ? 'Saving…' : isStoryCached ? 'Saved Offline' : 'Save Offline'}</span>
               </button>
             )}
 
             <button
-              onClick={handlePrintStoryPdf}
-              title="Export Printable Family & Sunday School PDF"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FBF8F1] border border-[#D6CCBA] hover:border-[#8B3A2B] text-[#24221E] text-xs font-semibold transition-colors cursor-pointer"
-            >
-              <Printer className="w-3.5 h-3.5 text-[#285842]" />
-              <span>Print PDF</span>
-              {!isSelahPlus && (
-                <Sparkles className="w-3 h-3 text-[#8B3A2B]" />
-              )}
-            </button>
-
-            <button
               onClick={() => setShowDeepDiveModal(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FBF8F1] border border-[#D6CCBA] hover:border-[#8B3A2B] text-[#24221E] text-xs font-semibold transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl sm:rounded-full bg-[#FBF8F1] border border-[#D6CCBA] hover:border-[#8B3A2B] text-[#24221E] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
             >
-              <Compass className="w-3.5 h-3.5 text-[#8B3A2B]" />
+              <Compass className="w-3.5 h-3.5 text-[#8B3A2B] shrink-0" />
               <span>Deep Dive</span>
             </button>
 
             <button
-              onClick={() => navigateToPassage(activeStory.primaryChapterId)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#24221E] hover:bg-[#3A3731] text-[#FAF7F2] text-xs font-semibold transition-colors cursor-pointer"
+              onClick={handlePrintStoryPdf}
+              title="Export Printable Family & Sunday School PDF"
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl sm:rounded-full bg-[#FBF8F1] border border-[#D6CCBA] hover:border-[#8B3A2B] text-[#24221E] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
             >
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>Read {activeStory.scriptureRange}</span>
+              <Printer className="w-3.5 h-3.5 text-[#285842] shrink-0" />
+              <span>Print PDF</span>
+              {!isSelahPlus && <Sparkles className="w-3 h-3 text-[#8B3A2B] shrink-0" />}
             </button>
           </div>
         </div>
@@ -921,24 +950,49 @@ export const StoriesView: React.FC = () => {
 
   return (
     <div className="space-y-4 pb-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div>
           <h2 className="text-lg font-serif font-bold text-[#2C2C2A]">
             Famous Stories &amp; Parables
           </h2>
           <p className="text-xs text-[#76746E]">
-            {SEED_BIBLE_STORIES.length} illustrated retellings organized by theme, with verse links and lessons learned.
+            {SEED_BIBLE_STORIES.length} chronological retellings organized by theme, with verse links and quizzes.
           </p>
         </div>
 
         <button
           type="button"
           onClick={() => handlePlayStoriesPlaylist(filteredStories)}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#24221E] hover:bg-[#3A3731] text-[#FAF7F2] text-xs font-semibold transition-colors cursor-pointer shrink-0"
+          disabled={filteredStories.length === 0}
+          className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-[#24221E] hover:bg-[#3A3731] disabled:opacity-50 text-[#FAF7F2] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap self-start sm:self-auto shrink-0"
         >
-          <ListMusic className="w-3.5 h-3.5 text-[#E4C28D]" />
+          <ListMusic className="w-3.5 h-3.5 text-[#E4C28D] shrink-0" />
           <span>Play Bedtime Playlist ({filteredStories.length})</span>
         </button>
+      </div>
+
+      {/* Quick Search Bar */}
+      <div className="relative">
+        <Search className="w-4 h-4 text-[#76746E] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <input
+          type="text"
+          inputMode="search"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          placeholder={`Search ${SEED_BIBLE_STORIES.length} stories (e.g. David, parable, Luke, forgiveness)...`}
+          aria-label="Search illustrated stories"
+          className="w-full pl-10 pr-9 py-2.5 rounded-2xl bg-[#FAF7F2] border border-[#E2DACB] text-xs sm:text-sm text-[#2C2C2A] placeholder:text-[#8C867B] focus:outline-none focus:border-[#8B3A2B]"
+        />
+        {searchQuery && (
+          <button
+            type="button"
+            onClick={() => setSearchQuery('')}
+            aria-label="Clear story search"
+            className="p-1 rounded-full hover:bg-[#F3EFE6] text-[#76746E] absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        )}
       </div>
 
       {/* Thematic Section & Testament Filter Pills */}
@@ -995,8 +1049,8 @@ export const StoriesView: React.FC = () => {
         </button>
       </div>
 
-      {/* Grouped Section Shelves (when viewing All) OR Filtered Story Cards */}
-      {categoryFilter === 'all' ? (
+      {/* Grouped Section Shelves (when viewing All without search) OR Filtered Story Cards */}
+      {categoryFilter === 'all' && !trimmedQuery ? (
         <div className="space-y-6 pt-1">
           {groupedSections.map((group) => {
             const isCollapsed = Boolean(collapsedGroups[group.id]);
@@ -1050,9 +1104,37 @@ export const StoriesView: React.FC = () => {
             );
           })}
         </div>
+      ) : filteredStories.length === 0 ? (
+        <div className="rounded-2xl border border-[#E5DFD5] bg-[#FAF7F2] p-6 text-center space-y-2">
+          <p className="text-sm font-serif font-semibold text-[#2C2C2A]">
+            No stories matched &ldquo;{searchQuery.trim()}&rdquo;.
+          </p>
+          <p className="text-xs text-[#76746E]">
+            Try searching a person, book, or theme like David, Paul, parable, or faith.
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setSearchQuery('');
+              setCategoryFilter('all');
+            }}
+            className="px-3.5 py-1.5 rounded-full bg-[#8B3A2B] text-white text-xs font-semibold cursor-pointer"
+          >
+            Reset Search &amp; Filters
+          </button>
+        </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {filteredStories.map((story) => renderStoryCard(story, false))}
+        <div className="space-y-3">
+          {trimmedQuery && (
+            <div className="text-xs text-[#666158] font-medium">
+              Showing {filteredStories.length}{' '}
+              {filteredStories.length === 1 ? 'story' : 'stories'} matching &ldquo;
+              {searchQuery.trim()}&rdquo;
+            </div>
+          )}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {filteredStories.map((story) => renderStoryCard(story, false))}
+          </div>
         </div>
       )}
     </div>

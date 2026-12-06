@@ -217,114 +217,124 @@ export const MiniAudioPlayer: React.FC = () => {
           </div>
         )}
 
-        <div className="flex items-center gap-1.5 sm:gap-2">
-          {hasQueue && (
-            <button
-              onClick={() => globalAudioPlayer.skipPrev()}
-              aria-label="Previous track"
-              className="p-1.5 rounded-full border border-[#D6CBB8] bg-white text-[#24221E] hover:border-[#8B3A2B] cursor-pointer shrink-0"
-            >
-              <SkipBack className="w-3 h-3" />
-            </button>
-          )}
-
-          <button
-            onClick={() => globalAudioPlayer.togglePlayPause()}
-            aria-label={isPlaying ? 'Pause audio' : 'Play audio'}
-            className="w-8 h-8 rounded-full bg-[#8B3A2B] hover:bg-[#722E21] text-[#FBF8F1] flex items-center justify-center shrink-0 transition-colors cursor-pointer"
-          >
-            {isPlaying ? (
-              <Pause className="w-3.5 h-3.5 fill-current" />
-            ) : (
-              <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
-            )}
-          </button>
-
-          {hasQueue && (
-            <button
-              onClick={() => globalAudioPlayer.skipNext()}
-              aria-label="Next track"
-              disabled={queueIndex + 1 >= queue.length}
-              className="p-1.5 rounded-full border border-[#D6CBB8] bg-white text-[#24221E] hover:border-[#8B3A2B] disabled:opacity-40 cursor-pointer shrink-0"
-            >
-              <SkipForward className="w-3 h-3" />
-            </button>
-          )}
-
-          <div className="min-w-0 flex-1 flex items-center gap-1.5">
-            <Volume2 className="w-3 h-3 text-[#8B3A2B] shrink-0" />
-            <span className="text-xs font-serif font-semibold text-[#24221E] truncate">
-              {track.title}
-            </span>
-            {hasQueue && (
-              <span className="text-[0.625rem] font-semibold text-[#6F6B64] shrink-0 hidden sm:inline">
-                ({queueIndex + 1}/{queue.length})
+        <div className="space-y-1.5">
+          {/* Top row: Track title + close */}
+          <div className="flex items-center justify-between gap-2">
+            <div className="min-w-0 flex-1 flex items-center gap-1.5">
+              <Volume2 className="w-3.5 h-3.5 text-[#8B3A2B] shrink-0" />
+              <span className="text-xs font-serif font-semibold text-[#24221E] truncate">
+                {track.title}
               </span>
-            )}
-            {isLoading && (
-              <span className="text-[0.625rem] text-[#7A746A] shrink-0">Loading…</span>
-            )}
+              {hasQueue && (
+                <span className="text-[0.625rem] font-semibold text-[#6F6B64] shrink-0">
+                  ({queueIndex + 1}/{queue.length})
+                </span>
+              )}
+              {isLoading && (
+                <span className="text-[0.625rem] text-[#7A746A] shrink-0">Loading…</span>
+              )}
+            </div>
+
+            <button
+              onClick={() => globalAudioPlayer.stop()}
+              aria-label="Close audio player"
+              className="p-1 rounded-sm text-[#7A746A] hover:text-[#8B3A2B] cursor-pointer shrink-0"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setShowBedtimePanel((v) => !v)}
-            aria-label="Bedtime timer, ambient sound, and playlist"
-            title="Sleep Timer, Ambient Audio & Playlist"
-            className={`px-2 py-1 rounded-sm border text-[0.6875rem] font-semibold inline-flex items-center gap-1 cursor-pointer shrink-0 transition-colors ${
-              showBedtimePanel || isSleepActive || ambientMode !== 'none'
-                ? 'border-[#8B3A2B] bg-[#F3E9D2] text-[#8B3A2B]'
-                : 'border-[#D6CBB8] bg-white text-[#484642] hover:border-[#8B3A2B]'
-            }`}
-          >
-            <Moon className="w-3 h-3" />
-            <span className="tabular-nums">
-              {sleepTimerMode === 'minutes' && sleepRemainingSec !== null
-                ? formatTime(sleepRemainingSec)
-                : sleepTimerMode === 'end_of_track'
-                  ? 'End'
-                  : ambientMode !== 'none'
-                    ? ambientMode === 'rain'
-                      ? 'Rain'
-                      : ambientMode === 'stream'
-                        ? 'Stream'
-                        : 'Night'
-                    : 'Sleep'}
-            </span>
-          </button>
+          {/* Controls row: Prev / Play / Next on left, Sleep / Speed / Auto-Next on right */}
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5 shrink-0">
+              {hasQueue && (
+                <button
+                  onClick={() => globalAudioPlayer.skipPrev()}
+                  aria-label="Previous track"
+                  className="p-1.5 rounded-full border border-[#D6CBB8] bg-white text-[#24221E] hover:border-[#8B3A2B] cursor-pointer shrink-0"
+                >
+                  <SkipBack className="w-3 h-3" />
+                </button>
+              )}
 
-          <button
-            onClick={() => globalAudioPlayer.cyclePlaybackRate()}
-            aria-label={`Playback speed ${playbackRate}x`}
-            title="Cycle playback speed"
-            className="px-2 py-1 rounded-sm border border-[#D6CBB8] bg-white text-[0.6875rem] font-semibold tabular-nums text-[#24221E] hover:border-[#8B3A2B] cursor-pointer shrink-0"
-          >
-            {playbackRate}x
-          </button>
+              <button
+                onClick={() => globalAudioPlayer.togglePlayPause()}
+                aria-label={isPlaying ? 'Pause audio' : 'Play audio'}
+                className="w-8 h-8 rounded-full bg-[#8B3A2B] hover:bg-[#722E21] text-[#FBF8F1] flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+              >
+                {isPlaying ? (
+                  <Pause className="w-3.5 h-3.5 fill-current" />
+                ) : (
+                  <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+                )}
+              </button>
 
-          {(track.kind === 'chapter' || hasQueue) && (
-            <button
-              onClick={() => globalAudioPlayer.toggleAutoAdvance()}
-              aria-label={autoAdvance ? 'Auto-advance on' : 'Auto-advance off'}
-              title={autoAdvance ? 'Auto-play next: On' : 'Auto-play next: Off'}
-              className={`px-2 py-1 rounded-sm border text-[0.6875rem] font-semibold inline-flex items-center gap-1 cursor-pointer shrink-0 transition-colors ${
-                autoAdvance
-                  ? 'border-[#7A9A82] bg-[#EBF2ED] text-[#285842]'
-                  : 'border-[#D6CBB8] bg-white text-[#7A746A]'
-              }`}
-            >
-              <SkipForward className="w-3 h-3" />
-              <span className="hidden sm:inline">Next</span>
-            </button>
-          )}
+              {hasQueue && (
+                <button
+                  onClick={() => globalAudioPlayer.skipNext()}
+                  aria-label="Next track"
+                  disabled={queueIndex + 1 >= queue.length}
+                  className="p-1.5 rounded-full border border-[#D6CBB8] bg-white text-[#24221E] hover:border-[#8B3A2B] disabled:opacity-40 cursor-pointer shrink-0"
+                >
+                  <SkipForward className="w-3 h-3" />
+                </button>
+              )}
+            </div>
 
-          <button
-            onClick={() => globalAudioPlayer.stop()}
-            aria-label="Close audio player"
-            className="p-1 rounded-sm text-[#7A746A] hover:text-[#8B3A2B] cursor-pointer shrink-0"
-          >
-            <X className="w-3.5 h-3.5" />
-          </button>
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => setShowBedtimePanel((v) => !v)}
+                aria-label="Bedtime timer, ambient sound, and playlist"
+                title="Sleep Timer, Ambient Audio & Playlist"
+                className={`px-2.5 py-1 rounded-full border text-[0.6875rem] font-semibold inline-flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
+                  showBedtimePanel || isSleepActive || ambientMode !== 'none'
+                    ? 'border-[#8B3A2B] bg-[#F3E9D2] text-[#8B3A2B]'
+                    : 'border-[#D6CBB8] bg-white text-[#484642] hover:border-[#8B3A2B]'
+                }`}
+              >
+                <Moon className="w-3 h-3 shrink-0" />
+                <span className="tabular-nums">
+                  {sleepTimerMode === 'minutes' && sleepRemainingSec !== null
+                    ? formatTime(sleepRemainingSec)
+                    : sleepTimerMode === 'end_of_track'
+                      ? 'End'
+                      : ambientMode !== 'none'
+                        ? ambientMode === 'rain'
+                          ? 'Rain'
+                          : ambientMode === 'stream'
+                            ? 'Stream'
+                            : 'Night'
+                        : 'Sleep'}
+                </span>
+              </button>
+
+              <button
+                onClick={() => globalAudioPlayer.cyclePlaybackRate()}
+                aria-label={`Playback speed ${playbackRate}x`}
+                title="Cycle playback speed"
+                className="px-2.5 py-1 rounded-full border border-[#D6CBB8] bg-white text-[0.6875rem] font-semibold tabular-nums text-[#24221E] hover:border-[#8B3A2B] cursor-pointer whitespace-nowrap shrink-0"
+              >
+                {playbackRate}x
+              </button>
+
+              {(track.kind === 'chapter' || hasQueue) && (
+                <button
+                  onClick={() => globalAudioPlayer.toggleAutoAdvance()}
+                  aria-label={autoAdvance ? 'Auto-advance on' : 'Auto-advance off'}
+                  title={autoAdvance ? 'Auto-play next: On' : 'Auto-play next: Off'}
+                  className={`px-2.5 py-1 rounded-full border text-[0.6875rem] font-semibold inline-flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
+                    autoAdvance
+                      ? 'border-[#7A9A82] bg-[#EBF2ED] text-[#285842]'
+                      : 'border-[#D6CBB8] bg-white text-[#7A746A]'
+                  }`}
+                >
+                  <SkipForward className="w-3 h-3 shrink-0" />
+                  <span>Auto Next</span>
+                </button>
+              )}
+            </div>
+          </div>
         </div>
 
         <div className="flex items-center gap-2">

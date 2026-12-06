@@ -119,7 +119,16 @@ export const LessonsView: React.FC<LessonsViewProps> = ({ embedded = false }) =>
         lesson.subtitle.toLowerCase().includes(trimmedQuery) ||
         lesson.topic.toLowerCase().includes(trimmedQuery) ||
         lesson.summary.toLowerCase().includes(trimmedQuery) ||
-        lesson.keyVerses.some((v) => v.label.toLowerCase().includes(trimmedQuery))
+        lesson.keyVerses.some(
+          (v) =>
+            v.label.toLowerCase().includes(trimmedQuery) ||
+            v.quote.toLowerCase().includes(trimmedQuery),
+        ) ||
+        lesson.principles.some(
+          (p) =>
+            p.title.toLowerCase().includes(trimmedQuery) ||
+            p.body.toLowerCase().includes(trimmedQuery),
+        )
       );
     });
   }, [selectedCategory, trimmedQuery]);
@@ -148,18 +157,18 @@ export const LessonsView: React.FC<LessonsViewProps> = ({ embedded = false }) =>
         }
       >
         <div className="space-y-6 pb-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E5DFD5]">
+          <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#E5DFD5]">
             <button
               onClick={handleBackToLessons}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F3EFE6] hover:bg-[#EAE3D5] text-xs font-semibold text-[#2C2C2A] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F3EFE6] hover:bg-[#EAE3D5] text-xs font-semibold text-[#2C2C2A] transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
-              <ArrowLeft className="w-3.5 h-3.5 text-[#285842]" />
+              <ArrowLeft className="w-3.5 h-3.5 text-[#285842] shrink-0" />
               <span>All Lessons ({SEED_LIFE_LESSONS.length})</span>
             </button>
 
             <button
               onClick={() => toggleReadLessonAloud(activeLesson)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 isSpeechPlaying
                   ? 'bg-[#8B3A2B] border-[#8B3A2B] text-white'
                   : 'bg-[#FAF7F2] border-[#DED7CB] text-[#484642] hover:bg-[#F3EFE6]'
@@ -167,12 +176,12 @@ export const LessonsView: React.FC<LessonsViewProps> = ({ embedded = false }) =>
             >
               {isSpeechPlaying ? (
                 <>
-                  <Square className="w-3 h-3 fill-current" />
+                  <Square className="w-3 h-3 fill-current shrink-0" />
                   <span>Stop Audio</span>
                 </>
               ) : (
                 <>
-                  <Volume2 className="w-3.5 h-3.5 text-[#8B3A2B]" />
+                  <Volume2 className="w-3.5 h-3.5 text-[#8B3A2B] shrink-0" />
                   <span>Listen to Lesson</span>
                 </>
               )}
@@ -410,7 +419,8 @@ export const LessonsView: React.FC<LessonsViewProps> = ({ embedded = false }) =>
       <div className="relative mb-3.5">
         <Search className="w-4 h-4 text-[#76746E] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
         <input
-          type="search"
+          type="text"
+          inputMode="search"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search lessons (e.g. love, marriage, anxiety, anger, money)..."
