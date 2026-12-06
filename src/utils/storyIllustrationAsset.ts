@@ -793,6 +793,7 @@ export function resolveStoryIllustrationAsset(
       'story-rich-man-lazarus': { src: '/images/stories/rich-lazarus-1.webp', alt: 'The Rich Man & Lazarus' },
       'story-shrewd-wedding-seats': { src: '/images/stories/lowest-seat-1.webp', alt: 'The Lowest Seat at the Feast' },
       'story-two-sons': { src: '/images/stories/two-sons-1.webp', alt: 'The Two Sons in the Vineyard' },
+      'story-barren-fig-tree': { src: '/images/stories/fig-tree-1.webp', alt: 'The Barren Fig Tree' },
     };
     if (coverMap[key]) return coverMap[key];
   }

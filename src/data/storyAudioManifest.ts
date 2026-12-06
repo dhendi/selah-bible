@@ -3415,5 +3415,47 @@ export const STORY_AUDIO_MANIFEST: Record<string, StoryAudioEntry> = {
         "endRatio": 0.83677
       }
     ]
+  },
+  "story-barren-fig-tree": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-barren-fig-tree.mp3",
+    "durationSec": 113.05,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.13843,
+        "narrStartRatio": 0.16453,
+        "endRatio": 0.26249
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.26736,
+        "narrStartRatio": 0.28483,
+        "endRatio": 0.38125
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.38611,
+        "narrStartRatio": 0.41066,
+        "endRatio": 0.48098
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.48585,
+        "narrStartRatio": 0.51526,
+        "endRatio": 0.59797
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.60283,
+        "narrStartRatio": 0.6276,
+        "endRatio": 0.7291
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.73397,
+        "narrStartRatio": 0.75763,
+        "endRatio": 0.83414
+      }
+    ]
   }
 };

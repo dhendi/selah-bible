@@ -22,7 +22,9 @@ test('All published stories have existing cover & beat WebP assets, coverMap ent
     '\n' +
     read('src/data/parableStories.ts') +
     '\n' +
-    read('src/data/moreParableStories.ts');
+    read('src/data/moreParableStories.ts') +
+    '\n' +
+    read('src/data/stagedParableStories.ts');
   const quizzesSrc = read('src/data/storyQuizzes.ts');
   const illSrc = read('src/utils/storyIllustrationAsset.ts');
 
