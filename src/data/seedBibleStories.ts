@@ -3304,5 +3304,111 @@ export const SEED_BIBLE_STORIES: BibleStory[] = [
     reflectionPrompt:
       'What area of your life feels “four days too late” that you can place back into Jesus’ hands today?',
   },
+  {
+    id: 'story-sermon-mount',
+    slug: 'sermon-on-the-mount',
+    title: 'The Sermon on the Mount',
+    subtitle: 'Blessing, Mercy, and Peace on a Galilee Hillside',
+    testament: 'NT',
+    category: 'Miracles of Jesus',
+    primarySection: 'Jesus & Miracles',
+    sections: ['Jesus & Miracles', 'Love & Kindness'],
+    scriptureRange: 'Matthew 5–7',
+    readingTimeMinutes: 7,
+    coverImageUrl: '/images/stories/sermon-mount-1.webp',
+    primaryChapterId: 'MAT-5',
+    summary:
+      'Seated on a green hillside above the Sea of Galilee, Jesus opened His heart to ordinary families—blessing the humble and peacemakers, teaching how to pray, pointing to lilies and sparrows, and inviting everyone to build on solid rock.',
+    beats: [
+      {
+        id: 'sm-1',
+        beatNumber: 1,
+        title: 'A Crowd Gathers on the Hillside',
+        narrative:
+          'Word spread across Galilee’s fishing villages, and crowds of parents, children, farmers, and fishermen walked up the grassy slopes overlooking the lake.\n\nSeeing them, Jesus climbed the hillside, sat down beneath the olive trees, and began to teach.',
+        imageUrl: '/images/stories/sermon-mount-1.webp',
+        imageAlt: 'Crowds gathering on a green Galilee hillside overlooking the lake as Jesus teaches',
+        scriptureRefs: [
+          { label: 'Matthew 5:1–2', chapterId: 'MAT-5', verseNumber: 1 },
+        ],
+      },
+      {
+        id: 'sm-2',
+        beatNumber: 2,
+        title: 'Blessed Are the Humble and Peacemakers',
+        narrative:
+          'Jesus began not with rules, but with blessings: “Blessed are the poor in spirit… Blessed are those who mourn, for they will be comforted… Blessed are the peacemakers, for they will be called children of God.”\n\nIn God’s kingdom, the overlooked and gentle are cherished first.',
+        imageUrl: '/images/stories/sermon-mount-2.webp',
+        imageAlt: 'Jesus seated on a mossy stone teaching with open hands to listeners in morning light',
+        scriptureRefs: [
+          { label: 'Matthew 5:3–12', chapterId: 'MAT-5', verseNumber: 3 },
+        ],
+      },
+      {
+        id: 'sm-3',
+        beatNumber: 3,
+        title: 'Salt of the Earth, Light on a Hill',
+        narrative:
+          '“You are the light of the world,” Jesus smiled, gesturing toward a stone village perched on a nearby ridge. “A town built on a hill cannot be hidden.”\n\nNo one lights an oil lamp to hide it under a basket—God’s kindness is meant to warm every room.',
+        imageUrl: '/images/stories/sermon-mount-3.webp',
+        imageAlt: 'A sunlit hilltop stone village glowing with warm oil lamps at twilight',
+        scriptureRefs: [
+          { label: 'Matthew 5:13–16', chapterId: 'MAT-5', verseNumber: 14 },
+        ],
+      },
+      {
+        id: 'sm-4',
+        beatNumber: 4,
+        title: 'Praying to a Father Who Sees in Secret',
+        narrative:
+          'Jesus taught that prayer isn’t a stage performance—it’s coming quietly to a loving Father who already knows what we need.\n\n“Our Father in heaven, hallowed be Your name… Give us today our daily bread, and forgive us our debts, as we also have forgiven our debtors.”',
+        imageUrl: '/images/stories/sermon-mount-4.webp',
+        imageAlt: 'A person kneeling quietly in prayer beside an olive tree in soft morning sunbeams',
+        scriptureRefs: [
+          { label: 'Matthew 6:5–15', chapterId: 'MAT-6', verseNumber: 9 },
+        ],
+      },
+      {
+        id: 'sm-5',
+        beatNumber: 5,
+        title: 'Consider the Lilies and the Sparrows',
+        narrative:
+          'Pointing to wild crimson lilies swaying in the grass and small sparrows gliding overhead, Jesus asked gently: “Are you not much more valuable than they?”\n\nInstead of carrying tomorrow’s worry alone, we can seek God’s kingdom first and trust His care for today.',
+        imageUrl: '/images/stories/sermon-mount-5.webp',
+        imageAlt: 'Wild crimson and golden lilies blooming in a Galilee meadow beneath gliding sparrows',
+        scriptureRefs: [
+          { label: 'Matthew 6:25–34', chapterId: 'MAT-6', verseNumber: 28 },
+        ],
+      },
+      {
+        id: 'sm-6',
+        beatNumber: 6,
+        title: 'Built Upon the Solid Rock',
+        narrative:
+          'As Jesus finished, He pictured two builders: one on shifting sand, and one on solid bedrock.\n\n“Everyone who hears these words of Mine and puts them into practice is like a wise builder who built his house on the rock”—standing steady even when storms roll through.',
+        imageUrl: '/images/stories/sermon-mount-6.webp',
+        imageAlt: 'A sturdy limestone house built on solid bedrock overlooking a stream as rainclouds pass',
+        scriptureRefs: [
+          { label: 'Matthew 7:24–29', chapterId: 'MAT-7', verseNumber: 24 },
+        ],
+      },
+    ],
+    lessonsLearned: [
+      {
+        title: 'God’s kingdom turns values upside down',
+        description:
+          'In Jesus’ Beatitudes, the gentle, merciful, and peacemakers—not the loud or powerful—are called truly blessed.',
+        anchorRef: { label: 'Matthew 5:3–9', chapterId: 'MAT-5', verseNumber: 9 },
+      },
+      {
+        title: 'Worry shrinks when we trust our Father’s care',
+        description:
+          'If God clothes wildflowers and feeds sparrows, He will not forget His children.',
+        anchorRef: { label: 'Matthew 6:26–33', chapterId: 'MAT-6', verseNumber: 26 },
+      },
+    ],
+    reflectionPrompt:
+      'What is one small teaching from Jesus’ hillside sermon you want to put into practice this week?',
+  },
   ...UPCOMING_BIBLE_STORIES,
 ];

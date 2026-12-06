@@ -1190,6 +1190,48 @@ export const STORY_AUDIO_MANIFEST: Record<string, StoryAudioEntry> = {
       }
     ]
   },
+  "story-sermon-mount": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-sermon-mount.mp3",
+    "durationSec": 159.28,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.13498,
+        "narrStartRatio": 0.15244,
+        "endRatio": 0.26369
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.26369,
+        "narrStartRatio": 0.28692,
+        "endRatio": 0.3728
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.3728,
+        "narrStartRatio": 0.38297,
+        "endRatio": 0.46509
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.46509,
+        "narrStartRatio": 0.48405,
+        "endRatio": 0.5992
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.5992,
+        "narrStartRatio": 0.61652,
+        "endRatio": 0.77838
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.77838,
+        "narrStartRatio": 0.78582,
+        "endRatio": 0.85133
+      }
+    ]
+  },
   "story-empty-tomb": {
     "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-empty-tomb.mp3",
     "durationSec": 161.96,

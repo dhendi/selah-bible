@@ -969,6 +969,39 @@ const CURATED_STORY_QUIZZES: Record<string, StoryQuizQuestion[]> = {
       explanation: 'In John 11:25, Jesus told Martha, "I am the resurrection and the life."',
     },
   ],
+  'story-sermon-mount': [
+    {
+      id: 'sm-q1',
+      question: 'According to Jesus in the Beatitudes, who will be called children of God?',
+      options: ['The loudest speakers', 'The peacemakers', 'The wealthiest builders', 'The fastest runners'],
+      correctIndex: 1,
+      explanation: 'Matthew 5:9 says, "Blessed are the peacemakers, for they will be called children of God."',
+    },
+    {
+      id: 'sm-q2',
+      question: 'What did Jesus point to in Matthew 6 to remind people not to worry?',
+      options: [
+        'Royal palaces and golden crowns',
+        'Ships crossing the sea',
+        'Wild lilies of the field and birds of the sky',
+        'High stone towers',
+      ],
+      correctIndex: 2,
+      explanation: 'In Matthew 6:26–30, Jesus pointed to birds and wildflowers cared for by our heavenly Father.',
+    },
+    {
+      id: 'sm-q3',
+      question: 'Who is the wise builder at the end of the Sermon on the Mount?',
+      options: [
+        'Someone who hears Jesus’ words and puts them into practice',
+        'Someone who builds as fast as possible on sand',
+        'Someone who hides a lamp under a basket',
+        'Someone who never goes outside in rain',
+      ],
+      correctIndex: 0,
+      explanation: 'Matthew 7:24 compares anyone who hears and practices Jesus’ words to a wise builder on solid rock.',
+    },
+  ],
 };
 
 export function getStoryQuiz(story: BibleStory): StoryQuizQuestion[] {

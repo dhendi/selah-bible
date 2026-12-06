@@ -742,6 +742,7 @@ export function resolveStoryIllustrationAsset(
       'story-pentecost': { src: '/images/stories/pentecost-2.webp', alt: 'Pentecost: Wind and Tongues of Fire' },
       'story-mount-sinai': { src: '/images/stories/sinai-3.webp', alt: 'Mount Sinai and the Ten Commandments' },
       'story-lazarus-raised': { src: '/images/stories/lazarus-5.webp', alt: 'Lazarus: Come Out!' },
+      'story-sermon-mount': { src: '/images/stories/sermon-mount-1.webp', alt: 'The Sermon on the Mount' },
     };
     if (coverMap[key]) return coverMap[key];
   }
