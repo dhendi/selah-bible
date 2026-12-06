@@ -1,4 +1,5 @@
 import type { Hono } from 'hono';
+import { extractBearerToken, timingSafeTokenMatch } from './auth';
 
 type QaMode = 'study' | 'sermon' | 'family';
 
@@ -64,7 +65,9 @@ async function checkAndIncrementRateLimit(db: D1Database, ip: string): Promise<b
   return true;
 }
 
-export function registerVerseAiRoutes<T extends { Bindings: Env }>(app: Hono<T>) {
+export function registerVerseAiRoutes<T extends { Bindings: Env & { ADMIN_API_TOKEN?: string } }>(
+  app: Hono<T>
+) {
   app.post('/api/v1/ai/verse-qa', async (c) => {
     if (!c.env.AI) {
       return c.json({ error: 'Workers AI binding is not configured on this worker.' }, 503);
@@ -95,17 +98,23 @@ export function registerVerseAiRoutes<T extends { Bindings: Env }>(app: Hono<T>)
       return c.json({ error: 'Verse reference and question are required.' }, 400);
     }
 
-    const clientIp =
-      c.req.header('CF-Connecting-IP') ||
-      c.req.header('X-Forwarded-For')?.split(',')[0]?.trim() ||
-      'unknown';
+    const expectedAdmin = c.env.ADMIN_API_TOKEN || '';
+    const bearer = extractBearerToken(c.req.header('Authorization'));
+    const isAdmin = Boolean(expectedAdmin && bearer && (await timingSafeTokenMatch(bearer, expectedAdmin)));
 
-    const allowed = await checkAndIncrementRateLimit(c.env.DB, clientIp);
-    if (!allowed) {
-      return c.json(
-        { error: 'Daily study assistant limit reached for today. Please try again tomorrow.' },
-        429
-      );
+    if (!isAdmin) {
+      const clientIp =
+        c.req.header('CF-Connecting-IP') ||
+        c.req.header('X-Forwarded-For')?.split(',')[0]?.trim() ||
+        'unknown';
+
+      const allowed = await checkAndIncrementRateLimit(c.env.DB, clientIp);
+      if (!allowed) {
+        return c.json(
+          { error: 'Daily study assistant limit reached for today. Please try again tomorrow.' },
+          429
+        );
+      }
     }
 
     const cleanHistory: HistoryTurn[] = Array.isArray(body.history)
@@ -209,17 +218,23 @@ export function registerVerseAiRoutes<T extends { Bindings: Env }>(app: Hono<T>)
       return c.json({ error: 'Workers AI binding is not configured on this worker.' }, 503);
     }
 
-    const clientIp =
-      c.req.header('CF-Connecting-IP') ||
-      c.req.header('X-Forwarded-For')?.split(',')[0]?.trim() ||
-      'unknown';
+    const expectedAdmin = c.env.ADMIN_API_TOKEN || '';
+    const bearer = extractBearerToken(c.req.header('Authorization'));
+    const isAdmin = Boolean(expectedAdmin && bearer && (await timingSafeTokenMatch(bearer, expectedAdmin)));
 
-    const allowed = await checkAndIncrementRateLimit(c.env.DB, clientIp);
-    if (!allowed) {
-      return c.json(
-        { error: 'Daily study assistant limit reached for today. Please try again tomorrow.' },
-        429
-      );
+    if (!isAdmin) {
+      const clientIp =
+        c.req.header('CF-Connecting-IP') ||
+        c.req.header('X-Forwarded-For')?.split(',')[0]?.trim() ||
+        'unknown';
+
+      const allowed = await checkAndIncrementRateLimit(c.env.DB, clientIp);
+      if (!allowed) {
+        return c.json(
+          { error: 'Daily study assistant limit reached for today. Please try again tomorrow.' },
+          429
+        );
+      }
     }
 
     const userPrompt = [

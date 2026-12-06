@@ -36,6 +36,7 @@ import { globalAudioPlayer, useAudioPlayer } from '../../store/useAudioPlayer';
 import { cacheAudioUrl, isAudioCached, uncacheAudioUrl } from '../../utils/offlineAudio';
 import { createNaturalUtterance } from '../../utils/speechVoice';
 import { ChapterDeepDiveModal } from '../reader/ChapterDeepDiveModal';
+import { preloadDeepDiveBundle } from '../../services/deepDiveApi';
 import { StoryQuizCard } from './StoryQuizCard';
 import { exportPrintableStoryPdf } from '../../utils/printableStoryPdf';
 
@@ -110,6 +111,7 @@ export const StoriesView: React.FC = () => {
   useEffect(() => {
     if (activeStoryId) {
       topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      void preloadDeepDiveBundle('story');
     }
     return () => {
       cancelSpeechAudio();

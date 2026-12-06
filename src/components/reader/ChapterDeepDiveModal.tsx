@@ -33,6 +33,7 @@ import {
 } from '../../services/deepDiveApi';
 import { HandUnderline } from '../ui/HandcraftedOrnaments';
 import { getFurtherReadingContext } from '../../data/deepDiveFurtherReading';
+import { buildLocalDeepDiveMarkdown } from '../../data/localDeepDiveFallback';
 import { DeepDiveFurtherReading } from './DeepDiveFurtherReading';
 import { DeepDiveMarkdown } from './DeepDiveMarkdown';
 import { VerseAiQaPanel } from './VerseAiQaPanel';
@@ -142,6 +143,19 @@ const DeepDiveBody: React.FC<DeepDiveBodyProps> = ({
     return refs;
   }, [chapter]);
 
+  const fallbackMarkdown = useMemo(
+    () =>
+      buildLocalDeepDiveMarkdown({
+        kind,
+        title,
+        scriptureRange,
+        bookId,
+        chapter,
+        story,
+      }),
+    [kind, title, scriptureRange, bookId, chapter, story]
+  );
+
   useEffect(() => {
     if (aiStudy) return;
     let cancelled = false;
@@ -152,6 +166,7 @@ const DeepDiveBody: React.FC<DeepDiveBodyProps> = ({
       scriptureRange,
       summary: summaryText,
       passageText,
+      fallbackMarkdown,
     })
       .then((res) => {
         if (cancelled) return;
@@ -173,7 +188,7 @@ const DeepDiveBody: React.FC<DeepDiveBodyProps> = ({
     return () => {
       cancelled = true;
     };
-  }, [aiStudy, cacheKey, kind, title, scriptureRange, summaryText, passageText]);
+  }, [aiStudy, cacheKey, kind, title, scriptureRange, summaryText, passageText, fallbackMarkdown]);
 
   const handleRefreshStudy = async () => {
     setLoadingAi(true);

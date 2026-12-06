@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   X,
   BookOpen,
@@ -21,8 +21,14 @@ import { FREE_DAILY_QUOTAS } from '../../services/billingAdapter';
 import { getExplanationForVerse } from '../../data/seedVerseExplanations';
 import { getDeepContextForVerse } from '../../data/crossReferences';
 import { getCachedChapter, useChapterData } from '../../data/bookLoader';
-import { fetchOrGenerateDeepDive, getCachedDeepDive, type DeepDiveResult } from '../../services/deepDiveApi';
+import {
+  fetchOrGenerateDeepDive,
+  findPreGeneratedDeepDive,
+  getCachedDeepDive,
+  type DeepDiveResult,
+} from '../../services/deepDiveApi';
 import { getFurtherReadingContext } from '../../data/deepDiveFurtherReading';
+import { buildLocalDeepDiveMarkdown } from '../../data/localDeepDiveFallback';
 import { OliveSprigDivider } from '../ui/HandcraftedOrnaments';
 import { DeepDiveFurtherReading } from './DeepDiveFurtherReading';
 import { DeepDiveMarkdown } from './DeepDiveMarkdown';
@@ -55,12 +61,47 @@ const VerseDeepDiveExpander: React.FC<VerseDeepDiveExpanderProps> = ({
   const chapterId = verseId.split(':')[0] || undefined;
   const furtherReading = getFurtherReadingContext({ bookId, chapterId });
 
-  const handleToggle = async () => {
-    if (result) {
-      setExpanded((prev) => !prev);
+  useEffect(() => {
+    if (result) return;
+    let cancelled = false;
+    void findPreGeneratedDeepDive('verse', cacheKey).then((hit) => {
+      if (!cancelled && hit) {
+        setResult(hit);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [result, cacheKey]);
+
+  const builtInFallbackMarkdown = buildLocalDeepDiveMarkdown({
+    kind: 'verse',
+    title: verseRef,
+    scriptureRange: verseRef,
+    bookId,
+    verseId,
+    verseText,
+    surroundingContext,
+  });
+
+  const handleToggle = () => {
+    if (!result) {
+      setResult({
+        cacheKey,
+        kind: 'verse',
+        title: verseRef,
+        markdown: builtInFallbackMarkdown,
+        cached: true,
+        createdAt: new Date().toISOString(),
+        fromLocalCache: true,
+      });
+      setExpanded(true);
       return;
     }
-    setExpanded(true);
+    setExpanded((prev) => !prev);
+  };
+
+  const handleEnhanceWithAi = async () => {
     setLoading(true);
     setError(null);
     try {
@@ -71,10 +112,11 @@ const VerseDeepDiveExpander: React.FC<VerseDeepDiveExpanderProps> = ({
         scriptureRange: verseRef,
         summary,
         passageText: `${verseRef}: "${verseText}"\n\nContext:\n${surroundingContext}`,
+        forceRefresh: true,
       });
       setResult(data);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to load full Deep Dive.');
+      setError(err instanceof Error ? err.message : 'Live AI expansion is temporarily busy; showing built-in study.');
     } finally {
       setLoading(false);
     }
@@ -96,22 +138,16 @@ const VerseDeepDiveExpander: React.FC<VerseDeepDiveExpanderProps> = ({
         <button
           type="button"
           onClick={handleToggle}
-          disabled={loading}
-          className="px-3 py-1.5 rounded-lg bg-[#24221E] text-[#FBF8F1] text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 cursor-pointer disabled:opacity-60"
+          className="px-3 py-1.5 rounded-lg bg-[#24221E] text-[#FBF8F1] text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
         >
-          {loading ? (
-            <>
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
-              <span>Loading…</span>
-            </>
-          ) : expanded && result ? (
+          {expanded && result ? (
             <>
               <span>Hide Study</span>
               <ChevronUp className="w-3.5 h-3.5" />
             </>
           ) : (
             <>
-              <span>{result ? 'Read Full Study' : 'Generate Study'}</span>
+              <span>Read Full Study</span>
               <ChevronDown className="w-3.5 h-3.5" />
             </>
           )}
@@ -132,6 +168,17 @@ const VerseDeepDiveExpander: React.FC<VerseDeepDiveExpanderProps> = ({
             onJumpChapter={onJumpChapter}
             compact
           />
+          <div className="flex justify-end pt-1">
+            <button
+              type="button"
+              onClick={handleEnhanceWithAi}
+              disabled={loading}
+              className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#8B3A2B] hover:underline disabled:opacity-50 cursor-pointer"
+            >
+              {loading && <Loader2 className="w-3 h-3 animate-spin" />}
+              <span>{loading ? 'Expanding commentary…' : 'Expand with live AI study notes'}</span>
+            </button>
+          </div>
         </>
       )}
     </div>
