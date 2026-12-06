@@ -23,10 +23,11 @@ export const MiniAudioPlayer: React.FC = () => {
     <div
       role="region"
       aria-label="Audio Player"
-      className="sticky bottom-[57px] z-30 mx-auto w-full max-w-4xl px-3 pb-1.5 pointer-events-none"
+      style={{ bottom: 'var(--selah-footer-h, 57px)' }}
+      className="sticky z-30 mx-auto w-full max-w-4xl px-3 pb-1.5 pointer-events-none"
     >
       <div className="pointer-events-auto rounded-lg border border-[#D6CBB8] bg-[#FAF7F2]/95 backdrop-blur-md shadow-md px-3 py-2 flex flex-col gap-1.5">
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           <button
             onClick={() => globalAudioPlayer.togglePlayPause()}
             aria-label={isPlaying ? 'Pause audio' : 'Play audio'}
@@ -39,34 +40,14 @@ export const MiniAudioPlayer: React.FC = () => {
             )}
           </button>
 
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-1.5">
-              <Volume2 className="w-3 h-3 text-[#8B3A2B] shrink-0" />
-              <span className="text-xs font-serif font-semibold text-[#24221E] truncate">
-                {track.title}
-              </span>
-              {isLoading && (
-                <span className="text-[0.625rem] text-[#7A746A] shrink-0">Loading…</span>
-              )}
-            </div>
-            <div className="flex items-center gap-2 mt-0.5">
-              <span className="text-[0.625rem] tabular-nums text-[#6F6B64] w-8 shrink-0">
-                {formatTime(clampedTime)}
-              </span>
-              <input
-                type="range"
-                min={0}
-                max={safeDur}
-                step={0.25}
-                value={clampedTime}
-                aria-label="Audio progress"
-                onChange={(e) => globalAudioPlayer.seekTo(Number(e.target.value))}
-                className="flex-1 h-1 accent-[#8B3A2B] cursor-pointer"
-              />
-              <span className="text-[0.625rem] tabular-nums text-[#6F6B64] w-8 text-right shrink-0">
-                {formatTime(duration)}
-              </span>
-            </div>
+          <div className="min-w-0 flex-1 flex items-center gap-1.5">
+            <Volume2 className="w-3 h-3 text-[#8B3A2B] shrink-0" />
+            <span className="text-xs font-serif font-semibold text-[#24221E] truncate">
+              {track.title}
+            </span>
+            {isLoading && (
+              <span className="text-[0.625rem] text-[#7A746A] shrink-0">Loading…</span>
+            )}
           </div>
 
           <button
@@ -101,6 +82,25 @@ export const MiniAudioPlayer: React.FC = () => {
           >
             <X className="w-3.5 h-3.5" />
           </button>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <span className="text-[0.625rem] tabular-nums text-[#6F6B64] w-8 shrink-0">
+            {formatTime(clampedTime)}
+          </span>
+          <input
+            type="range"
+            min={0}
+            max={safeDur}
+            step={0.25}
+            value={clampedTime}
+            aria-label="Audio progress"
+            onChange={(e) => globalAudioPlayer.seekTo(Number(e.target.value))}
+            className="flex-1 h-1.5 accent-[#8B3A2B] cursor-pointer"
+          />
+          <span className="text-[0.625rem] tabular-nums text-[#6F6B64] w-8 text-right shrink-0">
+            {formatTime(duration)}
+          </span>
         </div>
       </div>
     </div>

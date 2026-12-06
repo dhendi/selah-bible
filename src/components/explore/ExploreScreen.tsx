@@ -20,7 +20,7 @@ export const ExploreScreen: React.FC = () => {
   } = useStudyStore();
 
   return (
-    <div className="min-h-full pb-28 px-4 pt-6 max-w-xl mx-auto bg-[#FAF7F2] text-[#2C2C2A]">
+    <div className="min-h-full pb-36 px-4 pt-6 max-w-xl mx-auto bg-[#FAF7F2] text-[#2C2C2A]">
       {/* Header */}
       <header className="mb-5">
         <div className="text-[0.625rem] uppercase tracking-[0.22em] text-[#8B3A2B] font-semibold">
@@ -40,62 +40,62 @@ export const ExploreScreen: React.FC = () => {
 
         <button
           onClick={() => setExploreView('search')}
-          className={`py-2 px-1 rounded-xl text-[0.625rem] sm:text-[0.6875rem] font-semibold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 transition-all cursor-pointer ${
+          className={`min-w-0 py-2 px-1 rounded-xl text-[0.625rem] sm:text-[0.6875rem] font-semibold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 transition-all cursor-pointer ${
             exploreView === 'search'
               ? 'bg-[#FAF7F2] text-[#2C2C2A] shadow-xs'
               : 'text-[#76746E] hover:text-[#2C2C2A]'
           }`}
         >
-          <Search className="w-3.5 h-3.5 text-[#7A9A82]" />
-          <span>Search</span>
+          <Search className="w-3.5 h-3.5 text-[#7A9A82] shrink-0" />
+          <span className="truncate max-w-full">Search</span>
         </button>
 
         <button
           onClick={() => setExploreView('people')}
-          className={`py-2 px-1 rounded-xl text-[0.625rem] sm:text-[0.6875rem] font-semibold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 transition-all cursor-pointer ${
+          className={`min-w-0 py-2 px-1 rounded-xl text-[0.625rem] sm:text-[0.6875rem] font-semibold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 transition-all cursor-pointer ${
             exploreView === 'people'
               ? 'bg-[#FAF7F2] text-[#2C2C2A] shadow-xs'
               : 'text-[#76746E] hover:text-[#2C2C2A]'
           }`}
         >
-          <Users className="w-3.5 h-3.5 text-[#C88A6B]" />
-          <span>People</span>
+          <Users className="w-3.5 h-3.5 text-[#C88A6B] shrink-0" />
+          <span className="truncate max-w-full">People</span>
         </button>
 
         <button
           onClick={() => setExploreView('grid')}
-          className={`py-2 px-1 rounded-xl text-[0.625rem] sm:text-[0.6875rem] font-semibold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 transition-all cursor-pointer ${
+          className={`min-w-0 py-2 px-1 rounded-xl text-[0.625rem] sm:text-[0.6875rem] font-semibold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 transition-all cursor-pointer ${
             exploreView === 'grid'
               ? 'bg-[#FAF7F2] text-[#2C2C2A] shadow-xs'
               : 'text-[#76746E] hover:text-[#2C2C2A]'
           }`}
         >
-          <LayoutGrid className="w-3.5 h-3.5 text-[#7A9A82]" />
-          <span>Books</span>
+          <LayoutGrid className="w-3.5 h-3.5 text-[#7A9A82] shrink-0" />
+          <span className="truncate max-w-full">Books</span>
         </button>
 
         <button
           onClick={() => setExploreView('timeline')}
-          className={`py-2 px-1 rounded-xl text-[0.625rem] sm:text-[0.6875rem] font-semibold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 transition-all cursor-pointer ${
+          className={`min-w-0 py-2 px-1 rounded-xl text-[0.625rem] sm:text-[0.6875rem] font-semibold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 transition-all cursor-pointer ${
             exploreView === 'timeline'
               ? 'bg-[#FAF7F2] text-[#2C2C2A] shadow-xs'
               : 'text-[#76746E] hover:text-[#2C2C2A]'
           }`}
         >
-          <Clock className="w-3.5 h-3.5 text-[#C88A6B]" />
-          <span>Timeline</span>
+          <Clock className="w-3.5 h-3.5 text-[#C88A6B] shrink-0" />
+          <span className="truncate max-w-full">Timeline</span>
         </button>
 
         <button
           onClick={() => setExploreView('map')}
-          className={`py-2 px-1 rounded-xl text-[0.625rem] sm:text-[0.6875rem] font-semibold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 transition-all cursor-pointer ${
+          className={`min-w-0 py-2 px-1 rounded-xl text-[0.625rem] sm:text-[0.6875rem] font-semibold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 transition-all cursor-pointer ${
             exploreView === 'map'
               ? 'bg-[#FAF7F2] text-[#2C2C2A] shadow-xs'
               : 'text-[#76746E] hover:text-[#2C2C2A]'
           }`}
         >
-          <Map className="w-3.5 h-3.5 text-[#5D7CA8]" />
-          <span>Map</span>
+          <Map className="w-3.5 h-3.5 text-[#5D7CA8] shrink-0" />
+          <span className="truncate max-w-full">Map</span>
         </button>
       </div>
 

@@ -175,7 +175,7 @@ export const App: React.FC = () => {
               {activeTab === 'today' && <TodayScreen />}
               {isReaderTab && <ReaderScreen />}
               {activeTab === 'stories' && (
-                <div className="min-h-full pb-28 px-4 sm:px-6 pt-6 max-w-2xl mx-auto text-[#24221E]">
+                <div className="min-h-full pb-36 px-4 sm:px-6 pt-6 max-w-2xl mx-auto text-[#24221E]">
                   <header className="mb-5">
                     <div className="text-[0.625rem] uppercase tracking-[0.22em] text-[#8B3A2B] font-semibold">
                       Illustrated Collection

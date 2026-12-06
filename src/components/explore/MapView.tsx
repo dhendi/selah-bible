@@ -97,7 +97,7 @@ export const MapView: React.FC = () => {
       </div>
 
       {/* Intro info bar */}
-      <div className="flex items-center justify-between text-xs text-[#76746E] px-1">
+      <div className="flex flex-wrap items-center justify-between gap-1 text-xs text-[#76746E] px-1">
         <span className="flex items-center gap-1.5 font-medium">
           <Compass className="w-4 h-4 text-[#C88A6B]" />
           {regionTab === 'near-east'

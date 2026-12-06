@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { downloadSabbathIcs, getNextSaturdayService } from '../../utils/sabbathSchedule';
 import { usePartnerImages } from '../../utils/partnerImageStore';
+import { usePartnerSocialProfiles } from '../../utils/partnerProfileStore';
 import { useStudyStore } from '../../store/useStudyStore';
 import { FREE_DAILY_QUOTAS } from '../../services/billingAdapter';
 import { MiniQuizModal } from '../quiz/MiniQuizModal';
@@ -155,6 +156,7 @@ export const TodayScreen: React.FC = () => {
   const [showSundayReadings, setShowSundayReadings] = useState(false);
   const [showAllPlanDays, setShowAllPlanDays] = useState(false);
   const customPartnerImages = usePartnerImages();
+  const customPartnerProfiles = usePartnerSocialProfiles();
   const [sponsorshipFeed, setSponsorshipFeed] = useState<PublicSponsorshipFeed>(
     DEFAULT_SPONSORSHIP_FEED
   );
@@ -207,7 +209,7 @@ export const TodayScreen: React.FC = () => {
   const openingSnippet = chapterData?.verses?.[0]?.text || '';
 
   return (
-    <div className="min-h-full pb-28 px-5 sm:px-8 pt-6 max-w-[40rem] mx-auto text-[#24221E]">
+    <div className="min-h-full pb-36 px-5 sm:px-8 pt-6 max-w-[40rem] mx-auto text-[#24221E]">
       {/* Home Masthead: Editorial Reading Desk */}
       <header className="pb-4 mb-6">
         <div className="text-[0.625rem] uppercase tracking-[0.24em] text-[#8B3A2B] font-semibold">
@@ -578,7 +580,7 @@ export const TodayScreen: React.FC = () => {
             onClick={() => navigateToStory(null)}
             className="text-xs font-serif italic text-[#8B3A2B] hover:underline cursor-pointer inline-flex items-center gap-1"
           >
-            <span>Browse all 22</span>
+            <span>Browse all {SEED_BIBLE_STORIES.length}</span>
             <ArrowRight className="w-3 h-3" />
           </button>
         </div>
@@ -937,36 +939,47 @@ export const TodayScreen: React.FC = () => {
                   Directions
                 </a>
               )}
-              {safeExternalHref(sponsorshipFeed.spotlight.livestreamUrl) && (
-                <a
-                  href={safeExternalHref(sponsorshipFeed.spotlight.livestreamUrl)!}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() =>
-                    trackSponsorMetric(sponsorshipFeed.spotlight!.id, 'website_click')
-                  }
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-sm bg-[#FAF7F2] border border-[#DDD3C1] text-xs font-medium text-[#285842] hover:border-[#7A9A82]"
-                >
-                  <Video className="w-3.5 h-3.5" />
-                  Sermons / Stream
-                </a>
-              )}
-              {safeExternalHref(sponsorshipFeed.spotlight.websiteUrl) && (
-                <a
-                  href={safeExternalHref(sponsorshipFeed.spotlight.websiteUrl)!}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() =>
-                    trackSponsorMetric(sponsorshipFeed.spotlight!.id, 'website_click')
-                  }
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-sm bg-[#FAF7F2] border border-[#DDD3C1] text-xs font-medium text-[#5C5852] hover:text-[#24221E]"
-                >
-                  Website <ExternalLink className="w-3 h-3" />
-                </a>
-              )}
+              {(() => {
+                const customProfile = customPartnerProfiles[sponsorshipFeed.spotlight.id];
+                const effectiveLivestreamUrl =
+                  customProfile?.livestreamUrl || sponsorshipFeed.spotlight.livestreamUrl;
+                const effectiveWebsiteUrl =
+                  customProfile?.websiteUrl || sponsorshipFeed.spotlight.websiteUrl;
+                return (
+                  <>
+                    {safeExternalHref(effectiveLivestreamUrl) && (
+                      <a
+                        href={safeExternalHref(effectiveLivestreamUrl)!}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() =>
+                          trackSponsorMetric(sponsorshipFeed.spotlight!.id, 'website_click')
+                        }
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-sm bg-[#FAF7F2] border border-[#DDD3C1] text-xs font-medium text-[#285842] hover:border-[#7A9A82]"
+                      >
+                        <Video className="w-3.5 h-3.5" />
+                        Sermons / Stream
+                      </a>
+                    )}
+                    {safeExternalHref(effectiveWebsiteUrl) && (
+                      <a
+                        href={safeExternalHref(effectiveWebsiteUrl)!}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() =>
+                          trackSponsorMetric(sponsorshipFeed.spotlight!.id, 'website_click')
+                        }
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-sm bg-[#FAF7F2] border border-[#DDD3C1] text-xs font-medium text-[#5C5852] hover:text-[#24221E]"
+                      >
+                        Website <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
+                  </>
+                );
+              })()}
             </div>
 
-            <div className="mt-3 pt-2.5 border-t border-[#E2DACB] flex items-center justify-between text-[0.7rem]">
+            <div className="mt-3 pt-2.5 border-t border-[#E2DACB] flex flex-wrap items-center justify-between gap-2 text-[0.7rem]">
               <button
                 onClick={() => navigateToPartners('partners')}
                 className="font-semibold text-[#8B3A2B] hover:underline cursor-pointer"

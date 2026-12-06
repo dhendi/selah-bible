@@ -643,7 +643,7 @@ export const ReaderScreen: React.FC = () => {
   };
 
   return (
-    <div ref={containerRef} className="relative min-h-full pb-28 bg-[#FBF8F1] text-[#24221E]">
+    <div ref={containerRef} className="relative min-h-full pb-36 bg-[#FBF8F1] text-[#24221E]">
       {/* Running Book Folio Header (Positioned cleanly below App top nav bar) */}
       <header
         className="sticky z-30 bg-[#FBF8F1]/95 backdrop-blur-xs border-b border-[#E2DACB] px-3.5 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2"
@@ -661,7 +661,7 @@ export const ReaderScreen: React.FC = () => {
           <ChevronDown className="w-3.5 h-3.5 text-[#8C867B] flex-shrink-0" />
         </button>
 
-        <div className="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2.5 max-w-full">
           {/* Quick Page Turns in Running Header */}
           <div className="flex items-center border-r border-[#E2DACB] pr-1.5 gap-0.5">
             <button
@@ -1220,14 +1220,18 @@ export const ReaderScreen: React.FC = () => {
 
         return (
           <div
-            className="fixed left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-lg bg-[#24221E] text-[#FBF8F1] border border-[#3E3A33] shadow-xl rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 animate-slide-up"
-            style={{ bottom: 'calc(var(--selah-footer-h, 4.25rem) + 0.75rem)' }}
+            className="fixed left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-lg bg-[#24221E] text-[#FBF8F1] border border-[#3E3A33] shadow-xl rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 animate-slide-up"
+            style={{
+              bottom: audioPlayer.track
+                ? 'calc(var(--selah-footer-h, 4.25rem) + 5.75rem)'
+                : 'calc(var(--selah-footer-h, 4.25rem) + 0.75rem)',
+            }}
           >
             <div className="text-xs font-serif font-semibold truncate pr-1">
               {vRef}
             </div>
 
-            <div className="flex items-center gap-1 flex-shrink-0">
+            <div className="flex flex-wrap items-center gap-1">
               <button
                 onClick={() => openExplainDrawer(vId)}
                 className="px-2.5 py-1 rounded-md bg-[#8B3A2B] hover:bg-[#9E4534] text-white text-[0.6875rem] font-medium flex items-center gap-1 transition-colors cursor-pointer"

@@ -59,12 +59,12 @@ export const SundayReadingsModal: React.FC<SundayReadingsModalProps> = ({ open, 
     >
       {/* Top Bar */}
       <div className="sticky top-0 z-20 bg-[#FBF8F1]/95 backdrop-blur-sm border-b border-[#E2DACB]">
-        <div className="max-w-2xl mx-auto px-4 sm:px-6 h-13 flex items-center justify-between gap-3">
-          <div className="text-xs font-serif font-semibold text-[#8B3A2B] uppercase tracking-[0.16em]">
-            Weekly Worship &amp; Sabbath Readings
+        <div className="max-w-2xl mx-auto px-4 sm:px-6 min-h-[3.25rem] py-2 flex items-center justify-between gap-2">
+          <div className="text-[0.6875rem] sm:text-xs font-serif font-semibold text-[#8B3A2B] uppercase tracking-[0.14em] truncate min-w-0">
+            Weekly Worship Readings
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               onClick={handleShareSundaySheet}
               className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[3px] border border-[#D8CCB6] bg-[#F4EFE4] text-[0.6875rem] font-semibold text-[#24221E] cursor-pointer"
@@ -101,7 +101,8 @@ export const SundayReadingsModal: React.FC<SundayReadingsModalProps> = ({ open, 
               ) : (
                 <>
                   <Moon className="w-3.5 h-3.5 text-[#8B3A2B]" />
-                  <span>Sanctuary Mode</span>
+                  <span className="hidden sm:inline">Sanctuary Mode</span>
+                  <span className="sm:hidden">Sanctuary</span>
                 </>
               )}
             </button>

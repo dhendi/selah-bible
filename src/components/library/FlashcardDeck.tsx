@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { RotateCw, Layers, ChevronRight, ChevronLeft } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { useStudyStore } from '../../store/useStudyStore';
+import { resolvePassageFromReference } from '../../data/bookGroups';
 
 export const FlashcardDeck: React.FC = () => {
   const { flashcards, answerFlashcard, loadStarterFlashcards, navigateToPassage } = useStudyStore();
@@ -53,11 +54,8 @@ export const FlashcardDeck: React.FC = () => {
   };
 
   const handleJump = () => {
-    if (currentCard.verseReference.includes('Genesis')) {
-      navigateToPassage('GEN-1');
-    } else {
-      navigateToPassage('EXO-16');
-    }
+    const resolved = resolvePassageFromReference(currentCard.verseReference);
+    navigateToPassage(resolved.chapterId, resolved.verseNumber);
   };
 
   return (

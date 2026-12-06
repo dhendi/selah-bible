@@ -123,7 +123,7 @@ export const LibraryScreen: React.FC = () => {
   };
 
   return (
-    <div className="min-h-full pb-28 px-4 pt-6 max-w-xl mx-auto text-[#2C2C2A]">
+    <div className="min-h-full pb-36 px-4 pt-6 max-w-xl mx-auto text-[#2C2C2A]">
       {/* Header */}
       <header className="mb-5 flex flex-wrap items-start justify-between gap-3">
         <div>
@@ -190,50 +190,50 @@ export const LibraryScreen: React.FC = () => {
       <div className="bg-[#F3EFE6] p-1 rounded-2xl border border-[#E5DFD5] grid grid-cols-4 gap-0.5 mb-5">
         <button
           onClick={() => setActiveSubTab('journal')}
-          className={`py-2 px-1 rounded-xl text-[0.625rem] sm:text-[0.6875rem] font-semibold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 transition-all cursor-pointer ${
+          className={`min-w-0 py-2 px-1 rounded-xl text-[0.625rem] sm:text-[0.6875rem] font-semibold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 transition-all cursor-pointer ${
             activeSubTab === 'journal'
               ? 'bg-[#FAF7F2] text-[#2C2C2A] shadow-xs'
               : 'text-[#76746E] hover:text-[#2C2C2A]'
           }`}
         >
           <PenLine className="w-3.5 h-3.5 text-[#7A9A82] flex-shrink-0" />
-          <span className="whitespace-nowrap">Journal ({journalEntries.length})</span>
+          <span className="truncate max-w-full">Journal ({journalEntries.length})</span>
         </button>
 
         <button
           onClick={() => setActiveSubTab('flashcards')}
-          className={`py-2 px-1 rounded-xl text-[0.625rem] sm:text-[0.6875rem] font-semibold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 transition-all cursor-pointer ${
+          className={`min-w-0 py-2 px-1 rounded-xl text-[0.625rem] sm:text-[0.6875rem] font-semibold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 transition-all cursor-pointer ${
             activeSubTab === 'flashcards'
               ? 'bg-[#FAF7F2] text-[#2C2C2A] shadow-xs'
               : 'text-[#76746E] hover:text-[#2C2C2A]'
           }`}
         >
           <Layers className="w-3.5 h-3.5 text-[#7A9A82] flex-shrink-0" />
-          <span className="whitespace-nowrap">Cards ({flashcards.length})</span>
+          <span className="truncate max-w-full">Cards ({flashcards.length})</span>
         </button>
 
         <button
           onClick={() => setActiveSubTab('notes')}
-          className={`py-2 px-1 rounded-xl text-[0.625rem] sm:text-[0.6875rem] font-semibold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 transition-all cursor-pointer ${
+          className={`min-w-0 py-2 px-1 rounded-xl text-[0.625rem] sm:text-[0.6875rem] font-semibold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 transition-all cursor-pointer ${
             activeSubTab === 'notes'
               ? 'bg-[#FAF7F2] text-[#2C2C2A] shadow-xs'
               : 'text-[#76746E] hover:text-[#2C2C2A]'
           }`}
         >
           <Bookmark className="w-3.5 h-3.5 text-[#C88A6B] flex-shrink-0" />
-          <span className="whitespace-nowrap">Notes ({notes.length})</span>
+          <span className="truncate max-w-full">Notes ({notes.length})</span>
         </button>
 
         <button
           onClick={() => setActiveSubTab('bookmarks')}
-          className={`py-2 px-1 rounded-xl text-[0.625rem] sm:text-[0.6875rem] font-semibold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 transition-all cursor-pointer ${
+          className={`min-w-0 py-2 px-1 rounded-xl text-[0.625rem] sm:text-[0.6875rem] font-semibold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 transition-all cursor-pointer ${
             activeSubTab === 'bookmarks'
               ? 'bg-[#FAF7F2] text-[#2C2C2A] shadow-xs'
               : 'text-[#76746E] hover:text-[#2C2C2A]'
           }`}
         >
           <CheckCircle className="w-3.5 h-3.5 text-[#5D7CA8] flex-shrink-0" />
-          <span className="whitespace-nowrap">
+          <span className="truncate max-w-full">
             Saved ({progress.savedPassageBookmarks.length + highlights.length})
           </span>
         </button>

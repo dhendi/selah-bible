@@ -123,9 +123,9 @@ export const TimelineView: React.FC = () => {
             {activeEra.keyEvents.map((evt, i) => (
               <div
                 key={i}
-                className="p-3.5 rounded-2xl bg-[#F3EFE6] border border-[#E5DFD5] flex items-start justify-between gap-3"
+                className="p-3.5 rounded-2xl bg-[#F3EFE6] border border-[#E5DFD5] flex flex-wrap sm:flex-nowrap items-start justify-between gap-2.5"
               >
-                <div>
+                <div className="min-w-0 flex-1">
                   <span className="text-[0.6875rem] font-mono font-semibold text-[#7A9A82] block">
                     {evt.year}
                   </span>
@@ -136,7 +136,7 @@ export const TimelineView: React.FC = () => {
 
                 <button
                   onClick={() => handleJumpToPassage(evt.reference)}
-                  className="px-2 py-1 rounded-lg bg-[#FAF7F2] text-[0.6875rem] font-medium text-[#5A7D63] border border-[#E8E2D7] hover:bg-[#EDE7DC] flex items-center gap-1 flex-shrink-0"
+                  className="px-2 py-1 rounded-lg bg-[#FAF7F2] text-[0.6875rem] font-medium text-[#5A7D63] border border-[#E8E2D7] hover:bg-[#EDE7DC] flex items-center gap-1 flex-shrink-0 cursor-pointer"
                 >
                   <BookOpen className="w-3 h-3" />
                   <span>{evt.reference}</span>
