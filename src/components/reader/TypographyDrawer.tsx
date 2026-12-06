@@ -156,7 +156,7 @@ export const TypographyDrawer: React.FC = () => {
               <button
                 key={preset.label}
                 onClick={() => updatePreferences({ fontSize: preset.px })}
-                className={`py-1.5 px-2 rounded-lg text-[0.6875rem] font-semibold border transition-all cursor-pointer ${
+                className={`min-w-0 truncate py-1.5 px-1 rounded-lg text-[0.6875rem] font-semibold border transition-all cursor-pointer ${
                   preferences.fontSize === preset.px
                     ? 'bg-[#7A9A82] text-white border-[#7A9A82]'
                     : 'bg-[#FAF7F2] text-[#2C2C2A] border-[#E5DFD5] hover:bg-[#EBE5DA]'
@@ -180,7 +180,7 @@ export const TypographyDrawer: React.FC = () => {
               <button
                 key={option.label}
                 onClick={() => updatePreferences({ lineHeight: option.val })}
-                className={`py-2 px-3 rounded-xl text-xs font-medium border transition-all cursor-pointer ${
+                className={`min-w-0 truncate py-2 px-1.5 rounded-xl text-xs font-medium border transition-all cursor-pointer ${
                   preferences.lineHeight === option.val
                     ? 'bg-[#7A9A82] text-white border-[#7A9A82] shadow-xs'
                     : 'bg-[#FAF7F2] text-[#2C2C2A] border-[#E5DFD5] hover:bg-[#EBE5DA]'

@@ -1223,7 +1223,7 @@ export const ReaderScreen: React.FC = () => {
             className="fixed left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-lg bg-[#24221E] text-[#FBF8F1] border border-[#3E3A33] shadow-xl rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 animate-slide-up"
             style={{
               bottom: audioPlayer.track
-                ? 'calc(var(--selah-footer-h, 4.25rem) + 5.75rem)'
+                ? 'calc(var(--selah-footer-h, 4.25rem) + 6.75rem)'
                 : 'calc(var(--selah-footer-h, 4.25rem) + 0.75rem)',
             }}
           >

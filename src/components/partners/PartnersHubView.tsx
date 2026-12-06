@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   BarChart3,
@@ -69,11 +69,13 @@ export const PartnersHubView: React.FC<PartnersHubViewProps> = ({
   const [showReportModal, setShowReportModal] = useState(false);
   const [showPrivacyModal, setShowPrivacyModal] = useState(false);
   const [expandedStudyId, setExpandedStudyId] = useState<string | null>(null);
+  const consumedSlugRef = useRef<string | null>(null);
 
   const reloadAll = useCallback(() => {
     fetchPublicSponsorshipFeed().then((loaded) => {
       setFeed(loaded);
-      if (initialPartnerSlug) {
+      if (initialPartnerSlug && consumedSlugRef.current !== initialPartnerSlug) {
+        consumedSlugRef.current = initialPartnerSlug;
         const match = loaded.partners.find((p) => p.slug === initialPartnerSlug);
         if (match) setSelectedPartner(match);
       }
