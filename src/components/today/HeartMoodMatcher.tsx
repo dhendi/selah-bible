@@ -18,6 +18,45 @@ import { globalAudioPlayer } from '../../store/useAudioPlayer';
 import { createNaturalUtterance } from '../../utils/speechVoice';
 import { assetUrl } from '../../utils/assetUrl';
 
+const MOOD_STORAGE_KEY = 'selah_heart_checkin_v1';
+
+function getTodayLocalDateKey(): string {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function loadTodaySavedMood(): string | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(MOOD_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { date?: string; moodId?: string };
+    if (parsed.date === getTodayLocalDateKey() && typeof parsed.moodId === 'string') {
+      return parsed.moodId;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function saveTodayMood(moodId: string | null): void {
+  if (typeof window === 'undefined') return;
+  try {
+    if (!moodId) {
+      window.localStorage.removeItem(MOOD_STORAGE_KEY);
+      return;
+    }
+    window.localStorage.setItem(
+      MOOD_STORAGE_KEY,
+      JSON.stringify({ date: getTodayLocalDateKey(), moodId })
+    );
+  } catch {}
+}
+
 export const HeartMoodMatcher: React.FC = () => {
   const {
     preferences,
@@ -28,7 +67,11 @@ export const HeartMoodMatcher: React.FC = () => {
     consumeAudioSession,
   } = useStudyStore();
 
-  const [selectedMoodId, setSelectedMoodId] = useState<string | null>(null);
+  const [selectedMoodId, setSelectedMoodId] = useState<string | null>(() => loadTodaySavedMood());
+  const selectMood = (id: string | null) => {
+    setSelectedMoodId(id);
+    saveTodayMood(id);
+  };
   const activeMood = HEART_MOODS.find((m) => m.id === selectedMoodId) ?? null;
 
   const matchedLesson = activeMood
@@ -84,7 +127,7 @@ export const HeartMoodMatcher: React.FC = () => {
         {activeMood && (
           <button
             type="button"
-            onClick={() => setSelectedMoodId(null)}
+            onClick={() => selectMood(null)}
             aria-label="Clear mood selection"
             className="p-1 rounded-full hover:bg-[#EFE7D6] text-[#7A746A] cursor-pointer"
           >
@@ -101,7 +144,7 @@ export const HeartMoodMatcher: React.FC = () => {
             <button
               key={mood.id}
               type="button"
-              onClick={() => setSelectedMoodId(isSelected ? null : mood.id)}
+              onClick={() => selectMood(isSelected ? null : mood.id)}
               className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                 isSelected
                   ? 'bg-[#8B3A2B] text-[#FBF8F1] shadow-xs'

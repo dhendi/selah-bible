@@ -148,6 +148,8 @@ export interface JournalEntry {
   userReflectionText: string;
   linkedToPrayerList: boolean;
   prayerAnswered: boolean;
+  prayerAnsweredAt?: string;
+  prayerTestimony?: string;
   bookId: string;
 }
 

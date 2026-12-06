@@ -19,6 +19,7 @@ import {
   Compass,
   Download,
   Check,
+  Copy,
   ArrowLeftRight,
   Languages,
   Images,
@@ -164,6 +165,7 @@ export const ReaderScreen: React.FC = () => {
   const [showChapterRecap, setShowChapterRecap] = useState(false);
   const [showGroupStudyModal, setShowGroupStudyModal] = useState(false);
   const [deepDiveTab, setDeepDiveTab] = useState<'guide' | 'words' | null>(null);
+  const [copiedParallel, setCopiedParallel] = useState(false);
 
   const isPureTextMode = activeTab === 'bible';
   const translationMode = preferences.translationMode ?? 'WEB';
@@ -1268,11 +1270,36 @@ export const ReaderScreen: React.FC = () => {
           translationMode !== 'WEB' &&
           translationMode !== 'COMPARE' &&
           Boolean(extSelectedText);
+        const leftParallelText =
+          compareLeft === 'WEB'
+            ? selectedVerse.text
+            : leftExternalVerses?.[selectedVerse.verseNumber - 1] || selectedVerse.text;
+        const rightParallelText =
+          compareTranslation === 'WEB'
+            ? selectedVerse.text
+            : extSelectedText || selectedVerse.text;
+        const parallelCombinedText = `${compareLeftMeta.shortLabel}: ${leftParallelText}\n${compareMeta.shortLabel}: ${rightParallelText}`;
         const activeVerseText =
-          isExternalSelected && extSelectedText ? extSelectedText : selectedVerse.text;
-        const shareVerseRef = isExternalSelected
-          ? `${vRef} (${activeMeta.shortLabel})`
-          : vRef;
+          translationMode === 'COMPARE'
+            ? parallelCombinedText
+            : isExternalSelected && extSelectedText
+              ? extSelectedText
+              : selectedVerse.text;
+        const shareVerseRef =
+          translationMode === 'COMPARE'
+            ? `${vRef} (${compareLeftMeta.shortLabel} & ${compareMeta.shortLabel})`
+            : isExternalSelected
+              ? `${vRef} (${activeMeta.shortLabel})`
+              : vRef;
+
+        const handleCopyParallelVerse = () => {
+          const text = `${vRef}\n[${compareLeftMeta.shortLabel}] ${leftParallelText}\n[${compareMeta.shortLabel}] ${rightParallelText}`;
+          if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+            void navigator.clipboard.writeText(text).catch(() => {});
+          }
+          setCopiedParallel(true);
+          window.setTimeout(() => setCopiedParallel(false), 2000);
+        };
 
         return (
           <div
@@ -1295,6 +1322,18 @@ export const ReaderScreen: React.FC = () => {
                 <BookOpen className="w-3 h-3" />
                 <span>Explain</span>
               </button>
+
+              {translationMode === 'COMPARE' && (
+                <button
+                  type="button"
+                  onClick={handleCopyParallelVerse}
+                  title="Copy both parallel translations"
+                  className="px-2 py-1 rounded-md bg-white/10 hover:bg-white/20 text-[#FBF8F1] text-[0.6875rem] font-medium flex items-center gap-1 transition-colors cursor-pointer"
+                >
+                  {copiedParallel ? <Check className="w-3 h-3 text-[#7A9A82]" /> : <Copy className="w-3 h-3" />}
+                  <span>{copiedParallel ? 'Copied' : 'Copy Both'}</span>
+                </button>
+              )}
 
               <button
                 onClick={() =>

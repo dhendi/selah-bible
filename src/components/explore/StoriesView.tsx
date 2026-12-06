@@ -69,6 +69,14 @@ export const StoriesView: React.FC = () => {
     [progress.quizScores],
   );
 
+  const [lastStoryId, setLastStoryId] = useState<string | null>(() => {
+    if (typeof window === 'undefined') return null;
+    try {
+      return window.localStorage.getItem('selah_last_story_v1');
+    } catch {
+      return null;
+    }
+  });
   const [categoryFilter, setCategoryFilter] = useState<StoryFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeStoryId, setActiveStoryId] = useState<string | null>(() =>
@@ -224,6 +232,12 @@ export const StoriesView: React.FC = () => {
 
   const handleOpenStory = (storyId: string) => {
     setActiveStoryId(storyId);
+    setLastStoryId(storyId);
+    if (typeof window !== 'undefined') {
+      try {
+        window.localStorage.setItem('selah_last_story_v1', storyId);
+      } catch {}
+    }
     setExploreView('stories', storyId);
   };
 
@@ -1084,6 +1098,39 @@ export const StoriesView: React.FC = () => {
           <span>Play Bedtime Playlist ({filteredStories.length})</span>
         </button>
       </div>
+
+      {/* Continue Reading Last Story Banner */}
+      {(() => {
+        const lastStory = lastStoryId ? SEED_BIBLE_STORIES.find((s) => s.id === lastStoryId) : null;
+        if (!lastStory) return null;
+        return (
+          <button
+            type="button"
+            onClick={() => handleOpenStory(lastStory.id)}
+            className="w-full text-left rounded-2xl border border-[#D8CCB6] bg-[#FAF7F2] hover:bg-[#F3EDE0] p-3 flex items-center justify-between gap-3 transition-colors cursor-pointer group"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <img
+                src={assetUrl(lastStory.coverImageUrl)}
+                alt={lastStory.title}
+                className="w-12 h-12 rounded-xl object-cover shrink-0 bg-[#EFECE5]"
+              />
+              <div className="min-w-0">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-[#8B3A2B]">
+                  Continue Reading Story
+                </div>
+                <div className="font-serif font-bold text-sm text-[#2C2C2A] group-hover:text-[#8B3A2B] truncate">
+                  {lastStory.title} · {lastStory.scriptureRange}
+                </div>
+              </div>
+            </div>
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#285842] shrink-0">
+              <span>Resume</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </span>
+          </button>
+        );
+      })()}
 
       {/* Quick Search Bar */}
       <div className="relative">

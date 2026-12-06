@@ -719,7 +719,21 @@ class StudyStore {
 
   public togglePrayerAnswered(id: string) {
     this.journalEntries = this.journalEntries.map((entry) =>
-      entry.id === id ? { ...entry, prayerAnswered: !entry.prayerAnswered } : entry
+      entry.id === id
+        ? {
+            ...entry,
+            prayerAnswered: !entry.prayerAnswered,
+            prayerAnsweredAt: !entry.prayerAnswered ? new Date().toISOString() : undefined,
+          }
+        : entry
+    );
+    this.saveToStorage(STORAGE_KEYS.JOURNAL, this.journalEntries);
+    this.notify();
+  }
+
+  public updatePrayerTestimony(id: string, testimony: string) {
+    this.journalEntries = this.journalEntries.map((entry) =>
+      entry.id === id ? { ...entry, prayerTestimony: testimony } : entry
     );
     this.saveToStorage(STORAGE_KEYS.JOURNAL, this.journalEntries);
     this.notify();
@@ -1353,6 +1367,7 @@ export function useStudyStore() {
     deleteVerseNote: (id: string) => globalStore.deleteVerseNote(id),
     addJournalEntry: (entry: Omit<JournalEntry, 'id' | 'createdAt'>) => globalStore.addJournalEntry(entry),
     togglePrayerAnswered: (id: string) => globalStore.togglePrayerAnswered(id),
+    updatePrayerTestimony: (id: string, testimony: string) => globalStore.updatePrayerTestimony(id, testimony),
     deleteJournalEntry: (id: string) => globalStore.deleteJournalEntry(id),
     addFlashcard: (ref: string, text: string, concept: string, hint: string, hebrewGreek?: string) =>
       globalStore.addFlashcard(ref, text, concept, hint, hebrewGreek),

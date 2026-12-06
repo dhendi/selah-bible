@@ -4,6 +4,8 @@ import {
   X,
   ArrowRight,
   BookOpen,
+  HeartHandshake,
+  Images,
   User,
   MapPin,
   FileText,
@@ -17,10 +19,13 @@ import {
   type HybridSearchOutput,
   type SemanticModelStatus,
 } from '../../search/bibleSearchEngine';
+import { SEED_BIBLE_STORIES } from '../../data/seedBibleStories';
+import { SEED_LIFE_LESSONS } from '../../data/seedLifeLessons';
+import { assetUrl } from '../../utils/assetUrl';
 import { StoryIllustration } from '../illustrations/StoryIllustration';
 import { useStudyStore } from '../../store/useStudyStore';
 
-type ResultFilter = 'all' | 'chapters' | 'verses' | 'entities';
+type ResultFilter = 'all' | 'chapters' | 'verses' | 'stories' | 'lessons' | 'entities';
 
 const SUGGESTED_QUERIES = [
   'Story about the flood',
@@ -102,7 +107,13 @@ function highlightMatchedTokens(text: string, tokens: string[]): React.ReactNode
 }
 
 export const AssistedSearchView: React.FC = () => {
-  const { preferences, navigateToPassage, openEntitySheet } = useStudyStore();
+  const {
+    preferences,
+    navigateToPassage,
+    navigateToStory,
+    navigateToLessons,
+    openEntitySheet,
+  } = useStudyStore();
   const [query, setQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState<ResultFilter>('all');
   const [indexesReady, setIndexesReady] = useState(false);
@@ -179,13 +190,53 @@ export const AssistedSearchView: React.FC = () => {
     return { dot: '#7A9A82', text: 'All 31,103 Verses & 1,189 Chapters Ready' };
   }, [indexesReady, semanticStatus]);
 
+  const storyMatches = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return [];
+    const tokens = q.split(/\s+/).filter((t) => t.length >= 2);
+    return SEED_BIBLE_STORIES.map((s) => {
+      const hay = `${s.title} ${s.subtitle} ${s.summary} ${s.scriptureRange} ${s.category}`.toLowerCase();
+      let score = hay.includes(q) ? 5 : 0;
+      for (const tok of tokens) {
+        if (s.title.toLowerCase().includes(tok)) score += 3;
+        else if (hay.includes(tok)) score += 1;
+      }
+      return { story: s, score };
+    })
+      .filter((x) => x.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 8)
+      .map((x) => x.story);
+  }, [query]);
+
+  const lessonMatches = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return [];
+    const tokens = q.split(/\s+/).filter((t) => t.length >= 2);
+    return SEED_LIFE_LESSONS.map((l) => {
+      const hay = `${l.title} ${l.subtitle} ${l.summary} ${l.topic} ${l.category}`.toLowerCase();
+      let score = hay.includes(q) ? 5 : 0;
+      for (const tok of tokens) {
+        if (l.title.toLowerCase().includes(tok)) score += 3;
+        else if (hay.includes(tok)) score += 1;
+      }
+      return { lesson: l, score };
+    })
+      .filter((x) => x.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 8)
+      .map((x) => x.lesson);
+  }, [query]);
+
   const hasAnyResults =
-    results &&
-    (Boolean(results.directReference) ||
-      Boolean(results.guideAnswer) ||
-      results.chapters.length > 0 ||
-      results.verses.length > 0 ||
-      results.entities.length > 0);
+    (results &&
+      (Boolean(results.directReference) ||
+        Boolean(results.guideAnswer) ||
+        results.chapters.length > 0 ||
+        results.verses.length > 0 ||
+        results.entities.length > 0)) ||
+    storyMatches.length > 0 ||
+    lessonMatches.length > 0;
 
   return (
     <div className={`space-y-5 ${fontClass}`}>
@@ -390,13 +441,23 @@ export const AssistedSearchView: React.FC = () => {
                 [
                   {
                     id: 'all',
-                    label: `All (${results.chapters.length + results.verses.length + results.entities.length})`,
+                    label: `All (${results.chapters.length + results.verses.length + storyMatches.length + lessonMatches.length + results.entities.length})`,
                     show: true,
                   },
                   {
                     id: 'chapters',
                     label: `Chapters (${results.chapters.length})`,
                     show: results.chapters.length > 0,
+                  },
+                  {
+                    id: 'stories',
+                    label: `Stories (${storyMatches.length})`,
+                    show: storyMatches.length > 0,
+                  },
+                  {
+                    id: 'lessons',
+                    label: `Lessons (${lessonMatches.length})`,
+                    show: lessonMatches.length > 0,
                   },
                   {
                     id: 'verses',
@@ -585,6 +646,76 @@ export const AssistedSearchView: React.FC = () => {
                           {entity.shortDefinition}
                         </p>
                       </div>
+                    </button>
+                  ))}
+                </div>
+              </section>
+            )}
+
+          {/* Illustrated Stories Results */}
+          {(activeFilter === 'all' || activeFilter === 'stories') &&
+            storyMatches.length > 0 && (
+              <section className="space-y-3">
+                <h4 className="text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-[#8B3A2B] flex items-center gap-1.5">
+                  <Images className="w-3.5 h-3.5" />
+                  <span>Illustrated Stories</span>
+                </h4>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {(activeFilter === 'all' ? storyMatches.slice(0, 4) : storyMatches).map((story) => (
+                    <button
+                      key={story.id}
+                      type="button"
+                      onClick={() => navigateToStory(story.id)}
+                      className="text-left rounded-2xl border border-[#DDD3C1] bg-[#FBF8F1] hover:bg-[#F4EFE4] p-2.5 flex items-center gap-3 transition-colors cursor-pointer group"
+                    >
+                      <img
+                        src={assetUrl(story.coverImageUrl)}
+                        alt={story.title}
+                        loading="lazy"
+                        className="w-16 h-16 rounded-xl object-cover shrink-0 bg-[#EFECE5]"
+                      />
+                      <div className="min-w-0">
+                        <div className="text-[0.625rem] font-bold uppercase tracking-wider text-[#8B3A2B]">
+                          {story.scriptureRange}
+                        </div>
+                        <div className="font-serif font-semibold text-sm text-[#24221E] group-hover:text-[#8B3A2B] truncate">
+                          {story.title}
+                        </div>
+                        <p className="text-xs text-[#666158] line-clamp-2 mt-0.5">
+                          {story.subtitle}
+                        </p>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </section>
+            )}
+
+          {/* Life Lessons Results */}
+          {(activeFilter === 'all' || activeFilter === 'lessons') &&
+            lessonMatches.length > 0 && (
+              <section className="space-y-3">
+                <h4 className="text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-[#285842] flex items-center gap-1.5">
+                  <HeartHandshake className="w-3.5 h-3.5" />
+                  <span>Life Lessons</span>
+                </h4>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {(activeFilter === 'all' ? lessonMatches.slice(0, 4) : lessonMatches).map((lesson) => (
+                    <button
+                      key={lesson.id}
+                      type="button"
+                      onClick={() => navigateToLessons(lesson.id)}
+                      className="text-left rounded-2xl border border-[#C3D6C8] bg-[#EBF2ED]/50 hover:bg-[#EBF2ED] p-3 transition-colors cursor-pointer group"
+                    >
+                      <div className="text-[0.625rem] font-bold uppercase tracking-wider text-[#285842]">
+                        {lesson.category} · {lesson.topic}
+                      </div>
+                      <div className="font-serif font-semibold text-sm text-[#24221E] group-hover:text-[#285842] truncate mt-0.5">
+                        {lesson.title}
+                      </div>
+                      <p className="text-xs text-[#5B564D] line-clamp-2 mt-0.5">
+                        {lesson.subtitle}
+                      </p>
                     </button>
                   ))}
                 </div>

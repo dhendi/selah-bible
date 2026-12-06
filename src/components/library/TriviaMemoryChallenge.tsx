@@ -42,13 +42,26 @@ function readTriviaStats(): TriviaStats {
   }
 }
 
+function getLocalDateKey(date = new Date()): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
 function saveTriviaRoundScore(score: number): TriviaStats {
-  const today = new Date().toISOString().slice(0, 10);
+  const now = new Date();
+  const today = getLocalDateKey(now);
+  const yest = new Date(now);
+  yest.setDate(now.getDate() - 1);
+  const yesterday = getLocalDateKey(yest);
   const current = readTriviaStats();
   const nextStreak =
     current.lastDate === today
       ? current.streak || 1
-      : current.streak + 1;
+      : current.lastDate === yesterday
+        ? current.streak + 1
+        : 1;
   const next: TriviaStats = {
     roundsCompleted: current.roundsCompleted + 1,
     bestScore: Math.max(current.bestScore, score),

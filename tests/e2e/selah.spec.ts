@@ -38,6 +38,11 @@ test.describe('Selah Bible App E2E Regression Suite', () => {
     await bedtimePlanBtn.click();
     await expect(page.getByRole('button', { name: /Bedtime Queue · 20m Fade/i })).toBeVisible();
 
+    // Verify today's mood persists across tab switches
+    await page.getByRole('button', { name: 'Bible', exact: true }).click();
+    await page.getByRole('button', { name: 'Home', exact: true }).click();
+    await expect(page.getByText(/Save to Prayer Journal/i)).toBeVisible();
+
     expect(errors).toEqual([]);
   });
 
@@ -59,6 +64,9 @@ test.describe('Selah Bible App E2E Regression Suite', () => {
 
     await expect(leftSelect).toHaveValue('KJV');
     await expect(rightSelect).toHaveValue('WEB');
+
+    await page.getByText('v.1', { exact: true }).click();
+    await expect(page.getByRole('button', { name: /Copy Both/i })).toBeVisible();
 
     expect(errors).toEqual([]);
   });
@@ -86,6 +94,10 @@ test.describe('Selah Bible App E2E Regression Suite', () => {
     await badgeBtn.scrollIntoViewIfNeeded();
     await badgeBtn.click();
     await expect(page.getByRole('button', { name: /Badge Earned!/i })).toBeVisible();
+
+    await page.getByRole('button', { name: /All Stories/i }).click();
+    await expect(page.getByText(/Continue Reading Story/i)).toBeVisible();
+    await page.getByRole('button', { name: /Continue Reading Story/i }).click();
 
     // Verify Map jump works directly from story geo pill
     const mapBtn = page.getByRole('button', { name: /^Map:/i }).first();

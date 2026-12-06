@@ -19,6 +19,7 @@ import { useStudyStore } from '../../store/useStudyStore';
 import { BREATH_PRAYER_CUES, GUIDED_PRAYER_TEMPLATES } from '../../data/prayerGuides';
 import { PICKER_BOOK_MAP, resolvePassageFromReference, type BibleBookId } from '../../data/bookGroups';
 import { ambientSoundscape, type AmbientSoundMode } from '../../utils/ambientSoundscape';
+import confetti from 'canvas-confetti';
 
 const CALM_SECONDS = 180;
 
@@ -33,12 +34,16 @@ export const PrayerRoomView: React.FC = () => {
     journalEntries,
     addJournalEntry,
     togglePrayerAnswered,
+    updatePrayerTestimony,
     deleteJournalEntry,
     navigateToPassage,
     currentChapterId,
   } = useStudyStore();
 
   const [prayerFilter, setPrayerFilter] = useState<'active' | 'answered' | 'all'>('active');
+  const [tagFilter, setTagFilter] = useState<string>('all');
+  const [editingTestimonyId, setEditingTestimonyId] = useState<string | null>(null);
+  const [testimonyDraft, setTestimonyDraft] = useState('');
   const [composerOpen, setComposerOpen] = useState(false);
   const [newVerseRef, setNewVerseRef] = useState('');
   const [newPrayerText, setNewPrayerText] = useState('');
@@ -78,12 +83,23 @@ export const PrayerRoomView: React.FC = () => {
   const activePrayers = prayers.filter((e) => !e.prayerAnswered);
   const answeredPrayers = prayers.filter((e) => e.prayerAnswered);
 
-  const visiblePrayers =
+  const statusFiltered =
     prayerFilter === 'active'
       ? activePrayers
       : prayerFilter === 'answered'
         ? answeredPrayers
         : prayers;
+
+  const availableTags = Array.from(
+    new Set(
+      prayers.flatMap((p) => (p.reactionTags || []).filter((t) => t && t !== 'Prayer'))
+    )
+  );
+
+  const visiblePrayers =
+    tagFilter === 'all'
+      ? statusFiltered
+      : statusFiltered.filter((p) => p.reactionTags?.includes(tagFilter));
 
   const activeCue = BREATH_PRAYER_CUES[cueIndex % BREATH_PRAYER_CUES.length];
   const isInhalePhase = secondsLeft % 10 >= 5;
@@ -350,39 +366,71 @@ export const PrayerRoomView: React.FC = () => {
         )}
 
         {/* Filter Pills */}
-        <div className="flex items-center gap-1.5">
-          <button
-            type="button"
-            onClick={() => setPrayerFilter('active')}
-            className={`px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer ${
-              prayerFilter === 'active'
-                ? 'bg-[#8B3A2B] text-white'
-                : 'bg-[#EFE8DA] text-[#5C5852]'
-            }`}
-          >
-            Ongoing ({activePrayers.length})
-          </button>
-          <button
-            type="button"
-            onClick={() => setPrayerFilter('answered')}
-            className={`px-3 py-1.5 rounded-full text-xs font-semibold inline-flex items-center gap-1 cursor-pointer ${
-              prayerFilter === 'answered'
-                ? 'bg-[#285842] text-white'
-                : 'bg-[#EFE8DA] text-[#5C5852]'
-            }`}
-          >
-            <Sparkles className="w-3 h-3" />
-            <span>Answered Praise Wall ({answeredPrayers.length})</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setPrayerFilter('all')}
-            className={`px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer ${
-              prayerFilter === 'all' ? 'bg-[#24221E] text-white' : 'bg-[#EFE8DA] text-[#5C5852]'
-            }`}
-          >
-            All ({prayers.length})
-          </button>
+        <div className="space-y-2">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setPrayerFilter('active')}
+              className={`px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer ${
+                prayerFilter === 'active'
+                  ? 'bg-[#8B3A2B] text-white'
+                  : 'bg-[#EFE8DA] text-[#5C5852]'
+              }`}
+            >
+              Ongoing ({activePrayers.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setPrayerFilter('answered')}
+              className={`px-3 py-1.5 rounded-full text-xs font-semibold inline-flex items-center gap-1 cursor-pointer ${
+                prayerFilter === 'answered'
+                  ? 'bg-[#285842] text-white'
+                  : 'bg-[#EFE8DA] text-[#5C5852]'
+              }`}
+            >
+              <Sparkles className="w-3 h-3" />
+              <span>Answered Praise Wall ({answeredPrayers.length})</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setPrayerFilter('all')}
+              className={`px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer ${
+                prayerFilter === 'all' ? 'bg-[#24221E] text-white' : 'bg-[#EFE8DA] text-[#5C5852]'
+              }`}
+            >
+              All ({prayers.length})
+            </button>
+          </div>
+
+          {availableTags.length > 0 && (
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
+              <button
+                type="button"
+                onClick={() => setTagFilter('all')}
+                className={`shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border cursor-pointer ${
+                  tagFilter === 'all'
+                    ? 'bg-[#24221E] text-white border-[#24221E]'
+                    : 'bg-white text-[#5C5852] border-[#DDD3C1]'
+                }`}
+              >
+                All Topics
+              </button>
+              {availableTags.map((tag) => (
+                <button
+                  key={tag}
+                  type="button"
+                  onClick={() => setTagFilter(tagFilter === tag ? 'all' : tag)}
+                  className={`shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border cursor-pointer ${
+                    tagFilter === tag
+                      ? 'bg-[#285842] text-white border-[#285842]'
+                      : 'bg-white text-[#5C5852] border-[#DDD3C1]'
+                  }`}
+                >
+                  {tag}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Prayer Cards */}
@@ -433,10 +481,87 @@ export const PrayerRoomView: React.FC = () => {
                     {entry.userReflectionText}
                   </p>
 
+                  {entry.prayerAnswered && (
+                    <div className="rounded-xl bg-white/85 border border-[#C3D6C8] p-3 space-y-2">
+                      <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-[#285842]">
+                        <span>How God Answered</span>
+                        {entry.prayerAnsweredAt && (
+                          <span className="font-normal text-[#5A7B68]">
+                            {new Date(entry.prayerAnsweredAt).toLocaleDateString('en-US', {
+                              month: 'short',
+                              day: 'numeric',
+                            })}
+                          </span>
+                        )}
+                      </div>
+                      {editingTestimonyId === entry.id ? (
+                        <div className="space-y-2">
+                          <textarea
+                            rows={2}
+                            value={testimonyDraft}
+                            onChange={(e) => setTestimonyDraft(e.target.value)}
+                            placeholder="Write a brief praise note on how God answered..."
+                            className="w-full px-2.5 py-1.5 rounded-lg border border-[#C3D6C8] bg-white text-xs text-[#24221E] focus:outline-none focus:border-[#285842]"
+                          />
+                          <div className="flex justify-end gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => setEditingTestimonyId(null)}
+                              className="px-2.5 py-1 rounded-md text-[11px] font-semibold text-[#666158] cursor-pointer"
+                            >
+                              Cancel
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                updatePrayerTestimony(entry.id, testimonyDraft.trim());
+                                setEditingTestimonyId(null);
+                              }}
+                              className="px-2.5 py-1 rounded-md bg-[#285842] text-white text-[11px] font-semibold cursor-pointer"
+                            >
+                              Save Praise Note
+                            </button>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="flex items-start justify-between gap-2">
+                          <p className="text-xs italic text-[#285842] leading-relaxed">
+                            {entry.prayerTestimony
+                              ? entry.prayerTestimony
+                              : 'Tap Add Note to record how God answered this prayer.'}
+                          </p>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setEditingTestimonyId(entry.id);
+                              setTestimonyDraft(entry.prayerTestimony || '');
+                            }}
+                            className="text-[11px] font-semibold text-[#285842] hover:underline shrink-0 cursor-pointer"
+                          >
+                            {entry.prayerTestimony ? 'Edit' : 'Add Note'}
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
                   <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                     <button
                       type="button"
-                      onClick={() => togglePrayerAnswered(entry.id)}
+                      onClick={() => {
+                        const wasAnswered = entry.prayerAnswered;
+                        togglePrayerAnswered(entry.id);
+                        if (!wasAnswered) {
+                          try {
+                            confetti({
+                              particleCount: 50,
+                              spread: 60,
+                              origin: { y: 0.72 },
+                              colors: ['#285842', '#E4C28D', '#8B3A2B'],
+                            });
+                          } catch {}
+                        }
+                      }}
                       className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold cursor-pointer transition-colors ${
                         entry.prayerAnswered
                           ? 'bg-[#285842] text-white'
