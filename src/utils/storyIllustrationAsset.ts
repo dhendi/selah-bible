@@ -784,6 +784,15 @@ export function resolveStoryIllustrationAsset(
       'story-pharisee-tax-collector': { src: '/images/stories/pharisee-tax-1.webp', alt: 'The Pharisee & Tax Collector' },
       'story-ten-bridesmaids': { src: '/images/stories/ten-bridesmaids-1.webp', alt: 'The Ten Bridesmaids' },
       'story-workers-vineyard': { src: '/images/stories/workers-vineyard-1.webp', alt: 'The Workers in the Vineyard' },
+      'story-rich-fool': { src: '/images/stories/rich-fool-1.webp', alt: 'The Rich Fool' },
+      'story-lost-coin': { src: '/images/stories/lost-coin-1.webp', alt: 'The Lost Coin' },
+      'story-persistent-widow': { src: '/images/stories/persistent-widow-1.webp', alt: 'The Persistent Widow' },
+      'story-wise-foolish-builders': { src: '/images/stories/wise-builders-1.webp', alt: 'Wise & Foolish Builders' },
+      'story-wheat-weeds': { src: '/images/stories/wheat-weeds-1.webp', alt: 'The Wheat & the Weeds' },
+      'story-great-banquet': { src: '/images/stories/great-banquet-1.webp', alt: 'The Great Banquet' },
+      'story-rich-man-lazarus': { src: '/images/stories/rich-lazarus-1.webp', alt: 'The Rich Man & Lazarus' },
+      'story-shrewd-wedding-seats': { src: '/images/stories/lowest-seat-1.webp', alt: 'The Lowest Seat at the Feast' },
+      'story-two-sons': { src: '/images/stories/two-sons-1.webp', alt: 'The Two Sons in the Vineyard' },
     };
     if (coverMap[key]) return coverMap[key];
   }

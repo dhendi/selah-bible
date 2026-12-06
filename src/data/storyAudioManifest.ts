@@ -3037,5 +3037,383 @@ export const STORY_AUDIO_MANIFEST: Record<string, StoryAudioEntry> = {
         "endRatio": 0.85018
       }
     ]
+  },
+  "story-rich-fool": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-rich-fool.mp3",
+    "durationSec": 111.22,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.1425,
+        "narrStartRatio": 0.16633,
+        "endRatio": 0.28681
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.29175,
+        "narrStartRatio": 0.3131,
+        "endRatio": 0.40773
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.41268,
+        "narrStartRatio": 0.4356,
+        "endRatio": 0.52192
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.52686,
+        "narrStartRatio": 0.54799,
+        "endRatio": 0.61699
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.62194,
+        "narrStartRatio": 0.64082,
+        "endRatio": 0.71454
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.71949,
+        "narrStartRatio": 0.73927,
+        "endRatio": 0.833
+      }
+    ]
+  },
+  "story-lost-coin": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-lost-coin.mp3",
+    "durationSec": 107.03,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.15931,
+        "narrStartRatio": 0.18407,
+        "endRatio": 0.26723
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.27237,
+        "narrStartRatio": 0.29573,
+        "endRatio": 0.37188
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.37701,
+        "narrStartRatio": 0.40248,
+        "endRatio": 0.50105
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.50619,
+        "narrStartRatio": 0.52628,
+        "endRatio": 0.60383
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.60897,
+        "narrStartRatio": 0.62953,
+        "endRatio": 0.71572
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.72086,
+        "narrStartRatio": 0.74655,
+        "endRatio": 0.83392
+      }
+    ]
+  },
+  "story-persistent-widow": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-persistent-widow.mp3",
+    "durationSec": 115.08,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.14273,
+        "narrStartRatio": 0.16468,
+        "endRatio": 0.2468
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.25158,
+        "narrStartRatio": 0.27178,
+        "endRatio": 0.36954
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.37432,
+        "narrStartRatio": 0.39561,
+        "endRatio": 0.48925
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.49403,
+        "narrStartRatio": 0.51184,
+        "endRatio": 0.61004
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.61482,
+        "narrStartRatio": 0.63763,
+        "endRatio": 0.70671
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.71149,
+        "narrStartRatio": 0.73496,
+        "endRatio": 0.8325
+      }
+    ]
+  },
+  "story-wise-foolish-builders": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-wise-foolish-builders.mp3",
+    "durationSec": 119.17,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.14475,
+        "narrStartRatio": 0.16719,
+        "endRatio": 0.25886
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.26348,
+        "narrStartRatio": 0.28718,
+        "endRatio": 0.37466
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.37927,
+        "narrStartRatio": 0.40109,
+        "endRatio": 0.49423
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.49885,
+        "narrStartRatio": 0.52276,
+        "endRatio": 0.60961
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.61422,
+        "narrStartRatio": 0.64338,
+        "endRatio": 0.73233
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.73694,
+        "narrStartRatio": 0.76295,
+        "endRatio": 0.84162
+      }
+    ]
+  },
+  "story-wheat-weeds": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-wheat-weeds.mp3",
+    "durationSec": 110.9,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.14495,
+        "narrStartRatio": 0.16682,
+        "endRatio": 0.26037
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.26533,
+        "narrStartRatio": 0.28562,
+        "endRatio": 0.35933
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.36429,
+        "narrStartRatio": 0.38458,
+        "endRatio": 0.47949
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.48445,
+        "narrStartRatio": 0.5124,
+        "endRatio": 0.594
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.59896,
+        "narrStartRatio": 0.62556,
+        "endRatio": 0.70627
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.71123,
+        "narrStartRatio": 0.73151,
+        "endRatio": 0.83589
+      }
+    ]
+  },
+  "story-great-banquet": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-great-banquet.mp3",
+    "durationSec": 119.2,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.14513,
+        "narrStartRatio": 0.16653,
+        "endRatio": 0.25336
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.25797,
+        "narrStartRatio": 0.28146,
+        "endRatio": 0.36619
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.37081,
+        "narrStartRatio": 0.39052,
+        "endRatio": 0.49224
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.49685,
+        "narrStartRatio": 0.52307,
+        "endRatio": 0.6185
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.62311,
+        "narrStartRatio": 0.64052,
+        "endRatio": 0.7349
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.73951,
+        "narrStartRatio": 0.75944,
+        "endRatio": 0.84123
+      }
+    ]
+  },
+  "story-rich-man-lazarus": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-rich-man-lazarus.mp3",
+    "durationSec": 120.95,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.15213,
+        "narrStartRatio": 0.1759,
+        "endRatio": 0.24142
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.24597,
+        "narrStartRatio": 0.26519,
+        "endRatio": 0.36358
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.36813,
+        "narrStartRatio": 0.38962,
+        "endRatio": 0.4754
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.47995,
+        "narrStartRatio": 0.49917,
+        "endRatio": 0.5926
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.59715,
+        "narrStartRatio": 0.62174,
+        "endRatio": 0.73625
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.7408,
+        "narrStartRatio": 0.75961,
+        "endRatio": 0.84601
+      }
+    ]
+  },
+  "story-shrewd-wedding-seats": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-shrewd-wedding-seats.mp3",
+    "durationSec": 109.3,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.14181,
+        "narrStartRatio": 0.16491,
+        "endRatio": 0.25801
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.26304,
+        "narrStartRatio": 0.2866,
+        "endRatio": 0.37466
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.37969,
+        "narrStartRatio": 0.4021,
+        "endRatio": 0.48262
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.48765,
+        "narrStartRatio": 0.51441,
+        "endRatio": 0.59607
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.6011,
+        "narrStartRatio": 0.62763,
+        "endRatio": 0.7333
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.73833,
+        "narrStartRatio": 0.76052,
+        "endRatio": 0.84401
+      }
+    ]
+  },
+  "story-two-sons": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-two-sons.mp3",
+    "durationSec": 113.95,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.14019,
+        "narrStartRatio": 0.16235,
+        "endRatio": 0.24792
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.25274,
+        "narrStartRatio": 0.27819,
+        "endRatio": 0.37889
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.38372,
+        "narrStartRatio": 0.40983,
+        "endRatio": 0.50329
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.50812,
+        "narrStartRatio": 0.53357,
+        "endRatio": 0.61979
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.62462,
+        "narrStartRatio": 0.65555,
+        "endRatio": 0.74287
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.7477,
+        "narrStartRatio": 0.77315,
+        "endRatio": 0.83677
+      }
+    ]
   }
 };

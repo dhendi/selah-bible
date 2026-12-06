@@ -5,6 +5,7 @@ import { MORE_JESUS_STORIES } from './moreJesusStories';
 import { EARLY_CHURCH_STORIES } from './earlyChurchStories';
 import { OLD_TESTAMENT_CLASSICS } from './oldTestamentClassics';
 import { PARABLE_STORIES } from './parableStories';
+import { MORE_PARABLE_STORIES } from './moreParableStories';
 
 export interface StorySectionConfig {
   id: StorySection;
@@ -3435,4 +3436,5 @@ export const SEED_BIBLE_STORIES: BibleStory[] = [
   ...EARLY_CHURCH_STORIES,
   ...OLD_TESTAMENT_CLASSICS,
   ...PARABLE_STORIES,
+  ...MORE_PARABLE_STORIES,
 ];
