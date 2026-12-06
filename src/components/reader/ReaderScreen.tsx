@@ -19,6 +19,7 @@ import {
   Compass,
   Download,
   Check,
+  ArrowLeftRight,
   Languages,
   Images,
 } from 'lucide-react';
@@ -33,11 +34,9 @@ import {
 } from '../../utils/offlineAudio';
 import { preloadBookForChapter, useChapterData } from '../../data/bookLoader';
 import {
-  EXTERNAL_TRANSLATIONS,
   TRANSLATIONS,
   getTranslationMeta,
   useTranslationChapter,
-  type ExternalTranslationId,
   type TranslationId,
 } from '../../data/translationLoader';
 import { enrichVerseLinks } from '../../data/wordLens';
@@ -168,13 +167,20 @@ export const ReaderScreen: React.FC = () => {
 
   const isPureTextMode = activeTab === 'bible';
   const translationMode = preferences.translationMode ?? 'WEB';
-  const compareTranslation: ExternalTranslationId = preferences.compareTranslation ?? 'KJV';
+  const compareLeft: TranslationId = preferences.compareLeftTranslation ?? 'WEB';
+  const compareTranslation: TranslationId = preferences.compareTranslation ?? 'KJV';
   const activeTranslation: TranslationId =
     translationMode === 'COMPARE' ? compareTranslation : translationMode;
   const activeMeta = getTranslationMeta(activeTranslation);
+  const compareLeftMeta = getTranslationMeta(compareLeft);
   const compareMeta = getTranslationMeta(compareTranslation);
   const targetChapterId = currentChapterId || 'GEN-1';
   const { chapterData, isLoading } = useChapterData(targetChapterId);
+  const { verses: leftExternalVerses, isLoading: isLoadingLeftTranslation } = useTranslationChapter(
+    compareLeft,
+    targetChapterId,
+    translationMode === 'COMPARE' && compareLeft !== 'WEB'
+  );
   const { verses: externalVerses, isLoading: isLoadingTranslation } = useTranslationChapter(
     activeTranslation,
     targetChapterId,
@@ -900,38 +906,76 @@ export const ReaderScreen: React.FC = () => {
               )}
               <span>·</span>
               <div
-                className="inline-flex items-center rounded-[4px] bg-[#F3EFE6] border border-[#D8CCB6] p-0.5 font-sans gap-1"
+                className="inline-flex flex-wrap items-center rounded-[4px] bg-[#F3EFE6] border border-[#D8CCB6] p-0.5 font-sans gap-1"
                 role="group"
                 aria-label="Bible translation mode"
               >
-                <select
-                  aria-label="Bible translation"
-                  value={translationMode === 'COMPARE' ? compareTranslation : translationMode}
-                  onChange={(e) => {
-                    const val = e.target.value as TranslationId;
-                    if (translationMode === 'COMPARE' && val !== 'WEB') {
-                      updatePreferences({ compareTranslation: val });
-                    } else {
-                      updatePreferences({ translationMode: val });
+                {translationMode === 'COMPARE' ? (
+                  <>
+                    <select
+                      aria-label="Left comparison translation"
+                      value={compareLeft}
+                      onChange={(e) =>
+                        updatePreferences({ compareLeftTranslation: e.target.value as TranslationId })
+                      }
+                      className="px-2 py-0.5 rounded-[3px] text-[0.6875rem] font-semibold bg-[#FAF7F2] text-[#24221E] border border-[#E2DACB] cursor-pointer outline-none"
+                    >
+                      {TRANSLATIONS.map((t) => (
+                        <option key={`left-${t.id}`} value={t.id}>
+                          {t.shortLabel}
+                        </option>
+                      ))}
+                    </select>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        updatePreferences({
+                          compareLeftTranslation: compareTranslation,
+                          compareTranslation: compareLeft,
+                        })
+                      }
+                      title="Swap translations"
+                      aria-label="Swap comparison translations"
+                      className="p-1 rounded-[3px] text-[#666158] hover:text-[#24221E] hover:bg-[#FAF7F2] cursor-pointer"
+                    >
+                      <ArrowLeftRight className="w-3 h-3" />
+                    </button>
+                    <select
+                      aria-label="Right comparison translation"
+                      value={compareTranslation}
+                      onChange={(e) =>
+                        updatePreferences({ compareTranslation: e.target.value as TranslationId })
+                      }
+                      className="px-2 py-0.5 rounded-[3px] text-[0.6875rem] font-semibold bg-[#FAF7F2] text-[#24221E] border border-[#E2DACB] cursor-pointer outline-none"
+                    >
+                      {TRANSLATIONS.map((t) => (
+                        <option key={`right-${t.id}`} value={t.id}>
+                          {t.shortLabel}
+                        </option>
+                      ))}
+                    </select>
+                  </>
+                ) : (
+                  <select
+                    aria-label="Bible translation"
+                    value={translationMode}
+                    onChange={(e) =>
+                      updatePreferences({ translationMode: e.target.value as TranslationId })
                     }
-                  }}
-                  className="px-2 py-0.5 rounded-[3px] text-[0.6875rem] font-semibold bg-[#FAF7F2] text-[#24221E] border border-[#E2DACB] cursor-pointer outline-none"
-                >
-                  {(translationMode === 'COMPARE' ? EXTERNAL_TRANSLATIONS : TRANSLATIONS).map(
-                    (t) => (
+                    className="px-2 py-0.5 rounded-[3px] text-[0.6875rem] font-semibold bg-[#FAF7F2] text-[#24221E] border border-[#E2DACB] cursor-pointer outline-none"
+                  >
+                    {TRANSLATIONS.map((t) => (
                       <option key={t.id} value={t.id}>
-                        {translationMode === 'COMPARE'
-                          ? `with ${t.shortLabel} — ${t.fullName}`
-                          : `${t.shortLabel} — ${t.fullName}`}
+                        {`${t.shortLabel} — ${t.fullName}`}
                       </option>
-                    )
-                  )}
-                </select>
+                    ))}
+                  </select>
+                )}
                 <button
                   onClick={() =>
                     updatePreferences({
                       translationMode:
-                        translationMode === 'COMPARE' ? compareTranslation : 'COMPARE',
+                        translationMode === 'COMPARE' ? compareLeft : 'COMPARE',
                     })
                   }
                   className={`px-2.5 py-0.5 rounded-[3px] text-[0.6875rem] font-semibold transition-colors cursor-pointer ${
@@ -944,11 +988,12 @@ export const ReaderScreen: React.FC = () => {
                 </button>
               </div>
             </div>
-            {activeTranslation !== 'WEB' && isLoadingTranslation && (
+            {(translationMode === 'COMPARE' && (isLoadingLeftTranslation || isLoadingTranslation)) ||
+            (activeTranslation !== 'WEB' && isLoadingTranslation) ? (
               <p className="mt-2 text-[0.6875rem] font-serif italic text-[#8C867B]">
-                Loading {activeMeta.fullName} text…
+                Loading translation text…
               </p>
-            )}
+            ) : null}
           </header>
 
           {/* Flowing Printed Scripture Paragraphs or Parallel Compare View */}
@@ -967,7 +1012,14 @@ export const ReaderScreen: React.FC = () => {
                 const isAudioActive = isReadingAloud && activeAudioVerseNum === verse.verseNumber;
                 const isHighlighted = highlightedVerseNumber === verse.verseNumber;
                 const isSelected = selectedVerseNum === verse.verseNumber;
-                const compareText = externalVerses?.[verse.verseNumber - 1];
+                const leftText =
+                  compareLeft === 'WEB'
+                    ? verse.text
+                    : leftExternalVerses?.[verse.verseNumber - 1];
+                const compareText =
+                  compareTranslation === 'WEB'
+                    ? verse.text
+                    : externalVerses?.[verse.verseNumber - 1];
 
                 return (
                   <div
@@ -1002,13 +1054,17 @@ export const ReaderScreen: React.FC = () => {
                         />
                       )}
                       <span className="font-sans text-[0.625rem] font-semibold uppercase tracking-wider text-[#8B3A2B]">
-                        WEB
+                        {compareLeftMeta.shortLabel}
                       </span>
                     </div>
                     <p className="text-[#24221E]">
-                      {isAudioActive
-                        ? renderSpokenVerseText(verse.text, activeAudioRange)
-                        : renderInteractiveVerse(verse.text, verse.linkedEntities)}
+                      {compareLeft === 'WEB'
+                        ? isAudioActive
+                          ? renderSpokenVerseText(verse.text, activeAudioRange)
+                          : renderInteractiveVerse(verse.text, verse.linkedEntities)
+                        : leftText
+                          ? renderInteractiveVerse(leftText, verse.linkedEntities, true)
+                          : `Loading ${compareLeftMeta.fullName} text…`}
                     </p>
                     <div className="mt-2.5 pt-2.5 border-t border-[#E5DFD5]">
                       <div className="font-sans text-[0.625rem] font-semibold uppercase tracking-wider text-[#7A9A82] mb-1">

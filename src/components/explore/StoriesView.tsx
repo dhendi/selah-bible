@@ -15,6 +15,7 @@ import {
   Play,
   Printer,
   Search,
+  Share2,
   Sparkles,
   Square,
   Volume2,
@@ -39,6 +40,8 @@ import { ChapterDeepDiveModal } from '../reader/ChapterDeepDiveModal';
 import { preloadDeepDiveBundle } from '../../services/deepDiveApi';
 import { StoryQuizCard } from './StoryQuizCard';
 import { KidFamilyActivityCard } from './KidFamilyActivityCard';
+import { GeoTimelinePills } from './GeoTimelinePills';
+import { shareWithNativeFallback } from '../../native/capacitorBridge';
 import { exportPrintableStoryPdf } from '../../utils/printableStoryPdf';
 
 type StoryFilter = 'all' | 'OT' | 'NT' | StorySection;
@@ -495,6 +498,24 @@ export const StoriesView: React.FC = () => {
     globalAudioPlayer.setBedtimePanelOpen(true);
   };
 
+  const [sharedGroupGuide, setSharedGroupGuide] = useState(false);
+
+  const handleShareStoryGroupGuide = async () => {
+    if (!activeStory) return;
+    const text = [
+      `Selah Small-Group & Family Guide · ${activeStory.title} (${activeStory.scriptureRange})`,
+      activeStory.summary,
+      'Key Takeaways:\n' + activeStory.lessonsLearned.map((l, i) => `${i + 1}. ${l.title} — ${l.description}`).join('\n'),
+      `Discussion Question: ${activeStory.reflectionPrompt}`,
+    ].join('\n\n');
+    await shareWithNativeFallback({
+      title: `Selah Study Guide · ${activeStory.title}`,
+      text,
+    });
+    setSharedGroupGuide(true);
+    window.setTimeout(() => setSharedGroupGuide(false), 2400);
+  };
+
   if (activeStory) {
     const prevStory =
       activeStoryIndex > 0 ? SEED_BIBLE_STORIES[activeStoryIndex - 1] : null;
@@ -591,6 +612,20 @@ export const StoriesView: React.FC = () => {
               <span>Print PDF</span>
               {!isSelahPlus && <Sparkles className="w-3 h-3 text-[#8B3A2B] shrink-0" />}
             </button>
+
+            <button
+              type="button"
+              onClick={handleShareStoryGroupGuide}
+              title="Copy or Share Small-Group Discussion Guide"
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl sm:rounded-full bg-[#EBF2ED] border border-[#C3D6C8] hover:bg-[#DFECE3] text-[#285842] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+            >
+              {sharedGroupGuide ? (
+                <Check className="w-3.5 h-3.5 shrink-0" />
+              ) : (
+                <Share2 className="w-3.5 h-3.5 shrink-0" />
+              )}
+              <span>{sharedGroupGuide ? 'Copied Guide!' : 'Group Guide'}</span>
+            </button>
           </div>
         </div>
 
@@ -628,6 +663,13 @@ export const StoriesView: React.FC = () => {
           >
             {activeStory.summary}
           </p>
+
+          <GeoTimelinePills
+            bookId={primaryBookId}
+            chapterId={activeStory.primaryChapterId}
+            title={activeStory.title}
+            text={activeStory.summary}
+          />
         </header>
 
         {/* Illustrated Scenes */}

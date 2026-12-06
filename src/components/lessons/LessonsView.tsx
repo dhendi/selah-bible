@@ -24,6 +24,7 @@ import { globalAudioPlayer } from '../../store/useAudioPlayer';
 import { assetUrl } from '../../utils/assetUrl';
 import { createNaturalUtterance } from '../../utils/speechVoice';
 import { HandUnderline } from '../ui/HandcraftedOrnaments';
+import { GeoTimelinePills } from '../explore/GeoTimelinePills';
 
 interface LessonsViewProps {
   embedded?: boolean;
@@ -226,6 +227,14 @@ export const LessonsView: React.FC<LessonsViewProps> = ({ embedded = false }) =>
                 <p className="text-sm sm:text-base text-[#3F3B34] leading-relaxed mt-3">
                   {activeLesson.summary}
                 </p>
+                <div className="mt-2">
+                  <GeoTimelinePills
+                    bookId={parseBookIdFromChapter(activeLesson.keyVerses[0]?.chapterId || 'PRO-3')}
+                    chapterId={activeLesson.keyVerses[0]?.chapterId}
+                    title={activeLesson.title}
+                    text={activeLesson.summary}
+                  />
+                </div>
               </div>
 
               <div className="space-y-2.5 pt-2 border-t border-[#EFE9DD]">

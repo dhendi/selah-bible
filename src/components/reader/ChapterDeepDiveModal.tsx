@@ -27,6 +27,7 @@ import { getDeepContextForVerse } from '../../data/crossReferences';
 import { resolvePassageFromReference } from '../../data/bookGroups';
 import {
   fetchOrGenerateDeepDive,
+  findPreGeneratedDeepDive,
   getCachedDeepDive,
   type DeepDiveKind,
   type DeepDiveResult,
@@ -159,25 +160,24 @@ const DeepDiveBody: React.FC<DeepDiveBodyProps> = ({
   useEffect(() => {
     if (aiStudy) return;
     let cancelled = false;
-    fetchOrGenerateDeepDive({
-      cacheKey,
-      kind,
-      title,
-      scriptureRange,
-      summary: summaryText,
-      passageText,
-      fallbackMarkdown,
-    })
-      .then((res) => {
+    findPreGeneratedDeepDive(kind, cacheKey)
+      .then((hit) => {
         if (cancelled) return;
-        setAiStudy(res);
+        if (hit) {
+          setAiStudy(hit);
+          setAiError(null);
+          return;
+        }
+        setAiStudy({
+          cacheKey,
+          kind,
+          title,
+          markdown: fallbackMarkdown,
+          cached: false,
+          createdAt: new Date().toISOString(),
+          fromLocalCache: true,
+        });
         setAiError(null);
-      })
-      .catch((err) => {
-        if (cancelled) return;
-        setAiError(
-          err instanceof Error ? err.message : 'Unable to load the full commentary right now.'
-        );
       })
       .finally(() => {
         if (!cancelled) {
@@ -188,7 +188,7 @@ const DeepDiveBody: React.FC<DeepDiveBodyProps> = ({
     return () => {
       cancelled = true;
     };
-  }, [aiStudy, cacheKey, kind, title, scriptureRange, summaryText, passageText, fallbackMarkdown]);
+  }, [aiStudy, cacheKey, kind, title, fallbackMarkdown]);
 
   const handleRefreshStudy = async () => {
     setLoadingAi(true);

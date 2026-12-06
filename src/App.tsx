@@ -7,10 +7,14 @@ import {
   Home,
 } from 'lucide-react';
 import { globalStore, useStudyStore } from './store/useStudyStore';
-import { TodayScreen } from './components/today/TodayScreen';
+import { preloadDeepDiveBundle } from './services/deepDiveApi';
 import { BibleCoverLaunch } from './components/launch/BibleCoverLaunch';
 import { MiniAudioPlayer } from './components/audio/MiniAudioPlayer';
 import { HandUnderline } from './components/ui/HandcraftedOrnaments';
+
+const TodayScreen = lazy(() =>
+  import('./components/today/TodayScreen').then((m) => ({ default: m.TodayScreen }))
+);
 
 const ContextualBottomSheet = lazy(() =>
   import('./components/reader/ContextualBottomSheet').then((m) => ({
@@ -118,9 +122,15 @@ export const App: React.FC = () => {
       }
     };
     window.addEventListener('keydown', handleEsc);
+    const warmupTimer = window.setTimeout(() => {
+      void preloadDeepDiveBundle('story');
+      void preloadDeepDiveBundle('chapter');
+      void preloadDeepDiveBundle('verse');
+    }, 1500);
     return () => {
       ro.disconnect();
       window.removeEventListener('keydown', handleEsc);
+      window.clearTimeout(warmupTimer);
     };
   }, [preferences.uiScale]);
 

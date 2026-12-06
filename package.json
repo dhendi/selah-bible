@@ -9,6 +9,7 @@
     "build:search": "node scripts/build-search-index.mjs",
     "lint": "oxlint",
     "test": "node --test scripts/verify-content.mjs",
+    "test:e2e": "playwright test",
     "preview": "vite preview",
     "cap:sync": "npm run build && npx cap sync",
     "cap:android": "npx cap open android",
@@ -33,6 +34,7 @@
   "devDependencies": {
     "@capacitor/assets": "^4.0.0",
     "@capacitor/cli": "^8.6.3",
+    "@playwright/test": "^1.65.2",
     "@types/canvas-confetti": "^1.9.0",
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",

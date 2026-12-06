@@ -712,13 +712,50 @@ export const TodayScreen: React.FC = () => {
 
         {/* Active Plan Card */}
         <div className="bg-[#F4EFE4] border border-[#DDD3C1] p-4 sm:p-5 space-y-3">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-start justify-between gap-2">
             <div>
               <div className="text-[0.625rem] uppercase tracking-[0.16em] text-[#8B3A2B] font-semibold">
                 {activePlan.badge} · {activePlan.title}
               </div>
               <p className="text-xs text-[#666158] mt-0.5">{activePlan.subtitle}</p>
             </div>
+            {(() => {
+              const planTracks = activePlan.days
+                .map((d) => {
+                  if (!d.storyId) return null;
+                  const story = SEED_BIBLE_STORIES.find((s) => s.id === d.storyId);
+                  const entry = story ? STORY_AUDIO_MANIFEST[story.id] : undefined;
+                  if (!story || !entry?.url) return null;
+                  return {
+                    kind: 'story' as const,
+                    id: story.id,
+                    title: story.title,
+                    subtitle: `${activePlan.title} · Day ${d.day}`,
+                    url: entry.url,
+                    durationSec: entry.durationSec,
+                    timings: entry.timings,
+                  };
+                })
+                .filter((t): t is NonNullable<typeof t> => Boolean(t));
+              if (planTracks.length === 0) return null;
+              return (
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!consumeAudioSession()) return;
+                    void globalAudioPlayer.playQueue(planTracks, 0, {
+                      playbackRate: preferences.audioSpeechRate || 1.0,
+                    });
+                    globalAudioPlayer.setSleepTimer(20);
+                    globalAudioPlayer.setBedtimePanelOpen(true);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#24221E] text-[#FBF8F1] hover:bg-[#3A3731] text-[0.6875rem] font-semibold transition-colors cursor-pointer shrink-0"
+                >
+                  <Moon className="w-3 h-3" />
+                  <span>Bedtime Queue · 20m Fade</span>
+                </button>
+              );
+            })()}
           </div>
 
           {/* Progress Bar */}

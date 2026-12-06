@@ -12,6 +12,8 @@ dist
 dist-ssr
 *.local
 .wrangler/
+test-results/
+playwright-report/
 
 # Native Capacitor synced web bundles & build artifacts (regenerated via npm run cap:sync)
 android/app/src/main/assets/public/

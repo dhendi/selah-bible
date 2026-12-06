@@ -22,12 +22,116 @@ function wrapTextLines(ctx: CanvasRenderingContext2D, text: string, maxWidth: nu
   return lines;
 }
 
+type CardThemeId = 'parchment' | 'sanctuary' | 'olive' | 'terracotta';
+
+interface CardThemeStyle {
+  id: CardThemeId;
+  label: string;
+  swatch: string;
+  bgHex: string;
+  borderHex: string;
+  dividerHex: string;
+  titleHex: string;
+  bodyHex: string;
+  accentHex: string;
+  categoryHex: string;
+  mutedHex: string;
+  bgClass: string;
+  borderClass: string;
+  titleClass: string;
+  bodyClass: string;
+  accentClass: string;
+  mutedClass: string;
+}
+
+const CARD_THEMES: CardThemeStyle[] = [
+  {
+    id: 'parchment',
+    label: 'Parchment',
+    swatch: 'bg-[#FAF7F2] border-[#D6CCBA]',
+    bgHex: '#FAF7F2',
+    borderHex: '#E5DFD5',
+    dividerHex: '#EFEAE1',
+    titleHex: '#2C2C2A',
+    bodyHex: '#2C2C2A',
+    accentHex: '#7A9A82',
+    categoryHex: '#B07456',
+    mutedHex: '#96938B',
+    bgClass: 'bg-[#FAF7F2]',
+    borderClass: 'border-[#E5DFD5]',
+    titleClass: 'text-[#2C2C2A]',
+    bodyClass: 'text-[#2C2C2A]',
+    accentClass: 'text-[#7A9A82]',
+    mutedClass: 'text-[#96938B]',
+  },
+  {
+    id: 'sanctuary',
+    label: 'Midnight',
+    swatch: 'bg-[#1D2421] border-[#384740]',
+    bgHex: '#1D2421',
+    borderHex: '#2E3A34',
+    dividerHex: '#2E3A34',
+    titleHex: '#FBF8F1',
+    bodyHex: '#EFEAE1',
+    accentHex: '#E4C28D',
+    categoryHex: '#D8A27F',
+    mutedHex: '#9CA8A1',
+    bgClass: 'bg-[#1D2421]',
+    borderClass: 'border-[#2E3A34]',
+    titleClass: 'text-[#FBF8F1]',
+    bodyClass: 'text-[#EFEAE1]',
+    accentClass: 'text-[#E4C28D]',
+    mutedClass: 'text-[#9CA8A1]',
+  },
+  {
+    id: 'olive',
+    label: 'Olive',
+    swatch: 'bg-[#EBF2ED] border-[#9EC2A6]',
+    bgHex: '#EBF2ED',
+    borderHex: '#C3D6C8',
+    dividerHex: '#C3D6C8',
+    titleHex: '#1F3A2D',
+    bodyHex: '#264636',
+    accentHex: '#285842',
+    categoryHex: '#8B5E3C',
+    mutedHex: '#5A7B68',
+    bgClass: 'bg-[#EBF2ED]',
+    borderClass: 'border-[#C3D6C8]',
+    titleClass: 'text-[#1F3A2D]',
+    bodyClass: 'text-[#264636]',
+    accentClass: 'text-[#285842]',
+    mutedClass: 'text-[#5A7B68]',
+  },
+  {
+    id: 'terracotta',
+    label: 'Linen',
+    swatch: 'bg-[#F8EAE2] border-[#DFB9A7]',
+    bgHex: '#F8EAE2',
+    borderHex: '#E6C9BA',
+    dividerHex: '#E6C9BA',
+    titleHex: '#3A241B',
+    bodyHex: '#462D22',
+    accentHex: '#8B3A2B',
+    categoryHex: '#A6563D',
+    mutedHex: '#8F6F60',
+    bgClass: 'bg-[#F8EAE2]',
+    borderClass: 'border-[#E6C9BA]',
+    titleClass: 'text-[#3A241B]',
+    bodyClass: 'text-[#462D22]',
+    accentClass: 'text-[#8B3A2B]',
+    mutedClass: 'text-[#8F6F60]',
+  },
+];
+
 export const ShareVerseModal: React.FC = () => {
   const { activeShareVerse, closeShareModal, preferences } = useStudyStore();
   const [copied, setCopied] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [themeId, setThemeId] = useState<CardThemeId>('parchment');
 
   if (!activeShareVerse) return null;
+
+  const theme = CARD_THEMES.find((t) => t.id === themeId) ?? CARD_THEMES[0];
 
   const isStudyCard = Boolean(activeShareVerse.cardTitle);
 
@@ -100,7 +204,7 @@ export const ShareVerseModal: React.FC = () => {
       const ctx = canvas.getContext('2d');
       if (!ctx) throw new Error('Canvas unavailable');
 
-      ctx.fillStyle = '#FAF7F2';
+      ctx.fillStyle = theme.bgHex;
       ctx.fillRect(0, 0, width, height);
 
       const srcRatio = img.width / img.height;
@@ -118,19 +222,19 @@ export const ShareVerseModal: React.FC = () => {
       let y = imgHeight + 40;
       if (isStudyCard) {
         if (activeShareVerse.cardCategory) {
-          ctx.fillStyle = '#B07456';
+          ctx.fillStyle = theme.categoryHex;
           ctx.font = 'bold 14px system-ui, sans-serif';
           ctx.fillText(activeShareVerse.cardCategory.toUpperCase(), pad, y);
           y += 28;
         }
-        ctx.fillStyle = '#2C2C2A';
+        ctx.fillStyle = theme.titleHex;
         ctx.font = 'bold 30px Georgia, serif';
         for (const line of titleLines) {
           ctx.fillText(line, pad, y);
           y += 36;
         }
         if (activeShareVerse.originalTerm) {
-          ctx.fillStyle = '#7A9A82';
+          ctx.fillStyle = theme.accentHex;
           ctx.font = '500 18px system-ui, sans-serif';
           ctx.fillText(activeShareVerse.originalTerm, pad, y);
           y += 28;
@@ -138,7 +242,7 @@ export const ShareVerseModal: React.FC = () => {
         y += 8;
       }
 
-      ctx.fillStyle = '#2C2C2A';
+      ctx.fillStyle = theme.bodyHex;
       ctx.font = isStudyCard ? '22px system-ui, sans-serif' : 'italic 24px Georgia, serif';
       for (const line of bodyLines) {
         ctx.fillText(line, pad, y);
@@ -146,7 +250,7 @@ export const ShareVerseModal: React.FC = () => {
       }
 
       y += 12;
-      ctx.strokeStyle = '#EFEAE1';
+      ctx.strokeStyle = theme.dividerHex;
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(pad, y);
@@ -154,11 +258,11 @@ export const ShareVerseModal: React.FC = () => {
       ctx.stroke();
 
       y += 30;
-      ctx.fillStyle = '#7A9A82';
+      ctx.fillStyle = theme.accentHex;
       ctx.font = 'bold 18px system-ui, sans-serif';
       ctx.fillText(activeShareVerse.verseRef, pad, y);
 
-      ctx.fillStyle = '#96938B';
+      ctx.fillStyle = theme.mutedHex;
       ctx.font = '15px Georgia, serif';
       const footerRight = 'Selah • Connected Bible';
       const rightW = ctx.measureText(footerRight).width;
@@ -209,13 +313,37 @@ export const ShareVerseModal: React.FC = () => {
           </button>
         </div>
 
+        {/* Card Style Theme Picker */}
+        <div className="flex items-center justify-between gap-2 mb-3">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#76746E]">
+            Card Theme
+          </span>
+          <div className="flex items-center gap-1.5">
+            {CARD_THEMES.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setThemeId(t.id)}
+                className={`inline-flex items-center gap-1 px-2 py-1 rounded-full border text-[11px] font-semibold cursor-pointer transition-all ${
+                  themeId === t.id
+                    ? 'border-[#2C2C2A] bg-[#F3EFE6] text-[#2C2C2A]'
+                    : 'border-[#E5DFD5] bg-white text-[#666158] hover:border-[#C8BFA8]'
+                }`}
+              >
+                <span className={`w-2.5 h-2.5 rounded-full border ${t.swatch}`} />
+                <span>{t.label}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
         {/* Shareable Illustrated Graphic Card */}
-        <div className="rounded-3xl overflow-hidden border border-[#E5DFD5] bg-[#F3EFE6] shadow-md mb-5">
+        <div className={`rounded-3xl overflow-hidden border ${theme.borderClass} ${theme.bgClass} shadow-md mb-5`}>
           <StoryIllustration
             illustrationId={activeShareVerse.illustrationId}
             className="w-full h-44 rounded-none"
           />
-          <div className="p-5 bg-[#FAF7F2]">
+          <div className={`p-5 ${theme.bgClass}`}>
             {isStudyCard ? (
               <div>
                 {activeShareVerse.cardCategory && (
@@ -223,16 +351,16 @@ export const ShareVerseModal: React.FC = () => {
                     {activeShareVerse.cardCategory}
                   </p>
                 )}
-                <h4 className="text-lg font-serif font-bold text-[#2C2C2A] leading-snug">
+                <h4 className={`text-lg font-serif font-bold leading-snug ${theme.titleClass}`}>
                   {activeShareVerse.cardTitle}
                 </h4>
                 {activeShareVerse.originalTerm && (
-                  <p className="text-xs font-medium text-[#7A9A82] font-hebrew mt-0.5 leading-snug">
+                  <p className={`text-xs font-medium font-hebrew mt-0.5 leading-snug ${theme.accentClass}`}>
                     {activeShareVerse.originalTerm}
                   </p>
                 )}
                 <p
-                  className={`whitespace-pre-line text-[#484642] leading-relaxed mt-2.5 ${fontClass}`}
+                  className={`whitespace-pre-line leading-relaxed mt-2.5 ${theme.bodyClass} ${fontClass}`}
                   style={{
                     fontSize: `${Math.min(preferences.fontSize - 2, 16)}px`,
                     lineHeight: preferences.lineHeight,
@@ -243,7 +371,7 @@ export const ShareVerseModal: React.FC = () => {
               </div>
             ) : (
               <p
-                className={`text-[#2C2C2A] italic leading-relaxed ${fontClass}`}
+                className={`italic leading-relaxed ${theme.bodyClass} ${fontClass}`}
                 style={{
                   fontSize: `${Math.min(preferences.fontSize, 19)}px`,
                   lineHeight: preferences.lineHeight,
@@ -252,11 +380,11 @@ export const ShareVerseModal: React.FC = () => {
                 "{activeShareVerse.verseText}"
               </p>
             )}
-            <div className="flex items-center justify-between mt-4 pt-3 border-t border-[#EFEAE1]">
-              <span className="text-xs font-bold text-[#7A9A82]">
+            <div className={`flex items-center justify-between mt-4 pt-3 border-t ${theme.borderClass}`}>
+              <span className={`text-xs font-bold ${theme.accentClass}`}>
                 {activeShareVerse.verseRef}
               </span>
-              <span className="text-[0.625rem] font-serif text-[#96938B]">
+              <span className={`text-[0.625rem] font-serif ${theme.mutedClass}`}>
                 Selah • Connected Bible
               </span>
             </div>

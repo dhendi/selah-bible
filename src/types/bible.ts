@@ -236,7 +236,8 @@ export interface ReaderPreferences {
   preferredVoiceURI?: string;
   uiScale?: 'normal' | 'large' | 'xlarge';
   translationMode?: 'WEB' | 'BSB' | 'KJV' | 'ASV' | 'YLT' | 'DARBY' | 'BBE' | 'COMPARE';
-  compareTranslation?: 'BSB' | 'KJV' | 'ASV' | 'YLT' | 'DARBY' | 'BBE';
+  compareLeftTranslation?: 'WEB' | 'BSB' | 'KJV' | 'ASV' | 'YLT' | 'DARBY' | 'BBE';
+  compareTranslation?: 'WEB' | 'BSB' | 'KJV' | 'ASV' | 'YLT' | 'DARBY' | 'BBE';
 }
 
 export interface UserStudyProgress {
