@@ -22,30 +22,38 @@ import { getExplanationForVerse } from '../../data/seedVerseExplanations';
 import { getDeepContextForVerse } from '../../data/crossReferences';
 import { getCachedChapter, useChapterData } from '../../data/bookLoader';
 import { fetchOrGenerateDeepDive, getCachedDeepDive, type DeepDiveResult } from '../../services/deepDiveApi';
+import { getFurtherReadingContext } from '../../data/deepDiveFurtherReading';
 import { OliveSprigDivider } from '../ui/HandcraftedOrnaments';
+import { DeepDiveFurtherReading } from './DeepDiveFurtherReading';
 import { DeepDiveMarkdown } from './DeepDiveMarkdown';
 import { VerseAiQaPanel } from './VerseAiQaPanel';
 
 interface VerseDeepDiveExpanderProps {
   verseId: string;
+  bookId: string;
   verseRef: string;
   verseText: string;
   summary: string;
   surroundingContext: string;
+  onJumpChapter: (chapterId: string, verseNumber?: number) => void;
 }
 
 const VerseDeepDiveExpander: React.FC<VerseDeepDiveExpanderProps> = ({
   verseId,
+  bookId,
   verseRef,
   verseText,
   summary,
   surroundingContext,
+  onJumpChapter,
 }) => {
   const cacheKey = `verse:${verseId}`;
   const [result, setResult] = useState<DeepDiveResult | null>(() => getCachedDeepDive(cacheKey));
   const [expanded, setExpanded] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const chapterId = verseId.split(':')[0] || undefined;
+  const furtherReading = getFurtherReadingContext({ bookId, chapterId });
 
   const handleToggle = async () => {
     if (result) {
@@ -116,7 +124,16 @@ const VerseDeepDiveExpander: React.FC<VerseDeepDiveExpanderProps> = ({
         </div>
       )}
 
-      {expanded && result && <DeepDiveMarkdown markdown={result.markdown} compact />}
+      {expanded && result && (
+        <>
+          <DeepDiveMarkdown markdown={result.markdown} compact />
+          <DeepDiveFurtherReading
+            bundle={furtherReading}
+            onJumpChapter={onJumpChapter}
+            compact
+          />
+        </>
+      )}
     </div>
   );
 };
@@ -503,10 +520,15 @@ export const ExplainVerseBottomSheet: React.FC = () => {
           <VerseDeepDiveExpander
             key={activeExplainVerseId}
             verseId={activeExplainVerseId}
+            bookId={bookId}
             verseRef={explanation.verseRef}
             verseText={verseText || explanation.whatThisMeans}
             summary={explanation.whatThisMeans}
             surroundingContext={surroundingContext}
+            onJumpChapter={(cid, v) => {
+              closeExplainDrawer();
+              navigateToPassage(cid, v);
+            }}
           />
         )}
 

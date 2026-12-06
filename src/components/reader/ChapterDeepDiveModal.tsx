@@ -32,6 +32,8 @@ import {
   type DeepDiveResult,
 } from '../../services/deepDiveApi';
 import { HandUnderline } from '../ui/HandcraftedOrnaments';
+import { getFurtherReadingContext } from '../../data/deepDiveFurtherReading';
+import { DeepDiveFurtherReading } from './DeepDiveFurtherReading';
 import { DeepDiveMarkdown } from './DeepDiveMarkdown';
 import { VerseAiQaPanel } from './VerseAiQaPanel';
 
@@ -109,6 +111,18 @@ const DeepDiveBody: React.FC<DeepDiveBodyProps> = ({
   const wordStudies = useMemo(
     () => (chapter ? getChapterWordStudies(chapter) : []),
     [chapter]
+  );
+
+  const furtherReading = useMemo(
+    () =>
+      getFurtherReadingContext({
+        bookId,
+        chapterId:
+          story?.primaryChapterId ||
+          (chapter ? `${chapter.bookId}-${chapter.chapterNumber}` : undefined),
+        story,
+      }),
+    [bookId, story, chapter]
   );
 
   const chapterCrossRefs = useMemo(() => {
@@ -376,6 +390,15 @@ const DeepDiveBody: React.FC<DeepDiveBodyProps> = ({
                 )}
               </div>
             ) : null}
+
+            {/* Read More for Context: Companion Bible Books + Historical & Reference Books */}
+            <DeepDiveFurtherReading
+              bundle={furtherReading}
+              onJumpChapter={(chapterId, verseNumber) => {
+                onClose();
+                navigateToPassage(chapterId, verseNumber);
+              }}
+            />
 
             {/* Follow-up Interactive Question Panel */}
             <VerseAiQaPanel
