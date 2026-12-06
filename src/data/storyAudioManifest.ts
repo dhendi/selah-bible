@@ -1735,5 +1735,467 @@ export const STORY_AUDIO_MANIFEST: Record<string, StoryAudioEntry> = {
         "endRatio": 0.85334
       }
     ]
+  },
+  "story-nicodemus": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-nicodemus.mp3",
+    "durationSec": 147.1,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.12559,
+        "narrStartRatio": 0.14259,
+        "endRatio": 0.25442
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.25816,
+        "narrStartRatio": 0.2743,
+        "endRatio": 0.36965
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.37339,
+        "narrStartRatio": 0.3914,
+        "endRatio": 0.51717
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.5209,
+        "narrStartRatio": 0.53841,
+        "endRatio": 0.64208
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.64582,
+        "narrStartRatio": 0.66366,
+        "endRatio": 0.75816
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.7619,
+        "narrStartRatio": 0.77702,
+        "endRatio": 0.86591
+      }
+    ]
+  },
+  "story-woman-well": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-woman-well.mp3",
+    "durationSec": 123.55,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.13031,
+        "narrStartRatio": 0.14893,
+        "endRatio": 0.23108
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.23553,
+        "narrStartRatio": 0.25395,
+        "endRatio": 0.34763
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.35208,
+        "narrStartRatio": 0.37212,
+        "endRatio": 0.47612
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.48057,
+        "narrStartRatio": 0.50627,
+        "endRatio": 0.59247
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.59692,
+        "narrStartRatio": 0.61959,
+        "endRatio": 0.71914
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.72359,
+        "narrStartRatio": 0.74605,
+        "endRatio": 0.8359
+      }
+    ]
+  },
+  "story-paralytic-roof": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-paralytic-roof.mp3",
+    "durationSec": 120.17,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.13023,
+        "narrStartRatio": 0.15124,
+        "endRatio": 0.25234
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.25692,
+        "narrStartRatio": 0.27918,
+        "endRatio": 0.38049
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.38506,
+        "narrStartRatio": 0.4042,
+        "endRatio": 0.50218
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.50676,
+        "narrStartRatio": 0.53006,
+        "endRatio": 0.60454
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.60911,
+        "narrStartRatio": 0.632,
+        "endRatio": 0.72353
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.7281,
+        "narrStartRatio": 0.75265,
+        "endRatio": 0.82505
+      }
+    ]
+  },
+  "story-jairus-daughter": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-jairus-daughter.mp3",
+    "durationSec": 122.83,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.1323,
+        "narrStartRatio": 0.15225,
+        "endRatio": 0.24486
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.24934,
+        "narrStartRatio": 0.26929,
+        "endRatio": 0.37126
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.37574,
+        "narrStartRatio": 0.39955,
+        "endRatio": 0.47507
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.47954,
+        "narrStartRatio": 0.50295,
+        "endRatio": 0.60065
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.60513,
+        "narrStartRatio": 0.62874,
+        "endRatio": 0.72502
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.72949,
+        "narrStartRatio": 0.7527,
+        "endRatio": 0.84063
+      }
+    ]
+  },
+  "story-centurion-faith": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-centurion-faith.mp3",
+    "durationSec": 117.8,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.13688,
+        "narrStartRatio": 0.15705,
+        "endRatio": 0.26825
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.27292,
+        "narrStartRatio": 0.29499,
+        "endRatio": 0.40492
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.40959,
+        "narrStartRatio": 0.42827,
+        "endRatio": 0.5225
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.52716,
+        "narrStartRatio": 0.54839,
+        "endRatio": 0.61694
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.6216,
+        "narrStartRatio": 0.6475,
+        "endRatio": 0.73175
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.73642,
+        "narrStartRatio": 0.75722,
+        "endRatio": 0.82683
+      }
+    ]
+  },
+  "story-clears-temple": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-clears-temple.mp3",
+    "durationSec": 127.08,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.14617,
+        "narrStartRatio": 0.16585,
+        "endRatio": 0.26048
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.2648,
+        "narrStartRatio": 0.28389,
+        "endRatio": 0.37124
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.37557,
+        "narrStartRatio": 0.39917,
+        "endRatio": 0.48928
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.49361,
+        "narrStartRatio": 0.51544,
+        "endRatio": 0.59473
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.59906,
+        "narrStartRatio": 0.61971,
+        "endRatio": 0.74366
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.74798,
+        "narrStartRatio": 0.76746,
+        "endRatio": 0.83789
+      }
+    ]
+  },
+  "story-mary-martha": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-mary-martha.mp3",
+    "durationSec": 111.22,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.15284,
+        "narrStartRatio": 0.17375,
+        "endRatio": 0.26141
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.26635,
+        "narrStartRatio": 0.28771,
+        "endRatio": 0.36165
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.3666,
+        "narrStartRatio": 0.39357,
+        "endRatio": 0.47426
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.47921,
+        "narrStartRatio": 0.49876,
+        "endRatio": 0.57878
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.58373,
+        "narrStartRatio": 0.60351,
+        "endRatio": 0.70915
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.71409,
+        "narrStartRatio": 0.73612,
+        "endRatio": 0.83524
+      }
+    ]
+  },
+  "story-ten-lepers": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-ten-lepers.mp3",
+    "durationSec": 120.05,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.1489,
+        "narrStartRatio": 0.16826,
+        "endRatio": 0.26947
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.27405,
+        "narrStartRatio": 0.29967,
+        "endRatio": 0.3611
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.36568,
+        "narrStartRatio": 0.38505,
+        "endRatio": 0.48896
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.49354,
+        "narrStartRatio": 0.51541,
+        "endRatio": 0.61079
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.61537,
+        "narrStartRatio": 0.63411,
+        "endRatio": 0.74469
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.74927,
+        "narrStartRatio": 0.77843,
+        "endRatio": 0.84298
+      }
+    ]
+  },
+  "story-blind-bartimaeus": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-blind-bartimaeus.mp3",
+    "durationSec": 114.05,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.14533,
+        "narrStartRatio": 0.16769,
+        "endRatio": 0.26392
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.26874,
+        "narrStartRatio": 0.29263,
+        "endRatio": 0.39149
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.39632,
+        "narrStartRatio": 0.41933,
+        "endRatio": 0.51337
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.51819,
+        "narrStartRatio": 0.53946,
+        "endRatio": 0.61048
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.6153,
+        "narrStartRatio": 0.63547,
+        "endRatio": 0.72402
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.72885,
+        "narrStartRatio": 0.75384,
+        "endRatio": 0.83648
+      }
+    ]
+  },
+  "story-peter-restored": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-peter-restored.mp3",
+    "durationSec": 130.8,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.14507,
+        "narrStartRatio": 0.16418,
+        "endRatio": 0.25497
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.25917,
+        "narrStartRatio": 0.27695,
+        "endRatio": 0.36086
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.36506,
+        "narrStartRatio": 0.38131,
+        "endRatio": 0.51472
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.51892,
+        "narrStartRatio": 0.54243,
+        "endRatio": 0.62863
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.63284,
+        "narrStartRatio": 0.65061,
+        "endRatio": 0.75459
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.75879,
+        "narrStartRatio": 0.77771,
+        "endRatio": 0.85531
+      }
+    ]
+  },
+  "story-doubting-thomas": {
+    "url": "https://pub-b521244d963e491aa70558f42bce419f.r2.dev/stories/story-doubting-thomas.mp3",
+    "durationSec": 121.78,
+    "timings": [
+      {
+        "beatIndex": 0,
+        "startRatio": 0.14473,
+        "narrStartRatio": 0.16629,
+        "endRatio": 0.27079
+      },
+      {
+        "beatIndex": 1,
+        "startRatio": 0.2753,
+        "narrStartRatio": 0.29747,
+        "endRatio": 0.39807
+      },
+      {
+        "beatIndex": 2,
+        "startRatio": 0.40259,
+        "narrStartRatio": 0.42681,
+        "endRatio": 0.50729
+      },
+      {
+        "beatIndex": 3,
+        "startRatio": 0.5118,
+        "narrStartRatio": 0.53562,
+        "endRatio": 0.63149
+      },
+      {
+        "beatIndex": 4,
+        "startRatio": 0.63601,
+        "narrStartRatio": 0.6551,
+        "endRatio": 0.73086
+      },
+      {
+        "beatIndex": 5,
+        "startRatio": 0.73537,
+        "narrStartRatio": 0.75796,
+        "endRatio": 0.84829
+      }
+    ]
   }
 };

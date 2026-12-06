@@ -753,6 +753,17 @@ export function resolveStoryIllustrationAsset(
       'story-the-cross': { src: '/images/stories/the-cross-1.webp', alt: 'The Cross and It Is Finished' },
       'story-ascension': { src: '/images/stories/ascension-1.webp', alt: 'The Ascension' },
       'story-temptation-wilderness': { src: '/images/stories/temptation-wilderness-1.webp', alt: 'Temptation in the Wilderness: 40 Days' },
+      'story-nicodemus': { src: '/images/stories/nicodemus-1.webp', alt: 'Nicodemus Visits Jesus at Night' },
+      'story-woman-well': { src: '/images/stories/woman-well-1.webp', alt: 'The Woman at the Well' },
+      'story-paralytic-roof': { src: '/images/stories/paralytic-roof-1.webp', alt: 'Healing the Paralytic Lowered Through the Roof' },
+      'story-jairus-daughter': { src: '/images/stories/jairus-daughter-1.webp', alt: "Jairus' Daughter and the Woman in the Crowd" },
+      'story-centurion-faith': { src: '/images/stories/centurion-faith-1.webp', alt: "The Centurion's Faith" },
+      'story-clears-temple': { src: '/images/stories/clears-temple-1.webp', alt: 'Jesus Clears the Temple' },
+      'story-mary-martha': { src: '/images/stories/mary-martha-1.webp', alt: 'Mary and Martha: Choosing the Better Part' },
+      'story-ten-lepers': { src: '/images/stories/ten-lepers-1.webp', alt: 'Ten Lepers Healed: One Returns' },
+      'story-blind-bartimaeus': { src: '/images/stories/bartimaeus-1.webp', alt: 'Blind Bartimaeus Receives Sight' },
+      'story-peter-restored': { src: '/images/stories/peter-restored-1.webp', alt: 'Breakfast by the Sea & Peter Restored' },
+      'story-doubting-thomas': { src: '/images/stories/doubting-thomas-1.webp', alt: 'Thomas Sees and Believes' },
     };
     if (coverMap[key]) return coverMap[key];
   }
