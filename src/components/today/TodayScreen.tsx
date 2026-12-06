@@ -9,9 +9,11 @@ import {
   Compass,
   ExternalLink,
   HeartHandshake,
+  HelpCircle,
   Images,
   MapPin,
   Moon,
+  Search,
   Share2,
   ShieldCheck,
   Sparkles,
@@ -36,7 +38,7 @@ import { SEED_LIFE_LESSONS } from '../../data/seedLifeLessons';
 import { STORY_AUDIO_MANIFEST } from '../../data/storyAudioManifest';
 import { globalAudioPlayer } from '../../store/useAudioPlayer';
 import { assetUrl } from '../../utils/assetUrl';
-import { HandUnderline, BookplateCorners, CompassRoseEmblem, OliveSprigDivider, QuillEmblem, ScrollEmblem } from '../ui/HandcraftedOrnaments';
+import { OliveSprigDivider } from '../ui/HandcraftedOrnaments';
 import { HeartMoodMatcher } from './HeartMoodMatcher';
 import type { PublicSponsorshipFeed } from '../../types/sponsorship';
 import {
@@ -153,6 +155,13 @@ export const TodayScreen: React.FC = () => {
     consumeAudioSession,
   } = useStudyStore();
 
+  const [todayLabel] = useState(() =>
+    new Date().toLocaleDateString('en-US', {
+      weekday: 'short',
+      month: 'short',
+      day: 'numeric',
+    })
+  );
   const [activeQuizPassage, setActiveQuizPassage] = useState<string | null>(null);
   const [showSundayReadings, setShowSundayReadings] = useState(false);
   const [showAllPlanDays, setShowAllPlanDays] = useState(false);
@@ -209,249 +218,215 @@ export const TodayScreen: React.FC = () => {
     : chapterData?.title || `${bookMeta.title} ${chapterNum}`;
   const openingSnippet = chapterData?.verses?.[0]?.text || '';
 
+  const translationLabel =
+    preferences.translationMode === 'COMPARE'
+      ? `Parallel · ${preferences.compareLeftTranslation ?? 'WEB'} & ${preferences.compareTranslation ?? 'KJV'}`
+      : preferences.translationMode === 'BSB'
+        ? 'Berean Standard Bible'
+        : preferences.translationMode === 'KJV'
+          ? 'King James Version'
+          : preferences.translationMode === 'ASV'
+            ? 'American Standard Version'
+            : preferences.translationMode === 'YLT'
+              ? "Young's Literal Translation"
+              : preferences.translationMode === 'DARBY'
+                ? 'Darby Translation'
+                : preferences.translationMode === 'BBE'
+                  ? 'Bible in Basic English'
+                  : 'World English Bible';
+
   return (
-    <div className="min-h-full pb-36 px-5 sm:px-8 pt-6 max-w-[40rem] mx-auto text-[#24221E]">
-      {/* Home Masthead: Editorial Reading Desk */}
-      <header className="pb-4 mb-6">
-        <div className="text-[0.625rem] uppercase tracking-[0.24em] text-[#8B3A2B] font-semibold">
-          {getTimeGreeting()} ·{' '}
-          {preferences.translationMode === 'COMPARE'
-            ? `WEB & ${preferences.compareTranslation ?? 'KJV'}`
-            : preferences.translationMode === 'BSB'
-              ? 'Berean Standard Bible'
-              : preferences.translationMode === 'KJV'
-                ? 'King James Version'
-                : preferences.translationMode === 'ASV'
-                  ? 'American Standard Version'
-                  : preferences.translationMode === 'YLT'
-                    ? "Young's Literal Translation"
-                    : preferences.translationMode === 'DARBY'
-                      ? 'Darby Translation'
-                      : preferences.translationMode === 'BBE'
-                        ? 'Bible in Basic English'
-                        : 'World English Bible'}
-        </div>
-        <div className="flex items-center justify-between gap-2">
-          <h1 className="text-3xl sm:text-[2.15rem] font-serif font-semibold text-[#24221E] mt-1 tracking-tight leading-none">
-            The Reading Desk
+    <div className="min-h-full pb-36 px-4 sm:px-7 pt-5 max-w-[40rem] mx-auto text-[#24221E]">
+      {/* Calm Editorial Top Greeting + Compact Controls */}
+      <header className="mb-5 flex items-start justify-between gap-3">
+        <div>
+          <p className="text-[11px] uppercase tracking-[0.2em] text-[#8B3A2B] font-semibold">
+            {getTimeGreeting()} · {todayLabel}
+          </p>
+          <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#24221E] mt-0.5 tracking-tight">
+            Peace Be With You
           </h1>
+          <p className="text-xs text-[#76746E] mt-0.5">{translationLabel}</p>
+        </div>
+
+        <div className="flex items-center gap-1.5 pt-1 shrink-0">
           <button
+            type="button"
+            onClick={() =>
+              updatePreferences({
+                sanctuaryMode: !preferences.sanctuaryMode,
+                highContrast: !preferences.sanctuaryMode ? false : preferences.highContrast,
+              })
+            }
+            aria-label={preferences.sanctuaryMode ? 'Turn off Sanctuary Mode' : 'Turn on Sanctuary Mode'}
+            title="Toggle low-glare Sanctuary Mode"
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border text-xs font-semibold transition-colors cursor-pointer ${
+              preferences.sanctuaryMode
+                ? 'bg-[#24221E] border-[#24221E] text-[#FBF8F1]'
+                : 'bg-[#FAF7F2] border-[#DDD3C1] text-[#5B564D] hover:bg-[#F2EAD9]'
+            }`}
+          >
+            {preferences.sanctuaryMode ? (
+              <Sun className="w-3.5 h-3.5 text-[#E4C28D]" />
+            ) : (
+              <Moon className="w-3.5 h-3.5 text-[#8B3A2B]" />
+            )}
+            <span className="hidden sm:inline">Sanctuary</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => {
               setActiveTab('explore');
               setExploreView('search');
             }}
-            className="text-[0.6875rem] font-medium text-[#7A746A] hover:text-[#8B3A2B] underline underline-offset-2 cursor-pointer shrink-0"
+            aria-label="Search Bible"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-[#DDD3C1] bg-[#FAF7F2] hover:bg-[#F2EAD9] text-xs font-semibold text-[#5B564D] transition-colors cursor-pointer"
           >
-            Search Bible
+            <Search className="w-3.5 h-3.5 text-[#8B3A2B]" />
+            <span>Search</span>
           </button>
         </div>
-        <HandUnderline className="mt-1.5" />
       </header>
 
-      {/* Daily Mood Matcher */}
-      <HeartMoodMatcher />
-
-      {/* 1. Full-Bleed Illustrated Hero Bookplate */}
-      <section className="mb-6">
-        <div className="relative artisan-card illuminated-frame overflow-hidden">
-          {/* Silk Crimson Ribbon Bookmark */}
-          <div
-            className="ribbon-bookmark-tab absolute top-0 right-6 z-20 w-4 h-10 bg-[#8B3A2B] shadow-sm"
-            aria-hidden="true"
-          />
-
-          {/* Painted Watercolor Hero Plate */}
-          <div className="relative h-44 sm:h-52 w-full overflow-hidden border-b border-[#D6CBB8]">
+      {/* Primary Hero: Continue Current Chapter */}
+      <section className="mb-5">
+        <div className="rounded-3xl overflow-hidden border border-[#DDD3C1] bg-[#FAF7F2] shadow-[0_14px_34px_-18px_rgba(36,34,30,0.28)]">
+          <div className="relative h-44 sm:h-52 w-full overflow-hidden">
             <img
               src={assetUrl('/images/stories/elijah-carmel-1.webp')}
               alt="Selah Illustrated Scripture"
               className="w-full h-full object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#1E1B18]/90 via-[#1E1B18]/35 to-transparent" />
-            <div className="absolute bottom-3.5 left-5 right-5 flex items-end justify-between gap-2 text-[#FBF8F1]">
-              <div>
-                <span className="inline-block px-2 py-0.5 rounded-[2px] bg-[#8B3A2B] text-[#FBF8F1] text-[0.5625rem] uppercase tracking-[0.18em] font-semibold">
-                  Open To · {bookMeta.title} {chapterNum}
-                </span>
-                <h2 className="text-xl sm:text-2xl font-serif font-semibold mt-1.5 leading-snug drop-shadow-xs">
-                  {chapterHeading}
-                </h2>
-              </div>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#1C1A17]/90 via-[#1C1A17]/40 to-transparent" />
+            <div className="absolute top-3.5 left-4 right-4 flex items-center justify-between gap-2">
+              <span className="px-2.5 py-1 rounded-full bg-[#FAF7F2]/90 backdrop-blur-xs text-[10px] uppercase tracking-[0.16em] font-bold text-[#8B3A2B]">
+                Current Reading
+              </span>
               {groupMeta && (
-                <span className="text-[0.6875rem] font-serif italic text-[#E8DFCE] hidden sm:inline shrink-0">
+                <span className="px-2.5 py-1 rounded-full bg-[#1C1A17]/60 backdrop-blur-xs text-[10px] font-semibold text-[#F5EFE4]">
                   {bookMeta.testament === 'OT' ? 'Old Testament' : 'New Testament'}
                 </span>
               )}
             </div>
+            <div className="absolute bottom-4 left-5 right-5 text-[#FBF8F1]">
+              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E4C28D]">
+                {bookMeta.title} · Chapter {chapterNum}
+              </div>
+              <h2 className="text-xl sm:text-2xl font-serif font-bold mt-0.5 leading-snug drop-shadow-xs">
+                {chapterHeading}
+              </h2>
+            </div>
           </div>
 
-          <div className="relative p-5 sm:p-6">
-            <BookplateCorners />
+          <div className="p-4 sm:p-5 space-y-3.5">
             {openingSnippet && (
-              <blockquote className="font-serif italic text-[14.5px] text-[#3B3935] leading-relaxed line-clamp-2">
+              <blockquote className="font-serif italic text-sm sm:text-[15px] text-[#3B3935] leading-relaxed line-clamp-2 border-l-2 border-[#C89B54] pl-3">
                 “{openingSnippet}”
               </blockquote>
             )}
 
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-              <button
-                onClick={handleResumeReading}
-                className="px-4 py-2.5 bg-[#24221E] hover:bg-[#3A3731] text-[#FBF8F1] text-xs font-medium rounded-[3px] inline-flex items-center gap-2 transition-colors cursor-pointer shadow-[2px_2px_0px_#C8B99F]"
-              >
-                <BookOpen className="w-3.5 h-3.5 text-[#E4C28D]" />
-                <span>Resume {bookMeta.title} {chapterNum}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
+            <div className="flex flex-wrap items-center justify-between gap-2.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  onClick={handleResumeReading}
+                  className="px-4 py-2 bg-[#24221E] hover:bg-[#3A3731] text-[#FBF8F1] text-xs font-semibold rounded-full inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                >
+                  <BookOpen className="w-3.5 h-3.5 text-[#E4C28D]" />
+                  <span>Continue {bookMeta.title} {chapterNum}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowDeepDiveModal(true)}
+                  disabled={!chapterData}
+                  className="px-3.5 py-2 bg-[#F3EDE0] hover:bg-[#EADFC9] text-[#24221E] text-xs font-semibold rounded-full inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
+                >
+                  <Compass className="w-3.5 h-3.5 text-[#8B3A2B]" />
+                  <span>Study Guide</span>
+                </button>
+              </div>
 
               <button
                 onClick={() => setShowChapterPicker(true)}
-                className="text-xs font-serif italic text-[#666158] hover:text-[#8B3A2B] underline decoration-dotted underline-offset-4 cursor-pointer"
+                className="text-xs font-semibold text-[#8B3A2B] hover:underline cursor-pointer"
               >
-                Turn to another book →
+                Switch book →
               </button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 1a. Linen Index Study Links with Custom Woodcut Emblems */}
-      <section className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
+      {/* Compact 4-Tile Quick Navigation Dock */}
+      <section className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-5">
         <button
           onClick={() => navigateToStory(null)}
-          className="text-left p-3.5 artisan-card hover:bg-[#F2EAD9] transition-colors cursor-pointer group"
+          className="text-left p-3 rounded-2xl border border-[#E2DACB] bg-[#FAF7F2] hover:bg-[#F3EDE0] transition-colors cursor-pointer flex items-center gap-2.5 group"
         >
-          <div className="flex items-center justify-between mb-1.5">
-            <ScrollEmblem className="w-5 h-5 text-[#8B3A2B]" />
-            <span className="text-[0.5625rem] uppercase tracking-widest text-[#8C867B]">01</span>
-          </div>
-          <div className="font-serif font-semibold text-sm text-[#24221E] group-hover:text-[#8B3A2B]">
-            Stories
-          </div>
-          <div className="text-[0.6875rem] font-serif italic text-[#666158]">
-            {masteredStoriesCount > 0
-              ? `${masteredStoriesCount}/${SEED_BIBLE_STORIES.length} mastered`
-              : `${SEED_BIBLE_STORIES.length} illustrated`}
+          <span className="w-8 h-8 rounded-xl bg-[#FAECE5] text-[#8B3A2B] flex items-center justify-center shrink-0">
+            <Images className="w-4 h-4" />
+          </span>
+          <div className="min-w-0">
+            <div className="text-xs font-bold text-[#24221E] group-hover:text-[#8B3A2B] truncate">
+              Stories
+            </div>
+            <div className="text-[11px] text-[#76746E] truncate">
+              {masteredStoriesCount > 0 ? `${masteredStoriesCount}/100 done` : `${SEED_BIBLE_STORIES.length} visual`}
+            </div>
           </div>
         </button>
 
         <button
-          onClick={() => openEntitySheet(wordStudy.entityId)}
-          className="text-left p-3.5 artisan-card hover:bg-[#F2EAD9] transition-colors cursor-pointer group"
+          onClick={() => navigateToLessons()}
+          className="text-left p-3 rounded-2xl border border-[#C3D6C8] bg-[#EBF2ED]/70 hover:bg-[#EBF2ED] transition-colors cursor-pointer flex items-center gap-2.5 group"
         >
-          <div className="flex items-center justify-between mb-1.5">
-            <span className="font-hebrew text-lg text-[#8B3A2B] font-semibold leading-none">
-              {wordStudy.glyph}
-            </span>
-            <span className="text-[0.5625rem] uppercase tracking-widest text-[#8C867B]">02</span>
+          <span className="w-8 h-8 rounded-xl bg-[#285842] text-white flex items-center justify-center shrink-0">
+            <HeartHandshake className="w-4 h-4" />
+          </span>
+          <div className="min-w-0">
+            <div className="text-xs font-bold text-[#24221E] group-hover:text-[#285842] truncate">
+              Life Lessons
+            </div>
+            <div className="text-[11px] text-[#5A7B68] truncate">
+              {SEED_LIFE_LESSONS.length} guides
+            </div>
           </div>
-          <div className="font-serif font-semibold text-sm text-[#24221E] group-hover:text-[#8B3A2B] truncate">
-            {wordStudy.title}
-          </div>
-          <div className="text-[0.6875rem] font-serif italic text-[#666158] truncate">
-            {wordStudy.label}
+        </button>
+
+        <button
+          onClick={() => setShowSundayReadings(true)}
+          className="text-left p-3 rounded-2xl border border-[#E2DACB] bg-[#FAF7F2] hover:bg-[#F3EDE0] transition-colors cursor-pointer flex items-center gap-2.5 group"
+        >
+          <span className="w-8 h-8 rounded-xl bg-[#F3E9D2] text-[#8B3A2B] flex items-center justify-center shrink-0">
+            <Calendar className="w-4 h-4" />
+          </span>
+          <div className="min-w-0">
+            <div className="text-xs font-bold text-[#24221E] group-hover:text-[#8B3A2B] truncate">
+              Worship
+            </div>
+            <div className="text-[11px] text-[#76746E] truncate">Weekly readings</div>
           </div>
         </button>
 
         <button
           onClick={() => setActiveQuizPassage(resolveQuizId(activeChapter))}
-          className="text-left p-3.5 artisan-card hover:bg-[#F2EAD9] transition-colors cursor-pointer group"
+          className="text-left p-3 rounded-2xl border border-[#E2DACB] bg-[#FAF7F2] hover:bg-[#F3EDE0] transition-colors cursor-pointer flex items-center gap-2.5 group"
         >
-          <div className="flex items-center justify-between mb-1.5">
-            <QuillEmblem className="w-5 h-5 text-[#3F6349]" />
-            <span className="text-[0.5625rem] uppercase tracking-widest text-[#8C867B]">03</span>
+          <span className="w-8 h-8 rounded-xl bg-[#F3E9D2] text-[#285842] flex items-center justify-center shrink-0">
+            <HelpCircle className="w-4 h-4" />
+          </span>
+          <div className="min-w-0">
+            <div className="text-xs font-bold text-[#24221E] group-hover:text-[#285842] truncate">
+              Daily Quiz
+            </div>
+            <div className="text-[11px] text-[#76746E] truncate">3 quick Qs</div>
           </div>
-          <div className="font-serif font-semibold text-sm text-[#24221E] group-hover:text-[#8B3A2B]">
-            Daily Quiz
-          </div>
-          <div className="text-[0.6875rem] font-serif italic text-[#666158]">3 quick questions</div>
-        </button>
-
-        <button
-          onClick={() => {
-            setActiveTab('explore');
-            setExploreView('search');
-          }}
-          className="text-left p-3.5 artisan-card hover:bg-[#F2EAD9] transition-colors cursor-pointer group"
-        >
-          <div className="flex items-center justify-between mb-1.5">
-            <CompassRoseEmblem className="w-5 h-5 text-[#666158]" />
-            <span className="text-[0.5625rem] uppercase tracking-widest text-[#8C867B]">04</span>
-          </div>
-          <div className="font-serif font-semibold text-sm text-[#24221E] group-hover:text-[#8B3A2B]">
-            Search
-          </div>
-          <div className="text-[0.6875rem] font-serif italic text-[#666158]">Verses &amp; topics</div>
         </button>
       </section>
 
-      {/* 1a-bis. Church, Bible Study & Mass Companion Strip */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
-        <button
-          onClick={() => setShowSundayReadings(true)}
-          className="text-left p-3.5 artisan-card hover:bg-[#F2EAD9] transition-colors cursor-pointer flex items-center justify-between gap-2 group"
-        >
-          <div className="min-w-0">
-            <span className="ink-stamp inline-block px-1.5 py-0.5 text-[0.5625rem] uppercase font-semibold text-[#8B3A2B] mb-1">
-              Church &amp; Sabbath
-            </span>
-            <div className="font-serif font-semibold text-sm text-[#24221E] group-hover:text-[#8B3A2B]">
-              Weekly Worship Readings
-            </div>
-            <div className="text-[0.6875rem] text-[#666158]">
-              1st Reading, Psalm, Epistle &amp; Gospel
-            </div>
-          </div>
-          <ArrowRight className="w-4 h-4 text-[#8B3A2B] shrink-0" />
-        </button>
-
-        <button
-          onClick={() =>
-            updatePreferences({
-              sanctuaryMode: !preferences.sanctuaryMode,
-              highContrast: !preferences.sanctuaryMode ? false : preferences.highContrast,
-            })
-          }
-          className="text-left p-3.5 artisan-card hover:bg-[#F2EAD9] transition-colors cursor-pointer flex items-center justify-between gap-2 group"
-        >
-          <div className="min-w-0">
-            <span className="ink-stamp inline-block px-1.5 py-0.5 text-[0.5625rem] uppercase font-semibold text-[#5A7D63] mb-1">
-              Low-Glare Pew Mode
-            </span>
-            <div className="font-serif font-semibold text-sm text-[#24221E] group-hover:text-[#8B3A2B]">
-              {preferences.sanctuaryMode ? 'Sanctuary Mode: On' : 'Sanctuary Mode: Off'}
-            </div>
-            <div className="text-[0.6875rem] text-[#666158]">
-              Dim warm screen for dark sanctuaries
-            </div>
-          </div>
-          {preferences.sanctuaryMode ? (
-            <Sun className="w-4 h-4 text-[#E0A86E] shrink-0" />
-          ) : (
-            <Moon className="w-4 h-4 text-[#8B3A2B] shrink-0" />
-          )}
-        </button>
-      </section>
-
-      {/* 1a-ter. Dedicated Life Lessons Entry Card */}
-      <section className="mb-4">
-        <button
-          onClick={() => navigateToLessons()}
-          className="w-full text-left p-3.5 artisan-card hover:bg-[#EBF2ED]/70 border-[#C3D6C8] transition-colors cursor-pointer flex items-center justify-between gap-2 group"
-        >
-          <div className="min-w-0">
-            <span className="inline-block px-1.5 py-0.5 rounded-[3px] bg-[#EBF2ED] border border-[#C3D6C8] text-[0.5625rem] uppercase tracking-wider font-semibold text-[#285842] mb-1">
-              {SEED_LIFE_LESSONS.length} Practical Guides
-            </span>
-            <div className="font-serif font-semibold text-sm text-[#24221E] group-hover:text-[#285842]">
-              Life Lessons · Love, Family, Peace &amp; Wisdom
-            </div>
-            <div className="text-[0.6875rem] text-[#666158]">
-              Biblical wisdom for relationships, anxiety, parenting, work &amp; hard seasons
-            </div>
-          </div>
-          <ArrowRight className="w-4 h-4 text-[#285842] shrink-0" />
-        </button>
-      </section>
+      {/* Balanced Positive & Comfort Heart Check-In */}
+      <HeartMoodMatcher />
 
       <OliveSprigDivider />
 

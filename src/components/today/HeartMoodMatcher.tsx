@@ -113,12 +113,15 @@ export const HeartMoodMatcher: React.FC = () => {
   };
 
   return (
-    <section className="mb-6 artisan-card p-4 sm:p-5 space-y-3" aria-label="Mood Matcher">
+    <section
+      className="mb-6 rounded-3xl border border-[#E2DACB] bg-gradient-to-br from-[#FAF7F2] via-[#FBF8F1] to-[#F3EDE0]/80 p-4 sm:p-5 space-y-3.5 shadow-[0_8px_24px_-16px_rgba(36,34,30,0.18)]"
+      aria-label="Mood Matcher"
+    >
       <div className="flex items-start justify-between gap-2">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-[0.625rem] font-bold uppercase tracking-[0.18em] text-[#8B3A2B]">
-            <Heart className="w-3 h-3" />
-            <span>Heart Check-In</span>
+          <div className="inline-flex items-center gap-1.5 text-[0.625rem] font-bold uppercase tracking-[0.18em] text-[#285842]">
+            <Heart className="w-3 h-3 fill-[#285842]/20" />
+            <span>Daily Heart Check-In</span>
           </div>
           <h2 className="text-base sm:text-lg font-serif font-bold text-[#24221E] mt-0.5">
             How is your heart today?
@@ -129,32 +132,64 @@ export const HeartMoodMatcher: React.FC = () => {
             type="button"
             onClick={() => selectMood(null)}
             aria-label="Clear mood selection"
-            className="p-1 rounded-full hover:bg-[#EFE7D6] text-[#7A746A] cursor-pointer"
+            className="p-1.5 rounded-full hover:bg-[#EFE7D6] text-[#7A746A] cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         )}
       </div>
 
-      {/* Mood Pill Grid */}
-      <div className="flex flex-wrap gap-1.5">
-        {HEART_MOODS.map((mood) => {
-          const isSelected = mood.id === selectedMoodId;
-          return (
-            <button
-              key={mood.id}
-              type="button"
-              onClick={() => selectMood(isSelected ? null : mood.id)}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
-                isSelected
-                  ? 'bg-[#8B3A2B] text-[#FBF8F1] shadow-xs'
-                  : 'bg-[#F4EFE4] hover:bg-[#EAE2D0] text-[#3B3935] border border-[#E2DACB]'
-              }`}
-            >
-              {mood.label}
-            </button>
-          );
-        })}
+      {/* Balanced Positive & Support Mood Pills */}
+      <div className="space-y-2.5">
+        <div className="space-y-1.5">
+          <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#285842]/80">
+            Celebrate &amp; Grow
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {HEART_MOODS.filter((m) => m.tone === 'positive').map((mood) => {
+              const isSelected = mood.id === selectedMoodId;
+              return (
+                <button
+                  key={mood.id}
+                  type="button"
+                  onClick={() => selectMood(isSelected ? null : mood.id)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                    isSelected
+                      ? 'bg-[#285842] text-[#FBF8F1] shadow-xs'
+                      : 'bg-[#EBF2ED]/85 hover:bg-[#DCEAD9] text-[#224735] border border-[#C7DBC9]'
+                  }`}
+                >
+                  {mood.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="space-y-1.5">
+          <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#8B3A2B]/80">
+            Find Comfort &amp; Clarity
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {HEART_MOODS.filter((m) => m.tone === 'support').map((mood) => {
+              const isSelected = mood.id === selectedMoodId;
+              return (
+                <button
+                  key={mood.id}
+                  type="button"
+                  onClick={() => selectMood(isSelected ? null : mood.id)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                    isSelected
+                      ? 'bg-[#8B3A2B] text-[#FBF8F1] shadow-xs'
+                      : 'bg-white/85 hover:bg-[#F3E9D2] text-[#3B3935] border border-[#E2DACB]'
+                  }`}
+                >
+                  {mood.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </div>
 
       {/* Matched Anchor Verse + Lesson + Story + 30-Second Prayer */}

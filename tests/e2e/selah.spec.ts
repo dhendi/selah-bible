@@ -29,6 +29,9 @@ test.describe('Selah Bible App E2E Regression Suite', () => {
   test('Today tab: Mood Matcher and Bedtime Queue render cleanly', async ({ page }) => {
     const errors = attachRuntimeErrorCollector(page);
 
+    await page.getByRole('button', { name: 'Joyful', exact: true }).click();
+    await expect(page.getByText(/Rejoice in the Lord always/i)).toBeVisible();
+
     const anxiousBtn = page.getByRole('button', { name: /Anxious/i }).first();
     await expect(anxiousBtn).toBeVisible();
     await anxiousBtn.click();
