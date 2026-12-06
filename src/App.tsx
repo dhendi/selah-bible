@@ -5,7 +5,6 @@ import {
   BookOpenText,
   Compass,
   Home,
-  Lightbulb,
 } from 'lucide-react';
 import { globalStore, useStudyStore } from './store/useStudyStore';
 import { TodayScreen } from './components/today/TodayScreen';
@@ -86,6 +85,8 @@ export const App: React.FC = () => {
   const {
     activeTab,
     setActiveTab,
+    storiesSubTab,
+    setStoriesSubTab,
     preferences,
     showChapterPicker,
     setShowTypographyDrawer,
@@ -180,19 +181,47 @@ export const App: React.FC = () => {
               {isReaderTab && <ReaderScreen />}
               {activeTab === 'stories' && (
                 <div className="min-h-full pb-36 px-4 sm:px-6 pt-6 max-w-2xl mx-auto text-[#24221E]">
-                  <header className="mb-5">
+                  <header className="mb-4">
                     <div className="text-[0.625rem] uppercase tracking-[0.22em] text-[#8B3A2B] font-semibold">
-                      Illustrated Collection
+                      Illustrated Collection &amp; Wisdom
                     </div>
                     <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#24221E] mt-1">
-                      Bible Stories
+                      Stories &amp; Lessons
                     </h1>
                     <HandUnderline className="mt-1" />
                   </header>
-                  <StoriesView />
+
+                  {/* 2-Subsection Switcher: Illustrated Stories vs. Life Lessons */}
+                  <div className="bg-[#F3EFE6] p-1 rounded-2xl border border-[#E5DFD5] grid grid-cols-2 gap-1 mb-5">
+                    <button
+                      onClick={() => setStoriesSubTab('stories')}
+                      className={`py-2 px-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                        storiesSubTab === 'stories'
+                          ? 'bg-[#FAF7F2] text-[#24221E] shadow-xs'
+                          : 'text-[#666158] hover:text-[#24221E]'
+                      }`}
+                    >
+                      Illustrated Stories (31)
+                    </button>
+                    <button
+                      onClick={() => setStoriesSubTab('lessons')}
+                      className={`py-2 px-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                        storiesSubTab === 'lessons'
+                          ? 'bg-[#FAF7F2] text-[#285842] shadow-xs'
+                          : 'text-[#666158] hover:text-[#24221E]'
+                      }`}
+                    >
+                      Life Lessons (50)
+                    </button>
+                  </div>
+
+                  {storiesSubTab === 'lessons' ? (
+                    <LessonsView embedded />
+                  ) : (
+                    <StoriesView />
+                  )}
                 </div>
               )}
-              {activeTab === 'lessons' && <LessonsView />}
               {activeTab === 'explore' && <ExploreScreen />}
               {activeTab === 'hymnals' && <HymnalsScreen />}
               {activeTab === 'library' && <LibraryScreen />}
@@ -202,7 +231,7 @@ export const App: React.FC = () => {
           <MiniAudioPlayer />
 
           {/* Quiet Editorial Bottom Navigation */}
-          <footer ref={footerRef} className="sticky bottom-0 left-0 right-0 z-30 bg-[#FBF8F1]/95 backdrop-blur-xs border-t border-[#DDD3C1] px-1 sm:px-4 pt-0 pb-[max(0.75rem,env(safe-area-inset-bottom))] grid grid-cols-6 sm:flex sm:items-center sm:justify-around select-none">
+          <footer ref={footerRef} className="sticky bottom-0 left-0 right-0 z-30 bg-[#FBF8F1]/95 backdrop-blur-xs border-t border-[#DDD3C1] px-1 sm:px-4 pt-0 pb-[max(0.75rem,env(safe-area-inset-bottom))] grid grid-cols-5 sm:flex sm:items-center sm:justify-around select-none">
             <button
               onClick={() => setActiveTab('today')}
               className={`min-w-0 flex flex-col items-center justify-center gap-1 pt-2.5 pb-1 px-0.5 sm:px-3 border-t-2 transition-colors cursor-pointer ${
@@ -237,18 +266,6 @@ export const App: React.FC = () => {
             >
               <BookOpenText className="w-4 h-4 shrink-0" />
               <span className="text-[0.625rem] sm:text-[0.6875rem] font-serif tracking-tight sm:tracking-wide truncate max-w-full">Stories</span>
-            </button>
-
-            <button
-              onClick={() => setActiveTab('lessons')}
-              className={`min-w-0 flex flex-col items-center justify-center gap-1 pt-2.5 pb-1 px-0.5 sm:px-3 border-t-2 transition-colors cursor-pointer ${
-                activeTab === 'lessons'
-                  ? 'border-[#285842] text-[#24221E] font-semibold'
-                  : 'border-transparent text-[#8C867B] hover:text-[#24221E]'
-              }`}
-            >
-              <Lightbulb className="w-4 h-4 shrink-0" />
-              <span className="text-[0.625rem] sm:text-[0.6875rem] font-serif tracking-tight sm:tracking-wide truncate max-w-full">Lessons</span>
             </button>
 
             <button

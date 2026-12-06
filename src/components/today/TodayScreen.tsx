@@ -138,6 +138,7 @@ export const TodayScreen: React.FC = () => {
     progress,
     navigateToPassage,
     navigateToStory,
+    navigateToLessons,
     navigateToPartners,
     setActiveTab,
     setExploreView,
@@ -432,7 +433,7 @@ export const TodayScreen: React.FC = () => {
       {/* 1a-ter. Dedicated Life Lessons Entry Card */}
       <section className="mb-4">
         <button
-          onClick={() => setActiveTab('lessons')}
+          onClick={() => navigateToLessons()}
           className="w-full text-left p-3.5 artisan-card hover:bg-[#EBF2ED]/70 border-[#C3D6C8] transition-colors cursor-pointer flex items-center justify-between gap-2 group"
         >
           <div className="min-w-0">

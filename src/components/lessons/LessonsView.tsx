@@ -25,7 +25,11 @@ import { assetUrl } from '../../utils/assetUrl';
 import { createNaturalUtterance } from '../../utils/speechVoice';
 import { HandUnderline } from '../ui/HandcraftedOrnaments';
 
-export const LessonsView: React.FC = () => {
+interface LessonsViewProps {
+  embedded?: boolean;
+}
+
+export const LessonsView: React.FC<LessonsViewProps> = ({ embedded = false }) => {
   const { preferences, navigateToPassage, openJournalSheet, consumeAudioSession } =
     useStudyStore();
 
@@ -135,7 +139,14 @@ export const LessonsView: React.FC = () => {
         : null;
 
     return (
-      <div ref={topRef} className="min-h-full pb-36 px-4 sm:px-6 pt-6 max-w-2xl mx-auto text-[#24221E]">
+      <div
+        ref={topRef}
+        className={
+          embedded
+            ? 'pb-4'
+            : 'min-h-full pb-36 px-4 sm:px-6 pt-6 max-w-2xl mx-auto text-[#24221E]'
+        }
+      >
         <div className="space-y-6 pb-4">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E5DFD5]">
             <button
@@ -372,19 +383,28 @@ export const LessonsView: React.FC = () => {
   );
 
   return (
-    <div ref={topRef} className="min-h-full pb-36 px-4 sm:px-6 pt-6 max-w-2xl mx-auto text-[#24221E]">
-      <header className="mb-5">
-        <div className="text-[0.625rem] uppercase tracking-[0.22em] text-[#285842] font-semibold">
-          Practical Scripture Wisdom
-        </div>
-        <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#24221E] mt-1">
-          Life Lessons
-        </h1>
-        <HandUnderline className="mt-1" />
-        <p className="text-xs text-[#666158] mt-1.5">
-          {SEED_LIFE_LESSONS.length} biblical guides for love, family, peace, character, prayer, and hard seasons.
-        </p>
-      </header>
+    <div
+      ref={topRef}
+      className={
+        embedded
+          ? 'pb-4'
+          : 'min-h-full pb-36 px-4 sm:px-6 pt-6 max-w-2xl mx-auto text-[#24221E]'
+      }
+    >
+      {!embedded && (
+        <header className="mb-5">
+          <div className="text-[0.625rem] uppercase tracking-[0.22em] text-[#285842] font-semibold">
+            Practical Scripture Wisdom
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#24221E] mt-1">
+            Life Lessons
+          </h1>
+          <HandUnderline className="mt-1" />
+          <p className="text-xs text-[#666158] mt-1.5">
+            {SEED_LIFE_LESSONS.length} biblical guides for love, family, peace, character, prayer, and hard seasons.
+          </p>
+        </header>
+      )}
 
       {/* Quick Search */}
       <div className="relative mb-3.5">
