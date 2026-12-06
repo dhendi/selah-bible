@@ -7,6 +7,7 @@ export interface StorySectionConfig {
 }
 
 export const STORY_SECTIONS: StorySectionConfig[] = [
+  { id: "Jesus's Life", tagline: 'From Bethlehem to the cross, the empty tomb, and the Mount of Olives' },
   { id: 'Stories for Kids', tagline: 'Wonder-filled classics ideal for family and younger readers' },
   { id: 'Love & Kindness', tagline: 'Compassion, loyal friendship, grace, and generous hearts' },
   { id: 'Perseverance & Trials', tagline: 'Steady hope and praise when facing long storms or locked doors' },
@@ -32,7 +33,7 @@ const STORY_SECTION_MAP: Record<
   },
   'story-zacchaeus': {
     primary: 'Stories for Kids',
-    all: ['Stories for Kids', 'Love & Kindness', 'Jesus & Miracles'],
+    all: ['Stories for Kids', 'Love & Kindness', 'Jesus & Miracles', "Jesus's Life"],
   },
   'story-ruth-naomi': {
     primary: 'Love & Kindness',
@@ -48,7 +49,7 @@ const STORY_SECTION_MAP: Record<
   },
   'story-wedding-cana': {
     primary: 'Love & Kindness',
-    all: ['Love & Kindness', 'Jesus & Miracles', 'Stories for Kids'],
+    all: ['Love & Kindness', 'Jesus & Miracles', 'Stories for Kids', "Jesus's Life"],
   },
   'story-joseph-coat': {
     primary: 'Perseverance & Trials',
@@ -87,16 +88,28 @@ const STORY_SECTION_MAP: Record<
     all: ['Courage & Faith', 'Perseverance & Trials', 'Stories for Kids'],
   },
   'story-first-christmas': {
-    primary: 'Jesus & Miracles',
-    all: ['Jesus & Miracles', 'Stories for Kids', 'Love & Kindness'],
+    primary: "Jesus's Life",
+    all: ["Jesus's Life", 'Jesus & Miracles', 'Stories for Kids', 'Love & Kindness'],
   },
   'story-feeding-5000': {
     primary: 'Jesus & Miracles',
-    all: ['Jesus & Miracles', 'Stories for Kids', 'Love & Kindness'],
+    all: ['Jesus & Miracles', "Jesus's Life", 'Stories for Kids', 'Love & Kindness'],
   },
   'story-walks-water': {
     primary: 'Jesus & Miracles',
-    all: ['Jesus & Miracles', 'Courage & Faith'],
+    all: ['Jesus & Miracles', "Jesus's Life", 'Courage & Faith'],
+  },
+  'story-lazarus-raised': {
+    primary: "Jesus's Life",
+    all: ["Jesus's Life", 'Jesus & Miracles', 'Courage & Faith'],
+  },
+  'story-sermon-mount': {
+    primary: "Jesus's Life",
+    all: ["Jesus's Life", 'Love & Kindness', 'Courage & Faith'],
+  },
+  'story-road-emmaus': {
+    primary: "Jesus's Life",
+    all: ["Jesus's Life", 'Jesus & Miracles', 'Love & Kindness'],
   },
   'story-solomon-wisdom': {
     primary: 'Stories for Kids',
@@ -115,8 +128,8 @@ const STORY_SECTION_MAP: Record<
     all: ['Courage & Faith', 'Perseverance & Trials'],
   },
   'story-empty-tomb': {
-    primary: 'Jesus & Miracles',
-    all: ['Jesus & Miracles', 'Courage & Faith'],
+    primary: "Jesus's Life",
+    all: ["Jesus's Life", 'Jesus & Miracles', 'Courage & Faith'],
   },
   'story-pentecost': {
     primary: 'Courage & Faith',

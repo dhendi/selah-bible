@@ -743,6 +743,15 @@ export function resolveStoryIllustrationAsset(
       'story-mount-sinai': { src: '/images/stories/sinai-3.webp', alt: 'Mount Sinai and the Ten Commandments' },
       'story-lazarus-raised': { src: '/images/stories/lazarus-5.webp', alt: 'Lazarus: Come Out!' },
       'story-sermon-mount': { src: '/images/stories/sermon-mount-1.webp', alt: 'The Sermon on the Mount' },
+      'story-baptism-temptation': { src: '/images/stories/baptism-jesus-1.webp', alt: 'Baptism of Jesus and Wilderness Temptation' },
+      'story-calling-disciples': { src: '/images/stories/calling-disciples-1.webp', alt: 'Calling the First Disciples' },
+      'story-calms-storm': { src: '/images/stories/calms-storm-1.webp', alt: 'Jesus Calms the Storm' },
+      'story-transfiguration': { src: '/images/stories/transfiguration-1.webp', alt: 'The Transfiguration' },
+      'story-palm-sunday': { src: '/images/stories/palm-sunday-1.webp', alt: 'Palm Sunday: The Triumphal Entry' },
+      'story-last-supper': { src: '/images/stories/last-supper-1.webp', alt: 'The Last Supper and Foot Washing' },
+      'story-gethsemane': { src: '/images/stories/gethsemane-1.webp', alt: 'Gethsemane: Prayer and Betrayal' },
+      'story-the-cross': { src: '/images/stories/the-cross-1.webp', alt: 'The Cross and It Is Finished' },
+      'story-ascension': { src: '/images/stories/ascension-1.webp', alt: 'The Ascension' },
     };
     if (coverMap[key]) return coverMap[key];
   }

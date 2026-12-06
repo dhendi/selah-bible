@@ -302,6 +302,7 @@ export interface BibleStoryLesson {
 }
 
 export type StorySection =
+  | "Jesus's Life"
   | 'Stories for Kids'
   | 'Love & Kindness'
   | 'Perseverance & Trials'
