@@ -181,7 +181,7 @@ export const App: React.FC = () => {
                       Illustrated Collection
                     </div>
                     <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#24221E] mt-1">
-                      Bible Stories
+                      Bible Stories &amp; Lessons
                     </h1>
                     <HandUnderline className="mt-1" />
                   </header>

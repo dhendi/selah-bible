@@ -30,6 +30,7 @@ import { resolveQuizId } from '../../data/quizResolver';
 import { preloadBookForChapter, useChapterData } from '../../data/bookLoader';
 import { READING_PLANS } from '../../data/readingPlans';
 import { SEED_BIBLE_STORIES } from '../../data/seedBibleStories';
+import { SEED_LIFE_LESSONS } from '../../data/seedLifeLessons';
 import { assetUrl } from '../../utils/assetUrl';
 import {
   BookplateCorners,
@@ -320,13 +321,13 @@ export const TodayScreen: React.FC = () => {
             <ScrollEmblem className="w-5 h-5 text-[#8B3A2B]" />
             <span className="text-[0.5625rem] uppercase tracking-widest text-[#8C867B]">01</span>
           </div>
-          <div className="font-serif font-semibold text-sm text-[#24221E] group-hover:text-[#8B3A2B]">
-            Stories
+          <div className="font-serif font-semibold text-sm text-[#24221E] group-hover:text-[#8B3A2B] truncate">
+            Stories &amp; Lessons
           </div>
-          <div className="text-[0.6875rem] font-serif italic text-[#666158]">
+          <div className="text-[0.6875rem] font-serif italic text-[#666158] truncate">
             {masteredStoriesCount > 0
-              ? `${masteredStoriesCount}/${SEED_BIBLE_STORIES.length} mastered`
-              : `${SEED_BIBLE_STORIES.length} illustrated`}
+              ? `${masteredStoriesCount}/${SEED_BIBLE_STORIES.length} · ${SEED_LIFE_LESSONS.length} lessons`
+              : `${SEED_BIBLE_STORIES.length} + ${SEED_LIFE_LESSONS.length} lessons`}
           </div>
         </button>
 

@@ -22,6 +22,7 @@ import {
   getStoryPrimarySection,
   getStorySections,
 } from '../../data/seedBibleStories';
+import { SEED_LIFE_LESSONS, type LifeLesson } from '../../data/seedLifeLessons';
 import type { StorySection } from '../../types/bible';
 import { parseBookIdFromChapter } from '../../data/bookGroups';
 import { useChapterData } from '../../data/bookLoader';
@@ -34,7 +35,7 @@ import { createNaturalUtterance } from '../../utils/speechVoice';
 import { ChapterDeepDiveModal } from '../reader/ChapterDeepDiveModal';
 import { StoryQuizCard } from './StoryQuizCard';
 
-type StoryFilter = 'all' | 'OT' | 'NT' | StorySection;
+type StoryFilter = 'all' | 'lessons' | 'OT' | 'NT' | StorySection;
 
 export const StoriesView: React.FC = () => {
   const {
@@ -58,6 +59,7 @@ export const StoriesView: React.FC = () => {
   );
 
   const [categoryFilter, setCategoryFilter] = useState<StoryFilter>('all');
+  const [activeLessonId, setActiveLessonId] = useState<string | null>(null);
   const [activeStoryId, setActiveStoryId] = useState<string | null>(() =>
     selectedExploreItem?.startsWith('story-') ? selectedExploreItem : null,
   );
@@ -127,12 +129,18 @@ export const StoriesView: React.FC = () => {
   }, [activeStoryId]);
 
   const filteredStories = useMemo(() => {
+    if (categoryFilter === 'lessons') return [];
     if (categoryFilter === 'all') return SEED_BIBLE_STORIES;
     if (categoryFilter === 'OT' || categoryFilter === 'NT') {
       return SEED_BIBLE_STORIES.filter((s) => s.testament === categoryFilter);
     }
     return SEED_BIBLE_STORIES.filter((s) => getStorySections(s).includes(categoryFilter));
   }, [categoryFilter]);
+
+  const activeLessonIndex = activeLessonId
+    ? SEED_LIFE_LESSONS.findIndex((l) => l.id === activeLessonId)
+    : -1;
+  const activeLesson = activeLessonIndex >= 0 ? SEED_LIFE_LESSONS[activeLessonIndex] : null;
 
   const groupedSections = useMemo(() => {
     if (categoryFilter !== 'all') return [];
@@ -156,8 +164,17 @@ export const StoriesView: React.FC = () => {
         : 'font-serif';
 
   const handleOpenStory = (storyId: string) => {
+    setActiveLessonId(null);
     setActiveStoryId(storyId);
     setExploreView('stories', storyId);
+  };
+
+  const handleOpenLesson = (lessonId: string) => {
+    cancelSpeechAudio();
+    setIsSpeechPlaying(false);
+    setActiveStoryId(null);
+    setActiveLessonId(lessonId);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleBackToStories = () => {
@@ -166,7 +183,35 @@ export const StoriesView: React.FC = () => {
     setSpeechAudioBeatIndex(null);
     setSpeechAudioCharRange(null);
     setActiveStoryId(null);
+    setActiveLessonId(null);
     setExploreView('stories', null);
+  };
+
+  const toggleReadLessonAloud = (lesson: LifeLesson) => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    if (isSpeechPlaying) {
+      cancelSpeechAudio();
+      setIsSpeechPlaying(false);
+      return;
+    }
+    if (!consumeAudioSession()) return;
+    globalAudioPlayer.stop();
+    window.speechSynthesis.cancel();
+    audioCancelledRef.current = false;
+    setIsSpeechPlaying(true);
+
+    const text = [
+      `${lesson.title}. ${lesson.subtitle}. ${lesson.summary}`,
+      ...lesson.principles.map((p, i) => `Principle ${i + 1}: ${p.title}. ${p.body}`),
+      `Reflection: ${lesson.reflectionPrompt}`,
+    ].join(' ');
+    const utt = createNaturalUtterance(text, {
+      rate: preferences.audioSpeechRate || 1.0,
+      preferredVoiceURI: preferences.preferredVoiceURI,
+    });
+    utt.onend = () => setIsSpeechPlaying(false);
+    utt.onerror = () => setIsSpeechPlaying(false);
+    window.speechSynthesis.speak(utt);
   };
 
   const isGlobalStoryActive =
@@ -381,6 +426,192 @@ export const StoriesView: React.FC = () => {
       setIsCachingStory(false);
     }
   };
+
+  if (activeLesson) {
+    const prevLesson = activeLessonIndex > 0 ? SEED_LIFE_LESSONS[activeLessonIndex - 1] : null;
+    const nextLesson =
+      activeLessonIndex < SEED_LIFE_LESSONS.length - 1
+        ? SEED_LIFE_LESSONS[activeLessonIndex + 1]
+        : null;
+
+    return (
+      <div ref={topRef} className="space-y-6 pb-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E5DFD5]">
+          <button
+            onClick={handleBackToStories}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F3EFE6] hover:bg-[#EAE3D5] text-xs font-semibold text-[#2C2C2A] transition-colors cursor-pointer"
+          >
+            <ArrowLeft className="w-3.5 h-3.5 text-[#8B3A2B]" />
+            <span>All Stories &amp; Lessons</span>
+          </button>
+
+          <button
+            onClick={() => toggleReadLessonAloud(activeLesson)}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold transition-colors cursor-pointer ${
+              isSpeechPlaying
+                ? 'bg-[#8B3A2B] border-[#8B3A2B] text-white'
+                : 'bg-[#FAF7F2] border-[#DED7CB] text-[#484642] hover:bg-[#F3EFE6]'
+            }`}
+          >
+            {isSpeechPlaying ? (
+              <>
+                <Square className="w-3 h-3 fill-current" />
+                <span>Stop Audio</span>
+              </>
+            ) : (
+              <>
+                <Volume2 className="w-3.5 h-3.5 text-[#8B3A2B]" />
+                <span>Listen to Lesson</span>
+              </>
+            )}
+          </button>
+        </div>
+
+        <article className="bg-white rounded-3xl border border-[#E5DFD5] overflow-hidden shadow-xs">
+          <div className="relative aspect-[16/9] bg-[#F5EFE4]">
+            <img
+              src={assetUrl(activeLesson.imageUrl)}
+              alt={activeLesson.title}
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute top-3 left-3 flex items-center gap-2">
+              <span className="px-2.5 py-1 rounded-full bg-[#285842] text-[#FAF7F2] text-[0.6875rem] font-semibold">
+                Life Lesson · {activeLesson.topic}
+              </span>
+              <span className="px-2.5 py-1 rounded-full bg-[#24221E]/85 text-[#FAF7F2] text-[0.6875rem] font-semibold inline-flex items-center gap-1">
+                <Clock className="w-3 h-3" />
+                {activeLesson.readingTimeMinutes} min
+              </span>
+            </div>
+          </div>
+
+          <div className={`p-5 sm:p-6 space-y-5 ${fontClass}`}>
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#2C2C2A] leading-tight">
+                {activeLesson.title}
+              </h2>
+              <p className="text-sm font-serif italic text-[#7A6B5D] mt-1">
+                {activeLesson.subtitle}
+              </p>
+              <p className="text-sm sm:text-base text-[#3F3B34] leading-relaxed mt-3">
+                {activeLesson.summary}
+              </p>
+            </div>
+
+            <div className="space-y-2.5 pt-2 border-t border-[#EFE9DD]">
+              <div className="text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-[#8B3A2B]">
+                Key Scriptures
+              </div>
+              <div className="space-y-2">
+                {activeLesson.keyVerses.map((v) => (
+                  <div
+                    key={v.label}
+                    className="rounded-xl bg-[#FAF7F2] border border-[#E5DFD5] p-3.5 flex flex-wrap items-start justify-between gap-2"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="text-xs font-bold text-[#8B3A2B]">{v.label}</div>
+                      <p className="text-sm font-serif italic text-[#2C2C2A] mt-1 leading-relaxed">
+                        “{v.quote}”
+                      </p>
+                    </div>
+                    <button
+                      onClick={() => navigateToPassage(v.chapterId, v.verseNumber)}
+                      className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EBF2ED] hover:bg-[#DFECE3] text-[0.6875rem] font-semibold text-[#285842] cursor-pointer"
+                    >
+                      <BookOpen className="w-3 h-3" />
+                      <span>Open</span>
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-3 pt-2 border-t border-[#EFE9DD]">
+              <div className="text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-[#285842]">
+                Biblical Principles for Today
+              </div>
+              <div className="space-y-3">
+                {activeLesson.principles.map((p, idx) => (
+                  <div
+                    key={p.title}
+                    className="rounded-xl bg-[#F4EFE4]/70 border border-[#E2DACB] p-4"
+                  >
+                    <div className="text-sm font-serif font-bold text-[#24221E]">
+                      {idx + 1}. {p.title}
+                    </div>
+                    <p className="text-xs sm:text-sm text-[#484642] leading-relaxed mt-1">
+                      {p.body}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-2xl bg-[#1F2F25] text-[#FBF8F1] p-4 sm:p-5 space-y-2.5">
+              <div className="text-[0.625rem] uppercase tracking-[0.18em] text-[#E4C28D] font-bold">
+                Heart Reflection
+              </div>
+              <p className="font-serif italic text-sm sm:text-base leading-relaxed">
+                {activeLesson.reflectionPrompt}
+              </p>
+              <button
+                onClick={() =>
+                  openJournalSheet({
+                    verseRef: activeLesson.keyVerses[0]?.label || activeLesson.title,
+                    bookId: parseBookIdFromChapter(
+                      activeLesson.keyVerses[0]?.chapterId || '1CO-13'
+                    ),
+                    snapshotText: activeLesson.reflectionPrompt,
+                    illustrationId: 'ill-peace-pastures',
+                  })
+                }
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#E4C28D] hover:bg-[#D7B176] text-[#1E1B18] text-xs font-semibold cursor-pointer"
+              >
+                <PenLine className="w-3.5 h-3.5" />
+                <span>Reflect in Journal</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <div className="flex items-center justify-between gap-3 pt-2">
+          {prevLesson ? (
+            <button
+              onClick={() => handleOpenLesson(prevLesson.id)}
+              className="flex-1 text-left p-3 rounded-xl bg-[#F3EFE6] hover:bg-[#EAE3D5] border border-[#E5DFD5] transition-colors cursor-pointer"
+            >
+              <div className="text-[0.6875rem] text-[#76746E] flex items-center gap-1">
+                <ArrowLeft className="w-3 h-3" />
+                <span>Previous Lesson</span>
+              </div>
+              <div className="font-serif font-bold text-sm text-[#2C2C2A] truncate mt-0.5">
+                {prevLesson.title}
+              </div>
+            </button>
+          ) : (
+            <div className="flex-1" />
+          )}
+
+          {nextLesson ? (
+            <button
+              onClick={() => handleOpenLesson(nextLesson.id)}
+              className="flex-1 text-right p-3 rounded-xl bg-[#F3EFE6] hover:bg-[#EAE3D5] border border-[#E5DFD5] transition-colors cursor-pointer"
+            >
+              <div className="text-[0.6875rem] text-[#76746E] flex items-center justify-end gap-1">
+                <span>Next Lesson</span>
+                <ArrowRight className="w-3 h-3" />
+              </div>
+              <div className="font-serif font-bold text-sm text-[#2C2C2A] truncate mt-0.5">
+                {nextLesson.title}
+              </div>
+            </button>
+          ) : (
+            <div className="flex-1" />
+          )}
+        </div>
+      </div>
+    );
+  }
 
   if (activeStory) {
     const prevStory =
@@ -839,15 +1070,71 @@ export const StoriesView: React.FC = () => {
     );
   };
 
+  const renderLessonCard = (lesson: LifeLesson, compact = false) => (
+    <button
+      key={lesson.id}
+      onClick={() => handleOpenLesson(lesson.id)}
+      className="w-full h-full flex flex-col text-left bg-white rounded-2xl border border-[#E5DFD5] overflow-hidden shadow-xs hover:shadow-md hover:border-[#7A9A82] transition-all group cursor-pointer"
+    >
+      <div className="relative bg-[#F5EFE4] shrink-0">
+        <img
+          src={assetUrl(lesson.imageUrl)}
+          alt={lesson.title}
+          className={`w-full ${compact ? 'aspect-[16/10]' : 'aspect-[6/5] sm:aspect-[4/3]'} object-cover block group-hover:scale-[1.015] transition-transform duration-300`}
+          loading="lazy"
+        />
+        <div className="absolute top-2.5 left-2.5 flex flex-wrap items-center gap-1.5">
+          <span className="px-2.5 py-1 rounded-full bg-[#285842]/95 text-[#FAF7F2] text-[0.6875rem] font-bold">
+            Lesson · {lesson.topic}
+          </span>
+        </div>
+      </div>
+
+      <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between space-y-2">
+        <div className="space-y-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[0.6875rem] font-semibold text-[#76746E]">
+            <span className="text-[#285842] font-bold uppercase tracking-wider">
+              {lesson.keyVerses[0]?.label}
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <Clock className="w-3 h-3" />
+              {lesson.readingTimeMinutes} min
+            </span>
+          </div>
+
+          <div>
+            <h3
+              className={`${compact ? 'text-base sm:text-lg' : 'text-xl'} font-serif font-bold text-[#2C2C2A] group-hover:text-[#285842] transition-colors leading-snug`}
+            >
+              {lesson.title}
+            </h3>
+            <p className="text-xs font-serif italic text-[#7A6B5D] mt-0.5 line-clamp-1">
+              {lesson.subtitle}
+            </p>
+          </div>
+
+          <p className="text-xs sm:text-sm text-[#484642] leading-relaxed line-clamp-2">
+            {lesson.summary}
+          </p>
+        </div>
+
+        <div className="flex items-center justify-between text-xs font-semibold text-[#285842] pt-1">
+          <span>Read Lesson</span>
+          <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
+        </div>
+      </div>
+    </button>
+  );
+
   return (
     <div className="space-y-4 pb-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 className="text-lg font-serif font-bold text-[#2C2C2A]">
-            Famous Stories &amp; Parables
+            Famous Stories, Parables &amp; Life Lessons
           </h2>
           <p className="text-xs text-[#76746E]">
-            {SEED_BIBLE_STORIES.length} illustrated retellings organized by theme, with verse links and lessons learned.
+            {SEED_BIBLE_STORIES.length} illustrated retellings and {SEED_LIFE_LESSONS.length} practical biblical lessons on love, family, peace, and hope.
           </p>
         </div>
       </div>
@@ -862,7 +1149,18 @@ export const StoriesView: React.FC = () => {
               : 'bg-[#F3EFE6] text-[#5C5852] hover:bg-[#EAE3D5]'
           }`}
         >
-          All Stories ({SEED_BIBLE_STORIES.length})
+          All ({SEED_BIBLE_STORIES.length + SEED_LIFE_LESSONS.length})
+        </button>
+
+        <button
+          onClick={() => setCategoryFilter('lessons')}
+          className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+            categoryFilter === 'lessons'
+              ? 'bg-[#285842] text-white'
+              : 'bg-[#EBF2ED] text-[#285842] hover:bg-[#DFECE3]'
+          }`}
+        >
+          Life Lessons ({SEED_LIFE_LESSONS.length})
         </button>
 
         {STORY_SECTIONS.map((sec) => {
@@ -906,9 +1204,56 @@ export const StoriesView: React.FC = () => {
         </button>
       </div>
 
-      {/* Grouped Section Shelves (when viewing All) OR Filtered Story Cards */}
-      {categoryFilter === 'all' ? (
+      {/* Grouped Section Shelves (when viewing All) OR Filtered Story/Lesson Cards */}
+      {categoryFilter === 'lessons' ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {SEED_LIFE_LESSONS.map((lesson) => renderLessonCard(lesson, false))}
+        </div>
+      ) : categoryFilter === 'all' ? (
         <div className="space-y-6 pt-1">
+          <section className="rounded-2xl border border-[#C3D6C8] bg-[#EBF2ED]/50 p-3.5 sm:p-4 space-y-3">
+            <div className="flex items-start justify-between gap-2">
+              <button
+                onClick={() => toggleGroupCollapsed('__lessons__')}
+                className="flex-1 text-left flex items-start gap-2 cursor-pointer group"
+                aria-expanded={!collapsedGroups['__lessons__']}
+              >
+                <span className="mt-1 text-[#285842] shrink-0">
+                  {collapsedGroups['__lessons__'] ? (
+                    <ChevronDown className="w-4 h-4" />
+                  ) : (
+                    <ChevronUp className="w-4 h-4" />
+                  )}
+                </span>
+                <div>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h3 className="text-base font-serif font-bold text-[#2C2C2A] group-hover:text-[#285842] transition-colors">
+                      Life Lessons
+                    </h3>
+                    <span className="px-2 py-0.5 rounded-full bg-white border border-[#C3D6C8] text-[0.625rem] font-semibold text-[#285842]">
+                      {SEED_LIFE_LESSONS.length} lessons
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#484642] mt-0.5">
+                    Biblical wisdom for love, family, forgiveness, anxiety, prayer, and grief
+                  </p>
+                </div>
+              </button>
+              <button
+                onClick={() => setCategoryFilter('lessons')}
+                className="shrink-0 text-xs font-semibold text-[#285842] hover:underline cursor-pointer pt-0.5"
+              >
+                See all ({SEED_LIFE_LESSONS.length}) →
+              </button>
+            </div>
+
+            {!collapsedGroups['__lessons__'] && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+                {SEED_LIFE_LESSONS.map((lesson) => renderLessonCard(lesson, true))}
+              </div>
+            )}
+          </section>
+
           {groupedSections.map((group) => {
             const isCollapsed = Boolean(collapsedGroups[group.id]);
             const totalInTheme = SEED_BIBLE_STORIES.filter((s) =>
