@@ -1,3 +1,5 @@
+import { MORE_LIFE_LESSONS } from './moreLifeLessons';
+
 export type LessonCategory =
   | 'Love & Relationships'
   | 'Family & Home'
@@ -1246,4 +1248,5 @@ export const SEED_LIFE_LESSONS: LifeLesson[] = [
     reflectionPrompt:
       'Who do you know walking through a quiet season of grief who might appreciate a gentle note or prayer today?',
   },
+  ...MORE_LIFE_LESSONS,
 ];
