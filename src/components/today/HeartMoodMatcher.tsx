@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { HEART_MOODS } from '../../data/heartMoods';
 import { SEED_LIFE_LESSONS } from '../../data/seedLifeLessons';
-import { SEED_BIBLE_STORIES } from '../../data/seedBibleStories';
+import { SEED_BIBLE_STORIES, isStoryUnlocked } from '../../data/seedBibleStories';
 import { STORY_AUDIO_MANIFEST } from '../../data/storyAudioManifest';
 import { useStudyStore } from '../../store/useStudyStore';
 import { globalAudioPlayer } from '../../store/useAudioPlayer';
@@ -64,7 +64,8 @@ export const HeartMoodMatcher: React.FC = () => {
     navigateToStory,
     navigateToLessons,
     openJournalSheet,
-    consumeAudioSession,
+    isSelahPlus,
+    openSelahPlusModal,
   } = useStudyStore();
 
   const [selectedMoodId, setSelectedMoodId] = useState<string | null>(() => loadTodaySavedMood());
@@ -84,7 +85,10 @@ export const HeartMoodMatcher: React.FC = () => {
   const handlePlayMoodAudio = () => {
     if (!activeMood) return;
     if (matchedStory && STORY_AUDIO_MANIFEST[matchedStory.id]?.url) {
-      if (!consumeAudioSession()) return;
+      if (!isStoryUnlocked(matchedStory.id, isSelahPlus)) {
+        openSelahPlusModal('stories');
+        return;
+      }
       const entry = STORY_AUDIO_MANIFEST[matchedStory.id];
       void globalAudioPlayer.playTrack(
         {

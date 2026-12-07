@@ -32,7 +32,7 @@ import { getWordStudyForChapter } from '../../data/wordOfTheDay';
 import { resolveQuizId } from '../../data/quizResolver';
 import { preloadBookForChapter, useChapterData } from '../../data/bookLoader';
 import { READING_PLANS } from '../../data/readingPlans';
-import { SEED_BIBLE_STORIES } from '../../data/seedBibleStories';
+import { SEED_BIBLE_STORIES, isStoryUnlocked } from '../../data/seedBibleStories';
 import { SEED_LIFE_LESSONS } from '../../data/seedLifeLessons';
 import { STORY_AUDIO_MANIFEST } from '../../data/storyAudioManifest';
 import { globalAudioPlayer } from '../../store/useAudioPlayer';
@@ -150,7 +150,6 @@ export const TodayScreen: React.FC = () => {
     updatePreferences,
     isSelahPlus,
     openSelahPlusModal,
-    consumeAudioSession,
   } = useStudyStore();
 
   const [todayLabel] = useState(() =>
@@ -698,7 +697,10 @@ export const TodayScreen: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => {
-                    if (!consumeAudioSession()) return;
+                    if (!isSelahPlus) {
+                      openSelahPlusModal('audio');
+                      return;
+                    }
                     void globalAudioPlayer.playQueue(planTracks, 0, {
                       playbackRate: preferences.audioSpeechRate || 1.0,
                     });
@@ -772,7 +774,10 @@ export const TodayScreen: React.FC = () => {
                         {audioEntry?.url && (
                           <button
                             onClick={() => {
-                              if (!consumeAudioSession()) return;
+                              if (!isStoryUnlocked(pairedStory.id, isSelahPlus)) {
+                                openSelahPlusModal('stories');
+                                return;
+                              }
                               void globalAudioPlayer.playTrack(
                                 {
                                   kind: 'story',

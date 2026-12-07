@@ -127,7 +127,6 @@ export const ReaderScreen: React.FC = () => {
     setVerseHighlight,
     setActiveTab,
     activeTab,
-    consumeAudioSession,
     navigateToStory,
     isSelahPlus,
     openSelahPlusModal,
@@ -456,7 +455,6 @@ export const ReaderScreen: React.FC = () => {
       stopChapterAudio();
       return;
     }
-    if (!consumeAudioSession()) return;
     audioCancelledRef.current = false;
 
     if (translationMode === 'KJV') {

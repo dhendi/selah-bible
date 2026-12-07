@@ -93,7 +93,6 @@ export const StoriesView: React.FC = () => {
     setExploreView,
     navigateToPassage,
     openJournalSheet,
-    consumeAudioSession,
     isSelahPlus,
     openSelahPlusModal,
   } = useStudyStore();
@@ -399,7 +398,6 @@ export const StoriesView: React.FC = () => {
       stopStoryAudio();
       return;
     }
-    if (!consumeAudioSession()) return;
 
     audioCancelledRef.current = false;
 
@@ -568,7 +566,6 @@ export const StoriesView: React.FC = () => {
       .filter((t): t is NonNullable<typeof t> => Boolean(t));
 
     if (tracks.length === 0) return;
-    if (!consumeAudioSession()) return;
     cancelSpeechAudio();
     audioCancelledRef.current = false;
     const startIdx = startStoryId

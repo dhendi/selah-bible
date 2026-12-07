@@ -5,9 +5,11 @@ import {
   HardDrive,
   Headphones,
   Loader2,
+  Lock,
   Trash2,
   WifiOff,
 } from 'lucide-react';
+import { useStudyStore } from '../../store/useStudyStore';
 import {
   EXTERNAL_TRANSLATIONS,
   loadTranslationBook,
@@ -72,6 +74,7 @@ async function inspectOfflineCaches(): Promise<CacheSummary> {
 }
 
 export const OfflinePackManager: React.FC = () => {
+  const { isSelahPlus, openSelahPlusModal } = useStudyStore();
   const [summary, setSummary] = useState<CacheSummary>({
     translationCounts: {},
     audioUrls: new Set<string>(),
@@ -149,6 +152,10 @@ export const OfflinePackManager: React.FC = () => {
   };
 
   const handleDownloadAudioAlbum = async (albumId: string, urls: string[]) => {
+    if (!isSelahPlus) {
+      openSelahPlusModal('offlineAudio');
+      return;
+    }
     if (busyJob || urls.length === 0) return;
     setBusyJob({ id: `audio:${albumId}`, done: 0, total: urls.length });
     setStatusNote(null);
@@ -314,10 +321,18 @@ export const OfflinePackManager: React.FC = () => {
                   >
                     {isWorking ? (
                       <Loader2 className="w-3 h-3 animate-spin" />
+                    ) : !isSelahPlus ? (
+                      <Lock className="w-3 h-3" />
                     ) : (
                       <Download className="w-3 h-3" />
                     )}
-                    <span>{isWorking ? `${busyJob.done}/${busyJob.total}` : 'Download'}</span>
+                    <span>
+                      {isWorking
+                        ? `${busyJob.done}/${busyJob.total}`
+                        : isSelahPlus
+                          ? 'Download'
+                          : 'Selah+'}
+                    </span>
                   </button>
                 )}
               </div>
