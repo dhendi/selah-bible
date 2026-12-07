@@ -218,23 +218,6 @@ export const TodayScreen: React.FC = () => {
     : chapterData?.title || `${bookMeta.title} ${chapterNum}`;
   const openingSnippet = chapterData?.verses?.[0]?.text || '';
 
-  const translationLabel =
-    preferences.translationMode === 'COMPARE'
-      ? `Parallel · ${preferences.compareLeftTranslation ?? 'WEB'} & ${preferences.compareTranslation ?? 'KJV'}`
-      : preferences.translationMode === 'BSB'
-        ? 'Berean Standard Bible'
-        : preferences.translationMode === 'KJV'
-          ? 'King James Version'
-          : preferences.translationMode === 'ASV'
-            ? 'American Standard Version'
-            : preferences.translationMode === 'YLT'
-              ? "Young's Literal Translation"
-              : preferences.translationMode === 'DARBY'
-                ? 'Darby Translation'
-                : preferences.translationMode === 'BBE'
-                  ? 'Bible in Basic English'
-                  : 'World English Bible';
-
   return (
     <div className="min-h-full pb-36 px-4 sm:px-7 pt-5 max-w-[40rem] mx-auto text-[#24221E]">
       {/* Calm Editorial Top Greeting + Compact Controls */}
@@ -246,7 +229,6 @@ export const TodayScreen: React.FC = () => {
           <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#24221E] mt-0.5 tracking-tight">
             Peace Be With You
           </h1>
-          <p className="text-xs text-[#76746E] mt-0.5">{translationLabel}</p>
         </div>
 
         <div className="flex items-center gap-1.5 pt-1 shrink-0">

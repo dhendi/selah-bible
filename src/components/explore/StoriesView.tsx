@@ -1234,7 +1234,6 @@ export const StoriesView: React.FC = () => {
             <span className="font-semibold uppercase tracking-[0.14em] text-[0.65rem] text-[#8B3A2B]">
               Pick a Story Album
             </span>
-            <span>{SEED_BIBLE_STORIES.length} chronological stories</span>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
