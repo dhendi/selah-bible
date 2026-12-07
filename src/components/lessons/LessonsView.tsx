@@ -23,6 +23,7 @@ import { useStudyStore } from '../../store/useStudyStore';
 import { globalAudioPlayer } from '../../store/useAudioPlayer';
 import { assetUrl } from '../../utils/assetUrl';
 import { createNaturalUtterance } from '../../utils/speechVoice';
+import { VoicePickerTrigger } from '../audio/VoicePickerModal';
 import { HandUnderline } from '../ui/HandcraftedOrnaments';
 import { GeoTimelinePills } from '../explore/GeoTimelinePills';
 
@@ -176,26 +177,29 @@ export const LessonsView: React.FC<LessonsViewProps> = ({ embedded = false }) =>
               <span>All Lessons ({SEED_LIFE_LESSONS.length})</span>
             </button>
 
-            <button
-              onClick={() => toggleReadLessonAloud(activeLesson)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                isSpeechPlaying
-                  ? 'bg-[#8B3A2B] border-[#8B3A2B] text-white'
-                  : 'bg-[#FAF7F2] border-[#DED7CB] text-[#484642] hover:bg-[#F3EFE6]'
-              }`}
-            >
-              {isSpeechPlaying ? (
-                <>
-                  <Square className="w-3 h-3 fill-current shrink-0" />
-                  <span>Stop Audio</span>
-                </>
-              ) : (
-                <>
-                  <Volume2 className="w-3.5 h-3.5 text-[#8B3A2B] shrink-0" />
-                  <span>Listen to Lesson</span>
-                </>
-              )}
-            </button>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                onClick={() => toggleReadLessonAloud(activeLesson)}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                  isSpeechPlaying
+                    ? 'bg-[#8B3A2B] border-[#8B3A2B] text-white'
+                    : 'bg-[#FAF7F2] border-[#DED7CB] text-[#484642] hover:bg-[#F3EFE6]'
+                }`}
+              >
+                {isSpeechPlaying ? (
+                  <>
+                    <Square className="w-3 h-3 fill-current shrink-0" />
+                    <span>Stop Audio</span>
+                  </>
+                ) : (
+                  <>
+                    <Volume2 className="w-3.5 h-3.5 text-[#8B3A2B] shrink-0" />
+                    <span>Listen to Lesson</span>
+                  </>
+                )}
+              </button>
+              <VoicePickerTrigger />
+            </div>
           </div>
 
           <article className="bg-white rounded-3xl border border-[#E5DFD5] overflow-hidden shadow-xs">

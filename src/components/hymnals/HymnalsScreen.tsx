@@ -21,6 +21,7 @@ import {
   X,
 } from 'lucide-react';
 import { createNaturalUtterance } from '../../utils/speechVoice';
+import { VoicePickerTrigger } from '../audio/VoicePickerModal';
 import {
   HYMNAL_SECTIONS,
   PUBLIC_DOMAIN_HYMNS,
@@ -491,6 +492,8 @@ export const HymnalsScreen: React.FC = () => {
                 </>
               )}
             </button>
+
+            <VoicePickerTrigger />
           </div>
         </div>
 

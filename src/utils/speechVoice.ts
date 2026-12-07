@@ -1,8 +1,10 @@
 /**
- * Ranks and selects the most natural-sounding English voice available
- * in the user's browser or OS WebView instead of falling back to robotic
- * legacy desktop SAPI voices.
+ * Ranks and selects free, natural-sounding English voices available
+ * in the user's browser, OS WebView, or free open-source Kokoro narrations.
+ * Paid / Gemini TTS voices are intentionally excluded.
  */
+
+export const KOKORO_VOICE_URI = '__kokoro__';
 
 const HIGH_QUALITY_TOKENS = [
   'natural',
@@ -46,7 +48,17 @@ const ROBOTIC_VOICE_TOKENS = [
   'microsoft george',
 ];
 
+export function isGeminiVoice(voice: Pick<SpeechSynthesisVoice, 'name' | 'voiceURI'>): boolean {
+  const combined = `${voice.name} ${voice.voiceURI}`.toLowerCase();
+  return combined.includes('gemini');
+}
+
+export function isKokoroVoiceSelected(preferredVoiceURI?: string): boolean {
+  return preferredVoiceURI === KOKORO_VOICE_URI;
+}
+
 export function scoreSpeechVoice(voice: SpeechSynthesisVoice): number {
+  if (isGeminiVoice(voice)) return -1000;
   const name = voice.name.toLowerCase();
   const lang = voice.lang.toLowerCase();
   let score = 0;
@@ -76,7 +88,7 @@ export function getRankedEnglishVoices(): SpeechSynthesisVoice[] {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return [];
   const voices = window.speechSynthesis.getVoices() || [];
   return voices
-    .filter((v) => v.lang.toLowerCase().startsWith('en'))
+    .filter((v) => v.lang.toLowerCase().startsWith('en') && !isGeminiVoice(v))
     .sort((a, b) => scoreSpeechVoice(b) - scoreSpeechVoice(a));
 }
 
@@ -85,12 +97,50 @@ export function pickBestNaturalVoice(
 ): SpeechSynthesisVoice | undefined {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return undefined;
   const voices = window.speechSynthesis.getVoices() || [];
-  if (preferredVoiceURI) {
-    const exact = voices.find((v) => v.voiceURI === preferredVoiceURI || v.name === preferredVoiceURI);
+  if (preferredVoiceURI && preferredVoiceURI !== KOKORO_VOICE_URI) {
+    const exact = voices.find(
+      (v) =>
+        !isGeminiVoice(v) &&
+        (v.voiceURI === preferredVoiceURI || v.name === preferredVoiceURI),
+    );
     if (exact) return exact;
   }
   const ranked = getRankedEnglishVoices();
-  return ranked[0] ?? voices[0];
+  return ranked[0] ?? voices.find((v) => !isGeminiVoice(v));
+}
+
+export function formatShortVoiceLabel(voice: Pick<SpeechSynthesisVoice, 'name' | 'lang'>): string {
+  const cleaned = voice.name
+    .replace(/^Microsoft\s+/i, '')
+    .replace(/\s*Online\s*\(Natural\)/i, '')
+    .replace(/\s*-\s*English\s*\([^)]+\)/i, '')
+    .replace(/\s*\([^)]+\)\s*$/, '')
+    .trim();
+  return cleaned || voice.name;
+}
+
+export function getVoiceQualityBadge(voice: SpeechSynthesisVoice): 'Natural' | 'Device' {
+  const lower = voice.name.toLowerCase();
+  if (
+    !voice.localService ||
+    HIGH_QUALITY_TOKENS.some((tok) => lower.includes(tok)) ||
+    lower.includes('google ')
+  ) {
+    return 'Natural';
+  }
+  return 'Device';
+}
+
+export function getActiveVoiceDisplayName(preferredVoiceURI?: string): string {
+  if (preferredVoiceURI === KOKORO_VOICE_URI) return 'Kokoro Free';
+  if (preferredVoiceURI) {
+    const matched = getRankedEnglishVoices().find(
+      (v) => v.voiceURI === preferredVoiceURI || v.name === preferredVoiceURI,
+    );
+    if (matched) return formatShortVoiceLabel(matched);
+  }
+  const auto = pickBestNaturalVoice();
+  return auto ? `Auto (${formatShortVoiceLabel(auto)})` : 'Auto Voice';
 }
 
 export function formatSpokenProsody(rawText: string): string {

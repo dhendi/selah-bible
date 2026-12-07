@@ -35,7 +35,8 @@ import { assetUrl } from '../../utils/assetUrl';
 import { STORY_AUDIO_MANIFEST } from '../../data/storyAudioManifest';
 import { globalAudioPlayer, useAudioPlayer } from '../../store/useAudioPlayer';
 import { cacheAudioUrl, isAudioCached, uncacheAudioUrl } from '../../utils/offlineAudio';
-import { createNaturalUtterance } from '../../utils/speechVoice';
+import { createNaturalUtterance, isKokoroVoiceSelected } from '../../utils/speechVoice';
+import { VoicePickerTrigger } from '../audio/VoicePickerModal';
 import { ChapterDeepDiveModal } from '../reader/ChapterDeepDiveModal';
 import { preloadDeepDiveBundle } from '../../services/deepDiveApi';
 import { StoryQuizCard } from './StoryQuizCard';
@@ -419,7 +420,11 @@ export const StoriesView: React.FC = () => {
     };
 
     const manifestEntry = STORY_AUDIO_MANIFEST[activeStory.id];
-    if (manifestEntry?.url) {
+    if (
+      isKokoroVoiceSelected(preferences.preferredVoiceURI) &&
+      manifestEntry?.url &&
+      manifestEntry.voice
+    ) {
       cancelSpeechAudio();
       audioCancelledRef.current = false;
       void globalAudioPlayer.playTrack(
@@ -490,7 +495,7 @@ export const StoriesView: React.FC = () => {
     const tracks = storiesList
       .map((s) => {
         const entry = STORY_AUDIO_MANIFEST[s.id];
-        if (!entry?.url) return null;
+        if (!entry?.url || !entry.voice) return null;
         return {
           kind: 'story' as const,
           id: s.id,
@@ -593,7 +598,12 @@ export const StoriesView: React.FC = () => {
               )}
             </button>
 
-            {STORY_AUDIO_MANIFEST[activeStory.id] && (
+            <VoicePickerTrigger
+              includeStoryKokoroOption
+              className="py-2 rounded-xl sm:rounded-full"
+            />
+
+            {STORY_AUDIO_MANIFEST[activeStory.id]?.voice && (
               <button
                 onClick={handleToggleOfflineStory}
                 disabled={isCachingStory}

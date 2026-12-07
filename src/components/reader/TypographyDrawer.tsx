@@ -2,10 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { X, Sliders, ZoomIn, Eye, Volume2 } from 'lucide-react';
 import { useStudyStore } from '../../store/useStudyStore';
 import {
+  KOKORO_VOICE_URI,
   createNaturalUtterance,
+  formatShortVoiceLabel,
   getRankedEnglishVoices,
   pickBestNaturalVoice,
 } from '../../utils/speechVoice';
+import { VoicePickerModal } from '../audio/VoicePickerModal';
 
 export const TypographyDrawer: React.FC = () => {
   const {
@@ -18,6 +21,7 @@ export const TypographyDrawer: React.FC = () => {
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>(() =>
     getRankedEnglishVoices(),
   );
+  const [showVoiceModal, setShowVoiceModal] = useState(false);
 
   useEffect(() => {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
@@ -248,26 +252,40 @@ export const TypographyDrawer: React.FC = () => {
         {/* Read-Aloud Voice Selection */}
         <div className="mb-4 bg-[#F3EFE6] p-3.5 rounded-2xl border border-[#E5DFD5] space-y-2">
           <div className="flex items-center justify-between gap-2">
-            <div className="text-xs font-semibold text-[#2C2C2A]">Read-Aloud Voice</div>
-            <button
-              type="button"
-              onClick={() => {
-                if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-                window.speechSynthesis.cancel();
-                const sample = createNaturalUtterance(
-                  'The Lord is my shepherd; I shall not want.',
-                  {
-                    rate: preferences.audioSpeechRate,
-                    preferredVoiceURI: preferences.preferredVoiceURI,
-                  },
-                );
-                window.speechSynthesis.speak(sample);
-              }}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FAF7F2] hover:bg-[#EBE5DA] border border-[#DED7CB] text-[0.6875rem] font-semibold text-[#8B3A2B] cursor-pointer"
-            >
-              <Volume2 className="w-3 h-3" />
-              <span>Test Voice</span>
-            </button>
+            <div>
+              <div className="text-xs font-semibold text-[#2C2C2A]">Read-Aloud Voice</div>
+              <div className="text-[0.65rem] text-[#76746E]">
+                Free built-in &amp; open-source voices only (no Gemini TTS)
+              </div>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setShowVoiceModal(true)}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FAF7F2] hover:bg-[#EBE5DA] border border-[#DED7CB] text-[0.6875rem] font-semibold text-[#285842] cursor-pointer"
+              >
+                <span>Browse</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+                  window.speechSynthesis.cancel();
+                  const sample = createNaturalUtterance(
+                    'The Lord is my shepherd; I shall not want.',
+                    {
+                      rate: preferences.audioSpeechRate,
+                      preferredVoiceURI: preferences.preferredVoiceURI,
+                    },
+                  );
+                  window.speechSynthesis.speak(sample);
+                }}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FAF7F2] hover:bg-[#EBE5DA] border border-[#DED7CB] text-[0.6875rem] font-semibold text-[#8B3A2B] cursor-pointer"
+              >
+                <Volume2 className="w-3 h-3" />
+                <span>Test</span>
+              </button>
+            </div>
           </div>
           <select
             aria-label="Read-Aloud Voice"
@@ -276,16 +294,25 @@ export const TypographyDrawer: React.FC = () => {
             className="w-full px-3 py-2 rounded-xl bg-[#FAF7F2] border border-[#E5DFD5] text-xs text-[#2C2C2A] focus:outline-none focus:border-[#7A9A82]"
           >
             <option value="">
-              Auto (Best Natural Voice
-              {pickBestNaturalVoice() ? ` · ${pickBestNaturalVoice()!.name}` : ''})
+              Auto (Best Free Voice
+              {pickBestNaturalVoice() ? ` · ${formatShortVoiceLabel(pickBestNaturalVoice()!)}` : ''})
+            </option>
+            <option value={KOKORO_VOICE_URI}>
+              Kokoro Story Studio (Free Open-Source · 51 Stories)
             </option>
             {voices.map((v) => (
               <option key={v.voiceURI} value={v.voiceURI}>
-                {v.name} ({v.lang})
+                {formatShortVoiceLabel(v)} ({v.lang})
               </option>
             ))}
           </select>
         </div>
+
+        <VoicePickerModal
+          open={showVoiceModal}
+          onClose={() => setShowVoiceModal(false)}
+          includeStoryKokoroOption
+        />
 
         {/* Accessibility Toggles */}
         <div className="space-y-2.5">
