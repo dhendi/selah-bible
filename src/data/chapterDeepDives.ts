@@ -876,5 +876,39 @@ export function getChapterWordStudies(chapter: ChapterData): EntityCard[] {
     }
   }
 
+  // Priority 4: Book- & testament-matched original-language terms so Words tab is never empty
+  if (matched.length < 3) {
+    const bookTitle = SEED_BOOKS.find((b) => b.id === chapter.bookId)?.title || chapter.bookName;
+    const bookLower = bookTitle.toLowerCase();
+    const langPrefix = isNt ? 'G' : 'H';
+    const langLabel = isNt ? 'greek' : 'hebrew';
+    const allEntities = Object.values(SEED_ENTITIES);
+
+    const bookTermsFirst = allEntities.filter(
+      (e) =>
+        !seen.has(e.id) &&
+        (e.type === 'term' || Boolean(e.originalLanguageTerm)) &&
+        e.relatedVerseRefs?.some((ref) => ref.toLowerCase().startsWith(`${bookLower} `))
+    );
+    for (const entity of bookTermsFirst) {
+      seen.add(entity.id);
+      matched.push(entity);
+      if (matched.length >= 4) return matched;
+    }
+
+    const testamentTerms = allEntities.filter(
+      (e) =>
+        !seen.has(e.id) &&
+        (e.type === 'term' || Boolean(e.originalLanguageTerm)) &&
+        (e.strongsNumber?.startsWith(langPrefix) ||
+          e.originalLanguageTerm?.toLowerCase().includes(langLabel))
+    );
+    for (const entity of testamentTerms) {
+      seen.add(entity.id);
+      matched.push(entity);
+      if (matched.length >= 4) return matched;
+    }
+  }
+
   return matched;
 }

@@ -358,32 +358,34 @@ const DeepDiveBody: React.FC<DeepDiveBodyProps> = ({
 
         {activeTab === 'outline' && deepDive && (
           <div className="space-y-5">
-            {/* 1. Background & Author */}
-            <section className="artisan-card p-4 sm:p-5 space-y-2 border-l-4 border-l-[#B8863B]">
-              <div className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[#8B6224]">
-                1. Author, Audience &amp; Setting
-              </div>
-              <p className="text-sm text-[#3B3935] leading-relaxed">
-                {deepDive.authorAndSetting}
-              </p>
-            </section>
+            {!aiStudy && (
+              <>
+                <section className="artisan-card p-4 sm:p-5 space-y-2 border-l-4 border-l-[#B8863B]">
+                  <div className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[#8B6224]">
+                    Author, Audience &amp; Setting
+                  </div>
+                  <p className="text-sm text-[#3B3935] leading-relaxed">
+                    {deepDive.authorAndSetting}
+                  </p>
+                </section>
 
-            {/* 2. Historical Accuracy */}
-            {deepDive.historicalReliability && (
-              <section className="artisan-card p-4 sm:p-5 space-y-2 border-l-4 border-l-[#285842]">
-                <div className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[#285842]">
-                  2. Historical Reliability &amp; Evidence
-                </div>
-                <p className="text-sm text-[#3B3935] leading-relaxed">
-                  {deepDive.historicalReliability}
-                </p>
-              </section>
+                {deepDive.historicalReliability && (
+                  <section className="artisan-card p-4 sm:p-5 space-y-2 border-l-4 border-l-[#285842]">
+                    <div className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[#285842]">
+                      Historical Reliability &amp; Evidence
+                    </div>
+                    <p className="text-sm text-[#3B3935] leading-relaxed">
+                      {deepDive.historicalReliability}
+                    </p>
+                  </section>
+                )}
+              </>
             )}
 
-            {/* 3. Scene / Chapter Outline */}
+            {/* Scene / Chapter Outline */}
             <section className="artisan-card p-4 sm:p-5 space-y-3">
               <div className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[#285842]">
-                3. {story ? 'Scene-by-Scene Breakdown' : 'Chapter Outline'}
+                {story ? 'Scene-by-Scene Breakdown' : 'Chapter Outline'}
               </div>
               <div className="space-y-2.5">
                 {deepDive.outline.map((step, i) => (
@@ -407,10 +409,10 @@ const DeepDiveBody: React.FC<DeepDiveBodyProps> = ({
               </div>
             </section>
 
-            {/* 4. Key Themes */}
+            {/* Key Themes */}
             <section className="space-y-2">
               <div className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[#7A746A]">
-                4. Key Themes
+                Key Themes
               </div>
               <div className="flex flex-wrap gap-2">
                 {deepDive.keyThemes.map((theme) => (
@@ -424,12 +426,12 @@ const DeepDiveBody: React.FC<DeepDiveBodyProps> = ({
               </div>
             </section>
 
-            {/* 5. Discussion & Reflection Questions */}
+            {/* Discussion & Reflection Questions */}
             <section className="artisan-card p-4 sm:p-5 space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="inline-flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[#8B3A2B]">
                   <MessageCircle className="w-3.5 h-3.5" />
-                  <span>5. Reflect &amp; Discuss</span>
+                  <span>Reflect &amp; Discuss</span>
                 </div>
                 <button
                   onClick={() => {
@@ -459,12 +461,12 @@ const DeepDiveBody: React.FC<DeepDiveBodyProps> = ({
               </ul>
             </section>
 
-            {/* 6. Connected Passages */}
+            {/* Connected Passages */}
             {chapterCrossRefs.length > 0 && (
               <section className="artisan-card p-4 sm:p-5 space-y-3">
                 <div className="inline-flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[#285842]">
                   <Link2 className="w-3.5 h-3.5" />
-                  <span>6. Connected Passages</span>
+                  <span>Connected Passages</span>
                 </div>
                 <div className="space-y-2">
                   {chapterCrossRefs.map((ref) => (

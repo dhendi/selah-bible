@@ -30,6 +30,8 @@ export interface DeepDiveSection {
 }
 
 const LOCAL_CACHE_KEY = 'selah_deep_dive_cache_v1';
+const R2_DEEP_DIVES_BASE = 'https://pub-b521244d963e491aa70558f42bce419f.r2.dev/deep-dives';
+const DEEP_DIVE_CACHE_NAME = 'selah-deep-dives-v1';
 
 interface StoredDeepDiveMap {
   [cacheKey: string]: {
@@ -51,6 +53,65 @@ interface StaticBundleMap {
 
 const staticBundles: Partial<Record<DeepDiveKind, StaticBundleMap>> = {};
 const staticBundlePromises: Partial<Record<DeepDiveKind, Promise<StaticBundleMap>>> = {};
+const bookChapterBundles: Record<string, StaticBundleMap> = {};
+const bookChapterPromises: Record<string, Promise<StaticBundleMap>> = {};
+
+function extractBookIdFromChapterKey(cacheKey: string): string | null {
+  const match = cacheKey.match(/^chapter:([A-Za-z0-9]+)-\d+$/);
+  return match ? match[1].toUpperCase() : null;
+}
+
+export async function preloadBookChapterDeepDives(bookId: string): Promise<StaticBundleMap> {
+  const normalized = bookId.trim().toUpperCase();
+  if (!normalized) return {};
+  if (bookChapterBundles[normalized]) return bookChapterBundles[normalized];
+  if (normalized in bookChapterPromises) return bookChapterPromises[normalized];
+
+  const promise = (async () => {
+    const url = `${R2_DEEP_DIVES_BASE}/${normalized}.json`;
+    try {
+      if (typeof caches !== 'undefined') {
+        try {
+          const cache = await caches.open(DEEP_DIVE_CACHE_NAME);
+          const cachedRes = await cache.match(url);
+          if (cachedRes && cachedRes.ok) {
+            const cachedData = (await cachedRes.json()) as StaticBundleMap;
+            if (cachedData && typeof cachedData === 'object') {
+              bookChapterBundles[normalized] = cachedData;
+              return cachedData;
+            }
+          }
+        } catch {
+          // Ignore Cache API errors and continue to network fetch.
+        }
+      }
+
+      if (typeof fetch === 'undefined') return {};
+      const res = await fetch(url);
+      if (!res.ok) return {};
+      const resClone = typeof res.clone === 'function' ? res.clone() : null;
+      const data = (await res.json()) as StaticBundleMap;
+      if (data && typeof data === 'object') {
+        bookChapterBundles[normalized] = data;
+        if (resClone && typeof caches !== 'undefined') {
+          caches
+            .open(DEEP_DIVE_CACHE_NAME)
+            .then((cache) => cache.put(url, resClone))
+            .catch(() => {});
+        }
+        return data;
+      }
+      return {};
+    } catch {
+      return {};
+    } finally {
+      delete bookChapterPromises[normalized];
+    }
+  })();
+
+  bookChapterPromises[normalized] = promise;
+  return promise;
+}
 
 function inferKindFromKey(cacheKey: string): DeepDiveKind {
   if (cacheKey.startsWith('story:')) return 'story';
@@ -131,6 +192,22 @@ export function getCachedDeepDive(cacheKey: string): DeepDiveResult | null {
     };
   }
 
+  if (kind === 'chapter') {
+    const bookId = extractBookIdFromChapterKey(cacheKey);
+    const bookEntry = bookId ? bookChapterBundles[bookId]?.[cacheKey] : undefined;
+    if (bookEntry && bookEntry.markdown) {
+      return {
+        cacheKey,
+        kind,
+        title: bookEntry.title,
+        markdown: bookEntry.markdown,
+        cached: true,
+        createdAt: bookEntry.createdAt || '2026-12-07T00:00:00Z',
+        fromLocalCache: true,
+      };
+    }
+  }
+
   return null;
 }
 
@@ -143,17 +220,38 @@ export async function findPreGeneratedDeepDive(
 
   const bundle = await preloadDeepDiveBundle(kind);
   const entry = bundle[cacheKey];
-  if (!entry?.markdown) return null;
+  if (entry?.markdown) {
+    return {
+      cacheKey,
+      kind,
+      title: entry.title,
+      markdown: entry.markdown,
+      cached: true,
+      createdAt: entry.createdAt || '2026-12-06T00:00:00Z',
+      fromLocalCache: true,
+    };
+  }
 
-  return {
-    cacheKey,
-    kind,
-    title: entry.title,
-    markdown: entry.markdown,
-    cached: true,
-    createdAt: entry.createdAt || '2026-12-06T00:00:00Z',
-    fromLocalCache: true,
-  };
+  if (kind === 'chapter') {
+    const bookId = extractBookIdFromChapterKey(cacheKey);
+    if (bookId) {
+      const bookBundle = await preloadBookChapterDeepDives(bookId);
+      const bookEntry = bookBundle[cacheKey];
+      if (bookEntry?.markdown) {
+        return {
+          cacheKey,
+          kind,
+          title: bookEntry.title,
+          markdown: bookEntry.markdown,
+          cached: true,
+          createdAt: bookEntry.createdAt || '2026-12-07T00:00:00Z',
+          fromLocalCache: true,
+        };
+      }
+    }
+  }
+
+  return null;
 }
 
 export async function fetchOrGenerateDeepDive(
