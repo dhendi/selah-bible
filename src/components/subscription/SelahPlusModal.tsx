@@ -4,7 +4,6 @@ import {
   Sparkles,
   Check,
   BookOpen,
-  Languages,
   Headphones,
   Layers,
   ShieldCheck,
@@ -24,20 +23,30 @@ const FEATURE_HEADLINES: Record<
   SelahPlusFeature,
   { title: string; subtitle: string }
 > = {
-  explain: {
-    title: "You've used today's 3 free deep explanations",
+  stories: {
+    title: 'Unlock All 100 Illustrated Stories',
     subtitle:
-      'Your free quota resets every morning, or unlock unlimited Explain This, Historical Context, and Cross-References with Selah+.',
+      'Read the first 2 stories in every pack free, or unlock all 9 story collections, 600 scenes, quizzes, and bedtime playlists with Selah+.',
+  },
+  deepDive: {
+    title: 'Unlock Historical & Theological Deep Dives',
+    subtitle:
+      'Simple verse explanations stay free forever. Upgrade to Selah+ for full chapter studies, archaeological context, cross-references, and AI Verse Q&A.',
+  },
+  explain: {
+    title: 'Unlock Deep Study & AI Verse Q&A',
+    subtitle:
+      'Simple verse explanations stay free anytime. Go deeper with Historical Context, Cross-Reference Chains, Deep Dives, and AI Verse Q&A in Selah+.',
   },
   wordLens: {
-    title: "You've explored today's 5 free root word notes",
+    title: 'Unlock Hebrew & Greek Word Lens',
     subtitle:
-      'Your daily Word Lens allowance resets tomorrow, or unlock unlimited Hebrew & Greek word studies anytime with Selah+.',
+      'Explore original Hebrew and Greek root meanings, Strong’s insights, and theological nuance across Scripture with Selah+.',
   },
   audio: {
-    title: "You've enjoyed today's free audio listen",
+    title: 'Unlock All Narrator Voices & Full Audio',
     subtitle:
-      'Unlock unlimited chapter narration, Bedtime Audio, dramatized story listening, and offline downloads with Selah+.',
+      'Clara is always free on starter listens. Unlock Michael & George, unlimited narration, Bedtime Playlists, and ambient soundscapes with Selah+.',
   },
   studyCards: {
     title: 'Your 5 free Study Cards are full',
@@ -52,7 +61,7 @@ const FEATURE_HEADLINES: Record<
   general: {
     title: 'Unlock the full Selah+ sanctuary',
     subtitle:
-      'Personal AI Verse Q&A & Sermon Prep, Cloud Sync across Web/iOS/Android, Bedtime Audio Playlists + Ambient Calm, and Printable Family PDFs—while core Bible reading stays free.',
+      'All 100 Illustrated Stories, Deep Dives, Hebrew/Greek Word Lens, all 3 Narrator Voices, AI Verse Q&A, Cloud Sync, and Offline Audio—while Bible reading and simple verse explanations stay free.',
   },
 };
 
@@ -62,7 +71,6 @@ export const SelahPlusModal: React.FC = () => {
     closeSelahPlusModal,
     isSelahPlus,
     subscription,
-    usageMeter,
     flashcards,
     activateSelahPlus,
     deactivateSelahPlusPreview,
@@ -98,7 +106,7 @@ export const SelahPlusModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#24221E]/50 backdrop-blur-xs animate-fade-in">
+    <div className="fixed inset-0 z-[80] flex items-end sm:items-center justify-center bg-[#24221E]/50 backdrop-blur-xs animate-fade-in">
       <div
         className="fixed inset-0"
         onClick={closeSelahPlusModal}
@@ -130,40 +138,34 @@ export const SelahPlusModal: React.FC = () => {
           </button>
         </div>
 
-        {/* Today's Free Usage Meter (shown when on Free tier) */}
+        {/* Free Plan Summary (shown when on Free tier) */}
         {!isSelahPlus && (
           <div className="rounded-lg border border-[#E2DACB] bg-[#F4EFE4] p-3.5 space-y-2.5">
             <div className="flex items-center justify-between text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-[#7A746A]">
-              <span>Today&apos;s Free Allowance</span>
-              <span>Resets Daily</span>
+              <span>Included Free</span>
+              <span>Always Free</span>
             </div>
             <div className="grid grid-cols-2 gap-2 text-xs">
               <div className="flex items-center justify-between px-2.5 py-1.5 rounded bg-[#FBF8F1] border border-[#E2DACB]">
                 <span className="flex items-center gap-1.5 text-[#5B564D]">
-                  <BookOpen className="w-3.5 h-3.5 text-[#8B3A2B]" />
-                  Explain This
+                  <BookOpen className="w-3.5 h-3.5 text-[#285842]" />
+                  Simple Explain
                 </span>
-                <span className="font-semibold text-[#24221E]">
-                  {usageMeter.explainIds.length}/{FREE_DAILY_QUOTAS.explain}
-                </span>
+                <span className="font-semibold text-[#285842]">Unlimited</span>
               </div>
               <div className="flex items-center justify-between px-2.5 py-1.5 rounded bg-[#FBF8F1] border border-[#E2DACB]">
                 <span className="flex items-center gap-1.5 text-[#5B564D]">
-                  <Languages className="w-3.5 h-3.5 text-[#8B3A2B]" />
-                  Word Lens
+                  <Sparkles className="w-3.5 h-3.5 text-[#8B3A2B]" />
+                  Stories
                 </span>
-                <span className="font-semibold text-[#24221E]">
-                  {usageMeter.wordLensIds.length}/{FREE_DAILY_QUOTAS.wordLens}
-                </span>
+                <span className="font-semibold text-[#24221E]">2 / pack</span>
               </div>
               <div className="flex items-center justify-between px-2.5 py-1.5 rounded bg-[#FBF8F1] border border-[#E2DACB]">
                 <span className="flex items-center gap-1.5 text-[#5B564D]">
                   <Headphones className="w-3.5 h-3.5 text-[#8B3A2B]" />
-                  Audio Listen
+                  Voices
                 </span>
-                <span className="font-semibold text-[#24221E]">
-                  {usageMeter.audioSessions}/{FREE_DAILY_QUOTAS.audio}
-                </span>
+                <span className="font-semibold text-[#24221E]">Clara (1/3)</span>
               </div>
               <div className="flex items-center justify-between px-2.5 py-1.5 rounded bg-[#FBF8F1] border border-[#E2DACB]">
                 <span className="flex items-center gap-1.5 text-[#5B564D]">
@@ -182,9 +184,9 @@ export const SelahPlusModal: React.FC = () => {
         <div className="rounded-lg border border-[#7A9A82]/45 bg-[#EBF2ED] px-3.5 py-3 flex items-start gap-2.5">
           <ShieldCheck className="w-4 h-4 text-[#285842] shrink-0 mt-0.5" />
           <div className="text-xs text-[#285842] leading-relaxed">
-            <span className="font-semibold">Free Forever in Selah:</span> All Bible
-            translations, Clean &amp; Study Mode, Sanctuary Mode, Sunday &amp; Mass
-            Readings, and Group Follow-Along links stay 100% free.
+            <span className="font-semibold">Free Forever in Selah:</span> Full Bible reading
+            across all translations, simple verse explanations, first 2 stories in every pack,
+            highlights, notes, and Clara voice stay 100% free.
           </div>
         </div>
 
@@ -195,11 +197,11 @@ export const SelahPlusModal: React.FC = () => {
           </div>
           <ul className="space-y-1.5 text-xs sm:text-sm text-[#3F3B34]">
             {[
-              'Personal AI Verse Q&A & Sermon Prep (unlimited follow-up questions)',
-              'Cloud Sync across Web, iOS & Android (highlights, notes, journals & quizzes)',
-              'Bedtime Story Playlists, Sleep Timer (15–45m) & Ambient Soundscapes',
-              'Printable Family & Sunday School Story PDFs with quizzes & answer keys',
-              'Unlimited Explain This, Word Lens Hebrew/Greek roots, Study Cards & Offline Audio',
+              'All 100 Illustrated Stories across 9 chronological & thematic packs',
+              'Chapter & Verse Deep Dives, Historical Context, Cross-References & AI Q&A',
+              'Hebrew & Greek Word Lens root word studies across Scripture',
+              'All 3 Narrator Voices (Clara, Michael & George), Bedtime Playlists & Ambient Calm',
+              'Offline Audio Downloads, Printable Story PDFs, Unlimited Study Cards & Cloud Sync',
             ].map((item) => (
               <li key={item} className="flex items-start gap-2">
                 <Check className="w-4 h-4 text-[#285842] shrink-0 mt-0.5" />

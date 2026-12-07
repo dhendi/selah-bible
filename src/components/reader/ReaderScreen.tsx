@@ -129,6 +129,8 @@ export const ReaderScreen: React.FC = () => {
     activeTab,
     consumeAudioSession,
     navigateToStory,
+    isSelahPlus,
+    openSelahPlusModal,
   } = useStudyStore();
 
   const [selectedVerseNum, setSelectedVerseNum] = useState<number | null>(null);
@@ -866,18 +868,20 @@ export const ReaderScreen: React.FC = () => {
                   </p>
                   <div className="mt-2.5 pt-2 border-t border-[#E2DACB] flex flex-wrap items-center gap-2">
                     <button
-                      onClick={() => setDeepDiveTab('guide')}
+                      onClick={() => (isSelahPlus ? setDeepDiveTab('guide') : openSelahPlusModal('deepDive'))}
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#FBF8F1] border border-[#D6CCBA] hover:border-[#8B3A2B] text-[0.6875rem] font-semibold text-[#24221E] transition-colors cursor-pointer"
                     >
                       <Compass className="w-3 h-3 text-[#8B3A2B]" />
                       <span>Chapter Deep Dive</span>
+                      {!isSelahPlus && <Sparkles className="w-3 h-3 text-[#8B3A2B]" />}
                     </button>
                     <button
-                      onClick={() => setDeepDiveTab('words')}
+                      onClick={() => (isSelahPlus ? setDeepDiveTab('words') : openSelahPlusModal('wordLens'))}
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#EBF2ED] border border-[#C3D6C8] hover:bg-[#DFECE3] text-[0.6875rem] font-semibold text-[#285842] transition-colors cursor-pointer"
                     >
                       <Languages className="w-3 h-3" />
                       <span>Original Words (Heb/Grk)</span>
+                      {!isSelahPlus && <Sparkles className="w-3 h-3 text-[#8B3A2B]" />}
                     </button>
                     {matchingIllustratedStory && (
                       <button
@@ -1222,11 +1226,12 @@ export const ReaderScreen: React.FC = () => {
                 </button>
 
                 <button
-                  onClick={() => setDeepDiveTab('guide')}
+                  onClick={() => (isSelahPlus ? setDeepDiveTab('guide') : openSelahPlusModal('deepDive'))}
                   className="px-3.5 py-2 border border-[#D6CCBA] bg-[#F4EFE4] hover:bg-[#ECE4D4] text-[#24221E] text-xs font-medium rounded-[3px] flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <Compass className="w-3.5 h-3.5 text-[#8B3A2B]" />
                   <span>Chapter Deep Dive</span>
+                  {!isSelahPlus && <Sparkles className="w-3 h-3 text-[#8B3A2B]" />}
                 </button>
 
                 <button

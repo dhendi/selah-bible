@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Check, ChevronDown, Square, Volume2, X } from 'lucide-react';
+import { Check, ChevronDown, Lock, Sparkles, Square, Volume2, X } from 'lucide-react';
 import { useStudyStore } from '../../store/useStudyStore';
 import {
   NARRATOR_VOICES,
@@ -15,7 +15,7 @@ interface VoicePickerModalProps {
 }
 
 export const VoicePickerModal: React.FC<VoicePickerModalProps> = ({ open, onClose }) => {
-  const { preferences, updatePreferences } = useStudyStore();
+  const { preferences, updatePreferences, isSelahPlus, openSelahPlusModal } = useStudyStore();
   const [previewingId, setPreviewingId] = useState<string | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -40,7 +40,17 @@ export const VoicePickerModal: React.FC<VoicePickerModalProps> = ({ open, onClos
 
   if (!open || typeof document === 'undefined') return null;
 
-  const activeId = resolveNarratorVoiceId(preferences.preferredVoiceURI);
+  const activeId = resolveNarratorVoiceId(preferences.preferredVoiceURI, isSelahPlus);
+
+  const handleSelectVoice = (voice: NarratorVoiceOption) => {
+    if (voice.isPremium && !isSelahPlus) {
+      stopPreview();
+      onClose();
+      openSelahPlusModal('audio');
+      return;
+    }
+    updatePreferences({ preferredVoiceURI: voice.id });
+  };
 
   const handlePreviewVoice = (voice: NarratorVoiceOption) => {
     if (previewingId === voice.id) {
@@ -122,7 +132,8 @@ export const VoicePickerModal: React.FC<VoicePickerModalProps> = ({ open, onClos
 
         <div className="px-4 py-4 space-y-2.5">
           {NARRATOR_VOICES.map((voice) => {
-            const selected = activeId === voice.id;
+            const locked = Boolean(voice.isPremium && !isSelahPlus);
+            const selected = !locked && activeId === voice.id;
             const isPreviewing = previewingId === voice.id;
             return (
               <div
@@ -130,25 +141,41 @@ export const VoicePickerModal: React.FC<VoicePickerModalProps> = ({ open, onClos
                 className={`flex items-center justify-between gap-2 p-3 rounded-2xl border transition-all ${
                   selected
                     ? 'bg-[#EBF2ED] border-[#7A9A82] shadow-xs'
-                    : 'bg-white border-[#E5DFD5] hover:border-[#C9BFA9]'
+                    : locked
+                      ? 'bg-[#F8F5EE] border-[#E5DFD5] hover:border-[#D6C7B2]'
+                      : 'bg-white border-[#E5DFD5] hover:border-[#C9BFA9]'
                 }`}
               >
                 <button
                   type="button"
-                  onClick={() => updatePreferences({ preferredVoiceURI: voice.id })}
+                  onClick={() => handleSelectVoice(voice)}
                   className="flex-1 text-left flex items-center gap-3 cursor-pointer min-w-0"
                 >
                   <span
                     className={`w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 ${
                       selected
                         ? 'bg-[#285842] text-white'
-                        : 'border border-[#C9BFA9] bg-[#FAF7F2]'
+                        : locked
+                          ? 'bg-[#F3E9D2] border border-[#D6CCBA] text-[#8B3A2B]'
+                          : 'border border-[#C9BFA9] bg-[#FAF7F2]'
                     }`}
                   >
-                    {selected && <Check className="w-3 h-3" />}
+                    {selected ? (
+                      <Check className="w-3 h-3" />
+                    ) : locked ? (
+                      <Lock className="w-2.5 h-2.5" />
+                    ) : null}
                   </span>
                   <div className="min-w-0">
-                    <div className="text-sm font-bold text-[#2C2C2A]">{voice.name}</div>
+                    <div className="text-sm font-bold text-[#2C2C2A] flex items-center gap-1.5 flex-wrap">
+                      <span>{voice.name}</span>
+                      {locked && (
+                        <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-[#F3E9D2] border border-[#D6CCBA] text-[#8B3A2B] text-[0.6rem] font-bold">
+                          <Sparkles className="w-2.5 h-2.5" />
+                          Selah+
+                        </span>
+                      )}
+                    </div>
                     <div className="text-xs text-[#76746E]">{voice.subtitle}</div>
                   </div>
                 </button>
@@ -199,9 +226,9 @@ export const VoicePickerTrigger: React.FC<VoicePickerTriggerProps> = ({
   variant = 'pill',
   className = '',
 }) => {
-  const { preferences } = useStudyStore();
+  const { preferences, isSelahPlus } = useStudyStore();
   const [open, setOpen] = useState(false);
-  const voiceLabel = getActiveVoiceDisplayName(preferences.preferredVoiceURI);
+  const voiceLabel = getActiveVoiceDisplayName(preferences.preferredVoiceURI, isSelahPlus);
 
   return (
     <>

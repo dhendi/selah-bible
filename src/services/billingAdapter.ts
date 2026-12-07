@@ -33,8 +33,6 @@ export const SELAH_PLUS_PLANS: Record<
 };
 
 export const FREE_DAILY_QUOTAS = {
-  explain: 3,
-  wordLens: 5,
   audio: 1,
   studyCardsTotal: 5,
 } as const;

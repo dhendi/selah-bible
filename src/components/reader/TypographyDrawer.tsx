@@ -10,6 +10,7 @@ export const TypographyDrawer: React.FC = () => {
     setShowTypographyDrawer,
     preferences,
     updatePreferences,
+    isSelahPlus,
   } = useStudyStore();
 
   const [showVoiceModal, setShowVoiceModal] = useState(false);
@@ -248,8 +249,8 @@ export const TypographyDrawer: React.FC = () => {
           <div>
             <div className="text-xs font-semibold text-[#2C2C2A]">Narrator Voice</div>
             <div className="text-xs text-[#76746E]">
-              {getNarratorVoiceOption(preferences.preferredVoiceURI).name} ·{' '}
-              {getNarratorVoiceOption(preferences.preferredVoiceURI).subtitle}
+              {getNarratorVoiceOption(preferences.preferredVoiceURI, isSelahPlus).name} ·{' '}
+              {getNarratorVoiceOption(preferences.preferredVoiceURI, isSelahPlus).subtitle}
             </div>
           </div>
           <div className="flex items-center gap-1.5 shrink-0">
@@ -260,7 +261,7 @@ export const TypographyDrawer: React.FC = () => {
                   stopVoiceTest();
                   return;
                 }
-                const voice = getNarratorVoiceOption(preferences.preferredVoiceURI);
+                const voice = getNarratorVoiceOption(preferences.preferredVoiceURI, isSelahPlus);
                 const audio = new Audio(voice.previewUrl);
                 audio.playbackRate = preferences.audioSpeechRate || 1.0;
                 audio.onended = () => {

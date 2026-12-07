@@ -446,18 +446,8 @@ class StudyStore {
 
   public openEntitySheet(entityId: string) {
     if (!this.isSelahPlus()) {
-      this.ensureTodayUsage();
-      if (!this.usageMeter.wordLensIds.includes(entityId)) {
-        if (this.usageMeter.wordLensIds.length >= FREE_DAILY_QUOTAS.wordLens) {
-          this.openSelahPlusModal('wordLens');
-          return;
-        }
-        this.usageMeter = {
-          ...this.usageMeter,
-          wordLensIds: [...this.usageMeter.wordLensIds, entityId],
-        };
-        this.saveToStorage(STORAGE_KEYS.USAGE, this.usageMeter);
-      }
+      this.openSelahPlusModal('wordLens');
+      return;
     }
     this.activeEntityId = entityId;
     this.activeExplainVerseId = null;
@@ -499,20 +489,6 @@ class StudyStore {
   }
 
   public openExplainDrawer(verseId: string) {
-    if (!this.isSelahPlus()) {
-      this.ensureTodayUsage();
-      if (!this.usageMeter.explainIds.includes(verseId)) {
-        if (this.usageMeter.explainIds.length >= FREE_DAILY_QUOTAS.explain) {
-          this.openSelahPlusModal('explain');
-          return;
-        }
-        this.usageMeter = {
-          ...this.usageMeter,
-          explainIds: [...this.usageMeter.explainIds, verseId],
-        };
-        this.saveToStorage(STORAGE_KEYS.USAGE, this.usageMeter);
-      }
-    }
     this.activeExplainVerseId = verseId;
     this.activeEntityId = null;
     this.notify();

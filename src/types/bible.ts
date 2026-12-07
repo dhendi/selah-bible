@@ -305,13 +305,15 @@ export interface BibleStoryLesson {
 }
 
 export type StorySection =
+  | 'Beginnings'
+  | 'Prophets & Kings'
   | "Jesus's Life"
   | 'Parables'
-  | 'Stories for Kids'
-  | 'Love & Kindness'
-  | 'Perseverance & Trials'
-  | 'Courage & Faith'
-  | 'Jesus & Miracles';
+  | 'Miracles'
+  | 'Early Church'
+  | 'For Kids'
+  | 'Women of Faith'
+  | 'Courage & Hope';
 
 export interface BibleStory {
   id: string;
@@ -337,6 +339,8 @@ export interface BibleStory {
 }
 
 export type SelahPlusFeature =
+  | 'stories'
+  | 'deepDive'
   | 'explain'
   | 'wordLens'
   | 'audio'

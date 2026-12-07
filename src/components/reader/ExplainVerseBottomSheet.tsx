@@ -15,9 +15,9 @@ import {
   ChevronUp,
   Compass,
   Loader2,
+  Sparkles,
 } from 'lucide-react';
 import { useStudyStore } from '../../store/useStudyStore';
-import { FREE_DAILY_QUOTAS } from '../../services/billingAdapter';
 import { getExplanationForVerse } from '../../data/seedVerseExplanations';
 import { getDeepContextForVerse } from '../../data/crossReferences';
 import { getCachedChapter, useChapterData } from '../../data/bookLoader';
@@ -199,7 +199,6 @@ export const ExplainVerseBottomSheet: React.FC = () => {
     openShareModal,
     openJournalSheet,
     isSelahPlus,
-    usageMeter,
     openSelahPlusModal,
   } = useStudyStore();
 
@@ -342,20 +341,11 @@ export const ExplainVerseBottomSheet: React.FC = () => {
             <div className="flex items-center gap-2 flex-wrap">
               <div className="flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-wider text-[#7A9A82]">
                 <BookOpen className="w-3.5 h-3.5" />
-                <span>Explain What This Means</span>
+                <span>Simple Explanation</span>
               </div>
-              {!isSelahPlus ? (
-                <button
-                  onClick={() => openSelahPlusModal('explain')}
-                  className="px-2 py-0.5 rounded-full bg-[#F3E9D2] border border-[#D6CCBA] text-[0.625rem] font-semibold text-[#8B3A2B] hover:bg-[#EDE3CE] transition-colors cursor-pointer"
-                >
-                  {usageMeter.explainIds.length}/{FREE_DAILY_QUOTAS.explain} free today
-                </button>
-              ) : (
-                <span className="px-2 py-0.5 rounded-full bg-[#EBF2ED] border border-[#7A9A82]/40 text-[0.625rem] font-semibold text-[#285842]">
-                  Selah+ Unlimited
-                </span>
-              )}
+              <span className="px-2 py-0.5 rounded-full bg-[#EBF2ED] border border-[#7A9A82]/40 text-[0.625rem] font-semibold text-[#285842]">
+                {isSelahPlus ? 'Selah+ Unlimited' : 'Free Forever'}
+              </span>
             </div>
             <h3 className="text-xl font-serif font-bold text-[#2C2C2A] mt-0.5">
               {explanation.verseRef}
@@ -447,8 +437,8 @@ export const ExplainVerseBottomSheet: React.FC = () => {
               </p>
             </div>
 
-            {/* Part 2: Historical & Cultural Context */}
-            {historicalContext && (
+            {/* Part 2: Historical & Cultural Context (Selah+) */}
+            {isSelahPlus && historicalContext && (
               <div className="artisan-card p-4 border-l-4 border-l-[#B8863B]/70">
                 <h4 className="text-xs font-serif font-bold uppercase tracking-[0.16em] text-[#8B6224] mb-1.5 flex items-center gap-1.5">
                   <Landmark className="w-3.5 h-3.5" />
@@ -463,8 +453,8 @@ export const ExplainVerseBottomSheet: React.FC = () => {
               </div>
             )}
 
-            {/* Part 3: Cross-Reference Chains (How Scripture Connects) */}
-            {crossReferences.length > 0 && (
+            {/* Part 3: Cross-Reference Chains (Selah+) */}
+            {isSelahPlus && crossReferences.length > 0 && (
               <div className="artisan-card p-4">
                 <h4 className="text-xs font-serif font-bold uppercase tracking-[0.16em] text-[#8B3A2B] mb-2.5 flex items-center gap-1.5">
                   <Link2 className="w-3.5 h-3.5" />
@@ -570,32 +560,55 @@ export const ExplainVerseBottomSheet: React.FC = () => {
           </div>
         )}
 
-        {/* Full Historical, Archaeological & Theological Verse Deep Dive */}
-        {!isKidsMode && (
-          <VerseDeepDiveExpander
-            key={activeExplainVerseId}
-            verseId={activeExplainVerseId}
-            bookId={bookId}
-            verseRef={explanation.verseRef}
-            verseText={verseText || explanation.whatThisMeans}
-            summary={explanation.whatThisMeans}
-            surroundingContext={surroundingContext}
-            onJumpChapter={(cid, v) => {
-              closeExplainDrawer();
-              navigateToPassage(cid, v);
-            }}
-          />
-        )}
+        {/* Deep Dives, Historical Context & AI Q&A (Selah+ Premium) */}
+        {isSelahPlus ? (
+          <>
+            {!isKidsMode && (
+              <VerseDeepDiveExpander
+                key={activeExplainVerseId}
+                verseId={activeExplainVerseId}
+                bookId={bookId}
+                verseRef={explanation.verseRef}
+                verseText={verseText || explanation.whatThisMeans}
+                summary={explanation.whatThisMeans}
+                surroundingContext={surroundingContext}
+                onJumpChapter={(cid, v) => {
+                  closeExplainDrawer();
+                  navigateToPassage(cid, v);
+                }}
+              />
+            )}
 
-        {/* Personal AI Verse Q&A & Sermon Prep */}
-        <VerseAiQaPanel
-          key={explanation.verseRef}
-          verseRef={explanation.verseRef}
-          verseText={verseText || explanation.whatThisMeans}
-          surroundingContext={surroundingContext}
-          bookId={bookId}
-          illustrationId={illustrationId}
-        />
+            <VerseAiQaPanel
+              key={explanation.verseRef}
+              verseRef={explanation.verseRef}
+              verseText={verseText || explanation.whatThisMeans}
+              surroundingContext={surroundingContext}
+              bookId={bookId}
+              illustrationId={illustrationId}
+            />
+          </>
+        ) : (
+          <div className="mb-4 rounded-2xl border border-[#D6CCBA] bg-[#F4EFE4] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="space-y-1">
+              <div className="inline-flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[#8B3A2B]">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Go Deeper with Selah+</span>
+              </div>
+              <p className="text-xs text-[#4A463F] leading-relaxed">
+                Unlock Historical &amp; Cultural Context, Cross-Reference Chains, Full Theological Deep Dives, and AI Verse Q&amp;A.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => openSelahPlusModal('deepDive')}
+              className="px-3.5 py-2 rounded-xl bg-[#8B3A2B] hover:bg-[#742E21] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer transition-colors"
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Unlock Selah+</span>
+            </button>
+          </div>
+        )}
 
         {/* Reflect in Journal Primary Action */}
         <button

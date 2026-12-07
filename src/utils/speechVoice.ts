@@ -12,6 +12,7 @@ export interface NarratorVoiceOption {
   previewUrl: string;
   langHint: 'en-US' | 'en-GB';
   genderHint: 'female' | 'male';
+  isPremium?: boolean;
 }
 
 export const DEFAULT_NARRATOR_VOICE: NarratorVoiceId = 'clara';
@@ -24,6 +25,7 @@ export const NARRATOR_VOICES: NarratorVoiceOption[] = [
     previewUrl: 'https://pub-b521244d963e491aa70558f42bce419f.r2.dev/voices/clara.mp3',
     langHint: 'en-US',
     genderHint: 'female',
+    isPremium: false,
   },
   {
     id: 'michael',
@@ -32,6 +34,7 @@ export const NARRATOR_VOICES: NarratorVoiceOption[] = [
     previewUrl: 'https://pub-b521244d963e491aa70558f42bce419f.r2.dev/voices/michael.mp3',
     langHint: 'en-US',
     genderHint: 'male',
+    isPremium: true,
   },
   {
     id: 'george',
@@ -40,10 +43,15 @@ export const NARRATOR_VOICES: NarratorVoiceOption[] = [
     previewUrl: 'https://pub-b521244d963e491aa70558f42bce419f.r2.dev/voices/george.mp3',
     langHint: 'en-GB',
     genderHint: 'male',
+    isPremium: true,
   },
 ];
 
-export function resolveNarratorVoiceId(preferredVoiceURI?: string): NarratorVoiceId {
+export function resolveNarratorVoiceId(
+  preferredVoiceURI?: string,
+  isSelahPlus = true,
+): NarratorVoiceId {
+  if (!isSelahPlus) return DEFAULT_NARRATOR_VOICE;
   if (
     preferredVoiceURI === 'clara' ||
     preferredVoiceURI === 'michael' ||
@@ -54,13 +62,19 @@ export function resolveNarratorVoiceId(preferredVoiceURI?: string): NarratorVoic
   return DEFAULT_NARRATOR_VOICE;
 }
 
-export function getNarratorVoiceOption(preferredVoiceURI?: string): NarratorVoiceOption {
-  const id = resolveNarratorVoiceId(preferredVoiceURI);
+export function getNarratorVoiceOption(
+  preferredVoiceURI?: string,
+  isSelahPlus = true,
+): NarratorVoiceOption {
+  const id = resolveNarratorVoiceId(preferredVoiceURI, isSelahPlus);
   return NARRATOR_VOICES.find((v) => v.id === id) ?? NARRATOR_VOICES[0];
 }
 
-export function getActiveVoiceDisplayName(preferredVoiceURI?: string): string {
-  return getNarratorVoiceOption(preferredVoiceURI).name;
+export function getActiveVoiceDisplayName(
+  preferredVoiceURI?: string,
+  isSelahPlus = true,
+): string {
+  return getNarratorVoiceOption(preferredVoiceURI, isSelahPlus).name;
 }
 
 export function isGeminiVoice(voice: Pick<SpeechSynthesisVoice, 'name' | 'voiceURI'>): boolean {

@@ -33,8 +33,14 @@ interface LessonsViewProps {
 }
 
 export const LessonsView: React.FC<LessonsViewProps> = ({ embedded = false }) => {
-  const { preferences, selectedExploreItem, navigateToPassage, openJournalSheet, consumeAudioSession } =
-    useStudyStore();
+  const {
+    preferences,
+    selectedExploreItem,
+    navigateToPassage,
+    openJournalSheet,
+    consumeAudioSession,
+    isSelahPlus,
+  } = useStudyStore();
 
   const [selectedCategory, setSelectedCategory] = useState<'all' | LessonCategory>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -113,7 +119,7 @@ export const LessonsView: React.FC<LessonsViewProps> = ({ embedded = false }) =>
     }
     if (!consumeAudioSession()) return;
 
-    const voiceId = resolveNarratorVoiceId(preferences.preferredVoiceURI);
+    const voiceId = resolveNarratorVoiceId(preferences.preferredVoiceURI, isSelahPlus);
     const entry = LESSON_AUDIO_MANIFEST[lesson.id];
     const variant = entry?.[voiceId] ?? entry?.clara ?? entry?.michael ?? entry?.george;
     if (variant?.url) {

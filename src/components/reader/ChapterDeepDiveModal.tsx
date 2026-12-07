@@ -680,7 +680,8 @@ export const ChapterDeepDiveModal: React.FC<ChapterDeepDiveModalProps> = ({
   initialTab = 'study',
   illustrationId,
 }) => {
-  if (!open || (!chapter && !story)) return null;
+  const { isSelahPlus } = useStudyStore();
+  if (!open || !isSelahPlus || (!chapter && !story)) return null;
 
   const kind: DeepDiveKind = story ? 'story' : 'chapter';
   const cacheKey = story

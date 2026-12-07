@@ -25,7 +25,6 @@ import { downloadSabbathIcs, getNextSaturdayService } from '../../utils/sabbathS
 import { usePartnerImages } from '../../utils/partnerImageStore';
 import { usePartnerSocialProfiles } from '../../utils/partnerProfileStore';
 import { useStudyStore } from '../../store/useStudyStore';
-import { FREE_DAILY_QUOTAS } from '../../services/billingAdapter';
 import { MiniQuizModal } from '../quiz/MiniQuizModal';
 import { SundayReadingsModal } from '../church/SundayReadingsModal';
 import { ChapterDeepDiveModal } from '../reader/ChapterDeepDiveModal';
@@ -150,7 +149,6 @@ export const TodayScreen: React.FC = () => {
     togglePlanDayComplete,
     updatePreferences,
     isSelahPlus,
-    usageMeter,
     openSelahPlusModal,
     consumeAudioSession,
   } = useStudyStore();
@@ -320,12 +318,13 @@ export const TodayScreen: React.FC = () => {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setShowDeepDiveModal(true)}
+                  onClick={() => (isSelahPlus ? setShowDeepDiveModal(true) : openSelahPlusModal('deepDive'))}
                   disabled={!chapterData}
                   className="px-3.5 py-2 bg-[#F3EDE0] hover:bg-[#EADFC9] text-[#24221E] text-xs font-semibold rounded-full inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
                 >
                   <Compass className="w-3.5 h-3.5 text-[#8B3A2B]" />
                   <span>Study Guide</span>
+                  {!isSelahPlus && <Sparkles className="w-3 h-3 text-[#8B3A2B]" />}
                 </button>
               </div>
 
@@ -499,7 +498,7 @@ export const TodayScreen: React.FC = () => {
             </p>
           </div>
           <div className="mt-3 text-[0.6875rem] font-medium text-[#8B3A2B] inline-flex items-center gap-1">
-            <span>Read lexicon note</span>
+            <span>{isSelahPlus ? 'Read lexicon note' : 'Selah+ · Word Lens'}</span>
             <ArrowRight className="w-3 h-3 transform group-hover:translate-x-0.5 transition-transform" />
           </div>
         </button>
@@ -529,13 +528,13 @@ export const TodayScreen: React.FC = () => {
 
         {/* Chapter Deep Dive & Original Words */}
         <button
-          onClick={() => setShowDeepDiveModal(true)}
+          onClick={() => (isSelahPlus ? setShowDeepDiveModal(true) : openSelahPlusModal('deepDive'))}
           disabled={!chapterData}
           className="text-left p-4 bg-[#F4EFE4]/60 hover:bg-[#F4EFE4] border border-[#E2DACB] transition-colors group cursor-pointer flex flex-col justify-between disabled:opacity-60"
         >
           <div>
             <div className="flex items-center justify-between text-[0.625rem] uppercase tracking-[0.16em] text-[#8C867B]">
-              <span>Deep Dive</span>
+              <span>Deep Dive {!isSelahPlus ? '· Selah+' : ''}</span>
               <Compass className="w-3.5 h-3.5 text-[#8B3A2B]" />
             </div>
             <div className="font-serif font-semibold text-base text-[#24221E] mt-1 group-hover:text-[#8B3A2B] transition-colors">
@@ -915,8 +914,8 @@ export const TodayScreen: React.FC = () => {
             </h3>
             <p className="text-xs text-[#5B564D] leading-relaxed">
               {isSelahPlus
-                ? 'Thank you for supporting Selah. All deep study tools and audio features are unlocked.'
-                : `Today's free allowance: Explain ${usageMeter.explainIds.length}/${FREE_DAILY_QUOTAS.explain} · Word Lens ${usageMeter.wordLensIds.length}/${FREE_DAILY_QUOTAS.wordLens} · Audio ${usageMeter.audioSessions}/${FREE_DAILY_QUOTAS.audio}`}
+                ? 'Thank you for supporting Selah. All 100 stories, deep study tools, Word Lens, and all 3 narrator voices are unlocked.'
+                : 'Full Bible & simple verse explanations stay free forever. Upgrade for all 100 stories, Deep Dives, Hebrew/Greek Word Lens & all 3 voices.'}
             </p>
           </div>
           <button

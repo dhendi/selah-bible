@@ -11,6 +11,7 @@ import {
   HeartHandshake,
   Images,
   ListMusic,
+  Lock,
   PenLine,
   Play,
   Printer,
@@ -26,6 +27,7 @@ import {
   STORY_SECTIONS,
   getStoryPrimarySection,
   getStorySections,
+  isStoryUnlocked,
 } from '../../data/seedBibleStories';
 import type { StorySection } from '../../types/bible';
 import { parseBookIdFromChapter } from '../../data/bookGroups';
@@ -65,10 +67,11 @@ type StoryAudioVariantShape = {
 function resolveStoryVoiceTrack(
   storyId: string,
   preferredVoiceURI?: string,
+  isSelahPlus = true,
 ): { url: string; durationSec: number; timings: StoryAudioTiming[] } | null {
   const entry = STORY_AUDIO_MANIFEST[storyId] as StoryAudioVariantShape | undefined;
   if (!entry) return null;
-  const voiceId = resolveNarratorVoiceId(preferredVoiceURI);
+  const voiceId = resolveNarratorVoiceId(preferredVoiceURI, isSelahPlus);
   const variant = entry.variants?.[voiceId];
   if (variant?.url) return variant;
   if (entry.variants) {
@@ -168,7 +171,11 @@ export const StoriesView: React.FC = () => {
 
   useEffect(() => {
     if (!activeStoryId) return;
-    const voiceTrack = resolveStoryVoiceTrack(activeStoryId, preferences.preferredVoiceURI);
+    const voiceTrack = resolveStoryVoiceTrack(
+      activeStoryId,
+      preferences.preferredVoiceURI,
+      isSelahPlus,
+    );
     let cancelled = false;
     const checkPromise = voiceTrack?.url ? isAudioCached(voiceTrack.url) : Promise.resolve(false);
     checkPromise.then((cached) => {
@@ -177,7 +184,7 @@ export const StoriesView: React.FC = () => {
     return () => {
       cancelled = true;
     };
-  }, [activeStoryId, preferences.preferredVoiceURI]);
+  }, [activeStoryId, preferences.preferredVoiceURI, isSelahPlus]);
 
   const trimmedQuery = searchQuery.trim().toLowerCase();
 
@@ -267,6 +274,10 @@ export const StoriesView: React.FC = () => {
         : 'font-serif';
 
   const handleOpenStory = (storyId: string) => {
+    if (!isStoryUnlocked(storyId, isSelahPlus)) {
+      openSelahPlusModal('stories');
+      return;
+    }
     setActiveStoryId(storyId);
     setLastStoryId(storyId);
     if (typeof window !== 'undefined') {
@@ -333,7 +344,11 @@ export const StoriesView: React.FC = () => {
     ) {
       return { beatIndex: null as number | null, range: null as { start: number; end: number } | null };
     }
-    const voiceTrack = resolveStoryVoiceTrack(activeStory.id, preferences.preferredVoiceURI);
+    const voiceTrack = resolveStoryVoiceTrack(
+      activeStory.id,
+      preferences.preferredVoiceURI,
+      isSelahPlus,
+    );
     const activeTimings = audioPlayer.track.timings ?? voiceTrack?.timings;
     const duration =
       audioPlayer.duration > 0
@@ -358,7 +373,7 @@ export const StoriesView: React.FC = () => {
       beatIndex: hit.beatIndex,
       range: word ? { start: word.start, end: word.end } : null,
     };
-  }, [activeStory, audioPlayer, beatWordTimelines, preferences.preferredVoiceURI]);
+  }, [activeStory, audioPlayer, beatWordTimelines, preferences.preferredVoiceURI, isSelahPlus]);
 
   const activeAudioBeatIndex = isSpeechPlaying ? speechAudioBeatIndex : globalStorySync.beatIndex;
   const activeAudioCharRange = isSpeechPlaying ? speechAudioCharRange : globalStorySync.range;
@@ -455,7 +470,11 @@ export const StoriesView: React.FC = () => {
       speakSegment(0);
     };
 
-    const voiceTrack = resolveStoryVoiceTrack(activeStory.id, preferences.preferredVoiceURI);
+    const voiceTrack = resolveStoryVoiceTrack(
+      activeStory.id,
+      preferences.preferredVoiceURI,
+      isSelahPlus,
+    );
     if (voiceTrack?.url) {
       cancelSpeechAudio();
       audioCancelledRef.current = false;
@@ -490,7 +509,11 @@ export const StoriesView: React.FC = () => {
       openSelahPlusModal('offlineAudio');
       return;
     }
-    const voiceTrack = resolveStoryVoiceTrack(activeStory.id, preferences.preferredVoiceURI);
+    const voiceTrack = resolveStoryVoiceTrack(
+      activeStory.id,
+      preferences.preferredVoiceURI,
+      isSelahPlus,
+    );
     const videoUrls = getStoryVideoUrls(activeStory.beats);
     if (!voiceTrack?.url && videoUrls.length === 0) return;
     setIsCachingStory(true);
@@ -524,9 +547,13 @@ export const StoriesView: React.FC = () => {
 
   const handlePlayStoriesPlaylist = (storiesList = filteredStories, startStoryId?: string) => {
     if (storiesList.length === 0) return;
+    if (!isSelahPlus) {
+      openSelahPlusModal('stories');
+      return;
+    }
     const tracks = storiesList
       .map((s) => {
-        const voiceTrack = resolveStoryVoiceTrack(s.id, preferences.preferredVoiceURI);
+        const voiceTrack = resolveStoryVoiceTrack(s.id, preferences.preferredVoiceURI, isSelahPlus);
         if (!voiceTrack?.url) return null;
         return {
           kind: 'story' as const,
@@ -575,6 +602,56 @@ export const StoriesView: React.FC = () => {
     setSharedGroupGuide(true);
     window.setTimeout(() => setSharedGroupGuide(false), 2400);
   };
+
+  if (activeStory && !isStoryUnlocked(activeStory.id, isSelahPlus)) {
+    return (
+      <div ref={topRef} className="space-y-5 pb-6">
+        <button
+          onClick={handleBackToStories}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F3EFE6] hover:bg-[#EAE3D5] text-xs font-semibold text-[#2C2C2A] transition-colors cursor-pointer"
+        >
+          <ArrowLeft className="w-3.5 h-3.5 text-[#8B3A2B]" />
+          <span>All Stories</span>
+        </button>
+
+        <div className="bg-white rounded-3xl border border-[#E5DFD5] overflow-hidden shadow-sm">
+          <div className="relative aspect-[16/9] bg-[#F5EFE4]">
+            <img
+              src={assetUrl(activeStory.coverImageUrl)}
+              alt={activeStory.title}
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#1A1815]/80 via-[#1A1815]/25 to-transparent" />
+            <div className="absolute bottom-4 left-4 right-4 text-white space-y-1">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F3E9D2] text-[#8B3A2B] text-[0.6875rem] font-bold">
+                <Lock className="w-3 h-3" />
+                <span>Selah+ Story</span>
+              </span>
+              <h2 className="text-2xl font-serif font-bold">{activeStory.title}</h2>
+              <p className="text-xs text-white/85">{activeStory.scriptureRange}</p>
+            </div>
+          </div>
+          <div className="p-5 sm:p-6 space-y-4">
+            <p className="text-sm text-[#484642] leading-relaxed">{activeStory.summary}</p>
+            <div className="rounded-2xl bg-[#F4EFE4] border border-[#E2DACB] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="text-xs text-[#5B564D] leading-relaxed">
+                The first 2 stories in every pack are free. Unlock all {SEED_BIBLE_STORIES.length}{' '}
+                illustrated stories, animated scenes, audio voices, and quizzes with Selah+.
+              </div>
+              <button
+                type="button"
+                onClick={() => openSelahPlusModal('stories')}
+                className="px-4 py-2.5 rounded-xl bg-[#8B3A2B] hover:bg-[#742E21] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer transition-colors"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Unlock with Selah+</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (activeStory) {
     const prevStory =
@@ -634,7 +711,7 @@ export const StoriesView: React.FC = () => {
               className="py-2 rounded-xl sm:rounded-full"
             />
 
-            {resolveStoryVoiceTrack(activeStory.id, preferences.preferredVoiceURI)?.url && (
+            {resolveStoryVoiceTrack(activeStory.id, preferences.preferredVoiceURI, isSelahPlus)?.url && (
               <button
                 onClick={handleToggleOfflineStory}
                 disabled={isCachingStory}
@@ -660,11 +737,12 @@ export const StoriesView: React.FC = () => {
             )}
 
             <button
-              onClick={() => setShowDeepDiveModal(true)}
+              onClick={() => (isSelahPlus ? setShowDeepDiveModal(true) : openSelahPlusModal('deepDive'))}
               className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl sm:rounded-full bg-[#FBF8F1] border border-[#D6CCBA] hover:border-[#8B3A2B] text-[#24221E] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
             >
               <Compass className="w-3.5 h-3.5 text-[#8B3A2B] shrink-0" />
               <span>Deep Dive</span>
+              {!isSelahPlus && <Sparkles className="w-3 h-3 text-[#8B3A2B] shrink-0" />}
             </button>
 
             <button
@@ -1038,11 +1116,16 @@ export const StoriesView: React.FC = () => {
     trackNumber?: number,
   ) => {
     const storySections = getStorySections(story);
+    const unlocked = isStoryUnlocked(story.id, isSelahPlus);
     return (
       <button
         key={story.id}
         onClick={() => handleOpenStory(story.id)}
-        className="w-full h-full flex flex-col text-left bg-white rounded-2xl border border-[#E5DFD5] overflow-hidden shadow-xs hover:shadow-md hover:border-[#C8B9A6] transition-all group cursor-pointer"
+        className={`w-full h-full flex flex-col text-left bg-white rounded-2xl border overflow-hidden shadow-xs hover:shadow-md transition-all group cursor-pointer ${
+          unlocked
+            ? 'border-[#E5DFD5] hover:border-[#C8B9A6]'
+            : 'border-[#E5DFD5] hover:border-[#8B3A2B]/40'
+        }`}
       >
         <div className="relative bg-[#F5EFE4] shrink-0">
           <img
@@ -1055,7 +1138,9 @@ export const StoriesView: React.FC = () => {
                 img.src = assetUrl('/images/stories/creation-eden-1.webp');
               }
             }}
-            className={`w-full ${compact ? 'aspect-[16/10]' : 'aspect-[6/5] sm:aspect-[4/3]'} object-cover block group-hover:scale-[1.015] transition-transform duration-300`}
+            className={`w-full ${compact ? 'aspect-[16/10]' : 'aspect-[6/5] sm:aspect-[4/3]'} object-cover block group-hover:scale-[1.015] transition-transform duration-300 ${
+              unlocked ? '' : 'opacity-90'
+            }`}
             loading="lazy"
           />
           <div className="absolute top-2.5 left-2.5 flex flex-wrap items-center gap-1.5">
@@ -1080,6 +1165,24 @@ export const StoriesView: React.FC = () => {
               </span>
             )}
           </div>
+          {!isSelahPlus && (
+            <span
+              className={`absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full text-[0.625rem] font-bold inline-flex items-center gap-1 shadow-xs ${
+                unlocked
+                  ? 'bg-[#285842] text-white'
+                  : 'bg-[#FAF7F2]/95 text-[#8B3A2B] border border-[#D6CCBA]'
+              }`}
+            >
+              {unlocked ? (
+                <span>Free</span>
+              ) : (
+                <>
+                  <Lock className="w-2.5 h-2.5" />
+                  <span>Selah+</span>
+                </>
+              )}
+            </span>
+          )}
         </div>
 
         <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between space-y-2">
@@ -1124,9 +1227,17 @@ export const StoriesView: React.FC = () => {
               </div>
             )}
 
-            <div className="flex items-center justify-between text-xs font-semibold text-[#285842]">
-              <span>Read Story</span>
-              <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
+            <div
+              className={`flex items-center justify-between text-xs font-semibold ${
+                unlocked ? 'text-[#285842]' : 'text-[#8B3A2B]'
+              }`}
+            >
+              <span>{unlocked ? 'Read Story' : 'Unlock with Selah+'}</span>
+              {unlocked ? (
+                <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
+              ) : (
+                <Lock className="w-3.5 h-3.5" />
+              )}
             </div>
           </div>
         </div>
