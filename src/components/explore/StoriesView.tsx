@@ -41,6 +41,8 @@ import { preloadDeepDiveBundle } from '../../services/deepDiveApi';
 import { StoryQuizCard } from './StoryQuizCard';
 import { KidFamilyActivityCard } from './KidFamilyActivityCard';
 import { GeoTimelinePills } from './GeoTimelinePills';
+import { AnimatedBeatMedia } from './AnimatedBeatMedia';
+import { getStoryVideoUrls } from '../../data/storyVideoManifest';
 import { shareWithNativeFallback } from '../../native/capacitorBridge';
 import { exportPrintableStoryPdf } from '../../utils/printableStoryPdf';
 
@@ -452,15 +454,22 @@ export const StoriesView: React.FC = () => {
       return;
     }
     const entry = STORY_AUDIO_MANIFEST[activeStory.id];
-    if (!entry?.url) return;
+    const videoUrls = getStoryVideoUrls(activeStory.beats);
+    if (!entry?.url && videoUrls.length === 0) return;
     setIsCachingStory(true);
     try {
       if (isStoryCached) {
-        await uncacheAudioUrl(entry.url);
+        await Promise.all([
+          ...(entry?.url ? [uncacheAudioUrl(entry.url)] : []),
+          ...videoUrls.map((vUrl) => uncacheAudioUrl(vUrl)),
+        ]);
         setIsStoryCached(false);
       } else {
-        const ok = await cacheAudioUrl(entry.url);
-        if (ok) setIsStoryCached(true);
+        const results = await Promise.all([
+          ...(entry?.url ? [cacheAudioUrl(entry.url)] : []),
+          ...videoUrls.map((vUrl) => cacheAudioUrl(vUrl)),
+        ]);
+        if (results.some(Boolean)) setIsStoryCached(true);
       }
     } finally {
       setIsCachingStory(false);
@@ -702,22 +711,12 @@ export const StoriesView: React.FC = () => {
                   : 'border-[#E5DFD5]'
               }`}
             >
-              {/* Watercolor Scene Graphic */}
-              <div className="bg-[#F5EFE4] border-b border-[#EFE9DD]">
-                <img
-                  src={assetUrl(beat.imageUrl)}
-                  alt={beat.imageAlt}
-                  onError={(e) => {
-                    const img = e.currentTarget;
-                    if (!img.dataset.fallbackApplied) {
-                      img.dataset.fallbackApplied = '1';
-                      img.src = assetUrl('/images/stories/creation-eden-1.webp');
-                    }
-                  }}
-                  className="w-full aspect-[6/5] object-cover block"
-                  loading="lazy"
-                />
-              </div>
+              {/* Watercolor Scene Graphic (bundled WebP + optional R2 animated loop) */}
+              <AnimatedBeatMedia
+                key={beat.imageUrl}
+                imageUrl={beat.imageUrl}
+                imageAlt={beat.imageAlt}
+              />
 
               {/* Scene Narrative & Scripture References */}
               <div className="p-4 sm:p-5 space-y-3">

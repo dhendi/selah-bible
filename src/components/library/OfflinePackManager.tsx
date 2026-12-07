@@ -20,6 +20,7 @@ import {
   getStorySections,
 } from '../../data/seedBibleStories';
 import { STORY_AUDIO_MANIFEST } from '../../data/storyAudioManifest';
+import { getStoryVideoUrls } from '../../data/storyVideoManifest';
 import { cacheAudioUrl } from '../../utils/offlineAudio';
 
 const BIBLE_CACHE_NAME = 'selah-bibles-v1';
@@ -101,10 +102,12 @@ export const OfflinePackManager: React.FC = () => {
 
   const audioAlbums = useMemo(() => {
     return STORY_SECTIONS.slice(0, 4).map((sec) => {
-      const urls = SEED_BIBLE_STORIES.filter((s) => getStorySections(s).includes(sec.id))
+      const stories = SEED_BIBLE_STORIES.filter((s) => getStorySections(s).includes(sec.id));
+      const audioUrls = stories
         .map((s) => STORY_AUDIO_MANIFEST[s.id]?.url)
         .filter((u): u is string => Boolean(u));
-      return { id: sec.id, urls };
+      const videoUrls = stories.flatMap((s) => getStoryVideoUrls(s.beats));
+      return { id: sec.id, urls: audioUrls, mediaUrls: [...audioUrls, ...videoUrls] };
     });
   }, []);
 
@@ -162,7 +165,7 @@ export const OfflinePackManager: React.FC = () => {
     }
     await Promise.all(Array.from({ length: 4 }, () => worker()));
     setBusyJob(null);
-    setStatusNote(`Saved ${albumId} audio (${urls.length} stories) for offline listening.`);
+    setStatusNote(`Saved ${albumId} audio & animated scenes for offline study.`);
     refreshSummary();
   };
 
@@ -306,7 +309,7 @@ export const OfflinePackManager: React.FC = () => {
                   <button
                     type="button"
                     disabled={Boolean(busyJob) || album.urls.length === 0}
-                    onClick={() => handleDownloadAudioAlbum(album.id, album.urls)}
+                    onClick={() => handleDownloadAudioAlbum(album.id, album.mediaUrls)}
                     className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#F3E9D2] hover:bg-[#EADBBF] border border-[#D6CCBA] disabled:opacity-50 text-[#8B3A2B] text-[11px] font-semibold shrink-0 cursor-pointer"
                   >
                     {isWorking ? (
