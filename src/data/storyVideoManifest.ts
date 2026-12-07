@@ -7,6 +7,8 @@ export const STORY_VIDEO_BASE_URL = 'https://pub-b521244d963e491aa70558f42bce419
 export const STORY_VIDEO_BEATS: Record<string, string> = {
   '/images/stories/andrew-1.webp': `${STORY_VIDEO_BASE_URL}/andrew-1.mp4`,
   '/images/stories/james-john-1.webp': `${STORY_VIDEO_BASE_URL}/james-john-1.mp4`,
+  '/images/stories/noah-1.webp': `${STORY_VIDEO_BASE_URL}/noah-1.mp4`,
+  '/images/stories/david-goliath-1.webp': `${STORY_VIDEO_BASE_URL}/david-goliath-1.mp4`,
 };
 
 export function getStoryBeatVideoUrl(imageUrl?: string): string | null {
