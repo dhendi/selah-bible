@@ -711,12 +711,30 @@ export const StoriesView: React.FC = () => {
                   : 'border-[#E5DFD5]'
               }`}
             >
-              {/* Watercolor Scene Graphic (bundled WebP + optional R2 animated loop) */}
-              <AnimatedBeatMedia
-                key={beat.imageUrl}
-                imageUrl={beat.imageUrl}
-                imageAlt={beat.imageAlt}
-              />
+              {/* Watercolor Scene Graphic (Beat 1 supports R2 animated loop; Beats 2+ remain calm still art) */}
+              {idx === 0 ? (
+                <AnimatedBeatMedia
+                  key={beat.imageUrl}
+                  imageUrl={beat.imageUrl}
+                  imageAlt={beat.imageAlt}
+                />
+              ) : (
+                <div className="bg-[#F5EFE4] border-b border-[#EFE9DD]">
+                  <img
+                    src={assetUrl(beat.imageUrl)}
+                    alt={beat.imageAlt}
+                    onError={(e) => {
+                      const img = e.currentTarget;
+                      if (!img.dataset.fallbackApplied) {
+                        img.dataset.fallbackApplied = '1';
+                        img.src = assetUrl('/images/stories/creation-eden-1.webp');
+                      }
+                    }}
+                    className="w-full aspect-[6/5] object-cover block"
+                    loading="lazy"
+                  />
+                </div>
+              )}
 
               {/* Scene Narrative & Scripture References */}
               <div className="p-4 sm:p-5 space-y-3">
