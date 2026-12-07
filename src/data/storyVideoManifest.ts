@@ -59,6 +59,8 @@ export const STORY_VIDEO_BEATS: Record<string, string> = {
   '/images/stories/paralytic-roof-1.webp': `${STORY_VIDEO_BASE_URL}/paralytic-roof-1.mp4`,
   '/images/stories/nicodemus-1.webp': `${STORY_VIDEO_BASE_URL}/nicodemus-1.mp4`,
   '/images/stories/mary-martha-1.webp': `${STORY_VIDEO_BASE_URL}/mary-martha-1.mp4`,
+  '/images/stories/peter-prison-1.webp': `${STORY_VIDEO_BASE_URL}/peter-prison-1.mp4`,
+  '/images/stories/stephen-faith-1.webp': `${STORY_VIDEO_BASE_URL}/stephen-faith-1.mp4`,
 };
 
 export function getStoryBeatVideoUrl(imageUrl?: string): string | null {
