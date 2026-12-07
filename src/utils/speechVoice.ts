@@ -1,146 +1,100 @@
 /**
- * Ranks and selects free, natural-sounding English voices available
- * in the user's browser, OS WebView, or free open-source Kokoro narrations.
- * Paid / Gemini TTS voices are intentionally excluded.
+ * Curated narrator voices backed by pre-generated studio Kokoro MP3s on R2,
+ * plus internal helpers for fallback speech on uncached chapters/hymns.
  */
 
-export const KOKORO_VOICE_URI = '__kokoro__';
+export type NarratorVoiceId = 'clara' | 'michael' | 'george';
 
-const HIGH_QUALITY_TOKENS = [
-  'natural',
-  'neural',
-  'online',
-  'enhanced',
-  'premium',
-  'wavenet',
-  'studio',
+export interface NarratorVoiceOption {
+  id: NarratorVoiceId;
+  name: string;
+  subtitle: string;
+  previewUrl: string;
+  langHint: 'en-US' | 'en-GB';
+  genderHint: 'female' | 'male';
+}
+
+export const DEFAULT_NARRATOR_VOICE: NarratorVoiceId = 'clara';
+
+export const NARRATOR_VOICES: NarratorVoiceOption[] = [
+  {
+    id: 'clara',
+    name: 'Clara',
+    subtitle: 'Warm female voice',
+    previewUrl: 'https://pub-b521244d963e491aa70558f42bce419f.r2.dev/voices/clara.mp3',
+    langHint: 'en-US',
+    genderHint: 'female',
+  },
+  {
+    id: 'michael',
+    name: 'Michael',
+    subtitle: 'Calm male voice',
+    previewUrl: 'https://pub-b521244d963e491aa70558f42bce419f.r2.dev/voices/michael.mp3',
+    langHint: 'en-US',
+    genderHint: 'male',
+  },
+  {
+    id: 'george',
+    name: 'George',
+    subtitle: 'Classic British male',
+    previewUrl: 'https://pub-b521244d963e491aa70558f42bce419f.r2.dev/voices/george.mp3',
+    langHint: 'en-GB',
+    genderHint: 'male',
+  },
 ];
 
-const PREFERRED_VOICE_NAMES = [
-  'aria',
-  'jenny',
-  'ava',
-  'andrew',
-  'emma',
-  'brian',
-  'guy',
-  'sonia',
-  'ryan',
-  'libby',
-  'google us english',
-  'google uk english',
-  'samantha',
-  'daniel',
-  'karen',
-  'serena',
-  'moira',
-  'tessa',
-  'nora',
-];
+export function resolveNarratorVoiceId(preferredVoiceURI?: string): NarratorVoiceId {
+  if (
+    preferredVoiceURI === 'clara' ||
+    preferredVoiceURI === 'michael' ||
+    preferredVoiceURI === 'george'
+  ) {
+    return preferredVoiceURI;
+  }
+  return DEFAULT_NARRATOR_VOICE;
+}
 
-const ROBOTIC_VOICE_TOKENS = [
-  'espeak',
-  'festival',
-  'microsoft david',
-  'microsoft zira',
-  'microsoft mark',
-  'microsoft hazel',
-  'microsoft george',
-];
+export function getNarratorVoiceOption(preferredVoiceURI?: string): NarratorVoiceOption {
+  const id = resolveNarratorVoiceId(preferredVoiceURI);
+  return NARRATOR_VOICES.find((v) => v.id === id) ?? NARRATOR_VOICES[0];
+}
+
+export function getActiveVoiceDisplayName(preferredVoiceURI?: string): string {
+  return getNarratorVoiceOption(preferredVoiceURI).name;
+}
 
 export function isGeminiVoice(voice: Pick<SpeechSynthesisVoice, 'name' | 'voiceURI'>): boolean {
   const combined = `${voice.name} ${voice.voiceURI}`.toLowerCase();
   return combined.includes('gemini');
 }
 
-export function isKokoroVoiceSelected(preferredVoiceURI?: string): boolean {
-  return preferredVoiceURI === KOKORO_VOICE_URI;
-}
-
-export function scoreSpeechVoice(voice: SpeechSynthesisVoice): number {
-  if (isGeminiVoice(voice)) return -1000;
-  const name = voice.name.toLowerCase();
-  const lang = voice.lang.toLowerCase();
-  let score = 0;
-
-  if (lang.startsWith('en-us') || lang.startsWith('en_us')) score += 25;
-  else if (lang.startsWith('en-gb') || lang.startsWith('en_gb')) score += 22;
-  else if (lang.startsWith('en')) score += 15;
-  else return -1000;
-
-  for (const token of HIGH_QUALITY_TOKENS) {
-    if (name.includes(token)) score += 100;
-  }
-  for (const preferred of PREFERRED_VOICE_NAMES) {
-    if (name.includes(preferred)) score += 60;
-  }
-  for (const robotic of ROBOTIC_VOICE_TOKENS) {
-    if (name.includes(robotic)) score -= 50;
-  }
-
-  // Cloud / network voices in Chrome & Edge are usually neural
-  if (!voice.localService) score += 20;
-
-  return score;
-}
-
-export function getRankedEnglishVoices(): SpeechSynthesisVoice[] {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return [];
-  const voices = window.speechSynthesis.getVoices() || [];
-  return voices
-    .filter((v) => v.lang.toLowerCase().startsWith('en') && !isGeminiVoice(v))
-    .sort((a, b) => scoreSpeechVoice(b) - scoreSpeechVoice(a));
-}
+const FEMALE_TOKENS = ['aria', 'jenny', 'ava', 'emma', 'sonia', 'libby', 'samantha', 'female', 'serena', 'moira', 'tessa', 'nora'];
+const MALE_TOKENS = ['andrew', 'brian', 'guy', 'ryan', 'daniel', 'male', 'george', 'arthur'];
 
 export function pickBestNaturalVoice(
   preferredVoiceURI?: string,
 ): SpeechSynthesisVoice | undefined {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return undefined;
-  const voices = window.speechSynthesis.getVoices() || [];
-  if (preferredVoiceURI && preferredVoiceURI !== KOKORO_VOICE_URI) {
-    const exact = voices.find(
-      (v) =>
-        !isGeminiVoice(v) &&
-        (v.voiceURI === preferredVoiceURI || v.name === preferredVoiceURI),
-    );
-    if (exact) return exact;
-  }
-  const ranked = getRankedEnglishVoices();
-  return ranked[0] ?? voices.find((v) => !isGeminiVoice(v));
+  const voices = (window.speechSynthesis.getVoices() || []).filter(
+    (v) => v.lang.toLowerCase().startsWith('en') && !isGeminiVoice(v),
+  );
+  if (voices.length === 0) return undefined;
+
+  const target = getNarratorVoiceOption(preferredVoiceURI);
+  const scored = [...voices].sort((a, b) => scoreForTarget(b, target) - scoreForTarget(a, target));
+  return scored[0];
 }
 
-export function formatShortVoiceLabel(voice: Pick<SpeechSynthesisVoice, 'name' | 'lang'>): string {
-  const cleaned = voice.name
-    .replace(/^Microsoft\s+/i, '')
-    .replace(/\s*Online\s*\(Natural\)/i, '')
-    .replace(/\s*-\s*English\s*\([^)]+\)/i, '')
-    .replace(/\s*\([^)]+\)\s*$/, '')
-    .trim();
-  return cleaned || voice.name;
-}
-
-export function getVoiceQualityBadge(voice: SpeechSynthesisVoice): 'Natural' | 'Device' {
-  const lower = voice.name.toLowerCase();
-  if (
-    !voice.localService ||
-    HIGH_QUALITY_TOKENS.some((tok) => lower.includes(tok)) ||
-    lower.includes('google ')
-  ) {
-    return 'Natural';
-  }
-  return 'Device';
-}
-
-export function getActiveVoiceDisplayName(preferredVoiceURI?: string): string {
-  if (preferredVoiceURI === KOKORO_VOICE_URI) return 'Kokoro Free';
-  if (preferredVoiceURI) {
-    const matched = getRankedEnglishVoices().find(
-      (v) => v.voiceURI === preferredVoiceURI || v.name === preferredVoiceURI,
-    );
-    if (matched) return formatShortVoiceLabel(matched);
-  }
-  const auto = pickBestNaturalVoice();
-  return auto ? `Auto (${formatShortVoiceLabel(auto)})` : 'Auto Voice';
+function scoreForTarget(v: SpeechSynthesisVoice, target: NarratorVoiceOption): number {
+  const lower = v.name.toLowerCase();
+  const lang = v.lang.toLowerCase();
+  let score = 0;
+  if (target.langHint === 'en-GB' && (lang.startsWith('en-gb') || lang.startsWith('en_gb'))) score += 30;
+  if (target.langHint === 'en-US' && (lang.startsWith('en-us') || lang.startsWith('en_us'))) score += 30;
+  if (lower.includes('natural') || lower.includes('neural') || !v.localService) score += 25;
+  const tokens = target.genderHint === 'female' ? FEMALE_TOKENS : MALE_TOKENS;
+  if (tokens.some((tok) => lower.includes(tok))) score += 40;
+  return score;
 }
 
 export function formatSpokenProsody(rawText: string): string {
@@ -161,11 +115,9 @@ export function createNaturalUtterance(
     utterance.voice = voice;
     utterance.lang = voice.lang;
   } else {
-    utterance.lang = 'en-US';
+    utterance.lang = getNarratorVoiceOption(options?.preferredVoiceURI).langHint;
   }
-  // Slightly warmer, unhurried default cadence when at 1.0
-  const requestedRate = options?.rate ?? 1.0;
-  utterance.rate = Math.abs(requestedRate - 1.0) < 0.01 ? 0.96 : requestedRate;
+  utterance.rate = options?.rate ?? 1.0;
   utterance.pitch = 1.0;
   return utterance;
 }

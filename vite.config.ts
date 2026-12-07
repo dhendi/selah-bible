@@ -41,6 +41,9 @@ export default defineConfig({
           if (normalized.includes('/src/data/storyAudioManifest')) {
             return 'story-audio';
           }
+          if (normalized.includes('/src/data/lessonAudioManifest')) {
+            return 'lesson-audio';
+          }
           if (normalized.includes('/src/data/storyQuizzes')) {
             return 'story-quizzes';
           }

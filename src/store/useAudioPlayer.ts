@@ -4,7 +4,7 @@ import { ambientSoundscape, type AmbientSoundMode } from '../utils/ambientSounds
 import { resolvePlayableAudioUrl } from '../utils/offlineAudio';
 
 export interface AudioTrack {
-  kind: 'chapter' | 'story';
+  kind: 'chapter' | 'story' | 'lesson';
   id: string;
   title: string;
   subtitle?: string;

@@ -53,8 +53,7 @@ import { MiniQuizModal } from '../quiz/MiniQuizModal';
 import { GroupStudyRecapModal } from '../church/GroupStudyRecapModal';
 import { ChapterDeepDiveModal } from './ChapterDeepDiveModal';
 import { triggerLightHaptic } from '../../native/capacitorBridge';
-import { createNaturalUtterance, isKokoroVoiceSelected } from '../../utils/speechVoice';
-import { VoicePickerTrigger } from '../audio/VoicePickerModal';
+import { createNaturalUtterance } from '../../utils/speechVoice';
 
 const POETRY_BOOKS = new Set(['JOB', 'PSA', 'PRO', 'ECC', 'SNG', 'LAM']);
 
@@ -458,11 +457,7 @@ export const ReaderScreen: React.FC = () => {
     if (!consumeAudioSession()) return;
     audioCancelledRef.current = false;
 
-    const hasCustomBrowserVoice =
-      Boolean(preferences.preferredVoiceURI) &&
-      !isKokoroVoiceSelected(preferences.preferredVoiceURI);
-
-    if (translationMode === 'KJV' && !hasCustomBrowserVoice) {
+    if (translationMode === 'KJV') {
       cancelSpeechAudio();
       audioCancelledRef.current = false;
       playKjvChapter(targetChapterId);
@@ -750,8 +745,6 @@ export const ReaderScreen: React.FC = () => {
               </>
             )}
           </button>
-
-          <VoicePickerTrigger variant="inline" className="pl-1.5 border-l border-[#E2DACB]" />
 
           {translationMode === 'KJV' && (
             <button

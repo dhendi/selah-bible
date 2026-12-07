@@ -32,10 +32,17 @@ import { parseBookIdFromChapter } from '../../data/bookGroups';
 import { useChapterData } from '../../data/bookLoader';
 import { useStudyStore } from '../../store/useStudyStore';
 import { assetUrl } from '../../utils/assetUrl';
-import { STORY_AUDIO_MANIFEST } from '../../data/storyAudioManifest';
+import {
+  STORY_AUDIO_MANIFEST,
+  type StoryAudioTiming,
+} from '../../data/storyAudioManifest';
 import { globalAudioPlayer, useAudioPlayer } from '../../store/useAudioPlayer';
 import { cacheAudioUrl, isAudioCached, uncacheAudioUrl } from '../../utils/offlineAudio';
-import { createNaturalUtterance, isKokoroVoiceSelected } from '../../utils/speechVoice';
+import {
+  createNaturalUtterance,
+  resolveNarratorVoiceId,
+  type NarratorVoiceId,
+} from '../../utils/speechVoice';
 import { VoicePickerTrigger } from '../audio/VoicePickerModal';
 import { ChapterDeepDiveModal } from '../reader/ChapterDeepDiveModal';
 import { preloadDeepDiveBundle } from '../../services/deepDiveApi';
@@ -46,6 +53,32 @@ import { AnimatedBeatMedia } from './AnimatedBeatMedia';
 import { getStoryVideoUrls } from '../../data/storyVideoManifest';
 import { shareWithNativeFallback } from '../../native/capacitorBridge';
 import { exportPrintableStoryPdf } from '../../utils/printableStoryPdf';
+
+type StoryAudioVariantShape = {
+  url: string;
+  durationSec: number;
+  timings: StoryAudioTiming[];
+  voice?: string;
+  variants?: Partial<Record<NarratorVoiceId, { url: string; durationSec: number; timings: StoryAudioTiming[] }>>;
+};
+
+function resolveStoryVoiceTrack(
+  storyId: string,
+  preferredVoiceURI?: string,
+): { url: string; durationSec: number; timings: StoryAudioTiming[] } | null {
+  const entry = STORY_AUDIO_MANIFEST[storyId] as StoryAudioVariantShape | undefined;
+  if (!entry) return null;
+  const voiceId = resolveNarratorVoiceId(preferredVoiceURI);
+  const variant = entry.variants?.[voiceId];
+  if (variant?.url) return variant;
+  if (entry.variants) {
+    const anyVariant = entry.variants.clara ?? entry.variants.michael ?? entry.variants.george;
+    if (anyVariant?.url) return anyVariant;
+  }
+  return entry.voice && entry.url
+    ? { url: entry.url, durationSec: entry.durationSec, timings: entry.timings }
+    : null;
+}
 
 type StoryFilter = 'all' | 'OT' | 'NT' | StorySection;
 
@@ -135,16 +168,16 @@ export const StoriesView: React.FC = () => {
 
   useEffect(() => {
     if (!activeStoryId) return;
-    const entry = STORY_AUDIO_MANIFEST[activeStoryId];
-    if (!entry?.url) return;
+    const voiceTrack = resolveStoryVoiceTrack(activeStoryId, preferences.preferredVoiceURI);
     let cancelled = false;
-    isAudioCached(entry.url).then((cached) => {
+    const checkPromise = voiceTrack?.url ? isAudioCached(voiceTrack.url) : Promise.resolve(false);
+    checkPromise.then((cached) => {
       if (!cancelled) setIsStoryCached(cached);
     });
     return () => {
       cancelled = true;
     };
-  }, [activeStoryId]);
+  }, [activeStoryId, preferences.preferredVoiceURI]);
 
   const trimmedQuery = searchQuery.trim().toLowerCase();
 
@@ -300,14 +333,17 @@ export const StoriesView: React.FC = () => {
     ) {
       return { beatIndex: null as number | null, range: null as { start: number; end: number } | null };
     }
-    const manifestEntry = STORY_AUDIO_MANIFEST[activeStory.id];
+    const voiceTrack = resolveStoryVoiceTrack(activeStory.id, preferences.preferredVoiceURI);
+    const activeTimings = audioPlayer.track.timings ?? voiceTrack?.timings;
     const duration =
-      audioPlayer.duration > 0 ? audioPlayer.duration : manifestEntry?.durationSec ?? 0;
-    if (!manifestEntry || !duration || duration <= 0) {
+      audioPlayer.duration > 0
+        ? audioPlayer.duration
+        : (audioPlayer.track.durationSec ?? voiceTrack?.durationSec ?? 0);
+    if (!activeTimings || !duration || duration <= 0) {
       return { beatIndex: null, range: null };
     }
     const ratio = audioPlayer.currentTime / duration;
-    const hit = manifestEntry.timings.find((t) => ratio >= t.startRatio && ratio < t.endRatio);
+    const hit = activeTimings.find((t) => ratio >= t.startRatio && ratio < t.endRatio);
     if (!hit) return { beatIndex: null, range: null };
     if (ratio < hit.narrStartRatio) {
       return { beatIndex: hit.beatIndex, range: null };
@@ -322,7 +358,7 @@ export const StoriesView: React.FC = () => {
       beatIndex: hit.beatIndex,
       range: word ? { start: word.start, end: word.end } : null,
     };
-  }, [activeStory, audioPlayer, beatWordTimelines]);
+  }, [activeStory, audioPlayer, beatWordTimelines, preferences.preferredVoiceURI]);
 
   const activeAudioBeatIndex = isSpeechPlaying ? speechAudioBeatIndex : globalStorySync.beatIndex;
   const activeAudioCharRange = isSpeechPlaying ? speechAudioCharRange : globalStorySync.range;
@@ -419,12 +455,8 @@ export const StoriesView: React.FC = () => {
       speakSegment(0);
     };
 
-    const manifestEntry = STORY_AUDIO_MANIFEST[activeStory.id];
-    if (
-      isKokoroVoiceSelected(preferences.preferredVoiceURI) &&
-      manifestEntry?.url &&
-      manifestEntry.voice
-    ) {
+    const voiceTrack = resolveStoryVoiceTrack(activeStory.id, preferences.preferredVoiceURI);
+    if (voiceTrack?.url) {
       cancelSpeechAudio();
       audioCancelledRef.current = false;
       void globalAudioPlayer.playTrack(
@@ -432,9 +464,9 @@ export const StoriesView: React.FC = () => {
           kind: 'story',
           id: activeStory.id,
           title: activeStory.title,
-          url: manifestEntry.url,
-          durationSec: manifestEntry.durationSec,
-          timings: manifestEntry.timings,
+          url: voiceTrack.url,
+          durationSec: voiceTrack.durationSec,
+          timings: voiceTrack.timings,
         },
         {
           playbackRate: preferences.audioSpeechRate || 1.0,
@@ -458,20 +490,20 @@ export const StoriesView: React.FC = () => {
       openSelahPlusModal('offlineAudio');
       return;
     }
-    const entry = STORY_AUDIO_MANIFEST[activeStory.id];
+    const voiceTrack = resolveStoryVoiceTrack(activeStory.id, preferences.preferredVoiceURI);
     const videoUrls = getStoryVideoUrls(activeStory.beats);
-    if (!entry?.url && videoUrls.length === 0) return;
+    if (!voiceTrack?.url && videoUrls.length === 0) return;
     setIsCachingStory(true);
     try {
       if (isStoryCached) {
         await Promise.all([
-          ...(entry?.url ? [uncacheAudioUrl(entry.url)] : []),
+          ...(voiceTrack?.url ? [uncacheAudioUrl(voiceTrack.url)] : []),
           ...videoUrls.map((vUrl) => uncacheAudioUrl(vUrl)),
         ]);
         setIsStoryCached(false);
       } else {
         const results = await Promise.all([
-          ...(entry?.url ? [cacheAudioUrl(entry.url)] : []),
+          ...(voiceTrack?.url ? [cacheAudioUrl(voiceTrack.url)] : []),
           ...videoUrls.map((vUrl) => cacheAudioUrl(vUrl)),
         ]);
         if (results.some(Boolean)) setIsStoryCached(true);
@@ -494,16 +526,16 @@ export const StoriesView: React.FC = () => {
     if (storiesList.length === 0) return;
     const tracks = storiesList
       .map((s) => {
-        const entry = STORY_AUDIO_MANIFEST[s.id];
-        if (!entry?.url || !entry.voice) return null;
+        const voiceTrack = resolveStoryVoiceTrack(s.id, preferences.preferredVoiceURI);
+        if (!voiceTrack?.url) return null;
         return {
           kind: 'story' as const,
           id: s.id,
           title: s.title,
           subtitle: s.scriptureRange,
-          url: entry.url,
-          durationSec: entry.durationSec,
-          timings: entry.timings,
+          url: voiceTrack.url,
+          durationSec: voiceTrack.durationSec,
+          timings: voiceTrack.timings,
         };
       })
       .filter((t): t is NonNullable<typeof t> => Boolean(t));
@@ -599,11 +631,10 @@ export const StoriesView: React.FC = () => {
             </button>
 
             <VoicePickerTrigger
-              includeStoryKokoroOption
               className="py-2 rounded-xl sm:rounded-full"
             />
 
-            {STORY_AUDIO_MANIFEST[activeStory.id]?.voice && (
+            {resolveStoryVoiceTrack(activeStory.id, preferences.preferredVoiceURI)?.url && (
               <button
                 onClick={handleToggleOfflineStory}
                 disabled={isCachingStory}

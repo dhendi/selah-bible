@@ -20,9 +20,10 @@ import {
 } from '../../data/seedLifeLessons';
 import { parseBookIdFromChapter } from '../../data/bookGroups';
 import { useStudyStore } from '../../store/useStudyStore';
-import { globalAudioPlayer } from '../../store/useAudioPlayer';
+import { globalAudioPlayer, useAudioPlayer } from '../../store/useAudioPlayer';
 import { assetUrl } from '../../utils/assetUrl';
-import { createNaturalUtterance } from '../../utils/speechVoice';
+import { createNaturalUtterance, resolveNarratorVoiceId } from '../../utils/speechVoice';
+import { LESSON_AUDIO_MANIFEST } from '../../data/lessonAudioManifest';
 import { VoicePickerTrigger } from '../audio/VoicePickerModal';
 import { HandUnderline } from '../ui/HandcraftedOrnaments';
 import { GeoTimelinePills } from '../explore/GeoTimelinePills';
@@ -50,6 +51,7 @@ export const LessonsView: React.FC<LessonsViewProps> = ({ embedded = false }) =>
   const [isSpeechPlaying, setIsSpeechPlaying] = useState(false);
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
   const topRef = useRef<HTMLDivElement>(null);
+  const audioPlayer = useAudioPlayer();
 
   const fontClass =
     preferences.isDyslexicFont || preferences.fontFamily === 'dyslexic'
@@ -71,17 +73,17 @@ export const LessonsView: React.FC<LessonsViewProps> = ({ embedded = false }) =>
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }
+    if (audioPlayer.track?.kind === 'lesson') {
+      globalAudioPlayer.stop();
+    }
     setIsSpeechPlaying(false);
   };
 
-  const toggleReadLessonAloud = (lesson: LifeLesson) => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-    if (isSpeechPlaying) {
-      stopLessonAudio();
+  const startLessonSpeechFallback = (lesson: LifeLesson) => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      setIsSpeechPlaying(false);
       return;
     }
-    if (!consumeAudioSession()) return;
-    globalAudioPlayer.stop();
     window.speechSynthesis.cancel();
     setIsSpeechPlaying(true);
 
@@ -97,6 +99,47 @@ export const LessonsView: React.FC<LessonsViewProps> = ({ embedded = false }) =>
     utt.onend = () => setIsSpeechPlaying(false);
     utt.onerror = () => setIsSpeechPlaying(false);
     window.speechSynthesis.speak(utt);
+  };
+
+  const toggleReadLessonAloud = (lesson: LifeLesson) => {
+    const isPlayingCurrent =
+      isSpeechPlaying ||
+      (audioPlayer.track?.kind === 'lesson' &&
+        audioPlayer.track.id === lesson.id &&
+        (audioPlayer.isPlaying || audioPlayer.isLoading));
+    if (isPlayingCurrent) {
+      stopLessonAudio();
+      return;
+    }
+    if (!consumeAudioSession()) return;
+
+    const voiceId = resolveNarratorVoiceId(preferences.preferredVoiceURI);
+    const entry = LESSON_AUDIO_MANIFEST[lesson.id];
+    const variant = entry?.[voiceId] ?? entry?.clara ?? entry?.michael ?? entry?.george;
+    if (variant?.url) {
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      setIsSpeechPlaying(false);
+      void globalAudioPlayer.playTrack(
+        {
+          kind: 'lesson',
+          id: lesson.id,
+          title: lesson.title,
+          subtitle: lesson.subtitle,
+          url: variant.url,
+          durationSec: variant.durationSec,
+        },
+        {
+          playbackRate: preferences.audioSpeechRate || 1.0,
+          onErrorFallback: () => startLessonSpeechFallback(lesson),
+        },
+      );
+      return;
+    }
+
+    globalAudioPlayer.stop();
+    startLessonSpeechFallback(lesson);
   };
 
   const handleOpenLesson = (lessonId: string) => {
@@ -178,26 +221,35 @@ export const LessonsView: React.FC<LessonsViewProps> = ({ embedded = false }) =>
             </button>
 
             <div className="flex items-center gap-2 shrink-0">
-              <button
-                onClick={() => toggleReadLessonAloud(activeLesson)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                  isSpeechPlaying
-                    ? 'bg-[#8B3A2B] border-[#8B3A2B] text-white'
-                    : 'bg-[#FAF7F2] border-[#DED7CB] text-[#484642] hover:bg-[#F3EFE6]'
-                }`}
-              >
-                {isSpeechPlaying ? (
-                  <>
-                    <Square className="w-3 h-3 fill-current shrink-0" />
-                    <span>Stop Audio</span>
-                  </>
-                ) : (
-                  <>
-                    <Volume2 className="w-3.5 h-3.5 text-[#8B3A2B] shrink-0" />
-                    <span>Listen to Lesson</span>
-                  </>
-                )}
-              </button>
+              {(() => {
+                const isReadingLesson =
+                  isSpeechPlaying ||
+                  (audioPlayer.track?.kind === 'lesson' &&
+                    audioPlayer.track.id === activeLesson.id &&
+                    (audioPlayer.isPlaying || audioPlayer.isLoading));
+                return (
+                  <button
+                    onClick={() => toggleReadLessonAloud(activeLesson)}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                      isReadingLesson
+                        ? 'bg-[#8B3A2B] border-[#8B3A2B] text-white'
+                        : 'bg-[#FAF7F2] border-[#DED7CB] text-[#484642] hover:bg-[#F3EFE6]'
+                    }`}
+                  >
+                    {isReadingLesson ? (
+                      <>
+                        <Square className="w-3 h-3 fill-current shrink-0" />
+                        <span>Stop Audio</span>
+                      </>
+                    ) : (
+                      <>
+                        <Volume2 className="w-3.5 h-3.5 text-[#8B3A2B] shrink-0" />
+                        <span>Listen to Lesson</span>
+                      </>
+                    )}
+                  </button>
+                );
+              })()}
               <VoicePickerTrigger />
             </div>
           </div>

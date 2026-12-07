@@ -1,13 +1,7 @@
-import React, { useEffect, useState } from 'react';
-import { X, Sliders, ZoomIn, Eye, Volume2 } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { X, Sliders, ZoomIn, Eye, Volume2, Square } from 'lucide-react';
 import { useStudyStore } from '../../store/useStudyStore';
-import {
-  KOKORO_VOICE_URI,
-  createNaturalUtterance,
-  formatShortVoiceLabel,
-  getRankedEnglishVoices,
-  pickBestNaturalVoice,
-} from '../../utils/speechVoice';
+import { getNarratorVoiceOption } from '../../utils/speechVoice';
 import { VoicePickerModal } from '../audio/VoicePickerModal';
 
 export const TypographyDrawer: React.FC = () => {
@@ -18,19 +12,18 @@ export const TypographyDrawer: React.FC = () => {
     updatePreferences,
   } = useStudyStore();
 
-  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>(() =>
-    getRankedEnglishVoices(),
-  );
   const [showVoiceModal, setShowVoiceModal] = useState(false);
+  const [isTestingVoice, setIsTestingVoice] = useState(false);
+  const testAudioRef = useRef<HTMLAudioElement | null>(null);
 
-  useEffect(() => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-    const syncVoices = () => setVoices(getRankedEnglishVoices());
-    window.speechSynthesis.addEventListener?.('voiceschanged', syncVoices);
-    return () => {
-      window.speechSynthesis.removeEventListener?.('voiceschanged', syncVoices);
-    };
-  }, []);
+  const stopVoiceTest = () => {
+    if (testAudioRef.current) {
+      testAudioRef.current.pause();
+      testAudioRef.current.currentTime = 0;
+      testAudioRef.current = null;
+    }
+    setIsTestingVoice(false);
+  };
 
   useEffect(() => {
     if (!showTypographyDrawer) return;
@@ -38,6 +31,7 @@ export const TypographyDrawer: React.FC = () => {
     document.body.style.overflow = 'hidden';
     return () => {
       document.body.style.overflow = prevOverflow;
+      stopVoiceTest();
     };
   }, [showTypographyDrawer]);
 
@@ -249,69 +243,68 @@ export const TypographyDrawer: React.FC = () => {
           </div>
         </div>
 
-        {/* Read-Aloud Voice Selection */}
-        <div className="mb-4 bg-[#F3EFE6] p-3.5 rounded-2xl border border-[#E5DFD5] space-y-2">
-          <div className="flex items-center justify-between gap-2">
-            <div>
-              <div className="text-xs font-semibold text-[#2C2C2A]">Read-Aloud Voice</div>
-              <div className="text-[0.65rem] text-[#76746E]">
-                Free built-in &amp; open-source voices only (no Gemini TTS)
-              </div>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => setShowVoiceModal(true)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FAF7F2] hover:bg-[#EBE5DA] border border-[#DED7CB] text-[0.6875rem] font-semibold text-[#285842] cursor-pointer"
-              >
-                <span>Browse</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-                  window.speechSynthesis.cancel();
-                  const sample = createNaturalUtterance(
-                    'The Lord is my shepherd; I shall not want.',
-                    {
-                      rate: preferences.audioSpeechRate,
-                      preferredVoiceURI: preferences.preferredVoiceURI,
-                    },
-                  );
-                  window.speechSynthesis.speak(sample);
-                }}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FAF7F2] hover:bg-[#EBE5DA] border border-[#DED7CB] text-[0.6875rem] font-semibold text-[#8B3A2B] cursor-pointer"
-              >
-                <Volume2 className="w-3 h-3" />
-                <span>Test</span>
-              </button>
+        {/* Narrator Voice Selection */}
+        <div className="mb-4 bg-[#F3EFE6] p-3.5 rounded-2xl border border-[#E5DFD5] flex items-center justify-between gap-2">
+          <div>
+            <div className="text-xs font-semibold text-[#2C2C2A]">Narrator Voice</div>
+            <div className="text-xs text-[#76746E]">
+              {getNarratorVoiceOption(preferences.preferredVoiceURI).name} ·{' '}
+              {getNarratorVoiceOption(preferences.preferredVoiceURI).subtitle}
             </div>
           </div>
-          <select
-            aria-label="Read-Aloud Voice"
-            value={preferences.preferredVoiceURI || ''}
-            onChange={(e) => updatePreferences({ preferredVoiceURI: e.target.value })}
-            className="w-full px-3 py-2 rounded-xl bg-[#FAF7F2] border border-[#E5DFD5] text-xs text-[#2C2C2A] focus:outline-none focus:border-[#7A9A82]"
-          >
-            <option value="">
-              Auto (Best Free Voice
-              {pickBestNaturalVoice() ? ` · ${formatShortVoiceLabel(pickBestNaturalVoice()!)}` : ''})
-            </option>
-            <option value={KOKORO_VOICE_URI}>
-              Kokoro Story Studio (Free Open-Source · 51 Stories)
-            </option>
-            {voices.map((v) => (
-              <option key={v.voiceURI} value={v.voiceURI}>
-                {formatShortVoiceLabel(v)} ({v.lang})
-              </option>
-            ))}
-          </select>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                if (isTestingVoice) {
+                  stopVoiceTest();
+                  return;
+                }
+                const voice = getNarratorVoiceOption(preferences.preferredVoiceURI);
+                const audio = new Audio(voice.previewUrl);
+                audio.playbackRate = preferences.audioSpeechRate || 1.0;
+                audio.onended = () => {
+                  testAudioRef.current = null;
+                  setIsTestingVoice(false);
+                };
+                audio.onerror = () => {
+                  testAudioRef.current = null;
+                  setIsTestingVoice(false);
+                };
+                testAudioRef.current = audio;
+                setIsTestingVoice(true);
+                void audio.play().catch(() => stopVoiceTest());
+              }}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FAF7F2] hover:bg-[#EBE5DA] border border-[#DED7CB] text-[0.6875rem] font-semibold text-[#8B3A2B] cursor-pointer"
+            >
+              {isTestingVoice ? (
+                <>
+                  <Square className="w-3 h-3 fill-current" />
+                  <span>Stop</span>
+                </>
+              ) : (
+                <>
+                  <Volume2 className="w-3 h-3" />
+                  <span>Test</span>
+                </>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                stopVoiceTest();
+                setShowVoiceModal(true);
+              }}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#285842] hover:bg-[#1F4634] text-[0.6875rem] font-semibold text-white cursor-pointer"
+            >
+              <span>Change</span>
+            </button>
+          </div>
         </div>
 
         <VoicePickerModal
           open={showVoiceModal}
           onClose={() => setShowVoiceModal(false)}
-          includeStoryKokoroOption
         />
 
         {/* Accessibility Toggles */}
