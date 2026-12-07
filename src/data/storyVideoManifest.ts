@@ -33,6 +33,17 @@ export const STORY_VIDEO_BEATS: Record<string, string> = {
   '/images/stories/sower-1.webp': `${STORY_VIDEO_BASE_URL}/sower-1.mp4`,
   '/images/stories/sinai-1.webp': `${STORY_VIDEO_BASE_URL}/sinai-1.mp4`,
   '/images/stories/peter-restored-1.webp': `${STORY_VIDEO_BASE_URL}/peter-restored-1.mp4`,
+  '/images/stories/prodigal-son-1.webp': `${STORY_VIDEO_BASE_URL}/prodigal-son-1.mp4`,
+  '/images/stories/red-sea-1.webp': `${STORY_VIDEO_BASE_URL}/red-sea-1.mp4`,
+  '/images/stories/jonah-1.webp': `${STORY_VIDEO_BASE_URL}/jonah-1.mp4`,
+  '/images/stories/esther-1.webp': `${STORY_VIDEO_BASE_URL}/esther-1.mp4`,
+  '/images/stories/ruth-1.webp': `${STORY_VIDEO_BASE_URL}/ruth-1.mp4`,
+  '/images/stories/jericho-walls-1.webp': `${STORY_VIDEO_BASE_URL}/jericho-walls-1.mp4`,
+  '/images/stories/elijah-carmel-1.webp': `${STORY_VIDEO_BASE_URL}/elijah-carmel-1.mp4`,
+  '/images/stories/gideon-300-1.webp': `${STORY_VIDEO_BASE_URL}/gideon-300-1.mp4`,
+  '/images/stories/solomon-wisdom-1.webp': `${STORY_VIDEO_BASE_URL}/solomon-wisdom-1.mp4`,
+  '/images/stories/woman-well-1.webp': `${STORY_VIDEO_BASE_URL}/woman-well-1.mp4`,
+  '/images/stories/lost-sheep-1.webp': `${STORY_VIDEO_BASE_URL}/lost-sheep-1.mp4`,
 };
 
 export function getStoryBeatVideoUrl(imageUrl?: string): string | null {
