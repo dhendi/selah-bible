@@ -31,12 +31,12 @@ const FEATURE_HEADLINES: Record<
   deepDive: {
     title: 'Unlock Historical & Theological Deep Dives',
     subtitle:
-      'Simple verse explanations stay free forever. Upgrade to Selah+ for full chapter studies, archaeological context, cross-references, and AI Verse Q&A.',
+      'Simple verse explanations stay free forever. Upgrade to Selah+ for full chapter studies, archaeological context, and cross-references.',
   },
   explain: {
-    title: 'Unlock Deep Study & AI Verse Q&A',
+    title: 'Unlock Deep Study & Cross-References',
     subtitle:
-      'Simple verse explanations stay free anytime. Go deeper with Historical Context, Cross-Reference Chains, Deep Dives, and AI Verse Q&A in Selah+.',
+      'Simple verse explanations stay free anytime. Go deeper with Historical Context, Cross-Reference Chains, and Deep Dives in Selah+.',
   },
   wordLens: {
     title: 'Unlock Hebrew & Greek Word Lens',
@@ -61,7 +61,7 @@ const FEATURE_HEADLINES: Record<
   general: {
     title: 'Unlock the full Selah+ sanctuary',
     subtitle:
-      'All 100 Illustrated Stories, Deep Dives, Hebrew/Greek Word Lens, all 3 Narrator Voices, AI Verse Q&A, Cloud Sync, and Offline Audio—while Bible reading and simple verse explanations stay free.',
+      'All 100 Illustrated Stories, Deep Dives, Hebrew/Greek Word Lens, all 3 Narrator Voices, Cloud Sync, and Offline Audio—while Bible reading and simple verse explanations stay free.',
   },
 };
 
@@ -198,7 +198,7 @@ export const SelahPlusModal: React.FC = () => {
           <ul className="space-y-1.5 text-xs sm:text-sm text-[#3F3B34]">
             {[
               'All 100 Illustrated Stories across 9 chronological & thematic packs',
-              'Chapter & Verse Deep Dives, Historical Context, Cross-References & AI Q&A',
+              'Chapter & Verse Deep Dives, Historical Context & Cross-References',
               'Hebrew & Greek Word Lens root word studies across Scripture',
               'All 3 Narrator Voices (Clara, Michael & George), Bedtime Playlists & Ambient Calm',
               'Offline Audio Downloads, Printable Story PDFs, Unlimited Study Cards & Cloud Sync',

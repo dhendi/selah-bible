@@ -14,7 +14,6 @@ import {
   ChevronDown,
   ChevronUp,
   Compass,
-  Loader2,
   Sparkles,
 } from 'lucide-react';
 import { useStudyStore } from '../../store/useStudyStore';
@@ -22,7 +21,6 @@ import { getExplanationForVerse } from '../../data/seedVerseExplanations';
 import { getDeepContextForVerse } from '../../data/crossReferences';
 import { getCachedChapter, useChapterData } from '../../data/bookLoader';
 import {
-  fetchOrGenerateDeepDive,
   findPreGeneratedDeepDive,
   getCachedDeepDive,
   type DeepDiveResult,
@@ -32,7 +30,6 @@ import { buildLocalDeepDiveMarkdown } from '../../data/localDeepDiveFallback';
 import { OliveSprigDivider } from '../ui/HandcraftedOrnaments';
 import { DeepDiveFurtherReading } from './DeepDiveFurtherReading';
 import { DeepDiveMarkdown } from './DeepDiveMarkdown';
-import { VerseAiQaPanel } from './VerseAiQaPanel';
 import { VerseScramblePuzzle } from '../explore/KidFamilyActivityCard';
 
 interface VerseDeepDiveExpanderProps {
@@ -40,7 +37,6 @@ interface VerseDeepDiveExpanderProps {
   bookId: string;
   verseRef: string;
   verseText: string;
-  summary: string;
   surroundingContext: string;
   onJumpChapter: (chapterId: string, verseNumber?: number) => void;
 }
@@ -50,15 +46,12 @@ const VerseDeepDiveExpander: React.FC<VerseDeepDiveExpanderProps> = ({
   bookId,
   verseRef,
   verseText,
-  summary,
   surroundingContext,
   onJumpChapter,
 }) => {
   const cacheKey = `verse:${verseId}`;
   const [result, setResult] = useState<DeepDiveResult | null>(() => getCachedDeepDive(cacheKey));
   const [expanded, setExpanded] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   const chapterId = verseId.split(':')[0] || undefined;
   const furtherReading = getFurtherReadingContext({ bookId, chapterId });
 
@@ -102,27 +95,6 @@ const VerseDeepDiveExpander: React.FC<VerseDeepDiveExpanderProps> = ({
     setExpanded((prev) => !prev);
   };
 
-  const handleEnhanceWithAi = async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const data = await fetchOrGenerateDeepDive({
-        cacheKey,
-        kind: 'verse',
-        title: verseRef,
-        scriptureRange: verseRef,
-        summary,
-        passageText: `${verseRef}: "${verseText}"\n\nContext:\n${surroundingContext}`,
-        forceRefresh: true,
-      });
-      setResult(data);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Live AI expansion is temporarily busy; showing built-in study.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
   return (
     <div className="mb-4 rounded-xl border border-[#D6CCBA] bg-[#F4EFE4] p-3.5 space-y-3">
       <div className="flex items-center justify-between gap-2">
@@ -155,12 +127,6 @@ const VerseDeepDiveExpander: React.FC<VerseDeepDiveExpanderProps> = ({
         </button>
       </div>
 
-      {expanded && error && (
-        <div className="text-xs text-[#8B3A2B] bg-white/80 border border-[#E2DACB] rounded-lg p-3">
-          {error}
-        </div>
-      )}
-
       {expanded && result && (
         <>
           <DeepDiveMarkdown markdown={result.markdown} compact />
@@ -169,17 +135,6 @@ const VerseDeepDiveExpander: React.FC<VerseDeepDiveExpanderProps> = ({
             onJumpChapter={onJumpChapter}
             compact
           />
-          <div className="flex justify-end pt-1">
-            <button
-              type="button"
-              onClick={handleEnhanceWithAi}
-              disabled={loading}
-              className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#8B3A2B] hover:underline disabled:opacity-50 cursor-pointer"
-            >
-              {loading && <Loader2 className="w-3 h-3 animate-spin" />}
-              <span>{loading ? 'Expanding commentary…' : 'Expand with live AI study notes'}</span>
-            </button>
-          </div>
         </>
       )}
     </div>
@@ -560,34 +515,22 @@ export const ExplainVerseBottomSheet: React.FC = () => {
           </div>
         )}
 
-        {/* Deep Dives, Historical Context & AI Q&A (Selah+ Premium) */}
+        {/* Deep Dives & Historical Context (Selah+ Premium) */}
         {isSelahPlus ? (
-          <>
-            {!isKidsMode && (
-              <VerseDeepDiveExpander
-                key={activeExplainVerseId}
-                verseId={activeExplainVerseId}
-                bookId={bookId}
-                verseRef={explanation.verseRef}
-                verseText={verseText || explanation.whatThisMeans}
-                summary={explanation.whatThisMeans}
-                surroundingContext={surroundingContext}
-                onJumpChapter={(cid, v) => {
-                  closeExplainDrawer();
-                  navigateToPassage(cid, v);
-                }}
-              />
-            )}
-
-            <VerseAiQaPanel
-              key={explanation.verseRef}
+          !isKidsMode && (
+            <VerseDeepDiveExpander
+              key={activeExplainVerseId}
+              verseId={activeExplainVerseId}
+              bookId={bookId}
               verseRef={explanation.verseRef}
               verseText={verseText || explanation.whatThisMeans}
               surroundingContext={surroundingContext}
-              bookId={bookId}
-              illustrationId={illustrationId}
+              onJumpChapter={(cid, v) => {
+                closeExplainDrawer();
+                navigateToPassage(cid, v);
+              }}
             />
-          </>
+          )
         ) : (
           <div className="mb-4 rounded-2xl border border-[#D6CCBA] bg-[#F4EFE4] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-1">
@@ -596,7 +539,7 @@ export const ExplainVerseBottomSheet: React.FC = () => {
                 <span>Go Deeper with Selah+</span>
               </div>
               <p className="text-xs text-[#4A463F] leading-relaxed">
-                Unlock Historical &amp; Cultural Context, Cross-Reference Chains, Full Theological Deep Dives, and AI Verse Q&amp;A.
+                Unlock Historical &amp; Cultural Context, Cross-Reference Chains, and Full Theological Deep Dives.
               </p>
             </div>
             <button

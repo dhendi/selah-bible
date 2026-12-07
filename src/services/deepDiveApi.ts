@@ -29,12 +29,7 @@ export interface DeepDiveSection {
   body: string;
 }
 
-const API_BASE =
-  (import.meta.env.VITE_SPONSORSHIP_API_URL as string | undefined)?.replace(/\/+$/, '') ||
-  'https://selah-sponsorship.dhendpanda.workers.dev';
-
 const LOCAL_CACHE_KEY = 'selah_deep_dive_cache_v1';
-const MAX_LOCAL_ENTRIES = 60;
 
 interface StoredDeepDiveMap {
   [cacheKey: string]: {
@@ -107,18 +102,6 @@ function readLocalStore(): StoredDeepDiveMap {
   }
 }
 
-function writeLocalStore(map: StoredDeepDiveMap) {
-  if (typeof window === 'undefined') return;
-  try {
-    const entries = Object.entries(map)
-      .sort((a, b) => (b[1]?.savedAt || 0) - (a[1]?.savedAt || 0))
-      .slice(0, MAX_LOCAL_ENTRIES);
-    window.localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(Object.fromEntries(entries)));
-  } catch {
-    // Ignore storage quota errors cleanly
-  }
-}
-
 export function getCachedDeepDive(cacheKey: string): DeepDiveResult | null {
   const store = readLocalStore();
   const hit = store[cacheKey];
@@ -176,95 +159,18 @@ export async function findPreGeneratedDeepDive(
 export async function fetchOrGenerateDeepDive(
   params: DeepDiveRequest
 ): Promise<DeepDiveResult> {
-  if (!params.forceRefresh) {
-    const preGenerated = await findPreGeneratedDeepDive(params.kind, params.cacheKey);
-    if (preGenerated) return preGenerated;
-  }
+  const preGenerated = await findPreGeneratedDeepDive(params.kind, params.cacheKey);
+  if (preGenerated) return preGenerated;
 
-  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-  const timeoutId =
-    controller && typeof window !== 'undefined'
-      ? window.setTimeout(() => controller.abort(), 7500)
-      : null;
-
-  try {
-    const res = await fetch(`${API_BASE}/api/v1/ai/deep-dive`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      signal: controller?.signal,
-      body: JSON.stringify({
-        cacheKey: params.cacheKey,
-        kind: params.kind,
-        title: params.title,
-        scriptureRange: params.scriptureRange,
-        summary: params.summary?.slice(0, 1000),
-        passageText: params.passageText?.slice(0, 4500),
-        forceRefresh: Boolean(params.forceRefresh),
-      }),
-    });
-
-    const data = (await res.json().catch(() => ({}))) as {
-      ok?: boolean;
-      cached?: boolean;
-      cacheKey?: string;
-      createdAt?: string;
-      markdown?: string;
-      error?: string;
-    };
-
-    if (!res.ok || !data.markdown) {
-      if (params.fallbackMarkdown) {
-        return {
-          cacheKey: params.cacheKey,
-          kind: params.kind,
-          title: params.title,
-          markdown: params.fallbackMarkdown,
-          cached: false,
-          createdAt: new Date().toISOString(),
-          fromLocalCache: true,
-        };
-      }
-      throw new Error(data.error || 'Could not load the Deep Dive study right now.');
-    }
-
-    const createdAt = data.createdAt || new Date().toISOString();
-    const store = readLocalStore();
-    store[params.cacheKey] = {
-      kind: params.kind,
-      title: params.title,
-      markdown: data.markdown,
-      createdAt,
-      savedAt: Date.now(),
-    };
-    writeLocalStore(store);
-
-    return {
-      cacheKey: data.cacheKey || params.cacheKey,
-      kind: params.kind,
-      title: params.title,
-      markdown: data.markdown,
-      cached: Boolean(data.cached),
-      createdAt,
-      fromLocalCache: false,
-    };
-  } catch (err) {
-    if (params.fallbackMarkdown) {
-      return {
-        cacheKey: params.cacheKey,
-        kind: params.kind,
-        title: params.title,
-        markdown: params.fallbackMarkdown,
-        cached: false,
-        createdAt: new Date().toISOString(),
-        fromLocalCache: true,
-      };
-    }
-    throw err;
-  } finally {
-    if (timeoutId !== null && typeof window !== 'undefined') {
-      window.clearTimeout(timeoutId);
-    }
-  }
+  return {
+    cacheKey: params.cacheKey,
+    kind: params.kind,
+    title: params.title,
+    markdown: params.fallbackMarkdown || '',
+    cached: false,
+    createdAt: new Date().toISOString(),
+    fromLocalCache: true,
+  };
 }
 
 export function parseDeepDiveSections(markdown: string): DeepDiveSection[] {

@@ -11,7 +11,6 @@ import {
   ListTree,
   MessageCircle,
   PenLine,
-  RefreshCw,
   ShieldCheck,
   Sparkles,
   X,
@@ -26,7 +25,6 @@ import {
 import { getDeepContextForVerse } from '../../data/crossReferences';
 import { resolvePassageFromReference } from '../../data/bookGroups';
 import {
-  fetchOrGenerateDeepDive,
   findPreGeneratedDeepDive,
   getCachedDeepDive,
   type DeepDiveKind,
@@ -37,7 +35,6 @@ import { getFurtherReadingContext } from '../../data/deepDiveFurtherReading';
 import { buildLocalDeepDiveMarkdown } from '../../data/localDeepDiveFallback';
 import { DeepDiveFurtherReading } from './DeepDiveFurtherReading';
 import { DeepDiveMarkdown } from './DeepDiveMarkdown';
-import { VerseAiQaPanel } from './VerseAiQaPanel';
 
 interface ChapterDeepDiveModalProps {
   open: boolean;
@@ -67,8 +64,6 @@ interface DeepDiveBodyProps {
   title: string;
   subtitle: string;
   scriptureRange: string;
-  summaryText: string;
-  passageText: string;
   bookId: string;
 }
 
@@ -83,8 +78,6 @@ const DeepDiveBody: React.FC<DeepDiveBodyProps> = ({
   title,
   subtitle,
   scriptureRange,
-  summaryText,
-  passageText,
   bookId,
 }) => {
   const {
@@ -102,7 +95,6 @@ const DeepDiveBody: React.FC<DeepDiveBodyProps> = ({
     getCachedDeepDive(cacheKey)
   );
   const [loadingAi, setLoadingAi] = useState<boolean>(() => !getCachedDeepDive(cacheKey));
-  const [aiError, setAiError] = useState<string | null>(null);
 
   const deepDive = useMemo(() => {
     if (story) return getStoryDeepDive(story);
@@ -165,7 +157,6 @@ const DeepDiveBody: React.FC<DeepDiveBodyProps> = ({
         if (cancelled) return;
         if (hit) {
           setAiStudy(hit);
-          setAiError(null);
           return;
         }
         setAiStudy({
@@ -177,7 +168,6 @@ const DeepDiveBody: React.FC<DeepDiveBodyProps> = ({
           createdAt: new Date().toISOString(),
           fromLocalCache: true,
         });
-        setAiError(null);
       })
       .finally(() => {
         if (!cancelled) {
@@ -189,29 +179,6 @@ const DeepDiveBody: React.FC<DeepDiveBodyProps> = ({
       cancelled = true;
     };
   }, [aiStudy, cacheKey, kind, title, fallbackMarkdown]);
-
-  const handleRefreshStudy = async () => {
-    setLoadingAi(true);
-    setAiError(null);
-    try {
-      const res = await fetchOrGenerateDeepDive({
-        cacheKey,
-        kind,
-        title,
-        scriptureRange,
-        summary: summaryText,
-        passageText,
-        forceRefresh: true,
-      });
-      setAiStudy(res);
-    } catch (err) {
-      setAiError(
-        err instanceof Error ? err.message : 'Unable to refresh the Deep Dive right now.'
-      );
-    } finally {
-      setLoadingAi(false);
-    }
-  };
 
   const handleJumpRef = (ref: string) => {
     const resolved = resolvePassageFromReference(ref);
@@ -314,7 +281,7 @@ const DeepDiveBody: React.FC<DeepDiveBodyProps> = ({
 
         {activeTab === 'study' && (
           <div className="space-y-5">
-            {/* Status + Refresh Strip */}
+            {/* Status Strip */}
             <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#F4EFE4] border border-[#E2DACB]">
               <div className="flex items-center gap-2 text-[11px] text-[#5C5852]">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#285842] shrink-0" />
@@ -326,16 +293,6 @@ const DeepDiveBody: React.FC<DeepDiveBodyProps> = ({
                       : 'Curated study overview'}
                 </span>
               </div>
-              <button
-                type="button"
-                onClick={handleRefreshStudy}
-                disabled={loadingAi}
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#8B3A2B] hover:text-[#24221E] disabled:opacity-50 cursor-pointer shrink-0"
-                title="Regenerate Deep Dive commentary"
-              >
-                <RefreshCw className={`w-3 h-3 ${loadingAi ? 'animate-spin' : ''}`} />
-                <span>Refresh</span>
-              </button>
             </div>
 
             {loadingAi && !aiStudy && (
@@ -347,24 +304,6 @@ const DeepDiveBody: React.FC<DeepDiveBodyProps> = ({
                 <div className="pt-2 h-3 w-52 rounded bg-[#E8DFCE]" />
                 <div className="h-3 w-full rounded bg-[#EFE8DA]" />
                 <div className="h-3 w-5/6 rounded bg-[#EFE8DA]" />
-              </div>
-            )}
-
-            {aiError && !aiStudy && (
-              <div className="artisan-card p-4 border-l-4 border-l-[#8B3A2B] space-y-2">
-                <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#8B3A2B]">
-                  Offline / Curated Mode
-                </div>
-                <p className="text-xs text-[#5C5852] leading-relaxed">
-                  {aiError} Showing Selah’s built-in historical &amp; study notes below.
-                </p>
-                <button
-                  type="button"
-                  onClick={handleRefreshStudy}
-                  className="px-3 py-1.5 rounded-lg bg-[#24221E] text-[#FBF8F1] text-xs font-semibold cursor-pointer"
-                >
-                  Retry Full Study
-                </button>
               </div>
             )}
 
@@ -413,15 +352,6 @@ const DeepDiveBody: React.FC<DeepDiveBodyProps> = ({
                 onClose();
                 navigateToPassage(chapterId, verseNumber);
               }}
-            />
-
-            {/* Follow-up Interactive Question Panel */}
-            <VerseAiQaPanel
-              verseRef={`${title} (${scriptureRange})`}
-              verseText={summaryText}
-              surroundingContext={passageText.slice(0, 1200)}
-              bookId={bookId}
-              illustrationId={illustrationId}
             />
           </div>
         )}
@@ -561,8 +491,8 @@ const DeepDiveBody: React.FC<DeepDiveBodyProps> = ({
           <div className="space-y-4">
             {wordStudies.length === 0 ? (
               <div className="artisan-card p-5 text-center text-sm text-[#5C5852]">
-                Open any linked passage chapter from the Reader or ask the Q&amp;A assistant on the
-                Full Study tab for Hebrew and Greek word breakdowns.
+                Open any linked passage chapter from the Reader for Hebrew and Greek word
+                breakdowns.
               </div>
             ) : (
               wordStudies.map((entity) => {
@@ -692,25 +622,9 @@ export const ChapterDeepDiveModal: React.FC<ChapterDeepDiveModalProps> = ({
   const scriptureRange = story
     ? story.scriptureRange
     : `${chapter!.bookName} ${chapter!.chapterNumber}`;
-  const summaryText = story
-    ? story.summary
-    : chapter!.bigPictureText || chapter!.summaryHook || chapter!.subtitle;
   const bookId = story
     ? story.primaryChapterId.split('-')[0] || 'GEN'
     : chapter!.bookId;
-
-  const passageText = story
-    ? [
-        `Story Summary: ${story.summary}`,
-        ...story.beats.map(
-          (b) => `Scene ${b.beatNumber} (${b.title}): ${b.narrative}`
-        ),
-        ...story.lessonsLearned.map((l) => `Lesson - ${l.title}: ${l.description}`),
-      ].join('\n\n')
-    : chapter!.verses
-        .slice(0, 28)
-        .map((v) => `${v.verseNumber}. ${v.text}`)
-        .join('\n');
 
   const node = (
     <DeepDiveBody
@@ -725,8 +639,6 @@ export const ChapterDeepDiveModal: React.FC<ChapterDeepDiveModalProps> = ({
       title={title}
       subtitle={subtitle}
       scriptureRange={scriptureRange}
-      summaryText={summaryText}
-      passageText={passageText}
       bookId={bookId}
     />
   );

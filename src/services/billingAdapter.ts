@@ -20,14 +20,14 @@ export const SELAH_PLUS_PLANS: Record<
   annual: {
     id: 'annual',
     label: 'Annual',
-    price: '$39.99 / year',
-    sublabel: '$3.33/mo · 7-day free trial',
-    badge: 'Save 44%',
+    price: '$29.99 / year',
+    sublabel: '$2.50/mo · 7-day free trial',
+    badge: 'Save 50%',
   },
   monthly: {
     id: 'monthly',
     label: 'Monthly',
-    price: '$5.99 / month',
+    price: '$4.99 / month',
     sublabel: 'Flexible monthly · 7-day free trial',
   },
 };
