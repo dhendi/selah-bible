@@ -159,7 +159,7 @@ class StudyStore {
   private showTypographyDrawer = false;
   private showChapterPicker = false;
   private showVisualHookHeader = true;
-  private exploreView: 'stories' | 'search' | 'people' | 'grid' | 'timeline' | 'map' | 'partners' | 'harmony' = 'search';
+  private exploreView: 'stories' | 'search' | 'people' | 'grid' | 'timeline' | 'map' | 'partners' | 'harmony' | 'churches' = 'search';
   private partnersSubTab: 'partners' | 'events' | 'studies' = 'partners';
   private selectedExploreItem: string | null = null;
   private subscription: SelahSubscriptionState;
@@ -546,7 +546,7 @@ class StudyStore {
     this.notify();
   }
 
-  public setExploreView(view: 'stories' | 'search' | 'people' | 'grid' | 'timeline' | 'map' | 'partners' | 'harmony', itemId: string | null = null) {
+  public setExploreView(view: 'stories' | 'search' | 'people' | 'grid' | 'timeline' | 'map' | 'partners' | 'harmony' | 'churches', itemId: string | null = null) {
     this.exploreView = view;
     this.selectedExploreItem = itemId;
     this.notify();
@@ -1326,7 +1326,7 @@ export function useStudyStore() {
     setShowTypographyDrawer: (show: boolean) => globalStore.setShowTypographyDrawer(show),
     setShowChapterPicker: (show: boolean) => globalStore.setShowChapterPicker(show),
     setShowVisualHookHeader: (show: boolean) => globalStore.setShowVisualHookHeader(show),
-    setExploreView: (view: 'stories' | 'search' | 'people' | 'grid' | 'timeline' | 'map' | 'partners' | 'harmony', itemId?: string | null) => globalStore.setExploreView(view, itemId),
+    setExploreView: (view: 'stories' | 'search' | 'people' | 'grid' | 'timeline' | 'map' | 'partners' | 'harmony' | 'churches', itemId?: string | null) => globalStore.setExploreView(view, itemId),
     navigateToPartners: (subTab?: 'partners' | 'events' | 'studies', partnerSlug?: string | null) => globalStore.navigateToPartners(subTab, partnerSlug),
     updatePreferences: (prefs: Partial<ReaderPreferences>) => globalStore.updatePreferences(prefs),
     setExperienceLevel: (lvl: 'beginner' | 'moderate' | 'deep') => globalStore.setExperienceLevel(lvl),
