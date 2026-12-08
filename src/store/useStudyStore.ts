@@ -939,10 +939,46 @@ class StudyStore {
       return { ok: false, summary: 'This JSON file does not contain Selah study data.' };
     }
 
-    const incomingNotes = Array.isArray(raw.notes) ? raw.notes : [];
-    const incomingHighlights = Array.isArray(raw.highlights) ? raw.highlights : [];
-    const incomingJournal = Array.isArray(raw.journalEntries) ? raw.journalEntries : [];
-    const incomingCards = Array.isArray(raw.flashcards) ? raw.flashcards : [];
+    const allowedColors = new Set<HighlightColor>(['gold', 'sage', 'rose', 'sky']);
+    const incomingNotes: UserVerseNote[] = Array.isArray(raw.notes)
+      ? raw.notes.filter(
+          (n): n is UserVerseNote =>
+            Boolean(n) &&
+            typeof n === 'object' &&
+            typeof n.id === 'string' &&
+            typeof n.verseRef === 'string' &&
+            typeof n.noteText === 'string'
+        )
+      : [];
+    const incomingHighlights: VerseHighlight[] = Array.isArray(raw.highlights)
+      ? raw.highlights.filter(
+          (h): h is VerseHighlight =>
+            Boolean(h) &&
+            typeof h === 'object' &&
+            typeof h.verseRef === 'string' &&
+            allowedColors.has(h.color)
+        )
+      : [];
+    const incomingJournal: JournalEntry[] = Array.isArray(raw.journalEntries)
+      ? raw.journalEntries.filter(
+          (j): j is JournalEntry =>
+            Boolean(j) &&
+            typeof j === 'object' &&
+            typeof j.id === 'string' &&
+            typeof j.verseReference === 'string' &&
+            typeof j.userReflectionText === 'string'
+        )
+      : [];
+    const incomingCards: Flashcard[] = Array.isArray(raw.flashcards)
+      ? raw.flashcards.filter(
+          (c): c is Flashcard =>
+            Boolean(c) &&
+            typeof c === 'object' &&
+            typeof c.id === 'string' &&
+            typeof c.verseReference === 'string' &&
+            typeof c.keyConcept === 'string'
+        )
+      : [];
     const incomingHymns = Array.isArray(raw.favoriteHymns)
       ? raw.favoriteHymns.filter((n): n is number => typeof n === 'number' && n >= 1 && n <= 350)
       : [];
