@@ -2,13 +2,35 @@ import { useEffect, useState } from 'react';
 import { assetUrl } from '../utils/assetUrl';
 import { extractBookId, isBookSupported } from './bookLoader';
 
-export type ExternalTranslationId = 'BSB' | 'KJV' | 'ASV' | 'YLT' | 'DARBY' | 'BBE';
+export type ExternalTranslationId =
+  | 'BSB'
+  | 'KJV'
+  | 'ASV'
+  | 'YLT'
+  | 'DARBY'
+  | 'BBE'
+  | 'LSG'
+  | 'CUVS'
+  | 'CUVT'
+  | 'TGL'
+  | 'CEB'
+  | 'KOR'
+  | 'RVR'
+  | 'BLJ'
+  | 'LUT'
+  | 'RIV'
+  | 'SYN'
+  | 'AYT'
+  | 'VIE'
+  | 'JPN'
+  | 'SWH';
 export type TranslationId = 'WEB' | ExternalTranslationId;
 
 export interface TranslationMeta {
   id: TranslationId;
   shortLabel: string;
   fullName: string;
+  language: string;
   description: string;
   license: string;
 }
@@ -18,6 +40,7 @@ export const TRANSLATIONS: TranslationMeta[] = [
     id: 'WEB',
     shortLabel: 'WEB',
     fullName: 'World English Bible',
+    language: 'English',
     description: 'Modern public-domain English',
     license: 'Public Domain',
   },
@@ -25,6 +48,7 @@ export const TRANSLATIONS: TranslationMeta[] = [
     id: 'BSB',
     shortLabel: 'BSB',
     fullName: 'Berean Standard Bible',
+    language: 'English',
     description: 'Clear, modern scholarly translation',
     license: 'Public Domain (CC0)',
   },
@@ -32,6 +56,7 @@ export const TRANSLATIONS: TranslationMeta[] = [
     id: 'KJV',
     shortLabel: 'KJV',
     fullName: 'King James Version',
+    language: 'English',
     description: 'Classic 1769 English heritage text',
     license: 'Public Domain',
   },
@@ -39,6 +64,7 @@ export const TRANSLATIONS: TranslationMeta[] = [
     id: 'ASV',
     shortLabel: 'ASV',
     fullName: 'American Standard Version',
+    language: 'English',
     description: 'Literal 1901 classic translation',
     license: 'Public Domain',
   },
@@ -46,6 +72,7 @@ export const TRANSLATIONS: TranslationMeta[] = [
     id: 'YLT',
     shortLabel: 'YLT',
     fullName: "Young's Literal Translation",
+    language: 'English',
     description: 'Ultra-literal tense & word order',
     license: 'Public Domain',
   },
@@ -53,6 +80,7 @@ export const TRANSLATIONS: TranslationMeta[] = [
     id: 'DARBY',
     shortLabel: 'Darby',
     fullName: 'Darby Translation',
+    language: 'English',
     description: '1890 literal study translation',
     license: 'Public Domain',
   },
@@ -60,8 +88,129 @@ export const TRANSLATIONS: TranslationMeta[] = [
     id: 'BBE',
     shortLabel: 'BBE',
     fullName: 'Bible in Basic English',
+    language: 'English',
     description: 'Plain 1,000-word everyday English',
     license: 'Public Domain',
+  },
+  {
+    id: 'TGL',
+    shortLabel: 'Tagalog · ASD',
+    fullName: 'Ang Salita ng Diyos',
+    language: 'Tagalog',
+    description: 'Malinaw at modernong salin sa Tagalog',
+    license: 'CC BY-SA 4.0',
+  },
+  {
+    id: 'CEB',
+    shortLabel: 'Bisaya · OCB',
+    fullName: 'Ang Pulong sa Dios',
+    language: 'Bisaya / Cebuano',
+    description: 'Tin-aw nga modernong hubad sa Sinugboanon',
+    license: 'CC BY-SA 4.0',
+  },
+  {
+    id: 'LSG',
+    shortLabel: 'Français · LSG',
+    fullName: 'Louis Segond 1910',
+    language: 'French',
+    description: 'Traduction française classique de référence',
+    license: 'Public Domain',
+  },
+  {
+    id: 'CUVS',
+    shortLabel: '中文简体 · 和合本',
+    fullName: '新标点和合本 (Simplified)',
+    language: 'Chinese (Simplified)',
+    description: '经典中文圣经译本（简体）',
+    license: 'Public Domain',
+  },
+  {
+    id: 'CUVT',
+    shortLabel: '中文繁體 · 和合本',
+    fullName: '新標點和合本 (Traditional)',
+    language: 'Chinese (Traditional)',
+    description: '經典中文聖經譯本（繁體）',
+    license: 'Public Domain',
+  },
+  {
+    id: 'KOR',
+    shortLabel: '한국어 · 개역한글',
+    fullName: '한국어 성경 (KRV)',
+    language: 'Korean',
+    description: '고전 한국어 성경 번역',
+    license: 'Public Domain',
+  },
+  {
+    id: 'RVR',
+    shortLabel: 'Español · RVR1909',
+    fullName: 'Reina Valera 1909',
+    language: 'Spanish',
+    description: 'Traducción clásica en español',
+    license: 'Public Domain',
+  },
+  {
+    id: 'BLJ',
+    shortLabel: 'Português · BLJ',
+    fullName: 'Bíblia Livre',
+    language: 'Portuguese',
+    description: 'Tradução aberta e clara em português',
+    license: 'Public Domain (CC0)',
+  },
+  {
+    id: 'LUT',
+    shortLabel: 'Deutsch · Luther',
+    fullName: 'Lutherbibel 1912',
+    language: 'German',
+    description: 'Klassische deutsche Übersetzung',
+    license: 'Public Domain',
+  },
+  {
+    id: 'RIV',
+    shortLabel: 'Italiano · Riveduta',
+    fullName: 'Bibbia Riveduta 1927',
+    language: 'Italian',
+    description: 'Traduzione italiana classica',
+    license: 'Public Domain',
+  },
+  {
+    id: 'SYN',
+    shortLabel: 'Русский · Синод.',
+    fullName: 'Синодальный перевод',
+    language: 'Russian',
+    description: 'Классический русский перевод',
+    license: 'Public Domain',
+  },
+  {
+    id: 'AYT',
+    shortLabel: 'Indonesia · AYT',
+    fullName: 'Alkitab Yang Terbuka',
+    language: 'Indonesian',
+    description: 'Terjemahan terbuka bahasa Indonesia',
+    license: 'CC BY-SA 4.0',
+  },
+  {
+    id: 'VIE',
+    shortLabel: 'Tiếng Việt · 1934',
+    fullName: 'Kinh Thánh 1934',
+    language: 'Vietnamese',
+    description: 'Bản dịch Kinh Thánh cổ điển',
+    license: 'Public Domain',
+  },
+  {
+    id: 'JPN',
+    shortLabel: '日本語 · 口語訳',
+    fullName: '口語訳聖書 (1955)',
+    language: 'Japanese',
+    description: '読みやすい日本語口語訳',
+    license: 'Public Domain',
+  },
+  {
+    id: 'SWH',
+    shortLabel: 'Kiswahili · Neno',
+    fullName: 'Bibilia Takatifu (Neno)',
+    language: 'Swahili',
+    description: 'Tafsiri ya Kiswahili iliyo wazi',
+    license: 'CC BY-SA 4.0',
   },
 ];
 

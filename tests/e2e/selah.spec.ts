@@ -16,11 +16,11 @@ function attachRuntimeErrorCollector(page: Page): string[] {
   return errors;
 }
 
-test.describe('Selah Bible App E2E Regression Suite (4-Tab Architecture)', () => {
+test.describe('Bituin Bible App E2E Regression Suite (4-Tab Architecture)', () => {
   test.beforeEach(async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
-    await expect(page.getByLabel('Opening Selah Bible')).toBeHidden({ timeout: 6_000 });
+    await expect(page.getByLabel('Opening Bituin Bible')).toBeHidden({ timeout: 6_000 });
     const footer = page.locator('footer');
     await expect(footer.getByRole('button', { name: 'Read', exact: true })).toBeVisible({
       timeout: 10_000,
@@ -40,7 +40,7 @@ test.describe('Selah Bible App E2E Regression Suite (4-Tab Architecture)', () =>
 
     // Switch to Today sub-view inside Read
     await page.getByRole('button', { name: 'Today', exact: true }).click();
-    await expect(page.getByRole('heading', { name: /Welcome to Selah/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Welcome to Bituin/i })).toBeVisible();
 
     await page.getByRole('button', { name: 'Joyful', exact: true }).click();
     await expect(page.getByText(/Rejoice in the Lord always/i)).toBeVisible();

@@ -66,7 +66,7 @@ export const CloudSyncCard: React.FC<CloudSyncCardProps> = ({ restoreMode }) => 
       setNewPin('');
       setStatus({
         ok: true,
-        message: `End-to-end encrypted Cloud Sync ready! Save ${res.syncCode} + your passphrase—Selah cannot recover a lost passphrase.`,
+        message: `End-to-end encrypted Cloud Sync ready! Save ${res.syncCode} + your passphrase—Bituin cannot recover a lost passphrase.`,
       });
     } catch (err) {
       setStatus({
@@ -229,7 +229,7 @@ export const CloudSyncCard: React.FC<CloudSyncCardProps> = ({ restoreMode }) => 
             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F3E9D2] border border-[#D6CCBA] text-[0.65rem] font-bold text-[#8B3A2B] hover:bg-[#EAE0C8] cursor-pointer"
           >
             <Sparkles className="w-3 h-3" />
-            <span>Selah+</span>
+            <span>Bituin+</span>
           </button>
         )}
       </div>

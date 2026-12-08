@@ -89,7 +89,7 @@ export const GospelHarmonyView: React.FC<{ onBack: () => void }> = ({ onBack }) 
 
   const handleShareHarmonySheet = async () => {
     const lines = [
-      `Selah 4-Gospel Group Study · ${activeEvent.title} (${activeEvent.era})`,
+      `Bituin 4-Gospel Group Study · ${activeEvent.title} (${activeEvent.era})`,
       activeEvent.synthesisNote,
       activeEvent.accounts
         .map((a) => `${a.gospel} (${a.refLabel}): ${a.uniqueDetail}`)

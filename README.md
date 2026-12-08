@@ -1,6 +1,6 @@
-# Selah — Interactive Bible Study, Illustrated Stories & Sanctuary Reader
+# Bituin — Interactive Bible Study, Illustrated Stories & Sanctuary Reader
 
-Selah is an offline-first, sanctuary-inspired Bible study application built with **React 19**, **TypeScript**, **Vite**, **Tailwind CSS v4**, **Capacitor 8** (iOS & Android), and a **Cloudflare Workers + D1 + R2** backend.
+Bituin is an offline-first, sanctuary-inspired Bible study application built with **React 19**, **TypeScript**, **Vite**, **Tailwind CSS v4**, **Capacitor 8** (iOS & Android), and a **Cloudflare Workers + D1 + R2** backend.
 
 Designed for calm daily reading and deep study without recurring live-AI server costs, Selah bundles all 66 books of the World English Bible offline while streaming pre-generated narration audio and per-book Deep Dive commentaries from Cloudflare R2 with local Cache API persistence.
 
@@ -135,9 +135,9 @@ npm run cap:assets
 
 ## Subscriptions & Sponsorships
 
-- **Selah+ Subscriptions (`src/services/billingAdapter.ts`):**
+- **Selah+ / Bituin+ Subscriptions (`src/services/billingAdapter.ts`):**
   - Free tier includes the full 66-book Bible reader, unlimited simple verse explanations, the first 2 stories per pack, and narrator voice Clara.
-  - **Selah+** (`\$29.99/year` or `\$4.99/month`, 7-day trial) unlocks all 100 stories & lessons, Chapter Deep Dives, Hebrew/Greek Word Lens, and all narrator voices (`Clara`, `Michael`, `George`).
+  - **Bituin+** (`\$29.99/year` or `\$4.99/month`, 7-day trial) unlocks all 100 stories & lessons, Chapter Deep Dives, Hebrew/Greek Word Lens, and all narrator voices (`Clara`, `Michael`, `George`).
   - Uses **Stripe Checkout** payment links on web and **RevenueCat** on native iOS/Android when configured; falls back to an honest local preview unlock when billing env vars are unset.
 - **Partners & Sponsorships (`src/components/partners/`):**
   - Churches, ministries, and Christian schools can sponsor free community access and publish verified profiles, events, and study resources stored in Cloudflare D1.

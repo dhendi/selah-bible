@@ -299,7 +299,7 @@ export const ExplainVerseBottomSheet: React.FC = () => {
                 <span>Simple Explanation</span>
               </div>
               <span className="px-2 py-0.5 rounded-full bg-[#EBF2ED] border border-[#7A9A82]/40 text-[0.625rem] font-semibold text-[#285842]">
-                {isSelahPlus ? 'Selah+ Unlimited' : 'Free Forever'}
+                {isSelahPlus ? 'Bituin+ Unlimited' : 'Free Forever'}
               </span>
             </div>
             <h3 className="text-xl font-serif font-bold text-[#2C2C2A] mt-0.5">
@@ -392,7 +392,7 @@ export const ExplainVerseBottomSheet: React.FC = () => {
               </p>
             </div>
 
-            {/* Part 2: Historical & Cultural Context (Selah+) */}
+            {/* Part 2: Historical & Cultural Context (Bituin+) */}
             {isSelahPlus && historicalContext && (
               <div className="artisan-card p-4 border-l-4 border-l-[#B8863B]/70">
                 <h4 className="text-xs font-serif font-bold uppercase tracking-[0.16em] text-[#8B6224] mb-1.5 flex items-center gap-1.5">
@@ -408,7 +408,7 @@ export const ExplainVerseBottomSheet: React.FC = () => {
               </div>
             )}
 
-            {/* Part 3: Cross-Reference Chains (Selah+) */}
+            {/* Part 3: Cross-Reference Chains (Bituin+) */}
             {isSelahPlus && crossReferences.length > 0 && (
               <div className="artisan-card p-4">
                 <h4 className="text-xs font-serif font-bold uppercase tracking-[0.16em] text-[#8B3A2B] mb-2.5 flex items-center gap-1.5">
@@ -515,7 +515,7 @@ export const ExplainVerseBottomSheet: React.FC = () => {
           </div>
         )}
 
-        {/* Deep Dives & Historical Context (Selah+ Premium) */}
+        {/* Deep Dives & Historical Context (Bituin+ Premium) */}
         {isSelahPlus ? (
           !isKidsMode && (
             <VerseDeepDiveExpander
@@ -536,7 +536,7 @@ export const ExplainVerseBottomSheet: React.FC = () => {
             <div className="space-y-1">
               <div className="inline-flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[#8B3A2B]">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>Go Deeper with Selah+</span>
+                <span>Go Deeper with Bituin+</span>
               </div>
               <p className="text-xs text-[#4A463F] leading-relaxed">
                 Unlock Historical &amp; Cultural Context, Cross-Reference Chains, and Full Theological Deep Dives.
@@ -548,7 +548,7 @@ export const ExplainVerseBottomSheet: React.FC = () => {
               className="px-3.5 py-2 rounded-xl bg-[#8B3A2B] hover:bg-[#742E21] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer transition-colors"
             >
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Unlock Selah+</span>
+              <span>Unlock Bituin+</span>
             </button>
           </div>
         )}

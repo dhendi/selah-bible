@@ -14,7 +14,7 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ open, onClose }) => 
       className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#24221E]/45 backdrop-blur-xs p-0 sm:p-4"
       role="dialog"
       aria-modal="true"
-      aria-label="Selah Privacy and Data Policy"
+      aria-label="Bituin Privacy and Data Policy"
       onClick={onClose}
     >
       <div
@@ -24,7 +24,7 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ open, onClose }) => 
         <div className="flex items-start justify-between gap-3 mb-4">
           <div className="flex items-center gap-2">
             <Lock className="w-4 h-4 text-[#285842]" />
-            <h2 className="text-lg font-serif font-bold">Privacy & About Selah</h2>
+            <h2 className="text-lg font-serif font-bold">Privacy & About Bituin</h2>
           </div>
           <button
             onClick={onClose}
@@ -43,7 +43,7 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ open, onClose }) => 
             </div>
             <p className="text-xs text-[#3B3935]">
               Your reading history, bookmarks, verse notes, journal entries, flashcards,
-              and favorite hymns are stored locally on your device. Selah does not sell
+              and favorite hymns are stored locally on your device. Bituin does not sell
               personal data or track your private Scripture reading.
             </p>
           </div>
@@ -53,9 +53,9 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ open, onClose }) => 
               How Partners & Sponsors Work
             </h3>
             <p className="text-xs text-[#484642]">
-              Selah stays ad-free inside Bible chapters thanks to approved churches,
+              Bituin stays ad-free inside Bible chapters thanks to approved churches,
               ministries, Christian schools, and community supporters. Paid sponsorships
-              and sponsored studies are always clearly labelled and reviewed by Selah
+              and sponsored studies are always clearly labelled and reviewed by Bituin
               administrators before publication.
             </p>
           </div>
@@ -65,7 +65,7 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ open, onClose }) => 
               Aggregate-Only Sponsor Metrics
             </h3>
             <p className="text-xs text-[#484642]">
-              When you open a public Partner Profile, Event, or Sponsored Study, Selah
+              When you open a public Partner Profile, Event, or Sponsored Study, Bituin
               records only an anonymous daily count (for example, +1 profile view or +1
               website click). No user IDs, IP profiles, notes, or religious affiliation
               selections are ever shared with sponsors.

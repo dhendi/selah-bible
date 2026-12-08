@@ -132,7 +132,7 @@ export const MiniAudioPlayer: React.FC = () => {
                     className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#F3E9D2] border border-[#D6CCBA] text-[0.625rem] font-bold text-[#8B3A2B] cursor-pointer"
                   >
                     <Sparkles className="w-2.5 h-2.5" />
-                    <span>Selah+</span>
+                    <span>Bituin+</span>
                   </button>
                 )}
               </div>

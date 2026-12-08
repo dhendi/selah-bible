@@ -587,13 +587,13 @@ export const StoriesView: React.FC = () => {
   const handleShareStoryGroupGuide = async () => {
     if (!activeStory) return;
     const text = [
-      `Selah Small-Group & Family Guide · ${activeStory.title} (${activeStory.scriptureRange})`,
+      `Bituin Small-Group & Family Guide · ${activeStory.title} (${activeStory.scriptureRange})`,
       activeStory.summary,
       'Key Takeaways:\n' + activeStory.lessonsLearned.map((l, i) => `${i + 1}. ${l.title} — ${l.description}`).join('\n'),
       `Discussion Question: ${activeStory.reflectionPrompt}`,
     ].join('\n\n');
     await shareWithNativeFallback({
-      title: `Selah Study Guide · ${activeStory.title}`,
+      title: `Bituin Study Guide · ${activeStory.title}`,
       text,
     });
     setSharedGroupGuide(true);
@@ -622,7 +622,7 @@ export const StoriesView: React.FC = () => {
             <div className="absolute bottom-4 left-4 right-4 text-white space-y-1">
               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F3E9D2] text-[#8B3A2B] text-[0.6875rem] font-bold">
                 <Lock className="w-3 h-3" />
-                <span>Selah+ Story</span>
+                <span>Bituin+ Story</span>
               </span>
               <h2 className="text-2xl font-serif font-bold">{activeStory.title}</h2>
               <p className="text-xs text-white/85">{activeStory.scriptureRange}</p>
@@ -633,7 +633,7 @@ export const StoriesView: React.FC = () => {
             <div className="rounded-2xl bg-[#F4EFE4] border border-[#E2DACB] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="text-xs text-[#5B564D] leading-relaxed">
                 The first 2 stories in every pack are free. Unlock all {SEED_BIBLE_STORIES.length}{' '}
-                illustrated stories, animated scenes, audio voices, and quizzes with Selah+.
+                illustrated stories, animated scenes, audio voices, and quizzes with Bituin+.
               </div>
               <button
                 type="button"
@@ -641,7 +641,7 @@ export const StoriesView: React.FC = () => {
                 className="px-4 py-2.5 rounded-xl bg-[#8B3A2B] hover:bg-[#742E21] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer transition-colors"
               >
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>Unlock with Selah+</span>
+                <span>Unlock with Bituin+</span>
               </button>
             </div>
           </div>
@@ -1175,7 +1175,7 @@ export const StoriesView: React.FC = () => {
               ) : (
                 <>
                   <Lock className="w-2.5 h-2.5" />
-                  <span>Selah+</span>
+                  <span>Bituin+</span>
                 </>
               )}
             </span>
@@ -1229,7 +1229,7 @@ export const StoriesView: React.FC = () => {
                 unlocked ? 'text-[#285842]' : 'text-[#8B3A2B]'
               }`}
             >
-              <span>{unlocked ? 'Read Story' : 'Unlock with Selah+'}</span>
+              <span>{unlocked ? 'Read Story' : 'Unlock with Bituin+'}</span>
               {unlocked ? (
                 <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
               ) : (

@@ -128,7 +128,7 @@ export const PartnersHubView: React.FC<PartnersHubViewProps> = ({
           Partners & Supporters
         </h2>
         <p className="text-xs text-[#666158] mt-1 leading-relaxed">
-          Churches, Christian ministries, schools, and supporters helping keep Selah
+          Churches, Christian ministries, schools, and supporters helping keep Bituin
           ad-free and focused on Scripture.
         </p>
 
@@ -342,7 +342,7 @@ export const PartnersHubView: React.FC<PartnersHubViewProps> = ({
                             className="inline-flex items-center gap-1 text-xs font-semibold text-[#8B3A2B] hover:underline cursor-pointer"
                           >
                             <BookOpen className="w-3.5 h-3.5" />
-                            Read {lesson.reference} in Selah
+                            Read {lesson.reference} in Bituin
                           </button>
                         </div>
                       ))}
@@ -478,7 +478,7 @@ export const PartnersHubView: React.FC<PartnersHubViewProps> = ({
           className="inline-flex items-center gap-1 hover:text-[#24221E] cursor-pointer"
         >
           <Lock className="w-3 h-3" />
-          Privacy & About Selah
+          Privacy & About Bituin
         </button>
       </div>
 

@@ -183,7 +183,7 @@ export const SponsorReportModal: React.FC<SponsorReportModalProps> = ({
             </div>
 
             <p className="text-[0.68rem] text-[#666158] leading-relaxed">
-              Reporting period: since {report.sinceDate}. Selah reports aggregate counts
+              Reporting period: since {report.sinceDate}. Bituin reports aggregate counts
               only and never shares individual reader identities, reading history, notes,
               or denomination selections.
             </p>

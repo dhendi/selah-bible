@@ -26,32 +26,32 @@ const FEATURE_HEADLINES: Record<
   stories: {
     title: 'Unlock All 100 Illustrated Stories',
     subtitle:
-      'Read the first 2 stories in every pack free, or unlock all 9 story collections, 600 scenes, quizzes, and bedtime playlists with Selah+.',
+      'Read the first 2 stories in every pack free, or unlock all 9 story collections, 600 scenes, quizzes, and bedtime playlists with Bituin+.',
   },
   deepDive: {
     title: 'Unlock Historical & Theological Deep Dives',
     subtitle:
-      'Simple verse explanations stay free forever. Upgrade to Selah+ for full chapter studies, archaeological context, and cross-references.',
+      'Simple verse explanations stay free forever. Upgrade to Bituin+ for full chapter studies, archaeological context, and cross-references.',
   },
   explain: {
     title: 'Unlock Deep Study & Cross-References',
     subtitle:
-      'Simple verse explanations stay free anytime. Go deeper with Historical Context, Cross-Reference Chains, and Deep Dives in Selah+.',
+      'Simple verse explanations stay free anytime. Go deeper with Historical Context, Cross-Reference Chains, and Deep Dives in Bituin+.',
   },
   wordLens: {
     title: 'Unlock Hebrew & Greek Word Lens',
     subtitle:
-      'Explore original Hebrew and Greek root meanings, Strong’s insights, and theological nuance across Scripture with Selah+.',
+      'Explore original Hebrew and Greek root meanings, Strong’s insights, and theological nuance across Scripture with Bituin+.',
   },
   audio: {
     title: 'Unlock All Narrator Voices & Full Audio',
     subtitle:
-      'Clara is always free on starter listens. Unlock Michael & George, unlimited narration, Bedtime Playlists, and ambient soundscapes with Selah+.',
+      'Clara is always free on starter listens. Unlock Michael & George, unlimited narration, Bedtime Playlists, and ambient soundscapes with Bituin+.',
   },
   studyCards: {
     title: 'Your 5 free Study Cards are full',
     subtitle:
-      'Keep reviewing your existing cards free forever, or unlock unlimited Study Cards and spaced-repetition decks with Selah+.',
+      'Keep reviewing your existing cards free forever, or unlock unlimited Study Cards and spaced-repetition decks with Bituin+.',
   },
   offlineAudio: {
     title: 'Offline Audio & Bedtime Library',
@@ -59,7 +59,7 @@ const FEATURE_HEADLINES: Record<
       'Download chapters and peaceful bedtime readings for planes, retreats, and quiet evenings without Wi-Fi.',
   },
   general: {
-    title: 'Unlock the full Selah+ sanctuary',
+    title: 'Unlock the full Bituin+ sanctuary',
     subtitle:
       'All 100 Illustrated Stories, Deep Dives, Hebrew/Greek Word Lens, all 3 Narrator Voices, Cloud Sync, and Offline Audio—while Bible reading and simple verse explanations stay free.',
   },
@@ -118,10 +118,10 @@ export const SelahPlusModal: React.FC = () => {
           <div className="space-y-1">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F3E9D2] border border-[#D6CCBA] text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[#8B3A2B]">
               <Sparkles className="w-3 h-3" />
-              <span>Selah+</span>
+              <span>Bituin+</span>
             </span>
             <h2 className="text-xl sm:text-2xl font-serif font-semibold leading-snug text-[#24221E] pt-1">
-              {isSelahPlus ? 'Your Selah+ Membership is Active' : copy.title}
+              {isSelahPlus ? 'Your Bituin+ Membership is Active' : copy.title}
             </h2>
             <p className="text-xs sm:text-sm text-[#5B564D] leading-relaxed">
               {isSelahPlus
@@ -132,7 +132,7 @@ export const SelahPlusModal: React.FC = () => {
           <button
             onClick={closeSelahPlusModal}
             className="p-2 rounded-full border border-[#D6CCBA] bg-[#F4EFE4] hover:bg-[#ECE4D4] text-[#5B564D] transition-colors cursor-pointer shrink-0"
-            aria-label="Close Selah+ modal"
+            aria-label="Close Bituin+ modal"
           >
             <X className="w-4 h-4" />
           </button>
@@ -184,16 +184,16 @@ export const SelahPlusModal: React.FC = () => {
         <div className="rounded-lg border border-[#7A9A82]/45 bg-[#EBF2ED] px-3.5 py-3 flex items-start gap-2.5">
           <ShieldCheck className="w-4 h-4 text-[#285842] shrink-0 mt-0.5" />
           <div className="text-xs text-[#285842] leading-relaxed">
-            <span className="font-semibold">Free Forever in Selah:</span> Full Bible reading
+            <span className="font-semibold">Free Forever in Bituin:</span> Full Bible reading
             across all translations, simple verse explanations, first 2 stories in every pack,
             highlights, notes, and Clara voice stay 100% free.
           </div>
         </div>
 
-        {/* Selah+ Benefits */}
+        {/* Bituin+ Benefits */}
         <div className="space-y-2">
           <div className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[#7A746A]">
-            What Selah+ Unlocks
+            What Bituin+ Unlocks
           </div>
           <ul className="space-y-1.5 text-xs sm:text-sm text-[#3F3B34]">
             {[
@@ -289,7 +289,7 @@ export const SelahPlusModal: React.FC = () => {
             <div className="flex items-center justify-between text-xs">
               <span className="text-[#5B564D]">Plan</span>
               <span className="font-semibold text-[#24221E] capitalize">
-                Selah+ ({subscription.billingCycle || 'annual'}) · {subscription.provider}
+                Bituin+ ({subscription.billingCycle || 'annual'}) · {subscription.provider}
               </span>
             </div>
             <button

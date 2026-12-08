@@ -924,11 +924,20 @@ export const ReaderScreen: React.FC = () => {
                       }
                       className="px-2 py-0.5 rounded-[3px] text-[0.6875rem] font-semibold bg-[#FAF7F2] text-[#24221E] border border-[#E2DACB] cursor-pointer outline-none"
                     >
-                      {TRANSLATIONS.map((t) => (
-                        <option key={`left-${t.id}`} value={t.id}>
-                          {t.shortLabel}
-                        </option>
-                      ))}
+                      <optgroup label="English">
+                        {TRANSLATIONS.filter((t) => t.language === 'English').map((t) => (
+                          <option key={`left-${t.id}`} value={t.id}>
+                            {t.shortLabel}
+                          </option>
+                        ))}
+                      </optgroup>
+                      <optgroup label="World Languages">
+                        {TRANSLATIONS.filter((t) => t.language !== 'English').map((t) => (
+                          <option key={`left-${t.id}`} value={t.id}>
+                            {t.shortLabel}
+                          </option>
+                        ))}
+                      </optgroup>
                     </select>
                     <button
                       type="button"
@@ -952,11 +961,20 @@ export const ReaderScreen: React.FC = () => {
                       }
                       className="px-2 py-0.5 rounded-[3px] text-[0.6875rem] font-semibold bg-[#FAF7F2] text-[#24221E] border border-[#E2DACB] cursor-pointer outline-none"
                     >
-                      {TRANSLATIONS.map((t) => (
-                        <option key={`right-${t.id}`} value={t.id}>
-                          {t.shortLabel}
-                        </option>
-                      ))}
+                      <optgroup label="English">
+                        {TRANSLATIONS.filter((t) => t.language === 'English').map((t) => (
+                          <option key={`right-${t.id}`} value={t.id}>
+                            {t.shortLabel}
+                          </option>
+                        ))}
+                      </optgroup>
+                      <optgroup label="World Languages">
+                        {TRANSLATIONS.filter((t) => t.language !== 'English').map((t) => (
+                          <option key={`right-${t.id}`} value={t.id}>
+                            {t.shortLabel}
+                          </option>
+                        ))}
+                      </optgroup>
                     </select>
                   </>
                 ) : (
@@ -968,11 +986,20 @@ export const ReaderScreen: React.FC = () => {
                     }
                     className="px-2 py-0.5 rounded-[3px] text-[0.6875rem] font-semibold bg-[#FAF7F2] text-[#24221E] border border-[#E2DACB] cursor-pointer outline-none"
                   >
-                    {TRANSLATIONS.map((t) => (
-                      <option key={t.id} value={t.id}>
-                        {`${t.shortLabel} — ${t.fullName}`}
-                      </option>
-                    ))}
+                    <optgroup label="English">
+                      {TRANSLATIONS.filter((t) => t.language === 'English').map((t) => (
+                        <option key={t.id} value={t.id}>
+                          {`${t.shortLabel} — ${t.fullName}`}
+                        </option>
+                      ))}
+                    </optgroup>
+                    <optgroup label="World Languages">
+                      {TRANSLATIONS.filter((t) => t.language !== 'English').map((t) => (
+                        <option key={t.id} value={t.id}>
+                          {`${t.shortLabel} — ${t.fullName}`}
+                        </option>
+                      ))}
+                    </optgroup>
                   </select>
                 )}
                 <button

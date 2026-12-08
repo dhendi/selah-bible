@@ -172,7 +172,7 @@ export const VoicePickerModal: React.FC<VoicePickerModalProps> = ({ open, onClos
                       {locked && (
                         <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-[#F3E9D2] border border-[#D6CCBA] text-[#8B3A2B] text-[0.6rem] font-bold">
                           <Sparkles className="w-2.5 h-2.5" />
-                          Selah+
+                          Bituin+
                         </span>
                       )}
                     </div>

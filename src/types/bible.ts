@@ -237,9 +237,9 @@ export interface ReaderPreferences {
   audioSpeechRate: number;
   preferredVoiceURI?: string;
   uiScale?: 'normal' | 'large' | 'xlarge';
-  translationMode?: 'WEB' | 'BSB' | 'KJV' | 'ASV' | 'YLT' | 'DARBY' | 'BBE' | 'COMPARE';
-  compareLeftTranslation?: 'WEB' | 'BSB' | 'KJV' | 'ASV' | 'YLT' | 'DARBY' | 'BBE';
-  compareTranslation?: 'WEB' | 'BSB' | 'KJV' | 'ASV' | 'YLT' | 'DARBY' | 'BBE';
+  translationMode?: 'WEB' | 'BSB' | 'KJV' | 'ASV' | 'YLT' | 'DARBY' | 'BBE' | 'LSG' | 'CUVS' | 'CUVT' | 'TGL' | 'CEB' | 'KOR' | 'RVR' | 'BLJ' | 'LUT' | 'RIV' | 'SYN' | 'AYT' | 'VIE' | 'JPN' | 'SWH' | 'COMPARE';
+  compareLeftTranslation?: 'WEB' | 'BSB' | 'KJV' | 'ASV' | 'YLT' | 'DARBY' | 'BBE' | 'LSG' | 'CUVS' | 'CUVT' | 'TGL' | 'CEB' | 'KOR' | 'RVR' | 'BLJ' | 'LUT' | 'RIV' | 'SYN' | 'AYT' | 'VIE' | 'JPN' | 'SWH';
+  compareTranslation?: 'WEB' | 'BSB' | 'KJV' | 'ASV' | 'YLT' | 'DARBY' | 'BBE' | 'LSG' | 'CUVS' | 'CUVT' | 'TGL' | 'CEB' | 'KOR' | 'RVR' | 'BLJ' | 'LUT' | 'RIV' | 'SYN' | 'AYT' | 'VIE' | 'JPN' | 'SWH';
 }
 
 export interface UserStudyProgress {

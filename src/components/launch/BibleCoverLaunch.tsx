@@ -52,7 +52,7 @@ export const BibleCoverLaunch: React.FC = () => {
           handleTriggerOpen();
         }
       }}
-      aria-label="Opening Selah Bible"
+      aria-label="Opening Bituin Bible"
       className={`fixed inset-0 z-[100] overflow-hidden flex items-center justify-center p-0 sm:py-6 sm:px-4 select-none cursor-pointer transition-opacity duration-300 ease-out ${
         isFading ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
@@ -113,7 +113,7 @@ export const BibleCoverLaunch: React.FC = () => {
                 Sanctuary Edition
               </div>
               <div className="mt-2 font-serif text-4xl sm:text-5xl font-semibold text-[#24221E] tracking-[0.06em]">
-                Selah
+                Bituin
               </div>
               <OliveSprigDivider className="my-3.5" />
               <div className="text-[0.6875rem] font-semibold uppercase tracking-[0.22em] text-[#6D675E]">
@@ -243,7 +243,7 @@ export const BibleCoverLaunch: React.FC = () => {
                   Holy Bible
                 </div>
 
-                {/* Centered Custom Selah Olive-Wreath & Harp-Ray Seal + Wordmark */}
+                {/* Centered Custom Bituin Olive-Wreath & Harp-Ray Seal + Wordmark */}
                 <div className="flex flex-col items-center gap-4 my-auto">
                   <svg
                     width="96"
@@ -358,7 +358,7 @@ export const BibleCoverLaunch: React.FC = () => {
                       textShadow: '0 2px 4px rgba(0,0,0,0.6), 0 -1px 0 rgba(255,244,210,0.2)',
                     }}
                   >
-                    Selah
+                    Bituin
                   </h1>
 
                   <div className="flex items-center gap-2.5 text-[#DFC17E]/75">

@@ -107,7 +107,7 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({ initialSubTab = 'j
     } catch {
       setBackupStatus({
         ok: false,
-        message: 'Could not read that file. Please choose a valid Selah backup file.',
+        message: 'Could not read that file. Please choose a valid Bituin backup file.',
       });
     }
   };
@@ -166,8 +166,8 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({ initialSubTab = 'j
           <Sparkles className="w-3 h-3" />
           <span>
             {isSelahPlus
-              ? 'Selah+ Unlimited Cards'
-              : `Cards: ${flashcards.length}/${FREE_DAILY_QUOTAS.studyCardsTotal} free · Selah+`}
+              ? 'Bituin+ Unlimited Cards'
+              : `Cards: ${flashcards.length}/${FREE_DAILY_QUOTAS.studyCardsTotal} free · Bituin+`}
           </span>
         </button>
       </header>

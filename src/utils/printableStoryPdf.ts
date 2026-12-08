@@ -88,7 +88,7 @@ export function buildPrintableStoryHtml(story: BibleStory): string {
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>${escapeHtml(story.title)} — Selah Family & Sunday School Sheet</title>
+  <title>${escapeHtml(story.title)} — Bituin Family & Sunday School Sheet</title>
   <style>
     @page { size: letter; margin: 0.55in; }
     * { box-sizing: border-box; }
@@ -282,12 +282,12 @@ export function buildPrintableStoryHtml(story: BibleStory): string {
 </head>
 <body>
   <div class="print-toolbar">
-    <span><strong>Selah Family &amp; Sunday School Packet</strong> · Choose &ldquo;Save as PDF&rdquo; or print</span>
+    <span><strong>Bituin Family &amp; Sunday School Packet</strong> · Choose &ldquo;Save as PDF&rdquo; or print</span>
     <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
   </div>
   <div class="sheet">
     <header>
-      <div class="eyebrow">Selah Illustrated Bible · ${escapeHtml(story.testament)} · ${escapeHtml(story.scriptureRange)} · ${story.readingTimeMinutes} min read</div>
+      <div class="eyebrow">Bituin Illustrated Bible · ${escapeHtml(story.testament)} · ${escapeHtml(story.scriptureRange)} · ${story.readingTimeMinutes} min read</div>
       <h1>${escapeHtml(story.title)}</h1>
       <p class="subtitle">${escapeHtml(story.subtitle)}</p>
       <p class="summary">${escapeHtml(story.summary)}</p>

@@ -210,7 +210,7 @@ const DeepDiveBody: React.FC<DeepDiveBodyProps> = ({
                 className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F3E9D2] border border-[#D6CCBA] text-[0.6875rem] font-semibold text-[#8B3A2B] cursor-pointer"
               >
                 <Sparkles className="w-3 h-3" />
-                <span>Selah+</span>
+                <span>Bituin+</span>
               </button>
             )}
             <button

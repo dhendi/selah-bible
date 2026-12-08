@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.selah.bible',
-  appName: 'Selah',
+  appName: 'Bituin',
   webDir: 'dist',
   backgroundColor: '#FBF8F1',
   ios: {

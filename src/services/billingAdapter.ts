@@ -97,7 +97,7 @@ export async function startSelahPlusCheckout(
       renewsAt: renewDate.toISOString(),
     },
     message:
-      'Selah+ Preview activated on this device. Connect Stripe or RevenueCat keys to enable live billing.',
+      'Bituin+ Preview activated on this device. Connect Stripe or RevenueCat keys to enable live billing.',
   };
 }
 
@@ -107,7 +107,7 @@ export async function restoreSelahPlusPurchase(
   if (existing.tier === 'selah_plus') {
     return {
       restored: true,
-      message: 'Your Selah+ access is active on this device.',
+      message: 'Your Bituin+ access is active on this device.',
     };
   }
 

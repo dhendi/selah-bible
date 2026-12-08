@@ -151,7 +151,7 @@ export const App: React.FC = () => {
           <div className="flex items-center gap-3">
             <span className="font-serif font-semibold text-[#24221E] text-sm flex items-center gap-2 tracking-wide">
               <span className="w-1.5 h-3.5 bg-[#8B3A2B] inline-block rounded-[1px]" />
-              <span>Selah</span>
+              <span>Bituin</span>
             </span>
             {isReadGroup && (
               <div className="inline-flex items-center bg-[#F3EFE6] p-0.5 rounded-full border border-[#D6CCBA]">

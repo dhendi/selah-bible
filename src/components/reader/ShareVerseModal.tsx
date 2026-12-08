@@ -147,11 +147,11 @@ export const ShareVerseModal: React.FC = () => {
           activeShareVerse.cardTitle,
           activeShareVerse.originalTerm ? `(${activeShareVerse.originalTerm})` : '',
           `— ${activeShareVerse.verseText}`,
-          `[${activeShareVerse.verseRef}] (via Selah Bible)`,
+          `[${activeShareVerse.verseRef}] (via Bituin Bible)`,
         ]
           .filter(Boolean)
           .join(' ')
-      : `"${activeShareVerse.verseText}" — ${activeShareVerse.verseRef} (via Selah Bible)`;
+      : `"${activeShareVerse.verseText}" — ${activeShareVerse.verseRef} (via Bituin Bible)`;
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(shareText).catch(() => {});
@@ -264,7 +264,7 @@ export const ShareVerseModal: React.FC = () => {
 
       ctx.fillStyle = theme.mutedHex;
       ctx.font = '15px Georgia, serif';
-      const footerRight = 'Selah • Connected Bible';
+      const footerRight = 'Bituin • Connected Bible';
       const rightW = ctx.measureText(footerRight).width;
       ctx.fillText(footerRight, width - pad - rightW, y);
 
@@ -385,7 +385,7 @@ export const ShareVerseModal: React.FC = () => {
                 {activeShareVerse.verseRef}
               </span>
               <span className={`text-[0.625rem] font-serif ${theme.mutedClass}`}>
-                Selah • Connected Bible
+                Bituin • Connected Bible
               </span>
             </div>
           </div>
