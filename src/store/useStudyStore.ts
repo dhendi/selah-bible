@@ -153,7 +153,7 @@ class StudyStore {
   private activeShareVerse: ShareVerseTarget | null = null;
   private highlightedVerseNumber: number | null = null;
   private isKidsMode: boolean = false;
-  private activeTab: 'today' | 'bible' | 'read' | 'stories' | 'explore' | 'hymnals' | 'library' = 'today';
+  private activeTab: 'today' | 'bible' | 'read' | 'stories' | 'explore' | 'hymnals' | 'library' | 'study' | 'discover' | 'you' = 'read';
   private storiesSubTab: 'stories' | 'lessons' = 'stories';
   private activeHymnNumber: number | null = null;
   private showTypographyDrawer = false;
@@ -355,7 +355,7 @@ class StudyStore {
   public getSelectedExploreItem() { return this.selectedExploreItem; }
 
   // Actions
-  public setActiveTab(tab: 'today' | 'bible' | 'read' | 'stories' | 'explore' | 'hymnals' | 'library') {
+  public setActiveTab(tab: 'today' | 'bible' | 'read' | 'stories' | 'explore' | 'hymnals' | 'library' | 'study' | 'discover' | 'you') {
     this.activeTab = tab;
     this.notify();
   }
@@ -553,7 +553,7 @@ class StudyStore {
   }
 
   public navigateToPartners(subTab: 'partners' | 'events' | 'studies' = 'partners', partnerSlug: string | null = null) {
-    this.activeTab = 'explore';
+    this.activeTab = 'discover';
     this.exploreView = 'partners';
     this.partnersSubTab = subTab;
     this.selectedExploreItem = partnerSlug;
@@ -1208,14 +1208,14 @@ class StudyStore {
   }
 
   public navigateToMapPin(pinId: string) {
-    this.activeTab = 'explore';
+    this.activeTab = 'study';
     this.exploreView = 'map';
     this.selectedExploreItem = pinId;
     this.notify();
   }
 
   public navigateToTimelineEra(eraId: string) {
-    this.activeTab = 'explore';
+    this.activeTab = 'study';
     this.exploreView = 'timeline';
     this.selectedExploreItem = eraId;
     this.notify();
@@ -1228,7 +1228,7 @@ class StudyStore {
 
   public navigateToLessons(lessonId: string | null = null) {
     this.storiesSubTab = 'lessons';
-    this.activeTab = 'stories';
+    this.activeTab = 'study';
     this.exploreView = 'stories';
     this.selectedExploreItem = lessonId;
     this.notify();
@@ -1239,7 +1239,7 @@ class StudyStore {
 
   public navigateToStory(storyId: string | null = null) {
     this.storiesSubTab = 'stories';
-    this.activeTab = 'stories';
+    this.activeTab = 'study';
     this.exploreView = 'stories';
     this.selectedExploreItem = storyId;
     this.notify();
@@ -1288,8 +1288,8 @@ class StudyStore {
       this.notify();
       return true;
     }
-    if (this.activeTab !== 'today') {
-      this.setActiveTab('today');
+    if (this.activeTab !== 'read' && this.activeTab !== 'bible' && this.activeTab !== 'today') {
+      this.setActiveTab('read');
       return true;
     }
     return false;
@@ -1341,7 +1341,7 @@ export function useStudyStore() {
     usageMeter: globalStore.getUsageMeter(),
     selahPlusPromptFeature: globalStore.getSelahPlusPromptFeature(),
 
-    setActiveTab: (tab: 'today' | 'bible' | 'read' | 'stories' | 'explore' | 'hymnals' | 'library') => globalStore.setActiveTab(tab),
+    setActiveTab: (tab: 'today' | 'bible' | 'read' | 'stories' | 'explore' | 'hymnals' | 'library' | 'study' | 'discover' | 'you') => globalStore.setActiveTab(tab),
     setStoriesSubTab: (sub: 'stories' | 'lessons') => globalStore.setStoriesSubTab(sub),
     navigateToLessons: (lessonId?: string | null) => globalStore.navigateToLessons(lessonId),
     setActiveHymnNumber: (num: number | null) => globalStore.setActiveHymnNumber(num),

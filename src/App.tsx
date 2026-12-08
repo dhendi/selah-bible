@@ -1,16 +1,14 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import {
-  Bookmark,
   BookOpen,
-  BookOpenText,
   Compass,
-  Home,
+  Church,
+  User,
 } from 'lucide-react';
 import { globalStore, useStudyStore } from './store/useStudyStore';
 import { preloadDeepDiveBundle } from './services/deepDiveApi';
 import { BibleCoverLaunch } from './components/launch/BibleCoverLaunch';
 import { MiniAudioPlayer } from './components/audio/MiniAudioPlayer';
-import { HandUnderline } from './components/ui/HandcraftedOrnaments';
 
 const TodayScreen = lazy(() =>
   import('./components/today/TodayScreen').then((m) => ({ default: m.TodayScreen }))
@@ -24,20 +22,14 @@ const ContextualBottomSheet = lazy(() =>
 const ReaderScreen = lazy(() =>
   import('./components/reader/ReaderScreen').then((m) => ({ default: m.ReaderScreen }))
 );
-const ExploreScreen = lazy(() =>
-  import('./components/explore/ExploreScreen').then((m) => ({ default: m.ExploreScreen }))
+const StudyScreen = lazy(() =>
+  import('./components/study/StudyScreen').then((m) => ({ default: m.StudyScreen }))
+);
+const DiscoverScreen = lazy(() =>
+  import('./components/discover/DiscoverScreen').then((m) => ({ default: m.DiscoverScreen }))
 );
 const LibraryScreen = lazy(() =>
   import('./components/library/LibraryScreen').then((m) => ({ default: m.LibraryScreen }))
-);
-const HymnalsScreen = lazy(() =>
-  import('./components/hymnals/HymnalsScreen').then((m) => ({ default: m.HymnalsScreen }))
-);
-const StoriesView = lazy(() =>
-  import('./components/explore/StoriesView').then((m) => ({ default: m.StoriesView }))
-);
-const LessonsView = lazy(() =>
-  import('./components/lessons/LessonsView').then((m) => ({ default: m.LessonsView }))
 );
 const ChapterPickerModal = lazy(() =>
   import('./components/reader/ChapterPickerModal').then((m) => ({
@@ -89,8 +81,6 @@ export const App: React.FC = () => {
   const {
     activeTab,
     setActiveTab,
-    storiesSubTab,
-    setStoriesSubTab,
     preferences,
     showChapterPicker,
     setShowTypographyDrawer,
@@ -146,7 +136,10 @@ export const App: React.FC = () => {
     return 'font-sans';
   };
 
-  const isReaderTab = activeTab === 'read' || activeTab === 'bible';
+  const isReadGroup = activeTab === 'read' || activeTab === 'bible' || activeTab === 'today';
+  const isStudyGroup = activeTab === 'study' || activeTab === 'stories' || activeTab === 'explore';
+  const isDiscoverGroup = activeTab === 'discover';
+  const isYouGroup = activeTab === 'you' || activeTab === 'library' || activeTab === 'hymnals';
 
   return (
     <div
@@ -154,11 +147,39 @@ export const App: React.FC = () => {
     >
       {/* Subtle Top Book Spine Bar (Safe-area aware for native iOS/Android) */}
       <nav ref={navRef} className="w-full bg-[#FBF8F1]/95 sm:bg-[#E4DCCB]/85 backdrop-blur-xs border-b border-[#DDD3C1] px-4 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2 flex items-center justify-between text-xs text-[#666158] sticky top-0 z-40">
-        <div className="max-w-3xl w-full mx-auto flex items-center justify-between">
-          <span className="font-serif font-semibold text-[#24221E] text-sm flex items-center gap-2 tracking-wide">
-            <span className="w-1.5 h-3.5 bg-[#8B3A2B] inline-block rounded-[1px]" />
-            <span>Selah</span>
-          </span>
+        <div className="max-w-3xl w-full mx-auto flex items-center justify-between gap-2">
+          <div className="flex items-center gap-3">
+            <span className="font-serif font-semibold text-[#24221E] text-sm flex items-center gap-2 tracking-wide">
+              <span className="w-1.5 h-3.5 bg-[#8B3A2B] inline-block rounded-[1px]" />
+              <span>Selah</span>
+            </span>
+            {isReadGroup && (
+              <div className="inline-flex items-center bg-[#F3EFE6] p-0.5 rounded-full border border-[#D6CCBA]">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('read')}
+                  className={`px-2.5 py-0.5 rounded-full text-[0.6875rem] font-semibold transition-colors cursor-pointer ${
+                    activeTab !== 'today'
+                      ? 'bg-[#24221E] text-[#FBF8F1]'
+                      : 'text-[#5B564D] hover:text-[#24221E]'
+                  }`}
+                >
+                  Bible
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('today')}
+                  className={`px-2.5 py-0.5 rounded-full text-[0.6875rem] font-semibold transition-colors cursor-pointer ${
+                    activeTab === 'today'
+                      ? 'bg-[#24221E] text-[#FBF8F1]'
+                      : 'text-[#5B564D] hover:text-[#24221E]'
+                  }`}
+                >
+                  Today
+                </button>
+              </div>
+            )}
+          </div>
           <button
             onClick={() => setShowTypographyDrawer(true)}
             className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[0.6875rem] font-semibold transition-all cursor-pointer ${
@@ -188,118 +209,67 @@ export const App: React.FC = () => {
               }
             >
               {activeTab === 'today' && <TodayScreen />}
-              {isReaderTab && <ReaderScreen />}
-              {activeTab === 'stories' && (
-                <div className="min-h-full pb-36 px-4 sm:px-6 pt-6 max-w-2xl mx-auto text-[#24221E]">
-                  <header className="mb-4">
-                    <div className="text-[0.625rem] uppercase tracking-[0.22em] text-[#8B3A2B] font-semibold">
-                      Illustrated Collection &amp; Wisdom
-                    </div>
-                    <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#24221E] mt-1">
-                      Stories &amp; Lessons
-                    </h1>
-                    <HandUnderline className="mt-1" />
-                  </header>
-
-                  {/* 2-Subsection Switcher: Illustrated Stories vs. Life Lessons */}
-                  <div className="bg-[#F3EFE6] p-1 rounded-2xl border border-[#E5DFD5] grid grid-cols-2 gap-1 mb-5">
-                    <button
-                      onClick={() => setStoriesSubTab('stories')}
-                      className={`py-2 px-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                        storiesSubTab === 'stories'
-                          ? 'bg-[#FAF7F2] text-[#24221E] shadow-xs'
-                          : 'text-[#666158] hover:text-[#24221E]'
-                      }`}
-                    >
-                      Illustrated Stories (100)
-                    </button>
-                    <button
-                      onClick={() => setStoriesSubTab('lessons')}
-                      className={`py-2 px-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                        storiesSubTab === 'lessons'
-                          ? 'bg-[#FAF7F2] text-[#285842] shadow-xs'
-                          : 'text-[#666158] hover:text-[#24221E]'
-                      }`}
-                    >
-                      Life Lessons (50)
-                    </button>
-                  </div>
-
-                  {storiesSubTab === 'lessons' ? (
-                    <LessonsView embedded />
-                  ) : (
-                    <StoriesView />
-                  )}
-                </div>
+              {(activeTab === 'read' || activeTab === 'bible') && <ReaderScreen />}
+              {isStudyGroup && <StudyScreen />}
+              {isDiscoverGroup && <DiscoverScreen />}
+              {isYouGroup && (
+                <LibraryScreen
+                  initialSubTab={activeTab === 'hymnals' ? 'worship' : 'journal'}
+                />
               )}
-              {activeTab === 'explore' && <ExploreScreen />}
-              {activeTab === 'hymnals' && <HymnalsScreen />}
-              {activeTab === 'library' && <LibraryScreen />}
             </Suspense>
           </div>
 
           <MiniAudioPlayer />
 
-          {/* Quiet Editorial Bottom Navigation */}
-          <footer ref={footerRef} className="sticky bottom-0 left-0 right-0 z-30 bg-[#FBF8F1]/95 backdrop-blur-xs border-t border-[#DDD3C1] px-1 sm:px-4 pt-0 pb-[max(0.75rem,env(safe-area-inset-bottom))] grid grid-cols-5 sm:flex sm:items-center sm:justify-around select-none">
-            <button
-              onClick={() => setActiveTab('today')}
-              className={`min-w-0 flex flex-col items-center justify-center gap-1 pt-2.5 pb-1 px-0.5 sm:px-3 border-t-2 transition-colors cursor-pointer ${
-                activeTab === 'today'
-                  ? 'border-[#8B3A2B] text-[#24221E] font-semibold'
-                  : 'border-transparent text-[#8C867B] hover:text-[#24221E]'
-              }`}
-            >
-              <Home className="w-4 h-4 shrink-0" />
-              <span className="text-[0.625rem] sm:text-[0.6875rem] font-serif tracking-tight sm:tracking-wide truncate max-w-full">Home</span>
-            </button>
-
+          {/* 4-Tab Bible-First Bottom Navigation (Read · Study · Discover · You) */}
+          <footer ref={footerRef} className="sticky bottom-0 left-0 right-0 z-30 bg-[#FBF8F1]/95 backdrop-blur-xs border-t border-[#DDD3C1] px-2 sm:px-6 pt-0 pb-[max(0.75rem,env(safe-area-inset-bottom))] grid grid-cols-4 sm:flex sm:items-center sm:justify-around select-none">
             <button
               onClick={() => setActiveTab('read')}
-              className={`min-w-0 flex flex-col items-center justify-center gap-1 pt-2.5 pb-1 px-0.5 sm:px-3 border-t-2 transition-colors cursor-pointer ${
-                isReaderTab
+              className={`min-w-0 flex flex-col items-center justify-center gap-1 pt-2.5 pb-1 px-1 sm:px-4 border-t-2 transition-colors cursor-pointer ${
+                isReadGroup
                   ? 'border-[#8B3A2B] text-[#24221E] font-semibold'
                   : 'border-transparent text-[#8C867B] hover:text-[#24221E]'
               }`}
             >
               <BookOpen className="w-4 h-4 shrink-0" />
-              <span className="text-[0.625rem] sm:text-[0.6875rem] font-serif tracking-tight sm:tracking-wide truncate max-w-full">Bible</span>
+              <span className="text-[0.6875rem] font-serif tracking-wide truncate max-w-full">Read</span>
             </button>
 
             <button
-              onClick={() => setActiveTab('stories')}
-              className={`min-w-0 flex flex-col items-center justify-center gap-1 pt-2.5 pb-1 px-0.5 sm:px-3 border-t-2 transition-colors cursor-pointer ${
-                activeTab === 'stories'
-                  ? 'border-[#8B3A2B] text-[#24221E] font-semibold'
-                  : 'border-transparent text-[#8C867B] hover:text-[#24221E]'
-              }`}
-            >
-              <BookOpenText className="w-4 h-4 shrink-0" />
-              <span className="text-[0.625rem] sm:text-[0.6875rem] font-serif tracking-tight sm:tracking-wide truncate max-w-full">Stories</span>
-            </button>
-
-            <button
-              onClick={() => setActiveTab('explore')}
-              className={`min-w-0 flex flex-col items-center justify-center gap-1 pt-2.5 pb-1 px-0.5 sm:px-3 border-t-2 transition-colors cursor-pointer ${
-                activeTab === 'explore'
+              onClick={() => setActiveTab('study')}
+              className={`min-w-0 flex flex-col items-center justify-center gap-1 pt-2.5 pb-1 px-1 sm:px-4 border-t-2 transition-colors cursor-pointer ${
+                isStudyGroup
                   ? 'border-[#8B3A2B] text-[#24221E] font-semibold'
                   : 'border-transparent text-[#8C867B] hover:text-[#24221E]'
               }`}
             >
               <Compass className="w-4 h-4 shrink-0" />
-              <span className="text-[0.625rem] sm:text-[0.6875rem] font-serif tracking-tight sm:tracking-wide truncate max-w-full">Explore</span>
+              <span className="text-[0.6875rem] font-serif tracking-wide truncate max-w-full">Study</span>
             </button>
 
             <button
-              onClick={() => setActiveTab('library')}
-              className={`min-w-0 flex flex-col items-center justify-center gap-1 pt-2.5 pb-1 px-0.5 sm:px-3 border-t-2 transition-colors cursor-pointer ${
-                activeTab === 'library'
+              onClick={() => setActiveTab('discover')}
+              className={`min-w-0 flex flex-col items-center justify-center gap-1 pt-2.5 pb-1 px-1 sm:px-4 border-t-2 transition-colors cursor-pointer ${
+                isDiscoverGroup
                   ? 'border-[#8B3A2B] text-[#24221E] font-semibold'
                   : 'border-transparent text-[#8C867B] hover:text-[#24221E]'
               }`}
             >
-              <Bookmark className="w-4 h-4 shrink-0" />
-              <span className="text-[0.625rem] sm:text-[0.6875rem] font-serif tracking-tight sm:tracking-wide truncate max-w-full">Saved</span>
+              <Church className="w-4 h-4 shrink-0" />
+              <span className="text-[0.6875rem] font-serif tracking-wide truncate max-w-full">Discover</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('you')}
+              className={`min-w-0 flex flex-col items-center justify-center gap-1 pt-2.5 pb-1 px-1 sm:px-4 border-t-2 transition-colors cursor-pointer ${
+                isYouGroup
+                  ? 'border-[#8B3A2B] text-[#24221E] font-semibold'
+                  : 'border-transparent text-[#8C867B] hover:text-[#24221E]'
+              }`}
+            >
+              <User className="w-4 h-4 shrink-0" />
+              <span className="text-[0.6875rem] font-serif tracking-wide truncate max-w-full">You</span>
             </button>
           </footer>
         </div>

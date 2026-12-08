@@ -256,7 +256,7 @@ export const TodayScreen: React.FC = () => {
           <button
             type="button"
             onClick={() => {
-              setActiveTab('explore');
+              setActiveTab('study');
               setExploreView('search');
             }}
             aria-label="Search Bible"

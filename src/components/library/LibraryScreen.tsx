@@ -12,6 +12,8 @@ import {
   FileText,
   Sparkles,
   Trash2,
+  Music,
+  SlidersHorizontal,
 } from 'lucide-react';
 import type { HighlightColor } from '../../types/bible';
 import { useStudyStore } from '../../store/useStudyStore';
@@ -24,6 +26,7 @@ import { JournalTimeline } from './JournalTimeline';
 import { PrayerRoomView } from './PrayerRoomView';
 import { OfflinePackManager } from './OfflinePackManager';
 import { CloudSyncCard } from './CloudSyncCard';
+import { HymnalsScreen } from '../hymnals/HymnalsScreen';
 
 function triggerDownload(filename: string, content: string, mimeType: string) {
   const blob = new Blob([content], { type: mimeType });
@@ -37,7 +40,11 @@ function triggerDownload(filename: string, content: string, mimeType: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export const LibraryScreen: React.FC = () => {
+interface LibraryScreenProps {
+  initialSubTab?: 'journal' | 'prayers' | 'flashcards' | 'notes' | 'bookmarks' | 'worship';
+}
+
+export const LibraryScreen: React.FC<LibraryScreenProps> = ({ initialSubTab = 'journal' }) => {
   const {
     progress,
     notes,
@@ -45,6 +52,9 @@ export const LibraryScreen: React.FC = () => {
     flashcards,
     journalEntries,
     favoriteHymns,
+    preferences,
+    updatePreferences,
+    setShowTypographyDrawer,
     clearAllStudyData,
     navigateToPassage,
     removeVerseHighlight,
@@ -55,7 +65,9 @@ export const LibraryScreen: React.FC = () => {
     openSelahPlusModal,
   } = useStudyStore();
 
-  const [activeSubTab, setActiveSubTab] = useState<'journal' | 'prayers' | 'flashcards' | 'notes' | 'bookmarks'>('journal');
+  const [activeSubTab, setActiveSubTab] = useState<
+    'journal' | 'prayers' | 'flashcards' | 'notes' | 'bookmarks' | 'worship'
+  >(initialSubTab);
   const prayerCount = journalEntries.filter((e) => e.linkedToPrayerList).length;
   const [confirmClear, setConfirmClear] = useState(false);
   const [restoreMode, setRestoreMode] = useState<'merge' | 'replace'>('merge');
@@ -133,14 +145,14 @@ export const LibraryScreen: React.FC = () => {
       <header className="mb-5 flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="text-[0.625rem] uppercase tracking-[0.22em] text-[#8B3A2B] font-semibold">
-            Personal Notebook
+            Personal Sanctuary
           </div>
           <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#2C2C2A] mt-0.5">
-            Saved &amp; Journal
+            You &amp; Your Notes
           </h1>
           <HandUnderline className="mt-1 mb-1.5" />
           <p className="text-xs text-[#76746E]">
-            Your bookmarked verses, study notes, journal reflections, and flashcards.
+            Journal, prayers, saved highlights, worship hymnals, audio &amp; accessibility settings, and encrypted sync.
           </p>
         </div>
         <button
@@ -191,8 +203,50 @@ export const LibraryScreen: React.FC = () => {
         </div>
       </section>
 
-      {/* Segmented Sub-Tab Switcher (5 clean notebook destinations) */}
-      <div className="bg-[#F3EFE6] p-1 rounded-2xl border border-[#E5DFD5] grid grid-cols-5 gap-0.5 mb-5">
+      {/* Quick Reading, Audio & Accessibility Preferences */}
+      <section className="mb-5">
+        <div className="artisan-card p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex items-center gap-2 min-w-0">
+            <SlidersHorizontal className="w-4 h-4 text-[#285842] shrink-0" />
+            <div className="min-w-0">
+              <div className="text-xs font-semibold text-[#24221E]">
+                Reader, Audio &amp; Accessibility
+              </div>
+              <div className="text-[0.65rem] text-[#76746E]">
+                Typography, voice pace, dyslexia font &amp; Sanctuary glare mode
+              </div>
+            </div>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() =>
+                updatePreferences({
+                  sanctuaryMode: !preferences.sanctuaryMode,
+                  highContrast: !preferences.sanctuaryMode ? false : preferences.highContrast,
+                })
+              }
+              className={`px-2.5 py-1.5 rounded-lg border text-[0.6875rem] font-semibold cursor-pointer transition-colors ${
+                preferences.sanctuaryMode
+                  ? 'bg-[#24221E] text-[#FBF8F1] border-[#24221E]'
+                  : 'bg-[#FAF7F2] text-[#5B564D] border-[#DDD3C1]'
+              }`}
+            >
+              {preferences.sanctuaryMode ? 'Sanctuary On' : 'Sanctuary Off'}
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowTypographyDrawer(true)}
+              className="px-2.5 py-1.5 rounded-lg bg-[#285842] hover:bg-[#1F4534] text-white text-[0.6875rem] font-semibold cursor-pointer"
+            >
+              Display &amp; Audio
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Segmented Sub-Tab Switcher (6 personal destinations including Worship) */}
+      <div className="bg-[#F3EFE6] p-1 rounded-2xl border border-[#E5DFD5] grid grid-cols-3 sm:grid-cols-6 gap-0.5 mb-5">
         <button
           onClick={() => setActiveSubTab('journal')}
           className={`min-w-0 py-2 px-1 rounded-xl text-[0.625rem] sm:text-[0.6875rem] font-semibold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 transition-all cursor-pointer ${
@@ -254,6 +308,18 @@ export const LibraryScreen: React.FC = () => {
             Saved ({progress.savedPassageBookmarks.length + highlights.length})
           </span>
         </button>
+
+        <button
+          onClick={() => setActiveSubTab('worship')}
+          className={`min-w-0 py-2 px-1 rounded-xl text-[0.625rem] sm:text-[0.6875rem] font-semibold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1 transition-all cursor-pointer ${
+            activeSubTab === 'worship'
+              ? 'bg-[#FAF7F2] text-[#2C2C2A] shadow-xs'
+              : 'text-[#76746E] hover:text-[#2C2C2A]'
+          }`}
+        >
+          <Music className="w-3.5 h-3.5 text-[#8B3A2B] flex-shrink-0" />
+          <span className="truncate max-w-full">Worship</span>
+        </button>
       </div>
 
       {/* Main SubTab Content */}
@@ -262,6 +328,7 @@ export const LibraryScreen: React.FC = () => {
         {activeSubTab === 'prayers' && <PrayerRoomView />}
         {activeSubTab === 'flashcards' && <FlashcardDeck />}
         {activeSubTab === 'notes' && <NotesManager />}
+        {activeSubTab === 'worship' && <HymnalsScreen />}
         {activeSubTab === 'bookmarks' && (
           <div className="space-y-6">
             {/* Highlighted Verses */}
