@@ -1,7 +1,11 @@
+export type AccessibilityStatus = 'yes' | 'limited' | 'no' | 'unknown';
+export type DenominationSource = 'tag' | 'name' | 'unlisted';
+
 export interface NearbyChurch {
   id: string;
   name: string;
   denomination: string;
+  denominationSource: DenominationSource;
   rawDenomination?: string;
   lat: number;
   lon: number;
@@ -10,7 +14,8 @@ export interface NearbyChurch {
   serviceTimes?: string;
   website?: string;
   phone?: string;
-  wheelchairAccessible?: boolean;
+  accessibilityStatus: AccessibilityStatus;
+  wheelchairAccessible: boolean;
 }
 
 export interface GeoCoords {
@@ -54,49 +59,101 @@ export function haversineMiles(
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
-export function normalizeDenomination(raw?: string, name?: string): string {
-  const combined = `${raw || ''} ${name || ''}`.toLowerCase();
-  if (/catholic|roman_catholic|parish of st|our lady|sacred heart|st\.\s/.test(combined) && /catholic|roman_catholic/.test(combined)) {
-    return 'Catholic';
-  }
-  if (/roman_catholic|\bcatholic\b/.test(combined)) return 'Catholic';
-  if (/baptist/.test(combined)) return 'Baptist';
-  if (/non[-_ ]?denominational|nondenominational|community church|bible church|fellowship/.test(combined)) {
-    return 'Non-Denominational';
-  }
-  if (/methodist|wesleyan|ame\b|united_methodist/.test(combined)) return 'Methodist';
-  if (/presbyterian|pca\b|pcusa/.test(combined)) return 'Presbyterian';
-  if (/lutheran|elca|lcms/.test(combined)) return 'Lutheran';
-  if (/pentecostal|assemblies of god|foursquare|charismatic|apostolic/.test(combined)) {
+function matchDenominationText(text: string): string | null {
+  const s = text.toLowerCase().trim();
+  if (!s || /^(yes|no|unknown|none|other|christian|protestant)$/.test(s)) return null;
+  if (/roman[_ ]?catholic|\bcatholic\b/.test(s)) return 'Catholic';
+  if (/\bbaptist\b/.test(s)) return 'Baptist';
+  if (/non[-_ ]?denominational|nondenominational/.test(s)) return 'Non-Denominational';
+  if (/methodist|wesleyan|united[_ ]methodist|\bame\b/.test(s)) return 'Methodist';
+  if (/presbyterian|\bpca\b|\bpcusa\b/.test(s)) return 'Presbyterian';
+  if (/lutheran|\belca\b|\blcms\b/.test(s)) return 'Lutheran';
+  if (/pentecostal|assemblies[_ ]of[_ ]god|assembly of god|foursquare|charismatic/.test(s)) {
     return 'Pentecostal';
   }
-  if (/anglican|episcopal/.test(combined)) return 'Anglican / Episcopal';
-  if (/orthodox|greek_orthodox|eastern_orthodox/.test(combined)) return 'Orthodox';
-  if (/reformed|calvinist/.test(combined)) return 'Reformed';
-  if (/adventist|seventh[-_ ]?day/.test(combined)) return 'Seventh-day Adventist';
-  if (/church of christ|churches_of_christ|disciples of christ/.test(combined)) {
-    return 'Church of Christ';
+  if (/anglican|episcopal/.test(s)) return 'Anglican / Episcopal';
+  if (/orthodox/.test(s)) return 'Orthodox';
+  if (/reformed|calvinist/.test(s)) return 'Reformed';
+  if (/seventh[-_ ]?day|adventist/.test(s)) return 'Seventh-day Adventist';
+  if (/church(es)?[_ ]of[_ ]christ|disciples[_ ]of[_ ]christ/.test(s)) return 'Church of Christ';
+  if (/nazarene/.test(s)) return 'Nazarene';
+  if (/evangelical|covenant/.test(s)) return 'Evangelical';
+  return null;
+}
+
+export function resolveDenomination(
+  rawTag?: string,
+  name?: string
+): { denomination: string; source: DenominationSource } {
+  if (rawTag) {
+    const fromTag = matchDenominationText(rawTag);
+    if (fromTag) return { denomination: fromTag, source: 'tag' };
   }
-  if (/nazarene/.test(combined)) return 'Nazarene';
-  if (/evangelical|covenant/.test(combined)) return 'Evangelical';
-  return 'Christian';
+  if (name) {
+    const fromName = matchDenominationText(name);
+    if (fromName) return { denomination: fromName, source: 'name' };
+  }
+  return { denomination: 'Not Listed', source: 'unlisted' };
+}
+
+export function sanitizeServiceTimes(raw?: string): string | undefined {
+  if (!raw) return undefined;
+  const trimmed = raw.trim();
+  if (!trimmed || trimmed.length > 140) return undefined;
+  if (/^(yes|no|unknown|none|n\/a|tbd|24\/7)$/i.test(trimmed)) return undefined;
+  // Must contain a time digit or recognizable day-of-week token
+  if (!/\d/.test(trimmed) && !/\b(su|sun|mo|mon|tu|tue|we|wed|th|thu|fr|fri|sa|sat|sunday|saturday|daily)\b/i.test(trimmed)) {
+    return undefined;
+  }
+  return trimmed
+    .replace(/;\s*/g, ' · ')
+    .replace(/\bSu\b/g, 'Sun')
+    .replace(/\bMo\b/g, 'Mon')
+    .replace(/\bTu\b/g, 'Tue')
+    .replace(/\bWe\b/g, 'Wed')
+    .replace(/\bTh\b/g, 'Thu')
+    .replace(/\bFr\b/g, 'Fri')
+    .replace(/\bSa\b/g, 'Sat');
+}
+
+export function normalizeAccessibility(raw?: string): AccessibilityStatus {
+  const val = (raw || '').trim().toLowerCase();
+  if (val === 'yes' || val === 'designated') return 'yes';
+  if (val === 'limited') return 'limited';
+  if (val === 'no') return 'no';
+  return 'unknown';
 }
 
 function formatAddress(tags: Record<string, string>): string | undefined {
-  const street = [tags['addr:housenumber'], tags['addr:street']].filter(Boolean).join(' ');
+  const street = [tags['addr:housenumber'], tags['addr:street']].filter(Boolean).join(' ').trim();
   const cityState = [tags['addr:city'], tags['addr:state'], tags['addr:postcode']]
     .filter(Boolean)
-    .join(', ');
+    .join(', ')
+    .trim();
   const full = [street, cityState].filter(Boolean).join(', ');
-  return full || tags['addr:full'] || undefined;
+  return full || tags['addr:full']?.trim() || undefined;
 }
 
 function sanitizeUrl(url?: string): string | undefined {
   if (!url) return undefined;
   const trimmed = url.trim();
-  if (!trimmed) return undefined;
-  if (/^https?:\/\//i.test(trimmed)) return trimmed;
-  return `https://${trimmed}`;
+  if (!trimmed || /\s/.test(trimmed)) return undefined;
+  try {
+    const normalized = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+    const parsed = new URL(normalized);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return undefined;
+    return parsed.toString();
+  } catch {
+    return undefined;
+  }
+}
+
+function sanitizePhone(raw?: string): string | undefined {
+  if (!raw) return undefined;
+  const trimmed = raw.trim();
+  const digits = trimmed.replace(/\D/g, '');
+  if (digits.length < 7 || digits.length > 15) return undefined;
+  return trimmed;
 }
 
 export function requestBrowserLocation(): Promise<GeoCoords> {
@@ -154,13 +211,14 @@ export async function geocodeLocationQuery(query: string): Promise<GeoCoords> {
     throw new Error(`No location found for "${trimmed}". Try a city name or ZIP code.`);
   }
   const first = results[0];
+  const lat = Number(first.lat);
+  const lon = Number(first.lon);
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
+    throw new Error('Location lookup returned invalid coordinates.');
+  }
   const shortLabel =
     first.display_name?.split(',').slice(0, 2).join(', ').trim() || trimmed;
-  return {
-    lat: Number(first.lat),
-    lon: Number(first.lon),
-    label: shortLabel,
-  };
+  return { lat, lon, label: shortLabel };
 }
 
 export async function fetchNearbyChurches(
@@ -219,26 +277,42 @@ out center tags 120;
 
     const elLat = el.lat ?? el.center?.lat;
     const elLon = el.lon ?? el.center?.lon;
-    if (typeof elLat !== 'number' || typeof elLon !== 'number') continue;
+    if (
+      typeof elLat !== 'number' ||
+      typeof elLon !== 'number' ||
+      !Number.isFinite(elLat) ||
+      !Number.isFinite(elLon) ||
+      elLat < -90 ||
+      elLat > 90 ||
+      elLon < -180 ||
+      elLon > 180
+    ) {
+      continue;
+    }
 
     const dedupeKey = `${name.toLowerCase()}@${elLat.toFixed(3)},${elLon.toFixed(3)}`;
     if (seenNames.has(dedupeKey)) continue;
     seenNames.add(dedupeKey);
 
+    const { denomination, source } = resolveDenomination(tags.denomination, name);
+    const accessibilityStatus = normalizeAccessibility(tags.wheelchair);
     const distanceMiles = haversineMiles(lat, lon, elLat, elLon);
+
     churches.push({
       id: `${el.type}-${el.id}`,
       name,
-      denomination: normalizeDenomination(tags.denomination, name),
+      denomination,
+      denominationSource: source,
       rawDenomination: tags.denomination,
       lat: elLat,
       lon: elLon,
       distanceMiles,
       address: formatAddress(tags),
-      serviceTimes: tags.service_times || tags.opening_hours,
+      serviceTimes: sanitizeServiceTimes(tags.service_times || tags.opening_hours),
       website: sanitizeUrl(tags.website || tags['contact:website']),
-      phone: tags.phone || tags['contact:phone'],
-      wheelchairAccessible: tags.wheelchair === 'yes',
+      phone: sanitizePhone(tags.phone || tags['contact:phone']),
+      accessibilityStatus,
+      wheelchairAccessible: accessibilityStatus === 'yes',
     });
   }
 

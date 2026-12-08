@@ -159,7 +159,7 @@ class StudyStore {
   private showTypographyDrawer = false;
   private showChapterPicker = false;
   private showVisualHookHeader = true;
-  private exploreView: 'stories' | 'search' | 'people' | 'grid' | 'timeline' | 'map' | 'partners' | 'harmony' | 'churches' = 'search';
+  private exploreView: 'stories' | 'search' | 'people' | 'grid' | 'timeline' | 'map' | 'partners' | 'harmony' | 'churches' = 'stories';
   private partnersSubTab: 'partners' | 'events' | 'studies' = 'partners';
   private selectedExploreItem: string | null = null;
   private subscription: SelahSubscriptionState;

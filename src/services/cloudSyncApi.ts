@@ -16,7 +16,7 @@ export interface CloudSyncMeta {
 }
 
 export interface SelahEncryptedBackupEnvelope {
-  v: 1;
+  v: 1 | 2;
   alg: 'AES-256-GCM';
   kdf: 'PBKDF2-SHA256';
   iterations: number;
@@ -42,14 +42,44 @@ function base64ToBytes(b64: string): Uint8Array {
   return out;
 }
 
+/**
+ * Derives a domain-separated authentication credential sent to the server.
+ * The raw user passphrase never leaves the device and cannot be recovered from this value.
+ */
+async function deriveServerAuthCredential(passphrase: string): Promise<string> {
+  if (typeof crypto === 'undefined' || !crypto.subtle) {
+    throw new Error('WebCrypto is unavailable in this browser.');
+  }
+  const keyMaterial = await crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(`selah-zk-auth-v2:${passphrase}`),
+    'PBKDF2',
+    false,
+    ['deriveBits']
+  );
+  const bits = await crypto.subtle.deriveBits(
+    {
+      name: 'PBKDF2',
+      salt: new TextEncoder().encode('selah-zk-auth-credential-salt-v2'),
+      iterations: PBKDF2_ITERATIONS,
+      hash: 'SHA-256',
+    },
+    keyMaterial,
+    256
+  );
+  return Array.from(new Uint8Array(bits), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
 async function deriveAesKey(
   passphrase: string,
   salt: Uint8Array,
-  iterations: number
+  iterations: number,
+  domainVersion: 1 | 2 = 2
 ): Promise<CryptoKey> {
+  const prefix = domainVersion === 2 ? 'selah-e2ee-v2:' : 'selah-e2ee-v1:';
   const keyMaterial = await crypto.subtle.importKey(
     'raw',
-    new TextEncoder().encode(`selah-e2ee-v1:${passphrase}`),
+    new TextEncoder().encode(`${prefix}${passphrase}`),
     'PBKDF2',
     false,
     ['deriveKey']
@@ -78,7 +108,7 @@ export async function encryptBackupPayload(
   }
   const salt = crypto.getRandomValues(new Uint8Array(16));
   const iv = crypto.getRandomValues(new Uint8Array(12));
-  const key = await deriveAesKey(passphrase, salt, PBKDF2_ITERATIONS);
+  const key = await deriveAesKey(passphrase, salt, PBKDF2_ITERATIONS, 2);
   const plaintext = new TextEncoder().encode(JSON.stringify(payload));
   const encrypted = await crypto.subtle.encrypt(
     { name: 'AES-GCM', iv },
@@ -86,7 +116,7 @@ export async function encryptBackupPayload(
     plaintext
   );
   return {
-    v: 1,
+    v: 2,
     alg: 'AES-256-GCM',
     kdf: 'PBKDF2-SHA256',
     iterations: PBKDF2_ITERATIONS,
@@ -100,7 +130,7 @@ function isEncryptedEnvelope(value: unknown): value is SelahEncryptedBackupEnvel
   if (!value || typeof value !== 'object') return false;
   const v = value as Record<string, unknown>;
   return (
-    v.v === 1 &&
+    (v.v === 1 || v.v === 2) &&
     v.alg === 'AES-256-GCM' &&
     v.kdf === 'PBKDF2-SHA256' &&
     typeof v.iterations === 'number' &&
@@ -121,7 +151,12 @@ export async function decryptBackupPayload(
     const salt = base64ToBytes(envelope.salt);
     const iv = new Uint8Array(base64ToBytes(envelope.iv));
     const ciphertext = new Uint8Array(base64ToBytes(envelope.ciphertext));
-    const key = await deriveAesKey(passphrase, salt, envelope.iterations);
+    const key = await deriveAesKey(
+      passphrase,
+      salt,
+      envelope.iterations,
+      envelope.v === 2 ? 2 : 1
+    );
     const decrypted = await crypto.subtle.decrypt(
       { name: 'AES-GCM', iv },
       key,
@@ -187,11 +222,14 @@ export async function createCloudSyncProfile(
   pin: string,
   payload: SelahStudyBackup
 ): Promise<{ syncCode: string; updatedAt: string }> {
-  const encrypted = await encryptBackupPayload(pin, payload);
+  const [encrypted, authCredential] = await Promise.all([
+    encryptBackupPayload(pin, payload),
+    deriveServerAuthCredential(pin),
+  ]);
   const res = await fetch(`${API_BASE}/api/v1/sync/create`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ pin, payload: encrypted }),
+    body: JSON.stringify({ pin: authCredential, payload: encrypted }),
   });
   const data = (await res.json().catch(() => ({}))) as {
     ok?: boolean;
@@ -214,11 +252,14 @@ export async function pushCloudSyncBackup(
   payload: SelahStudyBackup
 ): Promise<{ updatedAt: string }> {
   const cleanCode = syncCode.trim().toUpperCase();
-  const encrypted = await encryptBackupPayload(pin, payload);
+  const [encrypted, authCredential] = await Promise.all([
+    encryptBackupPayload(pin, payload),
+    deriveServerAuthCredential(pin),
+  ]);
   const res = await fetch(`${API_BASE}/api/v1/sync/push`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ syncCode: cleanCode, pin, payload: encrypted }),
+    body: JSON.stringify({ syncCode: cleanCode, pin: authCredential, payload: encrypted }),
   });
   const data = (await res.json().catch(() => ({}))) as {
     ok?: boolean;
@@ -239,10 +280,11 @@ export async function restoreCloudSyncBackup(
   pin: string
 ): Promise<{ payload: unknown; updatedAt: string }> {
   const cleanCode = syncCode.trim().toUpperCase();
+  const authCredential = await deriveServerAuthCredential(pin);
   const res = await fetch(`${API_BASE}/api/v1/sync/restore`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ syncCode: cleanCode, pin }),
+    body: JSON.stringify({ syncCode: cleanCode, pin: authCredential }),
   });
   const data = (await res.json().catch(() => ({}))) as {
     ok?: boolean;
@@ -267,10 +309,11 @@ export async function deleteCloudSyncProfile(
   pin: string
 ): Promise<void> {
   const cleanCode = syncCode.trim().toUpperCase();
+  const authCredential = await deriveServerAuthCredential(pin);
   const res = await fetch(`${API_BASE}/api/v1/sync/delete`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ syncCode: cleanCode, pin }),
+    body: JSON.stringify({ syncCode: cleanCode, pin: authCredential }),
   });
   const data = (await res.json().catch(() => ({}))) as {
     ok?: boolean;

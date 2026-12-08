@@ -107,7 +107,7 @@ function isValidEncryptedEnvelope(payload: unknown): boolean {
   if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return false;
   const p = payload as Record<string, unknown>;
   if (
-    p.v === 1 &&
+    (p.v === 1 || p.v === 2) &&
     p.alg === 'AES-256-GCM' &&
     p.kdf === 'PBKDF2-SHA256' &&
     typeof p.iterations === 'number' &&

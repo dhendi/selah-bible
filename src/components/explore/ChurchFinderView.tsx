@@ -106,7 +106,9 @@ export const ChurchFinderView: React.FC<ChurchFinderViewProps> = ({ onBack }) =>
         return false;
       }
       if (onlyServiceTimes && !c.serviceTimes) return false;
-      if (onlyAccessible && !c.wheelchairAccessible) return false;
+      if (onlyAccessible && c.accessibilityStatus !== 'yes' && c.accessibilityStatus !== 'limited') {
+        return false;
+      }
       if (
         q &&
         !c.name.toLowerCase().includes(q) &&
@@ -399,13 +401,34 @@ export const ChurchFinderView: React.FC<ChurchFinderViewProps> = ({ onBack }) =>
                       {church.name}
                     </h3>
                     <div className="flex flex-wrap items-center gap-1.5 mt-1">
-                      <span className="px-2 py-0.5 rounded-full bg-[#F3E9D2] border border-[#D6CCBA] text-[0.625rem] font-semibold text-[#8B3A2B]">
-                        {church.denomination}
+                      <span
+                        className={`px-2 py-0.5 rounded-full border text-[0.625rem] font-semibold ${
+                          church.denominationSource === 'unlisted'
+                            ? 'bg-[#F3EFE6] border-[#DDD3C1] text-[#6B6862]'
+                            : 'bg-[#F3E9D2] border-[#D6CCBA] text-[#8B3A2B]'
+                        }`}
+                      >
+                        {church.denomination === 'Not Listed'
+                          ? 'Denomination not listed'
+                          : church.denominationSource === 'name'
+                            ? `${church.denomination} (inferred)`
+                            : church.denomination}
                       </span>
-                      {church.wheelchairAccessible && (
+                      {church.accessibilityStatus === 'yes' && (
                         <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-[#EBF2ED] text-[0.625rem] font-semibold text-[#285842]">
                           <Accessibility className="w-2.5 h-2.5" />
-                          <span>Accessible</span>
+                          <span>Wheelchair Accessible</span>
+                        </span>
+                      )}
+                      {church.accessibilityStatus === 'limited' && (
+                        <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-[#F3E9D2] text-[0.625rem] font-semibold text-[#8B6224]">
+                          <Accessibility className="w-2.5 h-2.5" />
+                          <span>Limited Access</span>
+                        </span>
+                      )}
+                      {church.accessibilityStatus === 'no' && (
+                        <span className="px-2 py-0.5 rounded-full bg-[#F9ECE9] text-[0.625rem] font-semibold text-[#7D2B1E]">
+                          Not Wheelchair Accessible
                         </span>
                       )}
                     </div>
@@ -425,10 +448,15 @@ export const ChurchFinderView: React.FC<ChurchFinderViewProps> = ({ onBack }) =>
                   </div>
                 )}
 
-                {church.serviceTimes && (
+                {church.serviceTimes ? (
                   <div className="flex items-start gap-1.5 text-xs text-[#5B564D]">
                     <Clock className="w-3.5 h-3.5 text-[#285842] shrink-0 mt-0.5" />
                     <span>{church.serviceTimes}</span>
+                  </div>
+                ) : (
+                  <div className="flex items-center gap-1.5 text-[0.6875rem] text-[#8C867B]">
+                    <Clock className="w-3 h-3 shrink-0" />
+                    <span>Service times not listed on map — check church website</span>
                   </div>
                 )}
 
@@ -466,6 +494,11 @@ export const ChurchFinderView: React.FC<ChurchFinderViewProps> = ({ onBack }) =>
               </article>
             );
           })}
+          {filteredChurches.length > 0 && (
+            <p className="text-[0.625rem] text-center text-[#8C867B] pt-1">
+              Community data via OpenStreetMap—denominations, service times &amp; accessibility may be incomplete.
+            </p>
+          )}
         </div>
       )}
     </div>
