@@ -10,6 +10,7 @@ import {
   Users,
 } from 'lucide-react';
 import { useStudyStore } from '../../store/useStudyStore';
+import { useT } from '../../i18n/uiStrings';
 import { HandUnderline } from '../ui/HandcraftedOrnaments';
 import { StoriesView } from '../explore/StoriesView';
 import { LessonsView } from '../lessons/LessonsView';
@@ -27,6 +28,7 @@ export const StudyScreen: React.FC = () => {
     storiesSubTab,
     setStoriesSubTab,
   } = useStudyStore();
+  const { t } = useT();
 
   const activeStudyTab: 'stories' | 'people' | 'grid' | 'search' | 'map' | 'timeline' | 'harmony' =
     exploreView === 'people' ||
@@ -43,14 +45,14 @@ export const StudyScreen: React.FC = () => {
       {/* Header */}
       <header className="mb-5">
         <div className="text-[0.625rem] uppercase tracking-[0.22em] text-[#8B3A2B] font-semibold">
-          Understand Scripture
+          {t('study.kicker')}
         </div>
         <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#2C2C2A] mt-0.5">
-          Study Library
+          {t('study.title')}
         </h1>
         <HandUnderline className="mt-1 mb-1.5" />
         <p className="text-xs text-[#76746E]">
-          Illustrated Bible stories, Hebrew &amp; Greek Word Lens, 66-book Deep Dives, concordance search, and biblical atlas.
+          {t('study.subtitle')}
         </p>
       </header>
 
@@ -66,7 +68,7 @@ export const StudyScreen: React.FC = () => {
           }`}
         >
           <BookOpenText className="w-3.5 h-3.5 text-[#8B3A2B] shrink-0" />
-          <span className="truncate max-w-full">Stories</span>
+          <span className="truncate max-w-full">{t('study.stories')}</span>
         </button>
 
         <button
@@ -79,7 +81,7 @@ export const StudyScreen: React.FC = () => {
           }`}
         >
           <Users className="w-3.5 h-3.5 text-[#285842] shrink-0" />
-          <span className="truncate max-w-full">People</span>
+          <span className="truncate max-w-full">{t('study.people')}</span>
         </button>
 
         <button
@@ -92,7 +94,7 @@ export const StudyScreen: React.FC = () => {
           }`}
         >
           <LayoutGrid className="w-3.5 h-3.5 text-[#7A9A82] shrink-0" />
-          <span className="truncate max-w-full">Books</span>
+          <span className="truncate max-w-full">{t('study.books')}</span>
         </button>
 
         <button
@@ -105,7 +107,7 @@ export const StudyScreen: React.FC = () => {
           }`}
         >
           <Search className="w-3.5 h-3.5 text-[#C88A6B] shrink-0" />
-          <span className="truncate max-w-full">Search</span>
+          <span className="truncate max-w-full">{t('study.search')}</span>
         </button>
 
         <button
@@ -118,7 +120,7 @@ export const StudyScreen: React.FC = () => {
           }`}
         >
           <Map className="w-3.5 h-3.5 text-[#5D7CA8] shrink-0" />
-          <span className="truncate max-w-full">Atlas</span>
+          <span className="truncate max-w-full">{t('study.atlas')}</span>
         </button>
       </div>
 
@@ -135,7 +137,7 @@ export const StudyScreen: React.FC = () => {
             }`}
           >
             <Map className="w-3.5 h-3.5" />
-            <span>Biblical Map</span>
+            <span>{t('study.map')}</span>
           </button>
           <button
             type="button"
@@ -147,7 +149,7 @@ export const StudyScreen: React.FC = () => {
             }`}
           >
             <Clock className="w-3.5 h-3.5" />
-            <span>Timeline</span>
+            <span>{t('study.timeline')}</span>
           </button>
           <button
             type="button"
@@ -159,7 +161,7 @@ export const StudyScreen: React.FC = () => {
             }`}
           >
             <Columns2 className="w-3.5 h-3.5" />
-            <span>4-Gospel Harmony</span>
+            <span>{t('study.harmony')}</span>
           </button>
         </div>
       )}
@@ -178,7 +180,7 @@ export const StudyScreen: React.FC = () => {
               }`}
             >
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Illustrated Stories (100)</span>
+              <span>{t('study.illustratedStories')}</span>
             </button>
             <button
               type="button"
@@ -189,7 +191,7 @@ export const StudyScreen: React.FC = () => {
                   : 'text-[#666158] hover:text-[#24221E]'
               }`}
             >
-              Life Lessons (100)
+              {t('study.lifeLessons')}
             </button>
           </div>
           {storiesSubTab === 'lessons' ? <LessonsView embedded /> : <StoriesView />}

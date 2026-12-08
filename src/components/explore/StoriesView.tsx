@@ -33,6 +33,7 @@ import type { StorySection } from '../../types/bible';
 import { parseBookIdFromChapter } from '../../data/bookGroups';
 import { useChapterData } from '../../data/bookLoader';
 import { useStudyStore } from '../../store/useStudyStore';
+import { useLocalizedStories } from '../../services/localeContentApi';
 import { assetUrl } from '../../utils/assetUrl';
 import {
   STORY_AUDIO_MANIFEST,
@@ -186,9 +187,10 @@ export const StoriesView: React.FC = () => {
   }, [activeStoryId, preferences.preferredVoiceURI, isSelahPlus]);
 
   const trimmedQuery = searchQuery.trim().toLowerCase();
+  const localizedStories = useLocalizedStories(preferences.appLanguage ?? 'en');
 
   const filteredStories = useMemo(() => {
-    return SEED_BIBLE_STORIES.filter((s) => {
+    return localizedStories.filter((s) => {
       if (categoryFilter === 'OT' || categoryFilter === 'NT') {
         if (s.testament !== categoryFilter) return false;
       } else if (categoryFilter !== 'all') {
@@ -213,11 +215,11 @@ export const StoriesView: React.FC = () => {
         )
       );
     });
-  }, [categoryFilter, trimmedQuery]);
+  }, [localizedStories, categoryFilter, trimmedQuery]);
 
   const storyAlbums = useMemo(() => {
     return STORY_SECTIONS.map((sec) => {
-      const stories = SEED_BIBLE_STORIES.filter((s) => getStorySections(s).includes(sec.id));
+      const stories = localizedStories.filter((s) => getStorySections(s).includes(sec.id));
       const primaryStories = stories.filter((s) => getStoryPrimarySection(s) === sec.id);
       const secondaryStories = stories.filter((s) => getStoryPrimarySection(s) !== sec.id);
       const coverStories = [...primaryStories, ...secondaryStories].slice(0, 4);
@@ -231,7 +233,7 @@ export const StoriesView: React.FC = () => {
         totalMinutes,
       };
     }).filter((a) => a.stories.length > 0);
-  }, [masteredStoryIds]);
+  }, [localizedStories, masteredStoryIds]);
 
   const activeAlbumMeta = useMemo(() => {
     if (categoryFilter === 'all' || trimmedQuery) return null;
@@ -260,9 +262,9 @@ export const StoriesView: React.FC = () => {
   }, [categoryFilter, trimmedQuery, filteredStories, storyAlbums]);
 
   const activeStoryIndex = activeStoryId
-    ? SEED_BIBLE_STORIES.findIndex((s) => s.id === activeStoryId)
+    ? localizedStories.findIndex((s) => s.id === activeStoryId)
     : -1;
-  const activeStory = activeStoryIndex >= 0 ? SEED_BIBLE_STORIES[activeStoryIndex] : null;
+  const activeStory = activeStoryIndex >= 0 ? localizedStories[activeStoryIndex] : null;
   const { chapterData: activeChapterData } = useChapterData(activeStory?.primaryChapterId ?? '');
 
   const fontClass =
@@ -652,10 +654,10 @@ export const StoriesView: React.FC = () => {
 
   if (activeStory) {
     const prevStory =
-      activeStoryIndex > 0 ? SEED_BIBLE_STORIES[activeStoryIndex - 1] : null;
+      activeStoryIndex > 0 ? localizedStories[activeStoryIndex - 1] : null;
     const nextStory =
-      activeStoryIndex < SEED_BIBLE_STORIES.length - 1
-        ? SEED_BIBLE_STORIES[activeStoryIndex + 1]
+      activeStoryIndex < localizedStories.length - 1
+        ? localizedStories[activeStoryIndex + 1]
         : null;
     const primaryBookId = parseBookIdFromChapter(activeStory.primaryChapterId);
 
@@ -1267,7 +1269,7 @@ export const StoriesView: React.FC = () => {
 
       {/* Continue Reading Last Story Banner */}
       {(() => {
-        const lastStory = lastStoryId ? SEED_BIBLE_STORIES.find((s) => s.id === lastStoryId) : null;
+        const lastStory = lastStoryId ? localizedStories.find((s) => s.id === lastStoryId) : null;
         if (!lastStory) return null;
         return (
           <button

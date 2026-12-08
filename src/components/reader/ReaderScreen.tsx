@@ -25,6 +25,7 @@ import {
   Images,
 } from 'lucide-react';
 import { useStudyStore } from '../../store/useStudyStore';
+import { useT } from '../../i18n/uiStrings';
 import { globalAudioPlayer, useAudioPlayer } from '../../store/useAudioPlayer';
 import {
   cacheAudioUrl,
@@ -131,6 +132,7 @@ export const ReaderScreen: React.FC = () => {
     isSelahPlus,
     openSelahPlusModal,
   } = useStudyStore();
+  const { t } = useT();
 
   const [selectedVerseNum, setSelectedVerseNum] = useState<number | null>(null);
   const [activeNoteVerse, setActiveNoteVerse] = useState<string | null>(null);
@@ -705,7 +707,7 @@ export const ReaderScreen: React.FC = () => {
                   : 'text-[#8C867B] border-transparent hover:text-[#24221E]'
               }`}
             >
-              Study
+              {t('reader.studyMode')}
             </button>
             <button
               onClick={() => {
@@ -718,7 +720,7 @@ export const ReaderScreen: React.FC = () => {
                   : 'text-[#8C867B] border-transparent hover:text-[#24221E]'
               }`}
             >
-              Clean
+              {t('reader.cleanMode')}
             </button>
           </div>
 
@@ -741,7 +743,7 @@ export const ReaderScreen: React.FC = () => {
             ) : (
               <>
                 <Volume2 className="w-4 h-4" />
-                <span className="hidden sm:inline">Listen</span>
+                <span className="hidden sm:inline">{t('reader.listen')}</span>
               </>
             )}
           </button>
@@ -1015,7 +1017,7 @@ export const ReaderScreen: React.FC = () => {
                       : 'text-[#666158] hover:text-[#24221E]'
                   }`}
                 >
-                  Compare
+                  {t('reader.compare')}
                 </button>
               </div>
             </div>

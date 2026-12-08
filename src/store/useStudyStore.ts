@@ -64,6 +64,7 @@ const DEFAULT_PREFERENCES: ReaderPreferences = {
   uiScale: 'normal',
   translationMode: 'WEB',
   compareTranslation: 'KJV',
+  appLanguage: 'en',
 };
 
 function applyAccessibilityDOM(prefs: ReaderPreferences) {

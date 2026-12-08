@@ -34,8 +34,9 @@ interface OverpassElement {
 }
 
 const OVERPASS_ENDPOINTS = [
+  'https://overpass.private.coffee/api/interpreter',
+  'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
   'https://overpass-api.de/api/interpreter',
-  'https://overpass.kumi.systems/api/interpreter',
 ];
 
 const searchCache = new Map<string, NearbyChurch[]>();
@@ -156,10 +157,39 @@ function sanitizePhone(raw?: string): string | undefined {
   return trimmed;
 }
 
+async function fallbackIpLocation(): Promise<GeoCoords | null> {
+  try {
+    const res = await fetch('https://get.geojs.io/v1/ip/geo.json');
+    if (!res.ok) return null;
+    const data = (await res.json()) as {
+      latitude?: string;
+      longitude?: string;
+      city?: string;
+      region?: string;
+    };
+    const lat = Number(data.latitude);
+    const lon = Number(data.longitude);
+    if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
+    const label = [data.city, data.region].filter(Boolean).join(', ') || 'Approximate Location';
+    return { lat, lon, label: `${label} (approx.)` };
+  } catch {
+    return null;
+  }
+}
+
 export function requestBrowserLocation(): Promise<GeoCoords> {
   return new Promise((resolve, reject) => {
+    const handleFallbackOrReject = async (msg: string) => {
+      const approx = await fallbackIpLocation();
+      if (approx) {
+        resolve(approx);
+      } else {
+        reject(new Error(msg));
+      }
+    };
+
     if (typeof navigator === 'undefined' || !navigator.geolocation) {
-      reject(new Error('Location services are not available on this device.'));
+      void handleFallbackOrReject('Location services are not available. Enter a city or ZIP below.');
       return;
     }
     navigator.geolocation.getCurrentPosition(
@@ -177,13 +207,13 @@ export function requestBrowserLocation(): Promise<GeoCoords> {
               'Location permission was denied. Allow location access or enter a city/ZIP below.'
             )
           );
-        } else if (err.code === err.TIMEOUT) {
-          reject(new Error('Location request timed out. Try again or search by city/ZIP.'));
         } else {
-          reject(new Error('Could not determine your location. Try searching by city or ZIP.'));
+          void handleFallbackOrReject(
+            'Could not determine exact GPS location. Try entering a city or ZIP code.'
+          );
         }
       },
-      { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
+      { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 }
     );
   });
 }
@@ -193,32 +223,57 @@ export async function geocodeLocationQuery(query: string): Promise<GeoCoords> {
   if (!trimmed) {
     throw new Error('Enter a city, neighborhood, or ZIP code.');
   }
-  const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(
-    trimmed
-  )}`;
-  const res = await fetch(url, {
-    headers: { Accept: 'application/json' },
-  });
-  if (!res.ok) {
-    throw new Error('Could not look up that location right now.');
+
+  // Try Nominatim first, then Photon as CORS/rate-limit fallback
+  try {
+    const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(
+      trimmed
+    )}`;
+    const res = await fetch(url, { headers: { Accept: 'application/json' } });
+    if (res.ok) {
+      const results = (await res.json()) as Array<{
+        lat: string;
+        lon: string;
+        display_name?: string;
+      }>;
+      if (results.length) {
+        const first = results[0];
+        const lat = Number(first.lat);
+        const lon = Number(first.lon);
+        if (Number.isFinite(lat) && Number.isFinite(lon)) {
+          const shortLabel =
+            first.display_name?.split(',').slice(0, 2).join(', ').trim() || trimmed;
+          return { lat, lon, label: shortLabel };
+        }
+      }
+    }
+  } catch {
+    // fall through to Photon
   }
-  const results = (await res.json()) as Array<{
-    lat: string;
-    lon: string;
-    display_name?: string;
-  }>;
-  if (!results.length) {
-    throw new Error(`No location found for "${trimmed}". Try a city name or ZIP code.`);
+
+  const photonRes = await fetch(
+    `https://photon.komoot.io/api/?q=${encodeURIComponent(trimmed)}&limit=1`,
+    { headers: { Accept: 'application/json' } }
+  );
+  if (photonRes.ok) {
+    const pData = (await photonRes.json()) as {
+      features?: Array<{
+        geometry?: { coordinates?: [number, number] };
+        properties?: { name?: string; city?: string; state?: string; country?: string };
+      }>;
+    };
+    const feat = pData.features?.[0];
+    const coords = feat?.geometry?.coordinates;
+    if (coords && coords.length >= 2 && Number.isFinite(coords[1]) && Number.isFinite(coords[0])) {
+      const props = feat.properties || {};
+      const label =
+        [props.name || props.city, props.state || props.country].filter(Boolean).join(', ') ||
+        trimmed;
+      return { lat: coords[1], lon: coords[0], label };
+    }
   }
-  const first = results[0];
-  const lat = Number(first.lat);
-  const lon = Number(first.lon);
-  if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
-    throw new Error('Location lookup returned invalid coordinates.');
-  }
-  const shortLabel =
-    first.display_name?.split(',').slice(0, 2).join(', ').trim() || trimmed;
-  return { lat, lon, label: shortLabel };
+
+  throw new Error(`No location found for "${trimmed}". Try a city name or ZIP code.`);
 }
 
 export async function fetchNearbyChurches(

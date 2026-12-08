@@ -20,6 +20,7 @@ import {
   type GeoCoords,
   type NearbyChurch,
 } from '../../services/churchFinderApi';
+import { useT } from '../../i18n/uiStrings';
 
 type SortOption = 'distance' | 'name' | 'denomination';
 
@@ -28,6 +29,7 @@ interface ChurchFinderViewProps {
 }
 
 export const ChurchFinderView: React.FC<ChurchFinderViewProps> = ({ onBack }) => {
+  const { t } = useT();
   const [coords, setCoords] = useState<GeoCoords | null>(null);
   const [churches, setChurches] = useState<NearbyChurch[]>([]);
   const [loading, setLoading] = useState(false);
@@ -161,13 +163,13 @@ export const ChurchFinderView: React.FC<ChurchFinderViewProps> = ({ onBack }) =>
         <div className="flex items-start justify-between gap-3">
           <div>
             <div className="text-[0.625rem] font-bold uppercase tracking-[0.18em] text-[#8B3A2B]">
-              Local Fellowship
+              {t('church.kicker')}
             </div>
             <h2 className="text-xl font-serif font-bold text-[#24221E] mt-0.5">
-              Find a Church Nearby
+              {t('church.title')}
             </h2>
             <p className="text-xs text-[#6B6862] mt-1">
-              Turn on location or search a city/ZIP to discover nearby churches, filter by denomination, and sort by distance.
+              {t('church.subtitle')}
             </p>
           </div>
           <div className="w-10 h-10 rounded-xl bg-[#EBF2ED] border border-[#D4E2D8] flex items-center justify-center shrink-0">
@@ -183,7 +185,7 @@ export const ChurchFinderView: React.FC<ChurchFinderViewProps> = ({ onBack }) =>
             className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#285842] hover:bg-[#1F4534] disabled:opacity-60 text-[#FBF8F1] text-xs font-semibold transition-colors cursor-pointer shrink-0"
           >
             <LocateFixed className="w-4 h-4" />
-            <span>{loading && !cityInput ? 'Locating...' : 'Turn On Location'}</span>
+            <span>{loading && !cityInput ? 'Locating...' : t('church.turnOnLocation')}</span>
           </button>
 
           <form onSubmit={handleCitySearch} className="flex-1 flex gap-1.5">
@@ -193,7 +195,7 @@ export const ChurchFinderView: React.FC<ChurchFinderViewProps> = ({ onBack }) =>
                 type="text"
                 value={cityInput}
                 onChange={(e) => setCityInput(e.target.value)}
-                placeholder="Or enter city / ZIP code..."
+                placeholder={t('church.cityPlaceholder')}
                 className="w-full pl-8 pr-3 py-2.5 rounded-xl bg-[#FBF8F1] border border-[#DDD3C1] text-xs text-[#24221E] placeholder:text-[#9A9388] focus:outline-none focus:border-[#285842]"
               />
             </div>
@@ -210,7 +212,7 @@ export const ChurchFinderView: React.FC<ChurchFinderViewProps> = ({ onBack }) =>
         {/* Radius Picker + Privacy Note */}
         <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#E8E2D7]">
           <div className="flex items-center gap-1.5 text-[0.6875rem] text-[#6B6862]">
-            <span className="font-semibold">Radius:</span>
+            <span className="font-semibold">{t('church.radius')}</span>
             {[5, 10, 25].map((r) => (
               <button
                 key={r}

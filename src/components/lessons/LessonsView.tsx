@@ -20,6 +20,7 @@ import {
 } from '../../data/seedLifeLessons';
 import { parseBookIdFromChapter } from '../../data/bookGroups';
 import { useStudyStore } from '../../store/useStudyStore';
+import { useLocalizedLessons } from '../../services/localeContentApi';
 import { globalAudioPlayer, useAudioPlayer } from '../../store/useAudioPlayer';
 import { assetUrl } from '../../utils/assetUrl';
 import { createNaturalUtterance, resolveNarratorVoiceId } from '../../utils/speechVoice';
@@ -58,6 +59,7 @@ export const LessonsView: React.FC<LessonsViewProps> = ({ embedded = false }) =>
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
   const topRef = useRef<HTMLDivElement>(null);
   const audioPlayer = useAudioPlayer();
+  const localizedLessons = useLocalizedLessons(preferences.appLanguage ?? 'en');
 
   const fontClass =
     preferences.isDyslexicFont || preferences.fontFamily === 'dyslexic'
@@ -164,14 +166,14 @@ export const LessonsView: React.FC<LessonsViewProps> = ({ embedded = false }) =>
   };
 
   const activeLessonIndex = activeLessonId
-    ? SEED_LIFE_LESSONS.findIndex((l) => l.id === activeLessonId)
+    ? localizedLessons.findIndex((l) => l.id === activeLessonId)
     : -1;
-  const activeLesson = activeLessonIndex >= 0 ? SEED_LIFE_LESSONS[activeLessonIndex] : null;
+  const activeLesson = activeLessonIndex >= 0 ? localizedLessons[activeLessonIndex] : null;
 
   const trimmedQuery = searchQuery.trim().toLowerCase();
 
   const filteredLessons = useMemo(() => {
-    return SEED_LIFE_LESSONS.filter((lesson) => {
+    return localizedLessons.filter((lesson) => {
       if (selectedCategory !== 'all' && lesson.category !== selectedCategory) return false;
       if (!trimmedQuery) return true;
       return (
@@ -191,20 +193,20 @@ export const LessonsView: React.FC<LessonsViewProps> = ({ embedded = false }) =>
         )
       );
     });
-  }, [selectedCategory, trimmedQuery]);
+  }, [localizedLessons, selectedCategory, trimmedQuery]);
 
   const groupedLessons = useMemo(() => {
     return LESSON_CATEGORIES.map((cat) => ({
       ...cat,
-      lessons: SEED_LIFE_LESSONS.filter((l) => l.category === cat.id),
+      lessons: localizedLessons.filter((l) => l.category === cat.id),
     })).filter((g) => g.lessons.length > 0);
-  }, []);
+  }, [localizedLessons]);
 
   if (activeLesson) {
-    const prevLesson = activeLessonIndex > 0 ? SEED_LIFE_LESSONS[activeLessonIndex - 1] : null;
+    const prevLesson = activeLessonIndex > 0 ? localizedLessons[activeLessonIndex - 1] : null;
     const nextLesson =
-      activeLessonIndex < SEED_LIFE_LESSONS.length - 1
-        ? SEED_LIFE_LESSONS[activeLessonIndex + 1]
+      activeLessonIndex < localizedLessons.length - 1
+        ? localizedLessons[activeLessonIndex + 1]
         : null;
 
     return (

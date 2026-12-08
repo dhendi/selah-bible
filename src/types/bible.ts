@@ -240,6 +240,7 @@ export interface ReaderPreferences {
   translationMode?: 'WEB' | 'BSB' | 'KJV' | 'ASV' | 'YLT' | 'DARBY' | 'BBE' | 'LSG' | 'CUVS' | 'CUVT' | 'TGL' | 'CEB' | 'KOR' | 'RVR' | 'BLJ' | 'LUT' | 'RIV' | 'SYN' | 'AYT' | 'VIE' | 'JPN' | 'SWH' | 'COMPARE';
   compareLeftTranslation?: 'WEB' | 'BSB' | 'KJV' | 'ASV' | 'YLT' | 'DARBY' | 'BBE' | 'LSG' | 'CUVS' | 'CUVT' | 'TGL' | 'CEB' | 'KOR' | 'RVR' | 'BLJ' | 'LUT' | 'RIV' | 'SYN' | 'AYT' | 'VIE' | 'JPN' | 'SWH';
   compareTranslation?: 'WEB' | 'BSB' | 'KJV' | 'ASV' | 'YLT' | 'DARBY' | 'BBE' | 'LSG' | 'CUVS' | 'CUVT' | 'TGL' | 'CEB' | 'KOR' | 'RVR' | 'BLJ' | 'LUT' | 'RIV' | 'SYN' | 'AYT' | 'VIE' | 'JPN' | 'SWH';
+  appLanguage?: 'en' | 'tl' | 'ceb' | 'fr' | 'zh-CN' | 'zh-TW' | 'ko' | 'es' | 'pt' | 'de' | 'it' | 'ru' | 'id' | 'vi' | 'ja' | 'sw';
 }
 
 export interface UserStudyProgress {

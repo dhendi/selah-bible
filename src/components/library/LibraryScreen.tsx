@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import type { HighlightColor } from '../../types/bible';
 import { useStudyStore } from '../../store/useStudyStore';
+import { useT } from '../../i18n/uiStrings';
 import { FREE_DAILY_QUOTAS } from '../../services/billingAdapter';
 import { HandUnderline } from '../ui/HandcraftedOrnaments';
 import { PICKER_BOOK_MAP, type BibleBookId } from '../../data/bookGroups';
@@ -45,6 +46,7 @@ interface LibraryScreenProps {
 }
 
 export const LibraryScreen: React.FC<LibraryScreenProps> = ({ initialSubTab = 'journal' }) => {
+  const { t } = useT();
   const {
     progress,
     notes,
@@ -145,14 +147,14 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({ initialSubTab = 'j
       <header className="mb-5 flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="text-[0.625rem] uppercase tracking-[0.22em] text-[#8B3A2B] font-semibold">
-            Personal Sanctuary
+            {t('you.kicker')}
           </div>
           <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#2C2C2A] mt-0.5">
-            You &amp; Your Notes
+            {t('you.title')}
           </h1>
           <HandUnderline className="mt-1 mb-1.5" />
           <p className="text-xs text-[#76746E]">
-            Journal, prayers, saved highlights, worship hymnals, audio &amp; accessibility settings, and encrypted sync.
+            {t('you.subtitle')}
           </p>
         </div>
         <button
@@ -256,7 +258,7 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({ initialSubTab = 'j
           }`}
         >
           <PenLine className="w-3.5 h-3.5 text-[#7A9A82] flex-shrink-0" />
-          <span className="truncate max-w-full">Journal ({journalEntries.length})</span>
+          <span className="truncate max-w-full">{t('you.journal')} ({journalEntries.length})</span>
         </button>
 
         <button
@@ -268,7 +270,7 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({ initialSubTab = 'j
           }`}
         >
           <HeartHandshake className="w-3.5 h-3.5 text-[#8B3A2B] flex-shrink-0" />
-          <span className="truncate max-w-full">Prayers ({prayerCount})</span>
+          <span className="truncate max-w-full">{t('you.prayers')} ({prayerCount})</span>
         </button>
 
         <button
@@ -280,7 +282,7 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({ initialSubTab = 'j
           }`}
         >
           <Layers className="w-3.5 h-3.5 text-[#7A9A82] flex-shrink-0" />
-          <span className="truncate max-w-full">Cards ({flashcards.length})</span>
+          <span className="truncate max-w-full">{t('you.cards')} ({flashcards.length})</span>
         </button>
 
         <button
@@ -292,7 +294,7 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({ initialSubTab = 'j
           }`}
         >
           <Bookmark className="w-3.5 h-3.5 text-[#C88A6B] flex-shrink-0" />
-          <span className="truncate max-w-full">Notes ({notes.length})</span>
+          <span className="truncate max-w-full">{t('you.notes')} ({notes.length})</span>
         </button>
 
         <button
@@ -305,7 +307,7 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({ initialSubTab = 'j
         >
           <CheckCircle className="w-3.5 h-3.5 text-[#5D7CA8] flex-shrink-0" />
           <span className="truncate max-w-full">
-            Saved ({progress.savedPassageBookmarks.length + highlights.length})
+            {t('you.saved')} ({progress.savedPassageBookmarks.length + highlights.length})
           </span>
         </button>
 
@@ -318,7 +320,7 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({ initialSubTab = 'j
           }`}
         >
           <Music className="w-3.5 h-3.5 text-[#8B3A2B] flex-shrink-0" />
-          <span className="truncate max-w-full">Worship</span>
+          <span className="truncate max-w-full">{t('you.worship')}</span>
         </button>
       </div>
 

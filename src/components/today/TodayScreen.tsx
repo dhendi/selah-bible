@@ -25,6 +25,7 @@ import { downloadSabbathIcs, getNextSaturdayService } from '../../utils/sabbathS
 import { usePartnerImages } from '../../utils/partnerImageStore';
 import { usePartnerSocialProfiles } from '../../utils/partnerProfileStore';
 import { useStudyStore } from '../../store/useStudyStore';
+import { useT } from '../../i18n/uiStrings';
 import { MiniQuizModal } from '../quiz/MiniQuizModal';
 import { SundayReadingsModal } from '../church/SundayReadingsModal';
 import { ChapterDeepDiveModal } from '../reader/ChapterDeepDiveModal';
@@ -132,6 +133,7 @@ const BEGINNER_ENTRY_PATHS = [
 ];
 
 export const TodayScreen: React.FC = () => {
+  const { t } = useT();
   const {
     preferences,
     progress,
@@ -224,7 +226,7 @@ export const TodayScreen: React.FC = () => {
             {getTimeGreeting()} · {todayLabel}
           </p>
           <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#24221E] mt-0.5 tracking-tight">
-            Welcome to Bituin
+            {t('today.welcome')}
           </h1>
         </div>
 
@@ -263,7 +265,7 @@ export const TodayScreen: React.FC = () => {
             className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-[#DDD3C1] bg-[#FAF7F2] hover:bg-[#F2EAD9] text-xs font-semibold text-[#5B564D] transition-colors cursor-pointer"
           >
             <Search className="w-3.5 h-3.5 text-[#8B3A2B]" />
-            <span>Search</span>
+            <span>{t('study.search')}</span>
           </button>
         </div>
       </header>
@@ -312,7 +314,7 @@ export const TodayScreen: React.FC = () => {
                   className="px-4 py-2 bg-[#24221E] hover:bg-[#3A3731] text-[#FBF8F1] text-xs font-semibold rounded-full inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <BookOpen className="w-3.5 h-3.5 text-[#E4C28D]" />
-                  <span>Continue {bookMeta.title} {chapterNum}</span>
+                  <span>{t('today.continue')} {bookMeta.title} {chapterNum}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
                 <button
@@ -322,7 +324,7 @@ export const TodayScreen: React.FC = () => {
                   className="px-3.5 py-2 bg-[#F3EDE0] hover:bg-[#EADFC9] text-[#24221E] text-xs font-semibold rounded-full inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
                 >
                   <Compass className="w-3.5 h-3.5 text-[#8B3A2B]" />
-                  <span>Study Guide</span>
+                  <span>{t('today.studyGuide')}</span>
                   {!isSelahPlus && <Sparkles className="w-3 h-3 text-[#8B3A2B]" />}
                 </button>
               </div>
@@ -331,7 +333,7 @@ export const TodayScreen: React.FC = () => {
                 onClick={() => setShowChapterPicker(true)}
                 className="text-xs font-semibold text-[#8B3A2B] hover:underline cursor-pointer"
               >
-                Switch book →
+                {t('today.switchBook')}
               </button>
             </div>
           </div>

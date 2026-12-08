@@ -3,10 +3,14 @@ import {
   BookOpen,
   Compass,
   Church,
+  Globe,
   User,
 } from 'lucide-react';
 import { globalStore, useStudyStore } from './store/useStudyStore';
 import { preloadDeepDiveBundle } from './services/deepDiveApi';
+import { preloadLanguageContent } from './services/localeContentApi';
+import { getAppLanguageMeta } from './i18n/languages';
+import { useT } from './i18n/uiStrings';
 import { BibleCoverLaunch } from './components/launch/BibleCoverLaunch';
 import { MiniAudioPlayer } from './components/audio/MiniAudioPlayer';
 
@@ -46,6 +50,11 @@ const SmartJournalModal = lazy(() =>
     default: m.SmartJournalModal,
   }))
 );
+const LanguagePickerModal = lazy(() =>
+  import('./components/i18n/LanguagePickerModal').then((m) => ({
+    default: m.LanguagePickerModal,
+  }))
+);
 const ShareVerseModal = lazy(() =>
   import('./components/reader/ShareVerseModal').then((m) => ({ default: m.ShareVerseModal }))
 );
@@ -77,6 +86,7 @@ export const App: React.FC = () => {
     if (typeof window === 'undefined') return '';
     return new URLSearchParams(window.location.search).get('partnerReport') || '';
   });
+  const [showLanguagePicker, setShowLanguagePicker] = useState(false);
 
   const {
     activeTab,
@@ -85,6 +95,8 @@ export const App: React.FC = () => {
     showChapterPicker,
     setShowTypographyDrawer,
   } = useStudyStore();
+  const { t } = useT();
+  const activeLang = getAppLanguageMeta(preferences.appLanguage);
 
   useEffect(() => {
     const syncChromeHeights = () => {
@@ -124,12 +136,18 @@ export const App: React.FC = () => {
     };
   }, [preferences.uiScale]);
 
+  useEffect(() => {
+    if (preferences.appLanguage && preferences.appLanguage !== 'en') {
+      void preloadLanguageContent(preferences.appLanguage);
+    }
+  }, [preferences.appLanguage]);
+
   const scaleLabel =
     preferences.uiScale === 'xlarge'
       ? 'XL Size'
       : preferences.uiScale === 'large'
         ? 'Large UI'
-        : 'Display Size';
+        : t('nav.displaySize');
 
   const getGlobalFontClass = () => {
     if (preferences.isDyslexicFont) return 'font-dyslexic';
@@ -164,7 +182,7 @@ export const App: React.FC = () => {
                       : 'text-[#5B564D] hover:text-[#24221E]'
                   }`}
                 >
-                  Bible
+                  {t('nav.bible')}
                 </button>
                 <button
                   type="button"
@@ -175,24 +193,41 @@ export const App: React.FC = () => {
                       : 'text-[#5B564D] hover:text-[#24221E]'
                   }`}
                 >
-                  Today
+                  {t('nav.today')}
                 </button>
               </div>
             )}
           </div>
-          <button
-            onClick={() => setShowTypographyDrawer(true)}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[0.6875rem] font-semibold transition-all cursor-pointer ${
-              preferences.uiScale && preferences.uiScale !== 'normal'
-                ? 'bg-[#EBF2ED] border-[#7A9A82]/60 text-[#285842]'
-                : 'bg-[#FAF7F2]/80 border-[#D6CCBA] text-[#484642] hover:bg-[#FAF7F2]'
-            }`}
-            title="Change menu, button, and text sizes"
-            aria-label="Open display size and reading comfort settings"
-          >
-            <span className="font-serif font-bold text-[#8B3A2B]">Aa</span>
-            <span>{scaleLabel}</span>
-          </button>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setShowLanguagePicker(true)}
+              data-testid="quick-language-button"
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[0.6875rem] font-semibold transition-all cursor-pointer ${
+                activeLang.id !== 'en'
+                  ? 'bg-[#EBF2ED] border-[#7A9A82]/60 text-[#285842]'
+                  : 'bg-[#FAF7F2]/80 border-[#D6CCBA] text-[#484642] hover:bg-[#FAF7F2]'
+              }`}
+              title={`${t('nav.language')}: ${activeLang.nativeName}`}
+              aria-label={`${t('nav.language')}: ${activeLang.nativeName}`}
+            >
+              <Globe className="w-3.5 h-3.5 text-[#8B3A2B]" />
+              <span>{activeLang.shortCode}</span>
+            </button>
+            <button
+              onClick={() => setShowTypographyDrawer(true)}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[0.6875rem] font-semibold transition-all cursor-pointer ${
+                preferences.uiScale && preferences.uiScale !== 'normal'
+                  ? 'bg-[#EBF2ED] border-[#7A9A82]/60 text-[#285842]'
+                  : 'bg-[#FAF7F2]/80 border-[#D6CCBA] text-[#484642] hover:bg-[#FAF7F2]'
+              }`}
+              title="Change menu, button, and text sizes"
+              aria-label="Open display size and reading comfort settings"
+            >
+              <span className="font-serif font-bold text-[#8B3A2B]">Aa</span>
+              <span className="hidden sm:inline">{scaleLabel}</span>
+            </button>
+          </div>
         </div>
       </nav>
 
@@ -204,7 +239,7 @@ export const App: React.FC = () => {
             <Suspense
               fallback={
                 <div className="min-h-[60vh] flex items-center justify-center text-sm text-[#666158] font-serif italic">
-                  Opening page…
+                  {t('nav.openingPage')}
                 </div>
               }
             >
@@ -233,7 +268,7 @@ export const App: React.FC = () => {
               }`}
             >
               <BookOpen className="w-4 h-4 shrink-0" />
-              <span className="text-[0.6875rem] font-serif tracking-wide truncate max-w-full">Read</span>
+              <span className="text-[0.6875rem] font-serif tracking-wide truncate max-w-full">{t('nav.read')}</span>
             </button>
 
             <button
@@ -245,7 +280,7 @@ export const App: React.FC = () => {
               }`}
             >
               <Compass className="w-4 h-4 shrink-0" />
-              <span className="text-[0.6875rem] font-serif tracking-wide truncate max-w-full">Study</span>
+              <span className="text-[0.6875rem] font-serif tracking-wide truncate max-w-full">{t('nav.study')}</span>
             </button>
 
             <button
@@ -257,7 +292,7 @@ export const App: React.FC = () => {
               }`}
             >
               <Church className="w-4 h-4 shrink-0" />
-              <span className="text-[0.6875rem] font-serif tracking-wide truncate max-w-full">Discover</span>
+              <span className="text-[0.6875rem] font-serif tracking-wide truncate max-w-full">{t('nav.discover')}</span>
             </button>
 
             <button
@@ -269,7 +304,7 @@ export const App: React.FC = () => {
               }`}
             >
               <User className="w-4 h-4 shrink-0" />
-              <span className="text-[0.6875rem] font-serif tracking-wide truncate max-w-full">You</span>
+              <span className="text-[0.6875rem] font-serif tracking-wide truncate max-w-full">{t('nav.you')}</span>
             </button>
           </footer>
         </div>
@@ -286,6 +321,10 @@ export const App: React.FC = () => {
         <CharacterCardModal />
         <TypographyDrawer />
         <SelahPlusModal />
+        <LanguagePickerModal
+          open={showLanguagePicker}
+          onClose={() => setShowLanguagePicker(false)}
+        />
         {urlReportToken && (
           <SponsorReportModal
             open={Boolean(urlReportToken)}
