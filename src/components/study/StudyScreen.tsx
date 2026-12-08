@@ -79,7 +79,7 @@ export const StudyScreen: React.FC = () => {
           }`}
         >
           <Users className="w-3.5 h-3.5 text-[#285842] shrink-0" />
-          <span className="truncate max-w-full">Words</span>
+          <span className="truncate max-w-full">People</span>
         </button>
 
         <button
