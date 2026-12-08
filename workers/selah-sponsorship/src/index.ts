@@ -2,7 +2,6 @@ import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import { extractBearerToken, timingSafeTokenMatch } from './auth';
 import { registerCloudSyncRoutes } from './cloudSync';
-import { registerVerseAiRoutes } from './verseAi';
 import {
   detectSafeImageMime,
   isAllowedDeclaredImageMime,
@@ -1148,6 +1147,5 @@ app.get('/api/v1/admin/audit-logs', requireAdmin, async (c) => {
 });
 
 registerCloudSyncRoutes(app);
-registerVerseAiRoutes(app);
 
 export default app;
