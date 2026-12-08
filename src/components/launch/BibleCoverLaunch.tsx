@@ -106,7 +106,7 @@ export const BibleCoverLaunch: React.FC = () => {
             {/* Inner Crimson Bookmark Ribbon Line */}
             <div className="absolute top-0 bottom-0 left-6 sm:left-9 w-[3px] bg-[#8B3A2B]/85 shadow-xs" />
 
-            {/* Ex Libris Sanctuary Bookplate */}
+            {/* Classic Bible Title Flyleaf */}
             <div className="relative max-w-sm w-full px-6 py-8 sm:px-8 sm:py-10 border border-[#D8CCB6] rounded-md bg-[#FAF5EA]/75 shadow-xs">
               <BookplateCorners />
               <div className="text-[0.625rem] font-bold uppercase tracking-[0.26em] text-[#8B3A2B]">
@@ -116,11 +116,8 @@ export const BibleCoverLaunch: React.FC = () => {
                 Selah
               </div>
               <OliveSprigDivider className="my-3.5" />
-              <p className="font-serif italic text-sm sm:text-base text-[#4A463F] leading-relaxed">
-                &ldquo;Be still, and know that I am God.&rdquo;
-              </p>
-              <div className="mt-1.5 text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-[#7A746A]">
-                Psalm 46:10
+              <div className="text-[0.6875rem] font-semibold uppercase tracking-[0.22em] text-[#6D675E]">
+                The Holy Bible
               </div>
             </div>
           </div>
