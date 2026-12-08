@@ -224,7 +224,7 @@ export const TodayScreen: React.FC = () => {
             {getTimeGreeting()} · {todayLabel}
           </p>
           <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#24221E] mt-0.5 tracking-tight">
-            Peace Be With You
+            Welcome to Selah
           </h1>
         </div>
 
