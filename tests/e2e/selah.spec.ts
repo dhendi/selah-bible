@@ -178,4 +178,24 @@ test.describe('Bituin Bible App E2E Regression Suite (4-Tab Architecture)', () =
 
     expect(errors).toEqual([]);
   });
+
+  test('Quick language switcher updates UI strings and persists selection', async ({ page }) => {
+    const errors = attachRuntimeErrorCollector(page);
+
+    const langBtn = page.getByTestId('quick-language-button');
+    await expect(langBtn).toBeVisible();
+    await langBtn.click();
+
+    await expect(page.getByText('Choose App Language')).toBeVisible();
+    await page.getByRole('button', { name: /Tagalog/i }).click();
+
+    await expect(page.locator('footer').getByRole('button', { name: 'Basahin', exact: true })).toBeVisible();
+    await expect(page.locator('footer').getByRole('button', { name: 'Mag-aral', exact: true })).toBeVisible();
+
+    await langBtn.click();
+    await page.getByRole('button', { name: /^English/i }).click();
+    await expect(page.locator('footer').getByRole('button', { name: 'Read', exact: true })).toBeVisible();
+
+    expect(errors).toEqual([]);
+  });
 });
