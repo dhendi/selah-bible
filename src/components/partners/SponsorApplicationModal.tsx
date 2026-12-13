@@ -70,7 +70,7 @@ export const SponsorApplicationModal: React.FC<SponsorApplicationModalProps> = (
       className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#24221E]/45 backdrop-blur-xs p-0 sm:p-4"
       role="dialog"
       aria-modal="true"
-      aria-label="Apply to become a Bituin Partner"
+      aria-label="Apply to become a Liham Partner"
       onClick={onClose}
     >
       <div
@@ -80,7 +80,7 @@ export const SponsorApplicationModal: React.FC<SponsorApplicationModalProps> = (
         <div className="flex items-start justify-between gap-3 mb-4">
           <div>
             <h2 className="text-lg font-serif font-bold text-[#24221E]">
-              Partner With Bituin
+              Partner With Liham
             </h2>
             <p className="text-xs text-[#666158] mt-0.5">
               All listings and sponsored resources are reviewed before publication.

@@ -7,9 +7,9 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-        <string>Bituin</string>
+        <string>Liham</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Bituin uses your location only to find churches near you.</string>
+	<string>Liham uses your location only to find churches near you.</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>

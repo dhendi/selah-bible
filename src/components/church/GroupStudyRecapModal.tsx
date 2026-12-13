@@ -45,7 +45,7 @@ export const GroupStudyRecapModal: React.FC<GroupStudyRecapModalProps> = ({
       year: 'numeric',
     });
     const lines = [
-      `Bituin Study Recap · ${refWithVerse}`,
+      `Liham Study Recap · ${refWithVerse}`,
       speakerOrGroup.trim() ? `${speakerOrGroup.trim()} (${todayLabel})` : todayLabel,
     ];
     if (selectedVerseText) {
@@ -54,13 +54,13 @@ export const GroupStudyRecapModal: React.FC<GroupStudyRecapModalProps> = ({
     if (takeaway.trim()) {
       lines.push(`Takeaway: ${takeaway.trim()}`);
     }
-    lines.push(`Follow along in Bituin: ${followLink}`);
+    lines.push(`Follow along in Liham: ${followLink}`);
     return lines.join('\n\n');
   };
 
   const handleShareRecap = async () => {
     const res = await shareWithNativeFallback({
-      title: `Bituin Study Recap · ${refWithVerse}`,
+      title: `Liham Study Recap · ${refWithVerse}`,
       text: buildRecapText(),
     });
     if (res === 'shared') {
@@ -75,7 +75,7 @@ export const GroupStudyRecapModal: React.FC<GroupStudyRecapModalProps> = ({
   const handleCopyLinkOnly = async () => {
     const res = await shareWithNativeFallback({
       title: `Follow along: ${refWithVerse}`,
-      text: `Join our reading in Bituin (${refWithVerse}):`,
+      text: `Join our reading in Liham (${refWithVerse}):`,
       url: followLink,
     });
     setFeedback(

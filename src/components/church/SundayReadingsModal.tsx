@@ -28,7 +28,7 @@ export const SundayReadingsModal: React.FC<SundayReadingsModalProps> = ({ open, 
 
   const handleShareSundaySheet = async () => {
     const lines = [
-      `Bituin Weekly Worship Readings — ${activeSet.title} (${activeSet.seasonLabel})`,
+      `Liham Weekly Worship Readings — ${activeSet.title} (${activeSet.seasonLabel})`,
       ...activeSet.readings.map((r, i) => {
         const refrain = r.psalmRefrain ? `\n   Refrain: "${r.psalmRefrain}"` : '';
         return `${i + 1}. ${r.partLabel}: ${r.reference}${refrain}`;
@@ -40,7 +40,7 @@ export const SundayReadingsModal: React.FC<SundayReadingsModalProps> = ({ open, 
         ? `${window.location.origin}${window.location.pathname}?read=${gospel.chapterId}:${gospel.verseStart}`
         : undefined;
     const res = await shareWithNativeFallback({
-      title: `Bituin Worship Readings · ${activeSet.title}`,
+      title: `Liham Worship Readings · ${activeSet.title}`,
       text: lines.join('\n'),
       url: gospelLink,
     });

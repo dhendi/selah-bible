@@ -276,7 +276,7 @@ export const TodayScreen: React.FC = () => {
           <div className="relative h-44 sm:h-52 w-full overflow-hidden">
             <img
               src={assetUrl('/images/stories/elijah-carmel-1.webp')}
-              alt="Bituin Illustrated Scripture"
+              alt="Liham Illustrated Scripture"
               className="w-full h-full object-cover object-center"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#1C1A17]/90 via-[#1C1A17]/40 to-transparent" />
@@ -499,7 +499,7 @@ export const TodayScreen: React.FC = () => {
             </p>
           </div>
           <div className="mt-3 text-[0.6875rem] font-medium text-[#8B3A2B] inline-flex items-center gap-1">
-            <span>{isSelahPlus ? 'Read lexicon note' : 'Bituin+ · Word Lens'}</span>
+            <span>{isSelahPlus ? 'Read lexicon note' : 'Liham+ · Word Lens'}</span>
             <ArrowRight className="w-3 h-3 transform group-hover:translate-x-0.5 transition-transform" />
           </div>
         </button>
@@ -535,7 +535,7 @@ export const TodayScreen: React.FC = () => {
         >
           <div>
             <div className="flex items-center justify-between text-[0.625rem] uppercase tracking-[0.16em] text-[#8C867B]">
-              <span>Deep Dive {!isSelahPlus ? '· Bituin+' : ''}</span>
+              <span>Deep Dive {!isSelahPlus ? '· Liham+' : ''}</span>
               <Compass className="w-3.5 h-3.5 text-[#8B3A2B]" />
             </div>
             <div className="font-serif font-semibold text-base text-[#24221E] mt-1 group-hover:text-[#8B3A2B] transition-colors">
@@ -906,13 +906,13 @@ export const TodayScreen: React.FC = () => {
         </div>
       </section>
 
-      {/* Bituin+ Companion Card (Warm, Non-Pushy Usage Meter & Upgrade) */}
+      {/* Liham+ Companion Card (Warm, Non-Pushy Usage Meter & Upgrade) */}
       <section className="mt-8 pt-6 border-t border-[#E2DACB]">
         <div className="artisan-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 text-[0.625rem] font-bold uppercase tracking-[0.18em] text-[#8B3A2B]">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>{isSelahPlus ? 'Bituin+ Active' : 'Bituin+ · Deep Study & Audio'}</span>
+              <span>{isSelahPlus ? 'Liham+ Active' : 'Liham+ · Deep Study & Audio'}</span>
             </div>
             <h3 className="font-serif font-semibold text-base text-[#24221E]">
               {isSelahPlus
@@ -933,7 +933,7 @@ export const TodayScreen: React.FC = () => {
                 : 'bg-[#8B3A2B] hover:bg-[#742E21] text-white'
             }`}
           >
-            {isSelahPlus ? 'Manage Bituin+' : 'Explore Bituin+'}
+            {isSelahPlus ? 'Manage Liham+' : 'Explore Liham+'}
           </button>
         </div>
       </section>

@@ -5,7 +5,7 @@ import { SEED_BIBLE_STORIES } from '../data/seedBibleStories';
 import { SEED_LIFE_LESSONS, type LifeLesson } from '../data/seedLifeLessons';
 
 const R2_LOCALES_BASE = 'https://pub-b521244d963e491aa70558f42bce419f.r2.dev/locales';
-const LOCALES_CACHE_NAME = 'bituin-locales-v1';
+const LOCALES_CACHE_NAME = 'liham-locales-v1';
 
 export interface TranslatedStoryEntry {
   title: string;
