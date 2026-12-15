@@ -123,7 +123,13 @@ export const LessonsView: React.FC<LessonsViewProps> = ({ embedded = false }) =>
 
     const voiceId = resolveNarratorVoiceId(preferences.preferredVoiceURI, isSelahPlus);
     const entry = LESSON_AUDIO_MANIFEST[lesson.id];
-    const variant = entry?.[voiceId] ?? entry?.clara ?? entry?.michael ?? entry?.george;
+    const variant =
+      preferences.appLanguage === 'tl'
+        ? {
+            url: `https://pub-b521244d963e491aa70558f42bce419f.r2.dev/lessons/${lesson.id}/tl-blessica.mp3`,
+            durationSec: entry?.clara?.durationSec ?? 0,
+          }
+        : (entry?.[voiceId] ?? entry?.clara ?? entry?.michael ?? entry?.george);
     if (variant?.url) {
       if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
         window.speechSynthesis.cancel();
