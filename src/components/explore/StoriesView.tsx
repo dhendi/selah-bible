@@ -358,7 +358,7 @@ export const StoriesView: React.FC = () => {
       activeStory.id,
       preferences.preferredVoiceURI,
       isSelahPlus,
-      lang,
+      preferences.appLanguage,
     );
     const activeTimings = audioPlayer.track.timings ?? voiceTrack?.timings;
     const duration =
@@ -484,7 +484,7 @@ export const StoriesView: React.FC = () => {
       activeStory.id,
       preferences.preferredVoiceURI,
       isSelahPlus,
-      lang,
+      preferences.appLanguage,
     );
     if (voiceTrack?.url) {
       cancelSpeechAudio();
@@ -524,7 +524,7 @@ export const StoriesView: React.FC = () => {
       activeStory.id,
       preferences.preferredVoiceURI,
       isSelahPlus,
-      lang,
+      preferences.appLanguage,
     );
     const videoUrls = getStoryVideoUrls(activeStory.beats);
     if (!voiceTrack?.url && videoUrls.length === 0) return;
