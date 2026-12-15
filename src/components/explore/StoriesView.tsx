@@ -36,6 +36,7 @@ import { useStudyStore } from '../../store/useStudyStore';
 import { useLocalizedStories } from '../../services/localeContentApi';
 import { assetUrl } from '../../utils/assetUrl';
 import {
+  STORY_AUDIO_BASE_URL,
   STORY_AUDIO_MANIFEST,
   type StoryAudioTiming,
 } from '../../data/storyAudioManifest';
@@ -69,8 +70,16 @@ function resolveStoryVoiceTrack(
   storyId: string,
   preferredVoiceURI?: string,
   isSelahPlus = true,
+  lang = 'en',
 ): { url: string; durationSec: number; timings: StoryAudioTiming[] } | null {
   const entry = STORY_AUDIO_MANIFEST[storyId] as StoryAudioVariantShape | undefined;
+  if (lang === 'tl') {
+    return {
+      url: `${STORY_AUDIO_BASE_URL}/stories/${storyId}/tl-blessica.mp3`,
+      durationSec: entry?.durationSec ?? 0,
+      timings: entry?.timings ?? [],
+    };
+  }
   if (!entry) return null;
   const voiceId = resolveNarratorVoiceId(preferredVoiceURI, isSelahPlus);
   const variant = entry.variants?.[voiceId];
@@ -349,6 +358,7 @@ export const StoriesView: React.FC = () => {
       activeStory.id,
       preferences.preferredVoiceURI,
       isSelahPlus,
+      lang,
     );
     const activeTimings = audioPlayer.track.timings ?? voiceTrack?.timings;
     const duration =
@@ -474,6 +484,7 @@ export const StoriesView: React.FC = () => {
       activeStory.id,
       preferences.preferredVoiceURI,
       isSelahPlus,
+      lang,
     );
     if (voiceTrack?.url) {
       cancelSpeechAudio();
@@ -513,6 +524,7 @@ export const StoriesView: React.FC = () => {
       activeStory.id,
       preferences.preferredVoiceURI,
       isSelahPlus,
+      lang,
     );
     const videoUrls = getStoryVideoUrls(activeStory.beats);
     if (!voiceTrack?.url && videoUrls.length === 0) return;
