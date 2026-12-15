@@ -565,7 +565,12 @@ export const StoriesView: React.FC = () => {
     }
     const tracks = storiesList
       .map((s) => {
-        const voiceTrack = resolveStoryVoiceTrack(s.id, preferences.preferredVoiceURI, isSelahPlus);
+        const voiceTrack = resolveStoryVoiceTrack(
+          s.id,
+          preferences.preferredVoiceURI,
+          isSelahPlus,
+          preferences.appLanguage,
+        );
         if (!voiceTrack?.url) return null;
         return {
           kind: 'story' as const,
