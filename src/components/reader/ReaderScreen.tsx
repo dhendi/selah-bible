@@ -29,7 +29,7 @@ import { useT } from '../../i18n/uiStrings';
 import { globalAudioPlayer, useAudioPlayer } from '../../store/useAudioPlayer';
 import {
   cacheAudioUrl,
-  getKjvChapterAudioUrl,
+  getChapterAudioUrl,
   getKjvChapterTimingsUrl,
   isAudioCached,
   uncacheAudioUrl,
@@ -234,7 +234,7 @@ export const ReaderScreen: React.FC = () => {
   useEffect(() => {
     if (translationMode !== 'KJV') return;
     let cancelled = false;
-    isAudioCached(getKjvChapterAudioUrl(targetChapterId)).then((cached) => {
+    isAudioCached(getChapterAudioUrl(targetChapterId, preferences.appLanguage)).then((cached) => {
       if (!cancelled) setIsChapterCached(cached);
     });
     fetch(getKjvChapterTimingsUrl(targetChapterId))
@@ -423,7 +423,7 @@ export const ReaderScreen: React.FC = () => {
   };
 
   const playKjvChapter = (chId: string) => {
-    const kjvUrl = getKjvChapterAudioUrl(chId);
+    const kjvUrl = getChapterAudioUrl(chId, preferences.appLanguage);
     void globalAudioPlayer.playTrack(
       {
         kind: 'chapter',
@@ -472,7 +472,7 @@ export const ReaderScreen: React.FC = () => {
 
   const handleToggleOfflineChapter = async () => {
     if (translationMode !== 'KJV' || isCachingChapter) return;
-    const url = getKjvChapterAudioUrl(targetChapterId);
+    const url = getChapterAudioUrl(targetChapterId, preferences.appLanguage);
     setIsCachingChapter(true);
     try {
       if (isChapterCached) {

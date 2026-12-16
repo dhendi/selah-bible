@@ -1,10 +1,18 @@
 const OFFLINE_AUDIO_CACHE = 'selah-offline-audio-v1';
 
 export const KJV_AUDIO_BASE_URL = 'https://pub-b521244d963e491aa70558f42bce419f.r2.dev/kjv';
+export const TGL_AUDIO_BASE_URL = 'https://pub-b521244d963e491aa70558f42bce419f.r2.dev/tgl';
 export const KJV_TIMINGS_BASE_URL = 'https://pub-b521244d963e491aa70558f42bce419f.r2.dev/kjv-timings';
 
 export function getKjvChapterAudioUrl(chapterId: string): string {
   return `${KJV_AUDIO_BASE_URL}/${chapterId.toLowerCase()}.mp3`;
+}
+
+export function getChapterAudioUrl(chapterId: string, lang?: string): string {
+  if (lang === 'tl') {
+    return `${TGL_AUDIO_BASE_URL}/${chapterId.toLowerCase()}.mp3`;
+  }
+  return getKjvChapterAudioUrl(chapterId);
 }
 
 export function getKjvChapterTimingsUrl(chapterId: string): string {
