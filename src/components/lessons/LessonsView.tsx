@@ -121,15 +121,24 @@ export const LessonsView: React.FC<LessonsViewProps> = ({ embedded = false }) =>
     }
     if (!consumeAudioSession()) return;
 
+    const LANG_LESSON_VOICE_FILE: Record<string, string> = {
+      tl: 'tl-blessica.mp3',
+      fr: 'fr-denise.mp3',
+      es: 'es-dalia.mp3',
+      ko: 'ko-sunhi.mp3',
+      'zh-CN': 'zh-cn-xiaoxiao.mp3',
+      'zh-TW': 'zh-tw-hsiaochen.mp3',
+      ja: 'ja-nanami.mp3',
+    };
     const voiceId = resolveNarratorVoiceId(preferences.preferredVoiceURI, isSelahPlus);
     const entry = LESSON_AUDIO_MANIFEST[lesson.id];
-    const variant =
-      preferences.appLanguage === 'tl'
-        ? {
-            url: `https://pub-b521244d963e491aa70558f42bce419f.r2.dev/lessons/${lesson.id}/tl-blessica.mp3`,
-            durationSec: entry?.clara?.durationSec ?? 0,
-          }
-        : (entry?.[voiceId] ?? entry?.clara ?? entry?.michael ?? entry?.george);
+    const langFile = LANG_LESSON_VOICE_FILE[preferences.appLanguage ?? 'en'];
+    const variant = langFile
+      ? {
+          url: `https://pub-b521244d963e491aa70558f42bce419f.r2.dev/lessons/${lesson.id}/${langFile}`,
+          durationSec: entry?.clara?.durationSec ?? 0,
+        }
+      : (entry?.[voiceId] ?? entry?.clara ?? entry?.michael ?? entry?.george);
     if (variant?.url) {
       if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
         window.speechSynthesis.cancel();

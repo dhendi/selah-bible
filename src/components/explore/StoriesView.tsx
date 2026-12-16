@@ -66,6 +66,16 @@ type StoryAudioVariantShape = {
   variants?: Partial<Record<NarratorVoiceId, { url: string; durationSec: number; timings: StoryAudioTiming[] }>>;
 };
 
+const LANG_STORY_VOICE_FILE: Record<string, string> = {
+  tl: 'tl-blessica.mp3',
+  fr: 'fr-denise.mp3',
+  es: 'es-dalia.mp3',
+  ko: 'ko-sunhi.mp3',
+  'zh-CN': 'zh-cn-xiaoxiao.mp3',
+  'zh-TW': 'zh-tw-hsiaochen.mp3',
+  ja: 'ja-nanami.mp3',
+};
+
 function resolveStoryVoiceTrack(
   storyId: string,
   preferredVoiceURI?: string,
@@ -73,9 +83,10 @@ function resolveStoryVoiceTrack(
   lang = 'en',
 ): { url: string; durationSec: number; timings: StoryAudioTiming[] } | null {
   const entry = STORY_AUDIO_MANIFEST[storyId] as StoryAudioVariantShape | undefined;
-  if (lang === 'tl') {
+  const langFile = LANG_STORY_VOICE_FILE[lang];
+  if (langFile) {
     return {
-      url: `${STORY_AUDIO_BASE_URL}/stories/${storyId}/tl-blessica.mp3`,
+      url: `${STORY_AUDIO_BASE_URL}/stories/${storyId}/${langFile}`,
       durationSec: entry?.durationSec ?? 0,
       timings: entry?.timings ?? [],
     };
