@@ -1,16 +1,27 @@
 const OFFLINE_AUDIO_CACHE = 'selah-offline-audio-v1';
 
 export const KJV_AUDIO_BASE_URL = 'https://pub-b521244d963e491aa70558f42bce419f.r2.dev/kjv';
-export const TGL_AUDIO_BASE_URL = 'https://pub-b521244d963e491aa70558f42bce419f.r2.dev/tgl';
+export const R2_AUDIO_BASE_URL = 'https://pub-b521244d963e491aa70558f42bce419f.r2.dev';
 export const KJV_TIMINGS_BASE_URL = 'https://pub-b521244d963e491aa70558f42bce419f.r2.dev/kjv-timings';
+
+const LANG_BIBLE_AUDIO_FOLDER: Record<string, string> = {
+  tl: 'tgl',
+  fr: 'lsg',
+  es: 'rvr',
+  ko: 'kor',
+  'zh-CN': 'cuvs',
+  'zh-TW': 'cuvt',
+  ja: 'jpn',
+};
 
 export function getKjvChapterAudioUrl(chapterId: string): string {
   return `${KJV_AUDIO_BASE_URL}/${chapterId.toLowerCase()}.mp3`;
 }
 
 export function getChapterAudioUrl(chapterId: string, lang?: string): string {
-  if (lang === 'tl') {
-    return `${TGL_AUDIO_BASE_URL}/${chapterId.toLowerCase()}.mp3`;
+  const folder = lang ? LANG_BIBLE_AUDIO_FOLDER[lang] : undefined;
+  if (folder) {
+    return `${R2_AUDIO_BASE_URL}/${folder}/${chapterId.toLowerCase()}.mp3`;
   }
   return getKjvChapterAudioUrl(chapterId);
 }
