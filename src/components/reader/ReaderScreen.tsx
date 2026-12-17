@@ -31,6 +31,7 @@ import {
   cacheAudioUrl,
   getChapterAudioUrl,
   getKjvChapterTimingsUrl,
+  hasStudioChapterAudio,
   isAudioCached,
   uncacheAudioUrl,
 } from '../../utils/offlineAudio';
@@ -231,26 +232,30 @@ export const ReaderScreen: React.FC = () => {
     };
   }, [currentChapterId]);
 
+  const canPlayStudioAudio = hasStudioChapterAudio(translationMode, preferences.appLanguage);
+
   useEffect(() => {
-    if (translationMode !== 'KJV') return;
+    if (!canPlayStudioAudio) return;
     let cancelled = false;
-    isAudioCached(getChapterAudioUrl(targetChapterId, preferences.appLanguage)).then((cached) => {
+    isAudioCached(getChapterAudioUrl(targetChapterId, preferences.appLanguage, translationMode)).then((cached) => {
       if (!cancelled) setIsChapterCached(cached);
     });
-    fetch(getKjvChapterTimingsUrl(targetChapterId))
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (!cancelled && Array.isArray(data)) {
-          setExactVerseTimings(data);
-        }
-      })
-      .catch(() => {
-        // Optional timing file; fall back to weighted estimation
-      });
+    if (translationMode === 'KJV') {
+      fetch(getKjvChapterTimingsUrl(targetChapterId))
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (!cancelled && Array.isArray(data)) {
+            setExactVerseTimings(data);
+          }
+        })
+        .catch(() => {
+          // Optional timing file; fall back to weighted estimation
+        });
+    }
     return () => {
       cancelled = true;
     };
-  }, [targetChapterId, translationMode]);
+  }, [targetChapterId, translationMode, preferences.appLanguage, canPlayStudioAudio]);
 
   const isGlobalChapterActive =
     audioPlayer.track?.kind === 'chapter' &&
@@ -399,6 +404,7 @@ export const ReaderScreen: React.FC = () => {
       const utt = createNaturalUtterance(spokenText, {
         rate,
         preferredVoiceURI: preferences.preferredVoiceURI,
+        lang: preferences.appLanguage,
       });
       utt.onboundary = (event) => {
         if (audioCancelledRef.current) return;
@@ -423,13 +429,14 @@ export const ReaderScreen: React.FC = () => {
   };
 
   const playKjvChapter = (chId: string) => {
-    const kjvUrl = getChapterAudioUrl(chId, preferences.appLanguage);
+    const audioUrl = getChapterAudioUrl(chId, preferences.appLanguage, translationMode);
+    const label = translationMode === 'COMPARE' ? (preferences.appLanguage || 'KJV').toUpperCase() : translationMode;
     void globalAudioPlayer.playTrack(
       {
         kind: 'chapter',
         id: chId,
-        title: `${formatChapterTitle(chId)} (KJV)`,
-        url: kjvUrl,
+        title: `${formatChapterTitle(chId)} (${label})`,
+        url: audioUrl,
       },
       {
         playbackRate: preferences.audioSpeechRate || 1.0,
@@ -459,7 +466,7 @@ export const ReaderScreen: React.FC = () => {
     }
     audioCancelledRef.current = false;
 
-    if (translationMode === 'KJV') {
+    if (canPlayStudioAudio) {
       cancelSpeechAudio();
       audioCancelledRef.current = false;
       playKjvChapter(targetChapterId);
@@ -471,8 +478,8 @@ export const ReaderScreen: React.FC = () => {
   };
 
   const handleToggleOfflineChapter = async () => {
-    if (translationMode !== 'KJV' || isCachingChapter) return;
-    const url = getChapterAudioUrl(targetChapterId, preferences.appLanguage);
+    if (!canPlayStudioAudio || isCachingChapter) return;
+    const url = getChapterAudioUrl(targetChapterId, preferences.appLanguage, translationMode);
     setIsCachingChapter(true);
     try {
       if (isChapterCached) {

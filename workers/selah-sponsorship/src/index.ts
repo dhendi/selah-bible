@@ -24,7 +24,6 @@ type AppEnv = {
 import { registerQwenVerseQaRoute } from './qwenVerseQa';
 
 const app = new Hono<AppEnv>();
-registerQwenVerseQaRoute(app);
 
 app.use('*', async (c, next) => {
   const allowedList = (c.env.ALLOWED_ORIGINS || '')
@@ -58,6 +57,8 @@ app.use('*', async (c, next) => {
     })
   );
 });
+
+registerQwenVerseQaRoute(app);
 
 app.onError((err, c) => {
   console.error(

@@ -85,13 +85,47 @@ export function isGeminiVoice(voice: Pick<SpeechSynthesisVoice, 'name' | 'voiceU
 const FEMALE_TOKENS = ['aria', 'jenny', 'ava', 'emma', 'sonia', 'libby', 'samantha', 'female', 'serena', 'moira', 'tessa', 'nora'];
 const MALE_TOKENS = ['andrew', 'brian', 'guy', 'ryan', 'daniel', 'male', 'george', 'arthur'];
 
+const APP_LANG_TO_BCP47: Record<string, string> = {
+  en: 'en-US',
+  tl: 'fil-PH',
+  ceb: 'fil-PH',
+  fr: 'fr-FR',
+  es: 'es-MX',
+  pt: 'pt-BR',
+  de: 'de-DE',
+  it: 'it-IT',
+  ru: 'ru-RU',
+  ko: 'ko-KR',
+  'zh-CN': 'zh-CN',
+  'zh-TW': 'zh-TW',
+  ja: 'ja-JP',
+  sw: 'sw-KE',
+};
+
 export function pickBestNaturalVoice(
   preferredVoiceURI?: string,
+  appLang = 'en',
 ): SpeechSynthesisVoice | undefined {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return undefined;
-  const voices = (window.speechSynthesis.getVoices() || []).filter(
-    (v) => v.lang.toLowerCase().startsWith('en') && !isGeminiVoice(v),
-  );
+  const allVoices = (window.speechSynthesis.getVoices() || []).filter((v) => !isGeminiVoice(v));
+  if (allVoices.length === 0) return undefined;
+
+  if (appLang && appLang !== 'en') {
+    const bcp = (APP_LANG_TO_BCP47[appLang] || appLang).toLowerCase();
+    const prefix = bcp.split('-')[0];
+    const matching = allVoices.filter((v) => {
+      const vl = v.lang.toLowerCase().replace('_', '-');
+      return vl === bcp || vl.startsWith(`${prefix}-`) || vl === prefix || (prefix === 'fil' && vl.startsWith('tl'));
+    });
+    if (matching.length > 0) {
+      return (
+        matching.find((v) => /natural|neural/i.test(v.name) || !v.localService) ?? matching[0]
+      );
+    }
+    return undefined;
+  }
+
+  const voices = allVoices.filter((v) => v.lang.toLowerCase().startsWith('en'));
   if (voices.length === 0) return undefined;
 
   const target = getNarratorVoiceOption(preferredVoiceURI);
@@ -121,15 +155,19 @@ export function formatSpokenProsody(rawText: string): string {
 
 export function createNaturalUtterance(
   text: string,
-  options?: { rate?: number; preferredVoiceURI?: string },
+  options?: { rate?: number; preferredVoiceURI?: string; lang?: string },
 ): SpeechSynthesisUtterance {
   const utterance = new SpeechSynthesisUtterance(formatSpokenProsody(text));
-  const voice = pickBestNaturalVoice(options?.preferredVoiceURI);
+  const appLang = options?.lang || 'en';
+  const voice = pickBestNaturalVoice(options?.preferredVoiceURI, appLang);
   if (voice) {
     utterance.voice = voice;
     utterance.lang = voice.lang;
   } else {
-    utterance.lang = getNarratorVoiceOption(options?.preferredVoiceURI).langHint;
+    utterance.lang =
+      appLang !== 'en'
+        ? APP_LANG_TO_BCP47[appLang] || appLang
+        : getNarratorVoiceOption(options?.preferredVoiceURI).langHint;
   }
   utterance.rate = options?.rate ?? 1.0;
   utterance.pitch = 1.0;

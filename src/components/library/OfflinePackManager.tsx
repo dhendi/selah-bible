@@ -331,7 +331,7 @@ export const OfflinePackManager: React.FC = () => {
                         ? `${busyJob.done}/${busyJob.total}`
                         : isSelahPlus
                           ? 'Download'
-                          : 'Selah+'}
+                          : 'Liham+'}
                     </span>
                   </button>
                 )}

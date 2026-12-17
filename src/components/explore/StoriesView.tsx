@@ -403,7 +403,7 @@ export const StoriesView: React.FC = () => {
       beatIndex: hit.beatIndex,
       range: word ? { start: word.start, end: word.end } : null,
     };
-  }, [activeStory, audioPlayer, beatWordTimelines, preferences.preferredVoiceURI, isSelahPlus]);
+  }, [activeStory, audioPlayer, beatWordTimelines, preferences.preferredVoiceURI, preferences.appLanguage, isSelahPlus]);
 
   const activeAudioBeatIndex = isSpeechPlaying ? speechAudioBeatIndex : globalStorySync.beatIndex;
   const activeAudioCharRange = isSpeechPlaying ? speechAudioCharRange : globalStorySync.range;
@@ -475,6 +475,7 @@ export const StoriesView: React.FC = () => {
         const utterance = createNaturalUtterance(seg.text, {
           rate: preferences.audioSpeechRate || 1.0,
           preferredVoiceURI: preferences.preferredVoiceURI,
+          lang: preferences.appLanguage,
         });
         utterance.onboundary = (event) => {
           if (audioCancelledRef.current || seg.beatIdx === null) return;

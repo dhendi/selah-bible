@@ -13,7 +13,7 @@ export function registerQwenVerseQaRoute(
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   app: Hono<any>,
 ) {
-  app.post('/api/ai/verse-qa', async (c) => {
+  app.post('/api/v1/ai/verse-qa', async (c) => {
     const apiKey = (c.env as Record<string, string | undefined>).OPENROUTER_API_KEY;
     if (!apiKey) {
       return c.json({ error: 'Verse Q&A is not configured yet (missing OPENROUTER_API_KEY).' }, 503);

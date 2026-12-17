@@ -16,11 +16,17 @@ export async function askVerseAi(params: {
   question: string;
   mode: VerseQaMode;
   history?: VerseQaTurn[];
+  language?: string;
 }): Promise<string> {
   const res = await fetch(`${API_BASE}/api/v1/ai/verse-qa`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(params),
+    body: JSON.stringify({
+      reference: params.verseRef,
+      verseText: params.verseText,
+      question: params.question,
+      language: params.language || 'en',
+    }),
   });
   const data = (await res.json().catch(() => ({}))) as {
     ok?: boolean;
@@ -28,7 +34,7 @@ export async function askVerseAi(params: {
     error?: string;
   };
   if (!res.ok || !data.answer) {
-    throw new Error(data.error || 'Could not reach the Selah Study Assistant right now.');
+    throw new Error(data.error || 'Could not reach the Liham Study Assistant right now.');
   }
   return data.answer;
 }

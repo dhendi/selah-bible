@@ -4,6 +4,23 @@ export const KJV_AUDIO_BASE_URL = 'https://pub-b521244d963e491aa70558f42bce419f.
 export const R2_AUDIO_BASE_URL = 'https://pub-b521244d963e491aa70558f42bce419f.r2.dev';
 export const KJV_TIMINGS_BASE_URL = 'https://pub-b521244d963e491aa70558f42bce419f.r2.dev/kjv-timings';
 
+const TRANSLATION_AUDIO_FOLDER: Record<string, string> = {
+  KJV: 'kjv',
+  TGL: 'tgl',
+  LSG: 'lsg',
+  RVR: 'rvr',
+  KOR: 'kor',
+  CUVS: 'cuvs',
+  CUVT: 'cuvt',
+  JPN: 'jpn',
+  BLJ: 'blj',
+  LUT: 'lut',
+  RIV: 'riv',
+  SYN: 'syn',
+  SWH: 'swh',
+  CEB: 'ceb',
+};
+
 const LANG_BIBLE_AUDIO_FOLDER: Record<string, string> = {
   tl: 'tgl',
   fr: 'lsg',
@@ -20,12 +37,24 @@ const LANG_BIBLE_AUDIO_FOLDER: Record<string, string> = {
   ceb: 'ceb',
 };
 
+export function hasStudioChapterAudio(translationMode?: string, lang?: string): boolean {
+  if (translationMode && TRANSLATION_AUDIO_FOLDER[translationMode]) return true;
+  if (lang && LANG_BIBLE_AUDIO_FOLDER[lang]) return true;
+  return false;
+}
+
 export function getKjvChapterAudioUrl(chapterId: string): string {
   return `${KJV_AUDIO_BASE_URL}/${chapterId.toLowerCase()}.mp3`;
 }
 
-export function getChapterAudioUrl(chapterId: string, lang?: string): string {
-  const folder = lang ? LANG_BIBLE_AUDIO_FOLDER[lang] : undefined;
+export function getChapterAudioUrl(
+  chapterId: string,
+  lang?: string,
+  translationMode?: string,
+): string {
+  const transFolder = translationMode ? TRANSLATION_AUDIO_FOLDER[translationMode] : undefined;
+  const langFolder = lang ? LANG_BIBLE_AUDIO_FOLDER[lang] : undefined;
+  const folder = transFolder ?? langFolder;
   if (folder) {
     return `${R2_AUDIO_BASE_URL}/${folder}/${chapterId.toLowerCase()}.mp3`;
   }

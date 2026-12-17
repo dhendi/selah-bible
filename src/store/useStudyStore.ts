@@ -169,7 +169,16 @@ class StudyStore {
   private listeners: Set<() => void> = new Set();
 
   constructor() {
-    this.preferences = this.loadFromStorage(STORAGE_KEYS.PREFS, DEFAULT_PREFERENCES);
+    const loadedPrefs = this.loadFromStorage(STORAGE_KEYS.PREFS, DEFAULT_PREFERENCES);
+    const removedLangs = new Set(['id', 'vi']);
+    const removedTrans = new Set(['AYT', 'VIE']);
+    this.preferences = {
+      ...loadedPrefs,
+      appLanguage: removedLangs.has(String(loadedPrefs.appLanguage)) ? 'en' : loadedPrefs.appLanguage,
+      translationMode: removedTrans.has(String(loadedPrefs.translationMode)) ? 'WEB' : loadedPrefs.translationMode,
+      compareLeftTranslation: removedTrans.has(String(loadedPrefs.compareLeftTranslation)) ? 'WEB' : loadedPrefs.compareLeftTranslation,
+      compareTranslation: removedTrans.has(String(loadedPrefs.compareTranslation)) ? 'BSB' : loadedPrefs.compareTranslation,
+    };
     applyAccessibilityDOM(this.preferences);
     this.progress = this.loadFromStorage(STORAGE_KEYS.PROGRESS, DEFAULT_PROGRESS);
     this.notes = this.loadFromStorage(STORAGE_KEYS.NOTES, DEFAULT_NOTES);

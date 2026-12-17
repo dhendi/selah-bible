@@ -47,9 +47,9 @@ export function downloadSabbathIcs(options: {
   const ics = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Selah Bible//Sabbath Gathering//EN',
+    'PRODID:-//Liham Bible//Sabbath Gathering//EN',
     'BEGIN:VEVENT',
-    `UID:selah-sabbath-${options.start.getTime()}@selahbible`,
+    `UID:liham-sabbath-${options.start.getTime()}@lihambible`,
     `DTSTAMP:${toIcsUtc(new Date())}`,
     `DTSTART:${toIcsUtc(options.start)}`,
     `DTEND:${toIcsUtc(options.end)}`,
