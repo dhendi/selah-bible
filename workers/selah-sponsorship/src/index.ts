@@ -21,7 +21,10 @@ type AppEnv = {
   Bindings: Env & { ADMIN_API_TOKEN?: string; MEDIA_BUCKET?: R2Bucket };
 };
 
+import { registerQwenVerseQaRoute } from './qwenVerseQa';
+
 const app = new Hono<AppEnv>();
+registerQwenVerseQaRoute(app);
 
 app.use('*', async (c, next) => {
   const allowedList = (c.env.ALLOWED_ORIGINS || '')
