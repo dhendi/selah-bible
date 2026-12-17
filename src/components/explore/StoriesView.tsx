@@ -56,6 +56,7 @@ import { GeoTimelinePills } from './GeoTimelinePills';
 import { AnimatedBeatMedia } from './AnimatedBeatMedia';
 import { getStoryVideoUrls } from '../../data/storyVideoManifest';
 import { shareWithNativeFallback } from '../../native/capacitorBridge';
+import { useT } from '../../i18n/uiStrings';
 import { exportPrintableStoryPdf } from '../../utils/printableStoryPdf';
 
 type StoryAudioVariantShape = {
@@ -113,6 +114,7 @@ function resolveStoryVoiceTrack(
 type StoryFilter = 'all' | 'OT' | 'NT' | StorySection;
 
 export const StoriesView: React.FC = () => {
+  const { t } = useT();
   const {
     progress,
     preferences,
@@ -644,7 +646,7 @@ export const StoriesView: React.FC = () => {
           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F3EFE6] hover:bg-[#EAE3D5] text-xs font-semibold text-[#2C2C2A] transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-3.5 h-3.5 text-[#8B3A2B]" />
-          <span>All Stories</span>
+          <span>{t('stories.all')}</span>
         </button>
 
         <div className="bg-white rounded-3xl border border-[#E5DFD5] overflow-hidden shadow-sm">
@@ -705,7 +707,7 @@ export const StoriesView: React.FC = () => {
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F3EFE6] hover:bg-[#EAE3D5] text-xs font-semibold text-[#2C2C2A] transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <ArrowLeft className="w-3.5 h-3.5 text-[#8B3A2B] shrink-0" />
-              <span>All Stories</span>
+              <span>{t('stories.all')}</span>
             </button>
 
             <button
@@ -982,7 +984,7 @@ export const StoriesView: React.FC = () => {
                 Takeaways For Today
               </div>
               <h3 className="text-xl font-serif font-bold text-[#2C2C2A]">
-                Lessons Learned
+                {t('stories.lessonsLearned')}
               </h3>
             </div>
           </div>
@@ -1379,7 +1381,7 @@ export const StoriesView: React.FC = () => {
               : 'bg-[#F3EFE6] text-[#5C5852] hover:bg-[#EAE3D5]'
           }`}
         >
-          Old Testament ({SEED_BIBLE_STORIES.filter((s) => s.testament === 'OT').length})
+          {t('stories.ot')} ({SEED_BIBLE_STORIES.filter((s) => s.testament === 'OT').length})
         </button>
         <button
           onClick={() => setCategoryFilter('NT')}
@@ -1389,7 +1391,7 @@ export const StoriesView: React.FC = () => {
               : 'bg-[#F3EFE6] text-[#5C5852] hover:bg-[#EAE3D5]'
           }`}
         >
-          New Testament ({SEED_BIBLE_STORIES.filter((s) => s.testament === 'NT').length})
+          {t('stories.nt')} ({SEED_BIBLE_STORIES.filter((s) => s.testament === 'NT').length})
         </button>
 
         {STORY_SECTIONS.map((sec) => {

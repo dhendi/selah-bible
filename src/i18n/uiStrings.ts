@@ -68,6 +68,34 @@ export const EN_STRINGS = {
   'lang.subtitle': 'Switch interface, stories, life lessons, and optionally your Bible translation.',
   'lang.alsoSwitchBible': 'Also switch Bible translation to match',
   'lang.close': 'Done',
+
+  'stories.all': 'All Stories',
+  'stories.ot': 'Old Testament',
+  'stories.nt': 'New Testament',
+  'stories.readAloud': 'Read Aloud',
+  'stories.stopAudio': 'Stop Audio',
+  'stories.playAll': 'Play All',
+  'stories.lessonsLearned': 'Lessons Learned',
+  'stories.backToStories': 'Back to Stories',
+  'stories.quiz': 'Story Quiz',
+
+  'audio.play': 'Play',
+  'audio.pause': 'Pause',
+  'audio.stop': 'Stop',
+  'audio.speed': 'Speed',
+  'audio.voiceTitle': 'Narrator Voice',
+  'audio.close': 'Close',
+
+  'explore.people': 'People of the Bible',
+  'explore.books': 'Books of the Bible',
+  'explore.timeline': 'Timeline',
+  'explore.atlas': 'Biblical Atlas',
+  'explore.searchPlaceholder': 'Search...',
+
+  'hymnals.title': 'Hymnals',
+  'hymnals.subtitle': 'Classic hymns and worship lyrics',
+  'hymnals.play': 'Listen',
+  'hymnals.stop': 'Stop',
 } as const;
 
 export type UiStringKey = keyof typeof EN_STRINGS;

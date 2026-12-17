@@ -26,6 +26,7 @@ import {
   PUBLIC_DOMAIN_HYMNS,
   type PublicDomainHymnEntry,
 } from '../../data/publicDomainHymnal';
+import { useT } from '../../i18n/uiStrings';
 import { useStudyStore } from '../../store/useStudyStore';
 
 const PAGE_BATCH_SIZE = 80;
@@ -62,6 +63,7 @@ function getHymnIllustrationId(sectionId: number): string {
 }
 
 export const HymnalsScreen: React.FC = () => {
+  const { t } = useT();
   const {
     preferences,
     activeHymnNumber,
@@ -482,7 +484,7 @@ export const HymnalsScreen: React.FC = () => {
               {isSpeaking ? (
                 <>
                   <Square className="w-3 h-3 fill-current" />
-                  <span>Stop</span>
+                  <span>{t('hymnals.stop')}</span>
                 </>
               ) : (
                 <>
@@ -615,7 +617,7 @@ export const HymnalsScreen: React.FC = () => {
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-serif font-bold text-[#24221E] tracking-tight">Hymnals</h1>
+            <h1 className="text-2xl font-serif font-bold text-[#24221E] tracking-tight">{t('hymnals.title')}</h1>
             <p className="text-xs text-[#666158] mt-0.5">
               Sing and meditate alongside Scripture
             </p>

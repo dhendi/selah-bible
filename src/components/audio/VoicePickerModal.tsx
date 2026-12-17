@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Check, ChevronDown, Lock, Sparkles, Square, Volume2, X } from 'lucide-react';
+import { useT } from '../../i18n/uiStrings';
 import { useStudyStore } from '../../store/useStudyStore';
 import {
   NARRATOR_VOICES,
@@ -15,6 +16,7 @@ interface VoicePickerModalProps {
 }
 
 export const VoicePickerModal: React.FC<VoicePickerModalProps> = ({ open, onClose }) => {
+  const { t } = useT();
   const { preferences, updatePreferences, isSelahPlus, openSelahPlusModal } = useStudyStore();
   const [previewingId, setPreviewingId] = useState<string | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -208,7 +210,7 @@ export const VoicePickerModal: React.FC<VoicePickerModalProps> = ({ open, onClos
             onClick={onClose}
             className="w-full py-2.5 rounded-xl bg-[#285842] hover:bg-[#1F4634] text-white text-sm font-semibold transition-colors cursor-pointer"
           >
-            Done
+            {t('lang.close')}
           </button>
         </div>
       </div>
