@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { CheckCircle2, HelpCircle, RotateCcw, Sparkles, XCircle } from 'lucide-react';
 import type { BibleStory } from '../../types/bible';
 import { getStoryQuiz } from '../../data/storyQuizzes';
+import { useT } from '../../i18n/uiStrings';
 import { useStudyStore } from '../../store/useStudyStore';
 
 interface StoryQuizCardProps {
@@ -9,6 +10,7 @@ interface StoryQuizCardProps {
 }
 
 export const StoryQuizCard: React.FC<StoryQuizCardProps> = ({ story }) => {
+  const { t } = useT();
   const { recordQuizCompletion } = useStudyStore();
   const questions = useMemo(() => getStoryQuiz(story), [story]);
   const [answers, setAnswers] = useState<Record<string, number>>({});
@@ -50,7 +52,7 @@ export const StoryQuizCard: React.FC<StoryQuizCardProps> = ({ story }) => {
           </div>
           <div>
             <div className="text-[0.6875rem] font-bold uppercase tracking-wider text-[#8B3A2B]">
-              Family Trivia · Quick Check
+              {t('stories.quiz')}
             </div>
             <h3 className="text-lg font-serif font-bold text-[#2C2C2A]">
               Test Your Memory ({questions.length} Questions)

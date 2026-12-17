@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import { ArrowRight, BookOpen } from 'lucide-react';
 import { SEED_TIMELINE_ERAS } from '../../data/seedTimelines';
 import { resolvePassageFromReference } from '../../data/bookGroups';
+import { useT } from '../../i18n/uiStrings';
 import { useStudyStore } from '../../store/useStudyStore';
 
 export const TimelineView: React.FC = () => {
+  const { t } = useT();
   const { navigateToPassage, selectedExploreItem } = useStudyStore();
 
   const [activeEraId, setActiveEraId] = useState<string>(
@@ -33,7 +35,7 @@ export const TimelineView: React.FC = () => {
       {/* Intro Hook */}
       <div className="bg-[#F3EFE6] p-4 rounded-3xl border border-[#E5DFD5]">
         <div className="text-[0.6875rem] font-bold uppercase tracking-wider text-[#7A9A82] mb-1">
-          Historical Master Timeline
+          {t('explore.timeline')}
         </div>
         <p className="text-xs text-[#52504A] leading-relaxed">
           The Bible is not a disjointed collection of moral proverbs; it is a unified unfolding historical drama. Scrub the eras below to see when each event occurred.

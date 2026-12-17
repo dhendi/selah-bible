@@ -3,6 +3,7 @@ import { Users, ArrowRight, ArrowLeft, Clock, Search, X, ChevronRight } from 'lu
 import type { CharacterCard, CharacterRoleBadge } from '../../types/bible';
 import { CHARACTER_DIRECTORY_LIST } from '../../data/seedCharacters';
 import { CharacterPortrait } from '../illustrations/CharacterPortrait';
+import { useT } from '../../i18n/uiStrings';
 import { useStudyStore } from '../../store/useStudyStore';
 
 type PeopleCollectionId =
@@ -91,6 +92,7 @@ const ROLE_FILTERS: ('All' | CharacterRoleBadge)[] = [
 ];
 
 export const PeopleDirectoryView: React.FC = () => {
+  const { t } = useT();
   const { openCharacterCard, preferences } = useStudyStore();
   const [selectedCollection, setSelectedCollection] = useState<PeopleCollectionId | 'all' | null>(null);
   const [selectedRole, setSelectedRole] = useState<'All' | CharacterRoleBadge>('All');
@@ -150,7 +152,7 @@ export const PeopleDirectoryView: React.FC = () => {
       <div className="bg-[#F3EFE6] rounded-3xl p-4 border border-[#E5DFD5]">
         <div className="text-[0.6875rem] font-bold uppercase tracking-wider text-[#285842] flex items-center gap-1.5 mb-1">
           <Users className="w-3.5 h-3.5" />
-          <span>People of the Bible ({CHARACTER_DIRECTORY_LIST.length})</span>
+          <span>{t('explore.people')} ({CHARACTER_DIRECTORY_LIST.length})</span>
         </div>
         <p className="text-xs text-[#52504A] leading-relaxed">
           Browse by biblical era or search across all {CHARACTER_DIRECTORY_LIST.length} figures to trace their family trees and footsteps.
@@ -164,7 +166,7 @@ export const PeopleDirectoryView: React.FC = () => {
           type="search"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Search all 180 people (e.g. Mary, David, Paul)..."
+          placeholder={t('explore.searchPlaceholder')}
           aria-label="Search biblical people"
           className="w-full pl-10 pr-9 py-2.5 rounded-2xl bg-[#FAF7F2] border border-[#E2DACB] text-xs text-[#2C2C2A] placeholder:text-[#8C867B] focus:outline-none focus:border-[#285842]"
         />

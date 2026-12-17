@@ -2,11 +2,13 @@ import React, { useMemo, useState } from 'react';
 import type { BookOverview } from '../../types/bible';
 import { SEED_BOOKS, GENRE_COLORS, BUILT_BOOK_START_CHAPTER } from '../../data/seedBooks';
 import { BIBLE_BOOK_GROUPS, type BibleGroupId, type BibleTestament } from '../../data/bookGroups';
+import { useT } from '../../i18n/uiStrings';
 import { BookOverviewModal } from './BookOverviewModal';
 
 type TestamentFilter = 'ALL' | BibleTestament;
 
 export const BookGridView: React.FC = () => {
+  const { t } = useT();
   const [selectedTestament, setSelectedTestament] = useState<TestamentFilter>('ALL');
   const [selectedGroupId, setSelectedGroupId] = useState<BibleGroupId | 'ALL'>('ALL');
   const [activeBook, setActiveBook] = useState<BookOverview | null>(null);
@@ -49,9 +51,9 @@ export const BookGridView: React.FC = () => {
       <div className="bg-[#F3EFE6] p-1 rounded-2xl border border-[#E5DFD5] flex flex-wrap sm:grid sm:grid-cols-3 gap-1">
         {(
           [
-            { id: 'ALL', label: 'All Books (66)' },
-            { id: 'OT', label: 'Old Testament (39)' },
-            { id: 'NT', label: 'New Testament (27)' },
+            { id: 'ALL', label: `${t('explore.books')} (66)` },
+            { id: 'OT', label: `${t('stories.ot')} (39)` },
+            { id: 'NT', label: `${t('stories.nt')} (27)` },
           ] as const
         ).map((tab) => (
           <button

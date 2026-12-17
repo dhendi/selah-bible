@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { useStudyStore } from '../../store/useStudyStore';
+import { useT } from '../../i18n/uiStrings';
 import { globalAudioPlayer, useAudioPlayer } from '../../store/useAudioPlayer';
 import type { AmbientSoundMode } from '../../utils/ambientSoundscape';
 
@@ -48,6 +49,7 @@ const AMBIENT_OPTIONS: Array<{ id: AmbientSoundMode; label: string; plusOnly?: b
 ];
 
 export const MiniAudioPlayer: React.FC = () => {
+  const { t } = useT();
   const {
     track,
     queue,
@@ -319,7 +321,8 @@ export const MiniAudioPlayer: React.FC = () => {
 
             <button
               onClick={() => globalAudioPlayer.stop()}
-              aria-label="Close audio player"
+              aria-label={t('audio.close')}
+              title={t('audio.close')}
               className="p-1 rounded-sm text-[#7A746A] hover:text-[#8B3A2B] cursor-pointer shrink-0"
             >
               <X className="w-3.5 h-3.5" />
