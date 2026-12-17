@@ -12,6 +12,12 @@ const LANG_BIBLE_AUDIO_FOLDER: Record<string, string> = {
   'zh-CN': 'cuvs',
   'zh-TW': 'cuvt',
   ja: 'jpn',
+  pt: 'blj',
+  de: 'lut',
+  it: 'riv',
+  ru: 'syn',
+  sw: 'swh',
+  ceb: 'ceb',
 };
 
 export function getKjvChapterAudioUrl(chapterId: string): string {

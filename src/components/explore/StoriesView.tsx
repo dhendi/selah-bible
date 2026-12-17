@@ -74,6 +74,12 @@ const LANG_STORY_VOICE_FILE: Record<string, string> = {
   'zh-CN': 'zh-cn-xiaoxiao.mp3',
   'zh-TW': 'zh-tw-hsiaochen.mp3',
   ja: 'ja-nanami.mp3',
+  pt: 'pt-francisca.mp3',
+  de: 'de-katja.mp3',
+  it: 'it-elsa.mp3',
+  ru: 'ru-svetlana.mp3',
+  sw: 'sw-zuri.mp3',
+  ceb: 'ceb-blessica.mp3',
 };
 
 function resolveStoryVoiceTrack(
