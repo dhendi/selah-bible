@@ -237,10 +237,10 @@ export interface ReaderPreferences {
   audioSpeechRate: number;
   preferredVoiceURI?: string;
   uiScale?: 'normal' | 'large' | 'xlarge';
-  translationMode?: 'WEB' | 'BSB' | 'KJV' | 'ASV' | 'YLT' | 'DARBY' | 'BBE' | 'LSG' | 'CUVS' | 'CUVT' | 'TGL' | 'CEB' | 'KOR' | 'RVR' | 'BLJ' | 'LUT' | 'RIV' | 'SYN' | 'AYT' | 'VIE' | 'JPN' | 'SWH' | 'COMPARE';
-  compareLeftTranslation?: 'WEB' | 'BSB' | 'KJV' | 'ASV' | 'YLT' | 'DARBY' | 'BBE' | 'LSG' | 'CUVS' | 'CUVT' | 'TGL' | 'CEB' | 'KOR' | 'RVR' | 'BLJ' | 'LUT' | 'RIV' | 'SYN' | 'AYT' | 'VIE' | 'JPN' | 'SWH';
-  compareTranslation?: 'WEB' | 'BSB' | 'KJV' | 'ASV' | 'YLT' | 'DARBY' | 'BBE' | 'LSG' | 'CUVS' | 'CUVT' | 'TGL' | 'CEB' | 'KOR' | 'RVR' | 'BLJ' | 'LUT' | 'RIV' | 'SYN' | 'AYT' | 'VIE' | 'JPN' | 'SWH';
-  appLanguage?: 'en' | 'tl' | 'ceb' | 'fr' | 'zh-CN' | 'zh-TW' | 'ko' | 'es' | 'pt' | 'de' | 'it' | 'ru' | 'id' | 'vi' | 'ja' | 'sw';
+  translationMode?: 'WEB' | 'BSB' | 'KJV' | 'ASV' | 'YLT' | 'DARBY' | 'BBE' | 'LSG' | 'CUVS' | 'CUVT' | 'TGL' | 'CEB' | 'KOR' | 'RVR' | 'BLJ' | 'LUT' | 'RIV' | 'SYN' | 'JPN' | 'SWH' | 'COMPARE';
+  compareLeftTranslation?: 'WEB' | 'BSB' | 'KJV' | 'ASV' | 'YLT' | 'DARBY' | 'BBE' | 'LSG' | 'CUVS' | 'CUVT' | 'TGL' | 'CEB' | 'KOR' | 'RVR' | 'BLJ' | 'LUT' | 'RIV' | 'SYN' | 'JPN' | 'SWH';
+  compareTranslation?: 'WEB' | 'BSB' | 'KJV' | 'ASV' | 'YLT' | 'DARBY' | 'BBE' | 'LSG' | 'CUVS' | 'CUVT' | 'TGL' | 'CEB' | 'KOR' | 'RVR' | 'BLJ' | 'LUT' | 'RIV' | 'SYN' | 'JPN' | 'SWH';
+  appLanguage?: 'en' | 'tl' | 'ceb' | 'fr' | 'zh-CN' | 'zh-TW' | 'ko' | 'es' | 'pt' | 'de' | 'it' | 'ru' | 'ja' | 'sw';
 }
 
 export interface UserStudyProgress {

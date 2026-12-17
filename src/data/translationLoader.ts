@@ -20,8 +20,6 @@ export type ExternalTranslationId =
   | 'LUT'
   | 'RIV'
   | 'SYN'
-  | 'AYT'
-  | 'VIE'
   | 'JPN'
   | 'SWH';
 export type TranslationId = 'WEB' | ExternalTranslationId;
@@ -178,22 +176,6 @@ export const TRANSLATIONS: TranslationMeta[] = [
     fullName: 'Синодальный перевод',
     language: 'Russian',
     description: 'Классический русский перевод',
-    license: 'Public Domain',
-  },
-  {
-    id: 'AYT',
-    shortLabel: 'Indonesia · AYT',
-    fullName: 'Alkitab Yang Terbuka',
-    language: 'Indonesian',
-    description: 'Terjemahan terbuka bahasa Indonesia',
-    license: 'CC BY-SA 4.0',
-  },
-  {
-    id: 'VIE',
-    shortLabel: 'Tiếng Việt · 1934',
-    fullName: 'Kinh Thánh 1934',
-    language: 'Vietnamese',
-    description: 'Bản dịch Kinh Thánh cổ điển',
     license: 'Public Domain',
   },
   {

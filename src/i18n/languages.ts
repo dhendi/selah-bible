@@ -13,8 +13,6 @@ export type AppLanguageId =
   | 'de'
   | 'it'
   | 'ru'
-  | 'id'
-  | 'vi'
   | 'ja'
   | 'sw';
 
@@ -39,8 +37,6 @@ export const APP_LANGUAGES: AppLanguageMeta[] = [
   { id: 'de', shortCode: 'DE', nativeName: 'Deutsch', englishName: 'German', bibleTranslationId: 'LUT' },
   { id: 'it', shortCode: 'IT', nativeName: 'Italiano', englishName: 'Italian', bibleTranslationId: 'RIV' },
   { id: 'ru', shortCode: 'RU', nativeName: 'Русский', englishName: 'Russian', bibleTranslationId: 'SYN' },
-  { id: 'id', shortCode: 'ID', nativeName: 'Bahasa Indonesia', englishName: 'Indonesian', bibleTranslationId: 'AYT' },
-  { id: 'vi', shortCode: 'VI', nativeName: 'Tiếng Việt', englishName: 'Vietnamese', bibleTranslationId: 'VIE' },
   { id: 'ja', shortCode: 'JA', nativeName: '日本語', englishName: 'Japanese', bibleTranslationId: 'JPN' },
   { id: 'sw', shortCode: 'SW', nativeName: 'Kiswahili', englishName: 'Swahili', bibleTranslationId: 'SWH' },
 ];

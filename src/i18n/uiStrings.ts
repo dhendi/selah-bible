@@ -72,7 +72,7 @@ export const EN_STRINGS = {
 
 export type UiStringKey = keyof typeof EN_STRINGS;
 
-const PARTIAL_TRANSLATIONS: Partial<Record<AppLanguageId, Partial<Record<UiStringKey, string>>>> = {
+const PARTIAL_TRANSLATIONS: Partial<Record<string, Partial<Record<UiStringKey, string>>>> = {
   tl: {
     'nav.read': 'Basahin',
     'nav.study': 'Mag-aral',
